@@ -28,6 +28,7 @@
   실서버: python3 tools/test_v3156.py https://parallax-kr.vercel.app
 """
 import json
+import os
 import pathlib
 import re
 import sys
@@ -188,8 +189,11 @@ def place_on_body(pg):
     return 'is-text' in st[0] and st[1] <= 0.6
 
 
+PART = (os.environ.get('PART') or 'all').lower()
+
+
 def main():
-    print('=== PARALLAX %s 검사 (%s) ===' % (LABEL, BASE or '로컬'))
+    print('=== PARALLAX %s 검사 (%s) part=%s ===' % (LABEL, BASE or '로컬', PART))
 
     # ---------------------------------------------------------------- A 판·문서
     head = _readme.split('\n\n')[0]
@@ -200,8 +204,8 @@ def main():
     ok('A4 공지사항(data-notices)에 v3.156', '"v": "3.156"' in _noti,
        [l.strip()[:60] for l in _noti.splitlines() if '3.156' in l][:2])
     m = re.search(r'\.cookie-float\.is-text \{[^}]*\}', _css)
-    ok('A5 styles.css 본문 위 쿠키(.is-text opacity .55 · pointer-events none)',
-       bool(m) and 'opacity: .55' in m.group(0) and 'pointer-events: none' in _css, (m.group(0)[:140] if m else ''))
+    ok('A5 styles.css 본문 위 쿠키(.is-text opacity .7 · pointer-events none)',
+       bool(m) and 'opacity: .7' in m.group(0) and 'pointer-events: none' in _css, (m.group(0)[:140] if m else ''))
     ok('A6 space-ui.js 회피 목록 확대(CF_BODY_SEL) + is-text + scale',
        'CF_BODY_SEL' in _ui and 'is-text' in _ui and 'scale(' in _ui and '.rec-body' in _ui,
        {'body_sel': ('CF_BODY_SEL' in _ui), 'rec_body': '.rec-body' in _ui})
@@ -216,19 +220,20 @@ def main():
             br = pw.chromium.launch(args=['--no-sandbox'])
 
             # ---------------------------------------------- B 쿠키가 글자를 덮지 않는가
-            ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#today', viewport=(390, 844), mobile=True)
-            pg.evaluate("try { document.getElementById('firstVisit').hidden = true; } catch (e) {}")
-            for v in COOKIE_VIEWS:
+            if PART != 'c':
+              ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#today', viewport=(390, 844), mobile=True)
+              pg.evaluate("try { document.getElementById('firstVisit').hidden = true; } catch (e) {}")
+              for v in COOKIE_VIEWS:
                 pg.evaluate("location.hash = '#%s'" % v)
                 pg.wait_for_timeout(1500 if v in ('records', 'science') else 1000)
                 opaque, body, small, steps = watch(pg, 8.0)
                 ok('B1 [%s] 8초 동안 불투명하게 글자를 덮은 순간 %d (고치기 전 %s%%)' % (v, opaque, BEFORE.get(v, '?')),
                    opaque == 0, {'opaque': opaque, 'samples': steps, 'before_pct': BEFORE.get(v)})
-            ok('B2 쿠키 관찰 중 콘솔 오류 0', not errs, errs[:3])
-            ctx.close()
+              ok('B2 쿠키 관찰 중 콘솔 오류 0', not errs, errs[:3])
+              ctx.close()
 
             # --- B3~B5 규칙 확인(자리를 직접 옮겨 한 번씩) — 본문 위=작아짐 · 빈 곳=원래 크기 · 제목 위=거의 투명
-            for v in ['plan', 'records', 'science', 'glossary']:
+            for v in ([] if PART == 'c' else ['plan', 'records', 'science', 'glossary']):
                 ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#today', viewport=(390, 844), mobile=True)
                 pg.evaluate("try { document.getElementById('firstVisit').hidden = true; } catch (e) {}")
                 pg.evaluate("location.hash = '#%s'" % v)
@@ -300,7 +305,7 @@ def main():
                 ctx.close()
 
             # ---------------------------------------------- C 20화면 × 기기 5종 안전성
-            for (w, h, mob) in DEVICES:
+            for (w, h, mob) in ([] if PART == 'a' else DEVICES):
                 page = 'mobile.html' if w < 700 else 'desktop.html'
                 ctx, pg, errs = T.open_page(br, base, page, '#today', viewport=(w, h), mobile=mob)
                 pg.evaluate("try { document.getElementById('firstVisit').hidden = true; } catch (e) {}")

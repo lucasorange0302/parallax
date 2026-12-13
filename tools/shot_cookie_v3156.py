@@ -64,7 +64,7 @@ def main():
     srv, base = (None, BASE) if BASE else T.local_server()
     with sync_playwright() as pw:
         br = pw.chromium.launch(args=['--no-sandbox'])
-        for v in ['plan', 'records', 'science']:
+        for v in ['records', 'science', 'glossary']:
             ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#today', viewport=(390, 844), mobile=True)
             pg.evaluate("try { document.getElementById('firstVisit').hidden = true; } catch (e) {}")
             pg.evaluate("location.hash = '#%s'" % v)
