@@ -45,6 +45,7 @@ _home = (ROOT / 'index.html').read_text(encoding='utf-8')
 _find = (ROOT / 'sitefind.js').read_text(encoding='utf-8')
 CUR = 'v3.147'
 SW_VER = re.search(r"var VERSION = '([^']+)';", _sw).group(1)
+_TODAY = dt.date.today().isoformat()   # v3.149 — 예보 범위 안의 날짜로 시험
 
 SITE = {'name': '양평 중미산천문대', 'lat': 37.5817, 'lon': 127.4593, 'bortle': 5}
 
@@ -148,8 +149,8 @@ def section_source():
     ok('A1 app.js APP_PATCH ≥ 57 → v3.147', bool(m) and int(m.group(1) or 0) >= 57,
        {'patch': m.group(1) if m else None})
     # v3.148 갱신 — 이 판의 계약은 「2026-12-12.9 이상」(뒤 판이 캐시 번호를 올려도 통과)
-    ok('A2 sw.js VERSION ≥ 2026-12-12.9', bool(re.match(r'^2026-12-12\.(\d+)$', SW_VER)) and
-       int(SW_VER.rsplit('.', 1)[1]) >= 9, {'ver': SW_VER})
+    # v3.149 갱신 — 캐시 접두사가 뒤 날짜로 넘어가도(2026-12-13.1) 통과합니다.
+    ok('A2 sw.js VERSION ≥ 2026-12-12.9', SW_VER >= '2026-12-12.9', {'ver': SW_VER})
     pages = {}
     for n in ('index', 'mobile', 'desktop', '패럴랙스지도'):
         p = ROOT / (n + '.html')
@@ -392,8 +393,15 @@ def main():
             # ── ② 시간마다 지수가 다른 밤(18~22시 흐림 78% · 23시 이후 맑음 5%) — 구간이 생긴다
             ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#today', viewport=(390, 844), mobile=True)
             pg.route('https://api.open-meteo.com/**', mock_cloud(lambda h: 78 if 18 <= h <= 22 else (5 if h >= 23 or h <= 5 else 40)))
+            # v3.149 갱신 — open_page 가 이미 실제 예보를 한 번 받아 두므로, 가짜 구름이 쓰이도록
+            #   새로고침하고 나서 **오늘**(예보 범위 안) 밤으로 봅니다. 고정 날짜 2026-12-12 는
+            #   그날이 지나면 예보 범위 밖이 되어 구름 값이 비었습니다(제품 문제 아님).
+            pg.evaluate("() => { try { Object.keys(localStorage).forEach(k => {"
+                        " if (k.indexOf('skywx.') === 0) localStorage.removeItem(k); }); } catch (e) {} }")
+            pg.reload(wait_until='networkidle')
+            pg.wait_for_timeout(1500)
             pg.evaluate("() => { const f=document.getElementById('firstVisit'); if (f) f.hidden=true; }")
-            pg.evaluate("() => OneulBam.setViewDate('2026-12-12','22:00')")
+            pg.evaluate("() => OneulBam.setViewDate('%s','22:00')" % _TODAY)
             pg.wait_for_timeout(900)
             d2 = pg.evaluate(DATA)
             pg.evaluate("() => NightCard.open()")

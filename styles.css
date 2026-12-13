@@ -232,7 +232,8 @@ body.red .control-row-region #btnGeo.is-on { color: #ffb08a; border-color: rgba(
 .control-row-region .field-date { flex: 0 0 176px; }
 .control-row-region .field-time { flex: 1 1 168px; max-width: 220px; }
 .control-row-region .field select { min-width: 0; width: 100%; }
-.region-hint { font-size: .72rem; color: var(--faint); line-height: 1.4; }
+/* v3.149 — 안내문이 좁은 칸에서 「좁혀집니 / 다」처럼 낱말 중간에서 끊기지 않게. */
+.region-hint { font-size: .72rem; color: var(--faint); line-height: 1.4; word-break: keep-all; }
 .control-row-sub { margin-top: 10px; align-items: center; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field-label { font-size: .72rem; font-weight: 700; color: var(--faint); letter-spacing: .02em; }

@@ -406,7 +406,17 @@ html[data-layout="mobile"] .field-prov select,
 html[data-layout="mobile"] .field-dist select { min-width: 0; width: 100%; max-width: 100%; }
 html[data-layout="mobile"] .field-date { grid-area: date; }
 html[data-layout="mobile"] .field-time { grid-area: time; }
-html[data-layout="mobile"] .region-hint { display: block; flex: 1 1 100%; font-size: .66rem; line-height: 1.45; }
+/* v3.149 — v3.143 에서 「전국 관측 지수 지도」 버튼이 이 줄에 들어오며 안내문이 163px 칸으로
+   눌려 「좁혀집니 / 다」처럼 낱말 중간에서 끊기고 좌표 줄과 한 줄에 섞였습니다. 안내문은
+   제 줄을 다 쓰게(flex 0 0 100%) 하고, 낱말 안에서는 끊지 않습니다(keep-all). */
+html[data-layout="mobile"] .region-hint {
+  grid-column: 1 / -1; font-size: .66rem; line-height: 1.45; word-break: keep-all;
+}
+html[data-layout="mobile"] .control-row-sub > .coord-note { grid-column: 1 / -1; }
+/* v3.149 — 위경도를 펼치면 163px 한 칸에 갇혀 위도·경도·적용이 세로로 쌓이던 것 → 제 줄을 다 씁니다. */
+html[data-layout="mobile"] .control-row-sub > .custom-coords { grid-column: 1 / -1; }
+/* v3.149 — 펼친 위도·경도·적용이 각각 한 줄을 다 차지해 세로로 쌓이던 것 → 한 줄에 나란히. */
+html[data-layout="mobile"] .control-row-sub > .custom-coords > .field-sm { flex: 0 0 auto; width: auto; }
 html[data-layout="mobile"] .field-date input,
 html[data-layout="mobile"] .field-time input {
   width: 100%; max-width: 100%; min-width: 0;

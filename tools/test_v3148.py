@@ -147,12 +147,22 @@ RIGEL = {'ra': 5.4188, 'dec': -8.2016}
 
 
 # ---------------------------------------------------------------- A 판·문서
+# v3.149 — 이 판의 계약은 「v3.148 이상」입니다(뒤 판이 번호를 올려도 통과).
+def _vtuple(s):
+    m = re.search(r'(\d+)\.(\d+)', s or '')
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+
+
 def section_plate():
     m = re.search(r"const APP_PATCH = '(\d+)'", _app)
-    ok('A1 app.js 세부 수정판 58', m and m.group(1) == '58', m.group(1) if m else None)
-    ok('A2 sw.js 캐시 2026-12-12.10', SW_VER == '2026-12-12.10', SW_VER)
-    ok('A3 index.html 정적 판 표기 v3.148', 'PARALLAX v3.148' in _home,
-       re.search(r'id="appVer"[^>]*>([^<]*)<', _home).group(1))
+    rel = re.search(r"const APP_RELEASE = '(\d+)'", _app)
+    patch = int(m.group(1)) if m else -1
+    label = 'v%d.%d' % (int(rel.group(1)) // 10, (int(rel.group(1)) % 10) * 10 + patch) \
+        if rel and m else 'v0.0'
+    ok('A1 app.js 세부 수정판 58 이상', patch >= 58, {'patch': patch, 'label': label})
+    ok('A2 sw.js 캐시 2026-12-12.10 이상', SW_VER >= '2026-12-12.10', SW_VER)
+    mark = re.search(r'id="appVer"[^>]*>([^<]*)<', _home).group(1)
+    ok('A3 index.html 정적 판 표기 v3.148 이상', _vtuple(mark) >= (3, 148), mark)
     ok('A4 README 에 v3.148 절', ('#' * 2 + ' 2026-12-12 22시') in _readme and '「v3.148」' in _readme)
     ok('A5 data-notices 에 v3.148', 'v3.148' in _noti, _noti[:0])
     ok('A6 README 에 고도 곡선 설명', '고도 곡선' in _readme)
@@ -160,7 +170,8 @@ def section_plate():
     ok('A7 곡선은 캔버스 2D 만(외부 이미지·폰트 없음)',
        'createLinearGradient' in _paint and 'new Image' not in _paint and
        'url(' not in _paint and 'font-face' not in _paint, len(_paint))
-    ok('A8 앱 표기 계산이 v3.148', "APP_RELEASE = '39'" in _app and "APP_PATCH = '58'" in _app)
+    ok('A8 앱 표기 계산이 v3.148 이상', label >= 'v3.148', {'label': label,
+                                                          'rel': rel.group(1) if rel else None})
 
 
 # ------------------------------------------------------------------ B 값
