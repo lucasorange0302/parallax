@@ -247,6 +247,39 @@ def best_hour(pg, ra, dec):
     return best
 
 
+SEASONS = ['2026-12-14', '2026-10-15', '2026-07-15', '2026-09-15', '2026-03-15', '2026-05-15']
+
+
+def aim_pretty(pg, ra, dec, fov=60, want_alt=25):
+    """스크린샷용 — 그 별자리가 하늘에 높이 뜨는 날짜·시각을 찾아 시선을 맞춥니다."""
+    best = (None, None, -99.0)
+    for d in SEASONS:
+        for h in range(0, 24, 2):
+            pg.evaluate("(w) => OneulBam.setViewDate(w[0], w[1])", [d, '%02d:00' % h])
+            pg.wait_for_timeout(60)
+            pg.evaluate("(v) => OneulBam.aimRaDec(v[0], v[1], '')", [ra, dec])
+            pg.wait_for_timeout(60)
+            alt = pg.evaluate("() => LiveSky.state().alt")
+            if alt is not None and alt > best[2]:
+                best = (d, h, alt)
+            if alt is not None and alt >= want_alt:
+                break
+        if best[2] >= want_alt:
+            break
+    d, h, alt = best
+    pg.evaluate("(w) => OneulBam.setViewDate(w[0], w[1])", [d, '%02d:00' % h])
+    # 시각을 바꾸면 앱이 잠시 뒤 하늘을 다시 계산하며 시선을 되돌립니다 - 그 뒤에 겨냥합니다.
+    pg.wait_for_timeout(600)
+    pg.evaluate("(v) => OneulBam.aimRaDec(v[0], v[1], '')", [ra, dec])
+    pg.wait_for_timeout(260)
+    pg.evaluate("(v) => OneulBam.aimRaDec(v[0], v[1], '')", [ra, dec])
+    pg.wait_for_timeout(200)
+    pg.evaluate("(v) => LiveSky.setView(null, null, v, 0)", fov)
+    pg.evaluate("() => { try { LiveSky.aimClear(); } catch (e) {} }")
+    pg.wait_for_timeout(1000)
+    return alt
+
+
 def aim(pg, ra, dec, fov=60):
     """그 천체가 화면 가운데 오도록 시계와 시선을 맞춥니다."""
     h, alt = best_hour(pg, ra, dec)
@@ -656,7 +689,7 @@ def part_gh(br, base):
         ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#live', viewport=(390, 844), mobile=True)
         pg.evaluate(SETUP_EAST)
         pg.wait_for_timeout(1400)
-        aim(pg, ra, dec, fov)
+        aim_pretty(pg, ra, dec, fov)
         ok('H %s 실서버 스크린샷' % cid, True, '%s_%s_390.png' % (cid, TAG))
         pg.screenshot(path=str(SHOT / ('%s_%s_390.png' % (cid, TAG))))
         ctx.close()
