@@ -302,6 +302,17 @@ def part_f(br, base):
     pg.wait_for_timeout(340)
     st = pg.evaluate(STATE)
     T.ok('F5b 가이드 「관측 로그」 → 관측 계획 · 준비/기록 탭', st['view'] == 'plan' and st['panel'] == 'plan', st)
+    # 허브로 묶인 뒤에도 「그 화면 고유의 그리기」가 도는지 — parallax:view 는 서브탭 이름으로 갑니다
+    go(pg, 'notices', 900)
+    n = pg.evaluate("() => document.querySelectorAll('#ntList .nt-card').length")
+    T.ok('F7 공지사항 탭을 열면 업데이트 카드가 그려짐(>20장)', n > 20, n)
+    go(pg, 'sites', 1400)
+    nm = pg.evaluate("""() => ({sites: document.querySelectorAll('#siteGrid .site-card').length,
+      count: (document.getElementById('siteCount') || {}).textContent || ''})""")
+    T.ok('F8 관측 명소 탭을 열면 34곳 카드가 그려짐', nm['sites'] >= 34, nm)
+    go(pg, 'calendar', 1200)
+    d = pg.evaluate("() => document.querySelectorAll('#skcGrid button.skc-day').length")
+    T.ok('F9 관측 일정 탭을 열면 밤하늘 달력이 그려짐(≥28칸)', d >= 28, d)
     T.ok('F6 콘솔 오류 0', not errs, errs[:3])
     ctx.close()
 
