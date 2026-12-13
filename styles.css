@@ -1143,12 +1143,17 @@ body.red .modal-card { background: linear-gradient(170deg, #1f0603, #0c0100); }
 
 /* --------------------------------------------------------------- 토스트 */
 .toast {
+  /* v3.152 — left:50% 만 두면 쓸 수 있는 폭이 화면 절반으로 잡혀, 긴 안내가 180~195px 로
+     좁아져 네댓 줄로 끊겼고 「보입니다」가 「보입니 / 다」처럼 낱말 중간에서 갈라졌습니다.
+     폭을 내용에 맞추고(max-content) 화면 폭까지만 제한하며, 한국어는 낱말 단위로 끊습니다. */
   position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
+  width: max-content; max-width: min(90vw, 460px);
   background: rgba(20, 28, 46, .96); color: var(--text);
   border: 1px solid var(--border-hi); border-radius: 12px;
-  padding: 11px 20px; font-size: .85rem; font-weight: 600;
-  opacity: 0; pointer-events: none; transition: all .25s; z-index: 200;
-  box-shadow: 0 18px 40px -18px #000; max-width: 90vw; text-align: center;
+  padding: 11px 18px; font-size: .85rem; font-weight: 600; line-height: 1.45;
+  word-break: keep-all; overflow-wrap: anywhere;
+  opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .22s ease; z-index: 200;
+  box-shadow: 0 18px 40px -18px #000; text-align: center;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -1618,6 +1623,8 @@ body.red .tm-dock .tm-slider { background: linear-gradient(90deg, #ff8a5c 0%, #f
   font-size: .78rem; padding: 6px 12px; border-radius: 10px;
   background: rgba(4, 8, 16, .7); border: 1px solid var(--border); color: var(--text);
   backdrop-filter: blur(6px); pointer-events: none;
+  /* v3.152 — 「(천체를 중앙 원에 맞춰 보세 / 요)」처럼 낱말 중간에서 끊기지 않게. */
+  word-break: keep-all; line-height: 1.4;
 }
 .live-center-card b { color: var(--accent); }
 /* v3.124 — 이름표 뒤 방위·고도는 한 덩이로 — 「· 남서」/「23°」처럼 줄 중간에서 끊기지 않게
@@ -1638,6 +1645,13 @@ body.red .tm-dock .tm-slider { background: linear-gradient(90deg, #ff8a5c 0%, #f
 }
 
 .live-center-card .lc-name:active { transform: scale(.96); }
+/* v3.152 — 「가까운 천체」 — 누르면 그 방향으로 시선을 맞추는 찾기 버튼(정보 보기 버튼과 색을 달리해
+   두 동작이 헷갈리지 않게 합니다). */
+.live-center-card .lc-go { color: #8fe6ff; background: rgba(126, 224, 255, .12); border-color: rgba(126, 224, 255, .38); }
+@media (hover: hover) and (pointer: fine) {
+.live-center-card .lc-go:hover { background: rgba(126, 224, 255, .22); }
+}
+body.red .live-center-card .lc-go { color: #ffc7a8; background: rgba(255, 150, 110, .14); border-color: rgba(255, 150, 110, .4); }
 body.red .live-center-card .lc-name {
   color: #ffb08a; background: rgba(255, 150, 110, .16); border-color: rgba(255, 150, 110, .42);
 }

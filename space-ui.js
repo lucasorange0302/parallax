@@ -2584,7 +2584,10 @@
      · 라이브 하늘(#live)은 이름표가 캔버스에 그려져 DOM 상자로는 피할 수 없습니다.
        그 화면에서는 떠다니는 쿠키를 아예 숨깁니다(styles.css `html[data-screen="live"]`).
        쿠키는 ☰ 더보기 → 빠른 실행 → 「오늘의 우주 쿠키」로 그대로 열립니다. */
-  var CF_TEXT_SEL = 'h1, .section-head h2, .panel-head, [data-cf-avoid]';
+  /* v3.152 — 제목만 비켜 가던 것을 **화면 소개 문단**까지 넓혔습니다. 「오늘 밤」 첫 문단·도감
+     소개·허브 안내 위에 쿠키가 그대로 앉아 글자를 가리던 것(2026-12-13 점검 스크린샷).
+     문단 전체를 다 넣으면 쿠키가 늘 흐려지므로, 화면마다 하나뿐인 소개 줄만 골랐습니다. */
+  var CF_TEXT_SEL = 'h1, .section-head h2, .panel-head, .hero-sub, .section-sub, .eyebrow, .cat-panel-lead, .uc-note, [data-cf-avoid]';
 
   function cfHidden() { try { return localStorage.getItem(CF_KEY) === '1'; } catch (e) { return false; } }
   function cfSetHidden(hide, quiet) {

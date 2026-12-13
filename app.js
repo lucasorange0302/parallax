@@ -119,7 +119,25 @@
   let toastTimer = null;
   function toast(msg) {
     const t = $('#toast');
+    if (!t) return;
     t.textContent = msg;
+    /* v3.152 — 라이브 하늘은 화면 아래에 「시야 중앙」 카드와 ⚙ 조작 줄이 붙어 있어
+       토스트가 그 위를 덮었습니다(390폭 실측: 토스트 673~758 · 카드 672~708 · 조작 714~754).
+       라이브 화면일 때만 그 줄들의 실제 위쪽을 재서 그 위로 띄웁니다(다른 화면은 그대로). */
+    try {
+      let bottom = 0;
+      if (document.documentElement.getAttribute('data-screen') === 'live') {
+        const vh = window.innerHeight;
+        const tops = ['#liveQuick', '#liveCenterCard'].map(function (s) {
+          const el = $(s);
+          return el ? el.getBoundingClientRect().top : Infinity;
+        });
+        const top = Math.min.apply(null, tops);
+        if (top > 140 && top < vh - 24) bottom = Math.round(vh - top + 14);
+      }
+      if (bottom) t.style.bottom = bottom + 'px';
+      else t.style.removeProperty('bottom');
+    } catch (e) { t.style.removeProperty('bottom'); }
     t.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2400);
@@ -1652,9 +1670,10 @@
   }
   function toggleConShow() {
     const on = setConShow(!showCon);
+    /* v3.152 — 안내를 한 줄로 줄였습니다(그림 설정을 기억한다는 괄호는 버튼 title 이 전합니다). */
     toast(on
-      ? '✨ 별자리 보이기 — 연결선·이름·그림이 다시 보입니다.'
-      : '✨ 별자리 숨김 — 별·은하수·행성·달만 보입니다. (그림 설정은 기억합니다)');
+      ? '✨ 별자리 보임 — 연결선·이름·그림이 돌아왔습니다.'
+      : '✨ 별자리 숨김 — 별·은하수·행성·달만 보입니다.');
     return on;
   }
 
@@ -5197,7 +5216,7 @@
     }
     if (info.alt < -1) toast(info.name + josa(info.name, '은', '는') + ' 지금 지평선 아래(' + nf(info.alt, 0) + '°)입니다. 땅 너머 발밑 하늘에서 보여 드립니다.');
     else if (info.alt < 12) toast(info.name + josa(info.name, '은', '는') + ' 낮은 하늘 ' + dirName(info.az) + ' ' + nf(info.alt, 0) + '°에 있습니다.');
-    else toast(info.name + ' 방향으로 시선을 맞췄습니다 — ' + dirName(info.az) + ' ' + nf(info.alt, 0) + '°.');
+    else toast(dirName(info.az) + ' ' + nf(info.alt, 0) + '° 방향으로 시선을 맞췄습니다.');
   }
 
   /* ======================================================================
@@ -5221,6 +5240,9 @@
      천체만 인정합니다. 예전에는 화면 짧은 변의 42%까지 받아, 초록 원 밖 멀리 있는 행성도
      '시야 중앙 [행성]'으로 떴습니다(2026-11-29 실기기 제보 IMG_2596). */
   const LIVE_CENTER_HIT = 20;
+  /* v3.152 — 중앙에 잡힌 천체가 없을 때 「가까운 천체」로 안내할 각거리 한도(도).
+     이보다 멀면 「중앙 원에 맞춰 보면 이름이 뜹니다」 한 줄만 남깁니다. */
+  const LIVE_NEAR_DEG = 25;
   let liveDirty = true;
   let liveRollRaf = null;      // 센서를 꺼을 때 기울기를 0으로 되돌리는 애니메이션 핸들
 
@@ -7999,12 +8021,37 @@
       const nearest = list && list.length ? list[0] : null;
       const locked = !!(nearest && nearest.d <= LIVE_CENTER_HIT);
       const cName = nearest ? centerShortName(nearest.name) : '';
-      const txt = locked
-        ? '시야 중앙 <button type="button" class="lc-name" data-lc-kind="' + esc(nearest.kind) +
+      /* v3.152 — 중앙에 잡힌 천체가 없을 때의 카드는 방위·고도만 다시 적어 위쪽 칩과 같은 말을
+         되풀이했습니다. 이제 그 자리에 **가장 가까운 천체**를 놓습니다 — 누르면 그 방향으로
+         시선을 맞춰 주는 찾기 버튼입니다. 25° 안에 아무것도 없으면 짧은 안내 한 줄만 남깁니다.
+         별(star)은 이미 캔버스에 이름이 붙어 있어 후보에서 뺍니다 — 행성·달·해·성운·성단·은하
+         처럼 「가서 보면 뭔가 보이는」 천체만 안내합니다. */
+      const angTo = function (o) {
+        return Math.hypot(
+          ((((o.az - live.az) % 360 + 540) % 360) - 180) * Math.cos((live.alt + o.alt) / 2 * Math.PI / 180),
+          o.alt - live.alt);
+      };
+      let nearObj = null, nearDeg = 999;
+      (list || []).forEach(function (o) {
+        if (!o || o.kind === 'star' || typeof o.az !== 'number') return;
+        const d = angTo(o);
+        if (d < nearDeg) { nearDeg = d; nearObj = o; }
+      });
+      let txt;
+      if (locked) {
+        txt = '시야 중앙 <button type="button" class="lc-name" data-lc-kind="' + esc(nearest.kind) +
           '" data-lc-key="' + esc(nearest.key) + '" data-lc-name="' + esc(nearest.name) +
           '" title="' + esc(nearest.name) + ' 정보 보기" aria-label="' + esc(nearest.name) + ' 정보 보기">' +
-          esc(cName) + '</button> <span class="lc-where">· ' + dirName(nearest.az) + ' ' + nf(nearest.alt, 0) + '°</span>'
-        : '시야 중앙 — ' + dirName(live.az) + ' ' + nf(live.alt, 0) + '° (천체를 중앙 원에 맞춰 보세요)';
+          esc(cName) + '</button> <span class="lc-where">· ' + dirName(nearest.az) + ' ' + nf(nearest.alt, 0) + '°</span>';
+      } else if (nearObj && nearDeg <= LIVE_NEAR_DEG) {
+        txt = '가까운 천체 ' +
+          '<button type="button" class="lc-name lc-go" data-lc-kind="' + esc(nearObj.kind) +
+          '" data-lc-key="' + esc(nearObj.key) + '" data-lc-name="' + esc(nearObj.name) + '" data-lc-go="1"' +
+          ' title="' + esc(nearObj.name) + ' 방향으로 시선 맞추기" aria-label="' + esc(nearObj.name) + ' 방향으로 시선 맞추기">' +
+          esc(centerShortName(nearObj.name)) + '</button> <span class="lc-where">· ' + nf(nearDeg, 0) + '°</span>';
+      } else {
+        txt = '중앙 원에 맞춰 보면 이름이 뜹니다';
+      }
       if (txt !== live.lastCenter) { card.innerHTML = txt; live.lastCenter = txt; }
       card.classList.toggle('is-hit', locked);
     }
@@ -9813,7 +9860,10 @@
      묶고, ☰ 더보기 메뉴를 9묶음 29항목에서 4묶음 12항목으로 줄였습니다. 기능은 하나도 지우지
      않았고, 예전 해시(#calendar #sites #mysky #guide #glossary #science #records
      #spacearchive #notices …)는 그대로 그 허브의 알맞은 서브탭을 엽니다. */
-  const APP_PATCH = '61';
+  /* v3.152 — 라이브 하늘 하단 정돈: 긴 안내(토스트)가 화면 절반 폭에 갇혀 낱말 중간에서
+     끊기고 시야 중앙 카드·조작 줄을 덮던 것을 고쳤습니다. 중앙에 천체가 없을 때는
+     「가까운 천체」를 눌러 그 방향으로 시선을 맞추는 찾기를 넣었습니다. */
+  const APP_PATCH = '62';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;
@@ -12420,6 +12470,11 @@
       const b = ev.target && ev.target.closest ? ev.target.closest('[data-lc-kind]') : null;
       if (!b) return;
       ev.preventDefault(); ev.stopPropagation();
+      /* v3.152 — 「가까운 천체」는 정보 창이 아니라 그 방향으로 시선을 맞춥니다(찾기). */
+      if (b.getAttribute('data-lc-go')) {
+        aimAt(b.getAttribute('data-lc-kind'), b.getAttribute('data-lc-key'));
+        return;
+      }
       openCenterObject(b.getAttribute('data-lc-kind'), b.getAttribute('data-lc-key'), b.getAttribute('data-lc-name'));
     });
     liveDirty = true;
