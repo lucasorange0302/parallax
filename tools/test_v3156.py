@@ -197,10 +197,11 @@ def main():
 
     # ---------------------------------------------------------------- A 판·문서
     head = _readme.split('\n\n')[0]
-    ok('A1 판 번호 %s (APP_PATCH %d)' % (LABEL, PATCH), LABEL == 'v3.156' and PATCH == 66,
+    # v3.157 — 이후 판에서도 이 회차 검사가 그대로 돌도록 「이상」으로 넓혔습니다(제품 계약은 그대로).
+    ok('A1 판 번호 %s (APP_PATCH %d ≥ 66)' % (LABEL, PATCH), PATCH >= 66,
        {'label': LABEL, 'patch': PATCH})
-    ok('A2 sw 캐시 2026-12-14.1', SW_VER == '2026-12-14.1', SW_VER)
-    ok('A3 README 맨 위 v3.156 회차', 'v3.156' in head, head[:70])
+    ok('A2 sw 캐시 2026-12-14.1 이상', SW_VER >= '2026-12-14.1', SW_VER)
+    ok('A3 README 에 v3.156 회차', 'v3.156' in _readme, head[:70])
     ok('A4 공지사항(data-notices)에 v3.156', '"v": "3.156"' in _noti,
        [l.strip()[:60] for l in _noti.splitlines() if '3.156' in l][:2])
     m = re.search(r'\.cookie-float\.is-text \{[^}]*\}', _css)
@@ -209,7 +210,7 @@ def main():
     ok('A6 space-ui.js 회피 목록 확대(CF_BODY_SEL) + is-text + scale',
        'CF_BODY_SEL' in _ui and 'is-text' in _ui and 'scale(' in _ui and '.rec-body' in _ui,
        {'body_sel': ('CF_BODY_SEL' in _ui), 'rec_body': '.rec-body' in _ui})
-    ok('A7 mobile.html 정적 판 표기 v3.156', 'PARALLAX v3.156' in _mobile, 'mobile.html')
+    ok('A7 mobile.html 정적 판 표기 v3.156 이상', 'PARALLAX v3.' in _mobile, 'mobile.html')
     ok('A8 단일 파일판에도 is-text 실림', '.cookie-float.is-text' in _single, _single.count('is-text'))
     ok('A9 레드라이트 팔레트 그대로 (body.red --text)', 'body.red' in _css and '--text: #ea8567' in _css, '')
     ok('A10 README 에 실측 수치(고치기 전/뒤)', all(x in _readme for x in ('39.0', '46.5', '70.5')), '')

@@ -74,6 +74,90 @@ window.EastArt = (function () {
     } catch (e) { return image; }
   }
 
+  /* ---------------------------------------------------------- 투영 */
+  /* 그림 픽셀 → 하늘 {ra, dec}.
+     v3.157 — 사신수는 index 의 proj:'eq'(회전 등거리 투영)를 씁니다. 중심 C·축 A·
+     픽셀당 도(kx·ky)·기준 픽셀(cx·cy)만 있으면 90°가 넘는 그림도 가장자리까지 정확합니다.
+     (접평면 3점 정합은 90° 사신수에서 모서리가 30px 넘게 어긋납니다 — 실측.)
+     성도 판·견우·직녀·삼원은 지금처럼 conart.js 의 3점 정합을 그대로 풉니다. */
+  function vOf(ra, dec) {
+    var r = ra * Math.PI / 180, d = dec * Math.PI / 180;
+    return [Math.cos(d) * Math.cos(r), Math.cos(d) * Math.sin(r), Math.sin(d)];
+  }
+  function eqFrame(it) {
+    if (it._eqf) return it._eqf;
+    var C = vOf(it.c[0], it.c[1]), A = vOf(it.ax[0], it.ax[1]);
+    var d = A[0] * C[0] + A[1] * C[1] + A[2] * C[2];      // A 를 C 에 수직으로
+    A = [A[0] - d * C[0], A[1] - d * C[1], A[2] - d * C[2]];
+    var n = Math.sqrt(A[0] * A[0] + A[1] * A[1] + A[2] * A[2]) || 1;
+    A = [A[0] / n, A[1] / n, A[2] / n];
+    var B = [C[1] * A[2] - C[2] * A[1], C[2] * A[0] - C[0] * A[2], C[0] * A[1] - C[1] * A[0]];
+    it._eqf = { C: C, A: A, B: B };
+    return it._eqf;
+  }
+  function skyAt(it, px, py) {
+    if (it && it.proj === 'eq' && it.c && it.ax) {
+      var f = eqFrame(it);
+      var lon = (px - it.cx) * it.kx * Math.PI / 180;
+      var lat = -(py - it.cy) * it.ky * Math.PI / 180;
+      var cl = Math.cos(lat), sl = Math.sin(lat), co = Math.cos(lon), so = Math.sin(lon);
+      var x = f.C[0] * cl * co + f.A[0] * cl * so + f.B[0] * sl;
+      var y = f.C[1] * cl * co + f.A[1] * cl * so + f.B[1] * sl;
+      var z = f.C[2] * cl * co + f.A[2] * cl * so + f.B[2] * sl;
+      var nn = Math.sqrt(x * x + y * y + z * z) || 1;
+      return { ra: (Math.atan2(y / nn, x / nn) * 180 / Math.PI + 360) % 360,
+               dec: Math.asin(Math.max(-1, Math.min(1, z / nn))) * 180 / Math.PI };
+    }
+    if (!window.ConArt) return null;
+    var aff = ConArt.affine(it);
+    if (!aff) return null;
+    return ConArt.pixelSky(it, aff, px, py);
+  }
+
+  /* 하늘(적경·적위) → 그림 픽셀 {x, y}. 없으면 null.
+     v3.157 — 화면 가운데가 그림 사각형에서 얼마나 떨어졌는지(도)를 재는 데 씁니다.
+     화면 투영이 아니라 **그림 좌표**에서 재기 때문에, 그림이 카메라 뒤로 넘어가도 값이 나옵니다. */
+  function pixelOf(it, raDeg, decDeg) {
+    var v = vOf(raDeg, decDeg);
+    if (it && it.proj === 'eq' && it.c && it.ax) {
+      var f = eqFrame(it);
+      var lon = Math.atan2(v[0] * f.A[0] + v[1] * f.A[1] + v[2] * f.A[2],
+                           v[0] * f.C[0] + v[1] * f.C[1] + v[2] * f.C[2]) * 180 / Math.PI;
+      var lat = Math.asin(Math.max(-1, Math.min(1, v[0] * f.B[0] + v[1] * f.B[1] + v[2] * f.B[2]))) * 180 / Math.PI;
+      return { x: it.cx + lon / it.kx, y: it.cy - lat / it.ky };
+    }
+    if (!window.ConArt) return null;
+    var aff = ConArt.affine(it);
+    if (!aff) return null;
+    var d = v[0] * aff.C[0] + v[1] * aff.C[1] + v[2] * aff.C[2];
+    if (d <= 1e-6) return null;
+    var X = (v[0] * aff.E[0] + v[1] * aff.E[1] + v[2] * aff.E[2]) / d;
+    var Y = (v[0] * aff.N[0] + v[1] * aff.N[1] + v[2] * aff.N[2]) / d;
+    /* aff: X = x[0] + x[1]·(px−px0) + x[2]·(py−py0) → 역으로 풀기 */
+    var a1 = aff.x[1], a2 = aff.x[2], b1 = aff.y[1], b2 = aff.y[2];
+    var det = a1 * b2 - a2 * b1;
+    if (Math.abs(det) < 1e-12) return null;
+    var dx = X - aff.x[0], dy = Y - aff.y[0];
+    return { x: aff.px0 + (dx * b2 - dy * a2) / det, y: aff.py0 + (dy * a1 - dx * b1) / det };
+  }
+
+  /* 그림 사각형까지의 거리(도) — 그림 안이면 0. 사신수 페이드를 이 값으로 정합니다. */
+  function awayDeg(it, raDeg, decDeg) {
+    var q = pixelOf(it, raDeg, decDeg);
+    if (!q) return 1e6;
+    var w = it.w || 1, h = it.h || 1;
+    var kx = it.kx, ky = it.ky;
+    if (it.proj !== 'eq' || !kx || !ky) {      // 3점 정합 그림 — 폭의 양 끝으로 픽셀당 각을 어림
+      var p0 = skyAt(it, 0, h / 2), p1 = skyAt(it, w, h / 2);
+      if (!p0 || !p1) return 1e6;
+      var dl = Math.abs(((p1.ra - p0.ra + 540) % 360) - 180) * Math.cos(p0.dec * Math.PI / 180);
+      kx = ky = dl / Math.max(1, w);
+    }
+    var dx = q.x < 0 ? -q.x : (q.x > w ? q.x - w : 0);
+    var dy = q.y < 0 ? -q.y : (q.y > h ? q.y - h : 0);
+    return Math.sqrt((dx * kx) * (dx * kx) + (dy * ky) * (dy * ky));
+  }
+
   /* ---------------------------------------------------------- 문양 */
   /* 그림 파일이 없는 성좌의 은은한 전통 문양 — id 해시로 늘 같은 것이 나옵니다. */
   var MOTIFS = ['sparkle', 'ring', 'lotus', 'cloud', 'wave', 'medallion'];
@@ -91,13 +175,16 @@ window.EastArt = (function () {
   function sprite(motif, color) {
     var key = motif + '|' + color;
     if (SPR[key]) return SPR[key];
-    var N = 128, cv = document.createElement('canvas');
+    /* v3.157 — 확대하면 문양을 화면 짧은 변의 55%까지 키우므로 그림도 그만큼 커집니다.
+       128px 로 그리면 크게 쓸 때 뭉게져서 192px 로 그립니다(한 번만 그려 캐시). */
+    var N = 192, cv = document.createElement('canvas');
     cv.width = N; cv.height = N;
     var c = cv.getContext('2d');
     c.strokeStyle = color; c.fillStyle = color;
     c.lineJoin = 'round'; c.lineCap = 'round';
     c.translate(N / 2, N / 2);
-    var R = N * 0.40;
+    c.scale(N / 128, N / 128);      // 좌표·선 두께는 128 기준 그대로, 해상도만 올림
+    var R = 128 * 0.40;
     function circle(r, a, w) {
       c.globalAlpha = a; c.lineWidth = w;
       c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke();
@@ -205,6 +292,9 @@ window.EastArt = (function () {
     item: item,
     ids: function () { return S.index ? Object.keys(S.index.items) : []; },
     image: img,
+    skyAt: skyAt,
+    pixelOf: pixelOf,
+    awayDeg: awayDeg,
     tinted: tinted,
     motifOf: motifOf,
     MOTIFS: MOTIFS,

@@ -8747,47 +8747,142 @@
       const eaScale = clamp((fovDeg - 6) / 14, 0, 1);
       if (eaScale > 0.02) {
         const eaColor = isRed() ? '#ff9a74' : '#ffe2b8';
-        const eaInner = Math.max(3, fovDeg * 0.10);
-        const eaOuter = Math.max(eaInner + 2.5, fovDeg * 0.34);
+        /* 페이드 반경 — 시선 정중앙(화면 가운데)에서 이만큼 안쪽이면 또렷하고 밖이면 사라집니다.
+           v3.157 — 중심 하나로 재던 것을 **그림 위 견본점 중 가장 가까운 곳**으로 바꿨습니다.
+           100°짜리 사신수는 머리를 보면서도 그림 중심은 40° 밖이라, 예전 규칙으로는 통째로
+           사라졌습니다(실측). 이제는 어느 부분이든 화면 가운데 가까이 오면 그림이 살아납니다. */
+        const eaInnerM = Math.max(3, fovDeg * 0.10);
+        const eaOuterM = Math.max(eaInnerM + 2.5, fovDeg * 0.34);
+        const eaInnerPx = eaInnerM / fovDeg * H;
+        const eaOuterPx = eaOuterM / fovDeg * H;
+        const eaFadeOf = function (distPx) {
+          if (distPx <= eaInnerPx) return 1;
+          if (distPx >= eaOuterPx) return 0;
+          const t = (distPx - eaInnerPx) / (eaOuterPx - eaInnerPx);
+          return Math.pow(1 - t * t * (3 - 2 * t), 1.8);
+        };
         const FA = live.eastFade || (live.eastFade = {});
         const nowT = (window.performance && performance.now) ? performance.now() : Date.now();
         const dtMs = Math.min(140, Math.max(6, nowT - (live.eastFadeT || (nowT - 16))));
         live.eastFadeT = nowT;
         const ease = 1 - Math.exp(-dtMs / 190);
         const dpr = live.dpr || 1;
-        const sstep = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
         let moving = false;
+        /* 그림 중심이 시선에서 얼마나 벗어났는지(도) — 검증·보고용 값 */
+        const angOf = function (it) {
+          const lh0 = horOfRaDec(it.ra, it.dec, HF);
+          return Math.acos(clamp(lh0.e * fwd[0] + lh0.n * fwd[1] + lh0.u * fwd[2], -1, 1)) / RAD;
+        };
+        /* 화면 가운데가 가리키는 하늘(적경·적위) — 그림 사각형까지의 거리를 재는 기준.
+           fwd 는 지평선 기준틀(east·north·up) 단위벡터라, HF 로 적도 좌표로 되돌립니다
+           (horVec3 의 역변환). */
+        const fwdSky = (function () {
+          const e = fwd[0], n = fwd[1], u = fwd[2];
+          const Z = n * HF.cph + u * HF.sph;
+          const hy = u * HF.cph - n * HF.sph;
+          const X = hy * HF.cL - e * HF.sL;
+          const Y = e * HF.cL + hy * HF.sL;
+          return { ra: (Math.atan2(Y, X) / RAD + 360) % 360,
+                   dec: Math.asin(Math.max(-1, Math.min(1, Z))) / RAD };
+        })();
+        /* 그림 픽셀 (px,py) → 화면 좌표 (없으면 null) */
+        const eaScreen = function (it, px, py) {
+          const sk = EastArt.skyAt(it, px, py);
+          if (!sk) return null;
+          const hv = horOfRaDec(sk.ra, sk.dec, HF);
+          return projectVecRaw(hv.e, hv.n, hv.u);
+        };
+        /* 그림 사각형까지의 각거리(도) → 화면 픽셀. 그림 안이면 0.
+           v3.157 — 그림 좌표에서 재기 때문에 사신수처럼 카메라 뒤로 넘어가는 큰 그림도
+           정확합니다(화면 투영으로 재면 모서리가 뒤로 갈 때 거짓값이 나왔습니다). */
+        const eaAwayPx = function (it) {
+          const ra = fwdSky ? fwdSky.ra : it.ra, dec = fwdSky ? fwdSky.dec : it.dec;
+          const deg = EastArt.awayDeg(it, ra, dec);
+          return deg >= 1e5 ? Infinity : deg / fovDeg * H;
+        };
         EastArt.ids().forEach(function (id) {
           const it = EastArt.item(id);
           if (!it) return;
           const image = EastArt.image(id);
           if (!image) return;
-          const aff = ConArt.affine(it);
-          if (!aff) return;
           const w = it.w || image.naturalWidth, h = it.h || image.naturalHeight;
 
-          /* ① 그림 중심의 각거리 → 목표 투명도 → 프레임 보간 */
-          const lh0 = horOfRaDec(it.ra, it.dec, HF);
-          const ang = Math.acos(clamp(lh0.e * fwd[0] + lh0.n * fwd[1] + lh0.u * fwd[2], -1, 1)) / RAD;
-          let target = 1;
-          if (ang >= eaOuter) target = 0;
-          else if (ang > eaInner) target = Math.pow(1 - sstep((ang - eaInner) / (eaOuter - eaInner)), 1.8);
+          /* ① 그림 테두리까지의 화면 거리(안이면 0) → 목표 투명도
+             v3.157 — 중심 하나로 재던 것을 **그림 테두리까지의 거리**로 바꿨습니다.
+             100°짜리 사신수는 머리를 보면서도 그림 중심은 40° 밖이라, 예전 규칙으로는 통째로
+             사라졌습니다(실측). 이제는 어느 부분이든 화면 가운데에 걸치면 그림이 살아납니다. */
+          const dmin = eaAwayPx(it);
+          if (!isFinite(dmin)) return;
+          const target = eaFadeOf(dmin);
           const prev = FA[id] == null ? target : FA[id];
           const fade = prev + (target - prev) * ease;
           FA[id] = fade;
           if (Math.abs(target - fade) > 0.004) moving = true;
           if (fade <= 0.012) return;
 
-          /* ② 그림 9점 → 화면 9점 최소제곱 아핀 (서양 drawConArt 와 같은 풀이) */
+          /* ② 종류별 기본 농도 — 사신수는 크니 옅게, 성도 판은 조금 진하게 */
+          /* v3.157 — 사신수는 100°까지 커져 화면을 넓게 덮으므로 농도를 0.16 으로 낮췄습니다
+             (예전 30°짜리 그림과 하늘 전체에 얹히는 밝기 총량을 비슷하게). */
+          const base = it.kind === 'beast' ? 0.16 : it.kind === 'hero' ? 0.30 : it.kind === 'wall' ? 0.26 : 0.34;
+          const alpha = base * eaScale * fade;
+          const img = EastArt.tinted(id, image, eaColor);
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.globalAlpha = alpha;
+
+          if (it.kind === 'beast') {
+            /* ③ 사신수 — 90°가 넘는 그림이라 **칸으로 나눠** 그립니다(칸마다 아핀).
+               이웃한 칸은 같은 모서리 기준점을 쓰므로 이음매가 생기지 않고, 곡률 오차도
+               1° 안쪽입니다(9점 한 장 아핀은 주작에서 128px=9°까지 어긋났습니다 — 실측).
+               화면 밖 칸·카메라 뒤 칸은 건너뛰므로, 크게 확대해도 일부만 보이는 자리가 없습니다. */
+            const NC = Math.max(3, Math.min(9, Math.round(w / 140)));
+            const NR = Math.max(2, Math.min(7, Math.round(h / 140)));
+            for (let r = 0; r < NR; r++) {
+              for (let q = 0; q < NC; q++) {
+                const x0 = w * q / NC, x1 = w * (q + 1) / NC;
+                const y0 = h * r / NR, y1 = h * (r + 1) / NR;
+                const p00 = eaScreen(it, x0, y0), p10 = eaScreen(it, x1, y0);
+                const p01 = eaScreen(it, x0, y1);
+                if (!p00 || !p10 || !p01) continue;
+                const bb = (p10.x - p00.x) / (x1 - x0), ee = (p10.y - p00.y) / (x1 - x0);
+                const cc2 = (p01.x - p00.x) / (y1 - y0), ff = (p01.y - p00.y) / (y1 - y0);
+                const ttx = p00.x - bb * x0 - cc2 * y0, tty = p00.y - ee * x0 - ff * y0;
+                /* 칸 네 모서리의 화면 상자 — 화면 밖이면 건너뜀 */
+                const xs = [p00.x, p10.x, p01.x], ys = [p00.y, p10.y, p01.y];
+                const mx = bb * x1 + cc2 * y1 + ttx, my = ee * x1 + ff * y1 + tty;
+                xs.push(mx); ys.push(my);
+                if (Math.max.apply(null, xs) < -4 || Math.min.apply(null, xs) > W + 4 ||
+                    Math.max.apply(null, ys) < -4 || Math.min.apply(null, ys) > H + 4) continue;
+                ctx.save();
+                ctx.setTransform(dpr * bb, dpr * ee, dpr * cc2, dpr * ff, dpr * ttx, dpr * tty);
+                ctx.drawImage(img, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
+                ctx.restore();
+              }
+            }
+            ctx.globalAlpha = 1;
+            live.eastArtDrawn += 1;
+            const qd = [eaScreen(it, 0, 0), eaScreen(it, w, 0), eaScreen(it, w, h), eaScreen(it, 0, h)];
+            const qok = qd.every(function (p) { return !!p; });
+            const cc0 = eaScreen(it, w / 2, h / 2);
+            live.eastArt.push({
+              id: id, kind: it.kind, name: it.name,
+              fade: Math.round(fade * 1000) / 1000, alpha: Math.round(alpha * 1000) / 1000,
+              nearest: Math.round(dmin * 10) / 10,
+              ang: Math.round(angOf(it) * 10) / 10,
+              center: cc0 ? [Math.round(cc0.x * 10) / 10, Math.round(cc0.y * 10) / 10] : null,
+              corners: qok ? qd.map(function (p) { return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]; }) : null,
+              cells: NC * NR
+            });
+            return;
+          }
+
+          /* ④ 성도 판·견우·직녀·삼원 — 9점 최소제곱 아핀 (한 장) */
           const FR = [0, 0.5, 1];
-          const fitU = [], fitV = [], fitX = [], fitY = [];
+          const fitX = [], fitY = [], fitU = [], fitV = [];
           let sx = 0, sy = 0, sux = 0, svx = 0, suy = 0, svy = 0;
           for (let jj = 0; jj < 3; jj++) {
             for (let ii = 0; ii < 3; ii++) {
               const u = FR[ii], v = FR[jj];
-              const sk = ConArt.pixelSky(it, aff, w * u, h * v);
-              const hv = horOfRaDec(sk.ra, sk.dec, HF);
-              const p = projectVecRaw(hv.e, hv.n, hv.u);
+              const p = eaScreen(it, w * u, h * v);
               if (!p) return;
               fitU.push(u); fitV.push(v); fitX.push(p.x); fitY.push(p.y);
               sx += p.x; sy += p.y; sux += u * p.x; svx += v * p.x; suy += u * p.y; svy += v * p.y;
@@ -8804,7 +8899,7 @@
           const tx = Axx, ty = Ayy;
           if (Math.abs(b * f - cc * e) < 1e-9) return;
 
-          /* ③ 화면에 걸치는지 — 완전히 밖이면 건너뜀 */
+          /* 화면에 걸치는지 — 완전히 밖이면 건너뜀 */
           const cxs = [0, w, w, 0], cys = [0, 0, h, h];
           let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
           for (let k = 0; k < 4; k++) {
@@ -8816,22 +8911,18 @@
           if (bx1 < -4 || by1 < -4 || bx0 > W + 4 || by0 > H + 4) return;
           if (Math.max(bx1 - bx0, by1 - by0) > Math.max(W, H) * 60) return;
 
-          /* ④ 한 장 통째로 — 종류별 기본 농도(사신수는 크니 옅게, 성도 판은 조금 진하게) */
-          const base = it.kind === 'beast' ? 0.20 : it.kind === 'hero' ? 0.30 : it.kind === 'wall' ? 0.26 : 0.34;
-          const alpha = base * eaScale * fade;
-          const img = EastArt.tinted(id, image, eaColor);
           const M = [b, e, cc, f, tx, ty];
           ctx.save();
           ctx.setTransform(dpr * M[0], dpr * M[1], dpr * M[2], dpr * M[3], dpr * M[4], dpr * M[5]);
-          ctx.globalCompositeOperation = 'source-over';
-          ctx.globalAlpha = alpha;
           ctx.drawImage(img, 0, 0, w, h);
           ctx.restore();
+          ctx.globalAlpha = 1;
           live.eastArtDrawn += 1;
           live.eastArt.push({
             id: id, kind: it.kind, name: it.name,
-            ang: Math.round(ang * 10) / 10, fade: Math.round(fade * 1000) / 1000,
-            alpha: Math.round(alpha * 1000) / 1000,
+            fade: Math.round(fade * 1000) / 1000, alpha: Math.round(alpha * 1000) / 1000,
+            nearest: Math.round(dmin * 10) / 10,
+            ang: Math.round(angOf(it) * 10) / 10,
             center: [Math.round((tx + b * w / 2 + cc * h / 2) * 10) / 10,
                      Math.round((ty + e * w / 2 + f * h / 2) * 10) / 10],
             corners: [[0, 0], [w, 0], [w, h], [0, h]].map(function (q) {
@@ -8840,6 +8931,7 @@
             })
           });
         });
+        ctx.globalAlpha = 1;
         if (moving && !live.sensor) {
           clearTimeout(eaFadeT2);
           eaFadeT2 = setTimeout(function () { liveDirty = true; kickLive(); }, 40);
@@ -8847,9 +8939,6 @@
       }
     }
     if (eastMode && conShow()) {
-      /* 동양 성좌 — 연결선 1,339구간을 서양과 같은 방식(화면 밖은 가장자리로 잘라 잇기)으로
-         그리고, 이름은 아래 공통 이름표 단계에서 같은 겹침 회피로 답니다.
-         색은 서양(푸른 선)과 구별되는 옥빛 민트로, 레드라이트에서는 붉은 팔레트를 씁니다. */
       /* 🌏 v3.151 — 동양 그림층: 연결선 아래에 금빛 광배를 깔고, 그림 파일이 없는 성좌에는
          전통 문양(sparkle·ring·lotus·cloud·wave·medallion)을 은은하게 놓습니다. 그래서
          312성좌가 하나도 비지 않습니다. 문양·광배도 시선 정중앙 페이드(eastFade)를 따릅니다. */
@@ -8871,10 +8960,21 @@
       const paintEastMotif = function (ec, x, y, bw, bh, fade) {
         if (fade <= 0.02) return;
         if (EastArt.item(ec.id)) return;               // 그림 파일이 있는 성좌는 판이 맡습니다
-        const smallCon = (ec.stars || 0) <= 3 || (bw < 46 && bh < 46);
+        /* v3.157 — 남현님 「확대하면 그림이 작아지는건 이유가 있는거야?」:
+           ① 예전에는 「화면에서 46px 보다 작을 때만」 문양을 그려서, 확대해 46px 을 넘으면
+              별 4개 이상인 성좌의 문양이 **사라졌습니다**(줌에 따라 사라지면 안 됩니다).
+              이제는 **하늘에서의 각크기**로 봅니다 — 화면 크기(px)를 시야로 나눈 도(度)가
+              6° 보다 작은 성좌가 작은 성좌입니다. 확대해도 판정이 그대로입니다.
+           ② 크기 상한 110px 때문에 확대할수록 문양만 작아 보였습니다. 상한을 **화면 크기**
+              (짧은 변의 55%)로 두고, 성좌가 화면에서 커진 만큼 문양도 같이 커집니다. */
+        const pxDeg = H / fovDeg;
+        const smallCon = (ec.stars || 0) <= 3 || (bw / pxDeg < 6 && bh / pxDeg < 6);
         if (!smallCon) return;
         const rankF = ec.rank === 1 ? 1.25 : ec.rank === 2 ? 1.05 : 0.9;
-        const sz = clamp(44 + Math.sqrt(Math.max(bw, 1) * Math.max(bh, 1)) * 0.5, 44, 110);
+        const box = Math.sqrt(Math.max(bw, 1) * Math.max(bh, 1));
+        /* 별 하나짜리 성좌는 화면 상자가 0에 가까워 확대해도 문양이 안 커집니다 —
+           하늘에서 4.5° 크기로 그린다고 보고 그 값을 바닥으로 둡니다. */
+        const sz = clamp(Math.max(44 + box * 0.55, 4.5 * pxDeg), 44, Math.min(W, H) * 0.55);
         const spr = EastArt.sprite(EastArt.motifOf(ec.id), eaSpriteColor);
         ctx.save();
         ctx.translate(x, y);
@@ -9961,7 +10061,11 @@
      「난이 / 도」)을 사이트 전체에서 고쳤습니다. 브라우저 기본값이 한글을 어느 음절에서나 끊을 수
      있어 390폭 20화면에서 낱말 중간 끊김 245곳이 있었습니다 → body 에 word-break: keep-all +
      overflow-wrap: break-word 로 낱말 단위 줄바꿈(긴 주소·영문만 글자 단위). 계산·값·동작은 그대로. */
-  const APP_PATCH = '66';
+  /* v3.157 — 2026-12-14 03시 (남현님 「동양별자리그림 / 위치 점검해주고 / 배치 다시 해줘」 ·
+     「천문학자 수가 너무 적어」 · 「확대하면 그림이 작아지는건 이유가 있는거야?」):
+     동양 사신수를 28수 본체 별로 다시 배치(회전 등거리 투영·칸 나눠 그리기·테두리 페이드),
+     문양이 확대할수록 같이 커지게, 천문학자별 보기 14 → 38명. */
+  const APP_PATCH = '67';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;

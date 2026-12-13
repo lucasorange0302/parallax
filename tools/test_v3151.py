@@ -127,7 +127,7 @@ EA = """() => {
   return { on: e.on, ready: e.ready, drawn: e.drawn, motif: e.motif, missing: e.missing,
            coverage: e.coverage,
            items: e.items.map(function (a) {
-             return { id: a.id, kind: a.kind, name: a.name, ang: a.ang, fade: a.fade,
+             return { id: a.id, kind: a.kind, name: a.name, ang: a.ang, fade: a.fade, nearest: a.nearest,
                       alpha: a.alpha, center: a.center, corners: a.corners };
            }) };
 }"""
@@ -138,8 +138,29 @@ PROJ = """(id) => {
   const img = EastArt.image(id);
   const w = it.w || (img && img.naturalWidth) || 0, h = it.h || (img && img.naturalHeight) || 0;
   const aff = ConArt.affine(it);
+  /* v3.157 — 사신수는 index 의 proj:'eq'(회전 등거리 투영)를 씁니다. 앱 코드를 부르지 않고
+     index 값만으로 **따로** 계산해, 앱이 그린 자리와 견줍니다. */
+  function vOf(ra, dec) {
+    const r = ra * Math.PI / 180, d = dec * Math.PI / 180;
+    return [Math.cos(d) * Math.cos(r), Math.cos(d) * Math.sin(r), Math.sin(d)];
+  }
+  function skyEq(px, py) {
+    const C = vOf(it.c[0], it.c[1]);
+    const A0 = vOf(it.ax[0], it.ax[1]);
+    const d0 = A0[0] * C[0] + A0[1] * C[1] + A0[2] * C[2];
+    let A = [A0[0] - d0 * C[0], A0[1] - d0 * C[1], A0[2] - d0 * C[2]];
+    const nA = Math.hypot(A[0], A[1], A[2]) || 1;
+    A = [A[0] / nA, A[1] / nA, A[2] / nA];
+    const B = [C[1] * A[2] - C[2] * A[1], C[2] * A[0] - C[0] * A[2], C[0] * A[1] - C[1] * A[0]];
+    const lon = (px - it.cx) * it.kx * Math.PI / 180, lat = -(py - it.cy) * it.ky * Math.PI / 180;
+    const cl = Math.cos(lat), sl = Math.sin(lat), co = Math.cos(lon), so = Math.sin(lon);
+    const x = C[0] * cl * co + A[0] * cl * so + B[0] * sl;
+    const y = C[1] * cl * co + A[1] * cl * so + B[1] * sl;
+    const z = C[2] * cl * co + A[2] * cl * so + B[2] * sl;
+    return { ra: (Math.atan2(y, x) * 180 / Math.PI + 360) % 360, dec: Math.asin(Math.max(-1, Math.min(1, z))) * 180 / Math.PI };
+  }
   function sp(px, py) {
-    const sk = ConArt.pixelSky(it, aff, px, py);
+    const sk = (it.proj === 'eq') ? skyEq(px, py) : ConArt.pixelSky(it, aff, px, py);
     const p = LiveSky.screenOfRaw(sk.ra / 15, sk.dec);
     return p ? [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10] : null;
   }
@@ -256,7 +277,9 @@ def part_c(br, base, pg):
             rows[cid]['dCenter'] = round(d, 1)
             rows[cid]['dCorner'] = round(cd, 1)
         e = it0.get('err')
-        if e is not None and e > 6:
+        # v3.157 — 사신수는 3점 정합 대신 회전 등거리 투영이라 err(3점 정합 잔차)이 큰 것이 정상입니다.
+        #  그 자리는 test_v3157 B1~B6(본체 별 100%·축오차 ≤3°·기준점 일치)이 더 세게 봅니다.
+        if e is not None and e > 6 and it0.get('proj') != 'eq':
             bad_err.append([cid, e])
     ok('C1 주요 성좌 10종이 그 자리에서 그려짐(alpha > 0.02)', not bad_alpha, {'빠짐': bad_alpha, 'rows': rows})
     ok('C2 PNG 모두 실제로 로드됨(naturalWidth > 0)', not bad_img, {'빠짐': bad_img})
@@ -283,14 +306,18 @@ def part_d(pg):
     its = st['items']
     center = [a for a in its if a['id'] == 'baihu']
     far = sorted([a for a in its if a['id'] != 'baihu'], key=lambda a: -a['ang'])
-    ok('D1 중앙(사신수)이 또렷하고 가장자리 성좌는 옅음',
-       center and far and center[0]['alpha'] > far[0]['alpha'] * 3 and far[0]['alpha'] < 0.09,
+    # v3.157 — 페이드 기준이 「그림 중심까지의 각」에서 「화면 가운데에서 그림 테두리까지의 거리」로
+    # 바뀌었습니다(100° 사신수의 머리를 볼 때 그림이 사라지던 것). 그래서 near(테두리까지 거리)로 잽니다.
+    near = lambda a: (a.get('nearest') if a.get('nearest') is not None else 10 ** 6)
+    ok('D1 화면가운데 걸친 그림은 또렷, 멀리 있는 그림은 옅음',
+       center and center[0]['alpha'] > 0.1 and center[0]['fade'] > 0.9
+       and all(a['alpha'] < 0.06 for a in its if near(a) > 400),
        {'center': center[0]['alpha'] if center else None,
-        'far': [(a['id'], a['ang'], a['alpha']) for a in far[:3]]})
-    srt = sorted(its, key=lambda a: a['ang'])
+        'far': [(a['id'], a.get('nearest'), a['alpha']) for a in its if near(a) > 400][:3]})
+    srt = sorted(its, key=near)
     mono = all(srt[i]['fade'] >= srt[i + 1]['fade'] - 0.06 for i in range(len(srt) - 1))
-    ok('D2 페이드 단조 — 시야 중심에서 멀수록 옅어짐', len(srt) >= 2 and mono,
-       {'items': [(a['id'], a['ang'], a['fade']) for a in srt[:6]]})
+    ok('D2 페이드 단조 — 화면 가운데에서 멀수록 옅어짐', len(srt) >= 2 and mono,
+       {'items': [(a['id'], a.get('nearest'), a['fade']) for a in srt[:6]]})
     pg.evaluate("() => LiveSky.setView(null, null, 8, 0)"); pg.wait_for_timeout(900)
     st8 = pg.evaluate(EA)
     a8 = max([a['alpha'] for a in st8['items']] + [0])

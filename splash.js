@@ -1,8 +1,16 @@
 /* =========================================================================
-   splash.js — PARALLAX 도입화면 (2026-11-27)
-   · 첫 화면: 밤하늘 별빛 + '너울' 별자리 선이 그려지고 로고가 떠오릅니다.
+   splash.js — PARALLAX 도입화면 (v3.157 · 2026-12-14 다시 그림)
+
+   남현님 「인트로 화면도 좀 깔끔하고 멋지게 고쳐봐」로 다시 그렸습니다.
+   · 깊이 있는 밤하늘 — 별을 3개 층(먼·중간·가까운)으로 나눠 아주 느리게 서로 다르게
+     흔들립니다(연주시차의 결). 은하수는 보이는 띠가 아니라 **여러 겹의 옅은 빛무리**로
+     이어 붙여 경계가 보이지 않게 했습니다.
+   · 별자리 선은 얇게, 같은 모양을 **살짝 어긋난 두 겹**으로 그립니다 — 지구가 움직이며
+     별이 배경에 대해 조금씩 옮겨 보이는 모습(PARALLAX = 연주시차)을 그대로 옮긴 그림입니다.
+   · 글자는 위에서 떠오르며 흐림이 걷히고, 아래에 가는 금빛 선이 자랍니다.
    · 약 2.8초 뒤 스스로 사라지고(페이드아웃), 화면을 누르면 바로 건너뜁니다.
-   · 처음 온 사람에게는 한 장짜리 환영 안내를 한 번만 보여 줍니다.
+     처음 온 사람에게는 한 장짜리 환영 안내를 한 번만 보여 줍니다.
+   · prefers-reduced-motion 이면 애니메이션 없이 한 장만 그립니다.
    외부 라이브러리 없이 canvas 2D 로만 그립니다.
    ========================================================================= */
 (function () {
@@ -25,25 +33,41 @@
 
   /* ------------------------------------------------------------ 밤하늘 그림 */
   var W = 0, H = 0, dpr = 1, raf = 0, t0 = 0, leaving = false;
-  var stars = [];
-  var NODES = [
-    [0.10, 0.745], [0.20, 0.700], [0.31, 0.738], [0.42, 0.694],
-    [0.53, 0.732], [0.64, 0.688], [0.75, 0.726], [0.86, 0.690], [0.95, 0.726]
+
+  /* 별 세 층 — depth 가 클수록 가까이 있어 조금 더 크게 흔들립니다 */
+  var LAYERS = [
+    { n: 118, r: [0.28, 0.72], a: [0.16, 0.42], d: 0.7 },
+    { n: 62, r: [0.55, 1.05], a: [0.30, 0.66], d: 1.8 },
+    { n: 16, r: [1.05, 1.85], a: [0.62, 0.95], d: 3.4 }
   ];
+  var stars = [];
+
+  /* 별자리 — 하나의 별자리 모양(은하수 아래를 가로지르는 곡선)과 그 「시차」 사본 */
+  var NODES = [
+    [0.115, 0.760], [0.205, 0.716], [0.300, 0.742], [0.398, 0.700],
+    [0.492, 0.730], [0.588, 0.694], [0.682, 0.726], [0.776, 0.688], [0.872, 0.722]
+  ];
+  var LINKS = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [3, 7]];
+  var GHOST_DX = 0.013, GHOST_DY = -0.009;   // 시차 사본이 어긋난 정도(화면 비율)
 
   function seedStars() {
     stars = [];
-    var n = 130, s = 7;
+    var s = 20261214;
     function rnd() { s = (s * 16807) % 2147483647; return s / 2147483647; }
-    for (var i = 0; i < n; i++) {
-      stars.push({
-        x: rnd(), y: rnd(),
-        r: 0.5 + rnd() * (rnd() > 0.9 ? 1.7 : 0.9),
-        a: 0.28 + rnd() * 0.6,
-        ph: rnd() * Math.PI * 2,
-        sp: 0.7 + rnd() * 1.5,
-        big: rnd() > 0.93
-      });
+    for (var L = 0; L < LAYERS.length; L++) {
+      var cfg = LAYERS[L];
+      for (var i = 0; i < cfg.n; i++) {
+        stars.push({
+          x: rnd(), y: rnd(),
+          r: cfg.r[0] + rnd() * (cfg.r[1] - cfg.r[0]),
+          a: cfg.a[0] + rnd() * (cfg.a[1] - cfg.a[0]),
+          ph: rnd() * Math.PI * 2,
+          sp: 0.5 + rnd() * 1.1,
+          d: cfg.d * (0.7 + rnd() * 0.6),
+          big: L === 2 && rnd() > 0.55,
+          warm: rnd() > 0.72
+        });
+      }
     }
   }
 
@@ -58,108 +82,158 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  /* 옅은 빛무리 한 덩이 — 은하수·성운을 경계 없이 잇는 데 씁니다 */
+  function bloom(c, x, y, rx, ry, col, alpha) {
+    var g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, 'rgba(' + col + ',' + alpha.toFixed(3) + ')');
+    g.addColorStop(0.45, 'rgba(' + col + ',' + (alpha * 0.45).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(' + col + ',0)');
+    c.save();
+    c.translate(x, y);
+    c.scale(rx, ry);
+    c.fillStyle = g;
+    c.beginPath();
+    c.arc(0, 0, 1, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+  }
+
   function draw(ts) {
     if (!ctx) return;
-    // 같은 프레임을 두 번 그리지 않도록 시작 시각을 기록합니다.
     if (!t0) t0 = ts;
     var t = (ts - t0) / 1000;
 
     ctx.clearRect(0, 0, W, H);
 
-    // 은하수 결 — 아주 옅은 빛의 띠
-    var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, 'rgba(90,130,220,0.00)');
-    g.addColorStop(0.42, 'rgba(120,160,235,0.055)');
-    g.addColorStop(0.62, 'rgba(126,224,192,0.035)');
-    g.addColorStop(1, 'rgba(90,130,220,0.00)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.moveTo(0, H * 0.92);
-    ctx.quadraticCurveTo(W * 0.36, H * 0.30, W, H * 0.12);
-    ctx.lineTo(W, H);
-    ctx.lineTo(0, H);
-    ctx.closePath();
-    ctx.fill();
+    /* ① 하늘 바탕 — 위는 짙은 남색, 아래로 갈수록 어둡게 */
+    var bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0b1226');
+    bg.addColorStop(0.46, '#0a1020');
+    bg.addColorStop(1, '#05070e');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
 
-    // 별
+    /* ② 은하수 — 곡선을 따라 놓은 여섯 덩이 빛무리 (경계가 보이지 않게) */
+    var drift = reduced ? 0 : Math.sin(t * 0.09) * 2.2;
+    var band = [
+      [-0.06, 0.96, '92,124,206', 0.13], [0.16, 0.80, '104,138,214', 0.12],
+      [0.36, 0.62, '126,158,226', 0.115], [0.56, 0.46, '140,170,232', 0.11],
+      [0.76, 0.30, '128,186,214', 0.10], [1.02, 0.16, '96,196,186', 0.085]
+    ];
+    for (var b = 0; b < band.length; b++) {
+      bloom(ctx, band[b][0] * W + drift, band[b][1] * H - drift * 0.6,
+            W * 0.62, H * 0.30, band[b][2], band[b][3]);
+    }
+    /* 은하수 곁의 아주 옅은 성운 두 점 — 색이 살짝 다릅니다 */
+    bloom(ctx, W * 0.30, H * 0.34 + drift, W * 0.34, H * 0.16, '196,158,255', 0.055);
+    bloom(ctx, W * 0.72, H * 0.62 - drift, W * 0.30, H * 0.15, '255,206,150', 0.045);
+
+    /* ③ 별 — 층마다 다르게 아주 느리게 흔들립니다(연주시차의 결) */
     for (var i = 0; i < stars.length; i++) {
       var st = stars[i];
-      var tw = reduced ? 1 : (0.72 + 0.28 * Math.sin(st.ph + t * st.sp * 1.6));
-      var x = st.x * W, y = st.y * H;
+      var tw = reduced ? 1 : (0.78 + 0.22 * Math.sin(st.ph + t * st.sp));
+      var px = W * (st.x + (reduced ? 0 : Math.sin(t * 0.16 + st.ph) * 0.0021 * st.d));
+      var py = H * (st.y + (reduced ? 0 : Math.cos(t * 0.13 + st.ph * 1.3) * 0.0016 * st.d));
       var a = st.a * tw;
+      var col = st.warm ? '255,238,208' : '232,240,255';
       ctx.beginPath();
-      ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
-      ctx.arc(x, y, st.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
+      ctx.arc(px, py, st.r, 0, Math.PI * 2);
       ctx.fill();
       if (st.big) {
-        ctx.beginPath();
-        var gg = ctx.createRadialGradient(x, y, 0, x, y, st.r * 7);
-        gg.addColorStop(0, 'rgba(200,220,255,' + (0.22 * tw).toFixed(3) + ')');
-        gg.addColorStop(1, 'rgba(160,190,255,0)');
+        var gg = ctx.createRadialGradient(px, py, 0, px, py, st.r * 9);
+        gg.addColorStop(0, 'rgba(' + col + ',' + (0.20 * tw).toFixed(3) + ')');
+        gg.addColorStop(0.4, 'rgba(' + col + ',' + (0.07 * tw).toFixed(3) + ')');
+        gg.addColorStop(1, 'rgba(' + col + ',0)');
         ctx.fillStyle = gg;
-        ctx.arc(x, y, st.r * 7, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, st.r * 9, 0, Math.PI * 2); ctx.fill();
+        /* 밝은 별의 네 갈래 빛 — 아주 짧고 얇게 */
+        ctx.strokeStyle = 'rgba(' + col + ',' + (0.30 * tw).toFixed(3) + ')';
+        ctx.lineWidth = 0.7;
+        var L = st.r * 7.5;
+        ctx.beginPath();
+        ctx.moveTo(px - L, py); ctx.lineTo(px + L, py);
+        ctx.moveTo(px, py - L); ctx.lineTo(px, py + L);
+        ctx.stroke();
       }
     }
 
-    // '너울' 별자리 선 — 왼쪽에서 오른쪽으로 천천히 이어집니다
-    var prog = reduced ? 1 : Math.min(1, Math.max(0, (t - 0.15) / 1.05));
-    var total = NODES.length - 1;
-    var done = prog * total;
-    var baseY = H * 0.62;
-    ctx.lineWidth = 1.1;
-    for (var k = 0; k < total; k++) {
-      var seg = Math.min(1, Math.max(0, done - k));
-      if (seg <= 0) break;
-      var a1 = NODES[k], b1 = NODES[k + 1];
-      var x1 = a1[0] * W, y1 = baseY + (a1[1] - 0.71) * H;
-      var x2 = b1[0] * W, y2 = baseY + (b1[1] - 0.71) * H;
-      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + (k % 2 ? 3 : -3);
-      ctx.strokeStyle = 'rgba(174,203,255,' + (0.42 * Math.min(1, 0.4 + prog)).toFixed(3) + ')';
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      var ex = x1 + (x2 - x1) * seg, ey = y1 + (y2 - y1) * seg;
-      ctx.quadraticCurveTo(mx, my, ex, ey);
-      ctx.stroke();
-    }
-    // 별자리 별
-    for (var n = 0; n < NODES.length; n++) {
-      if (done < n) break;
-      var nd = NODES[n];
-      var nx = nd[0] * W, ny = baseY + (nd[1] - 0.71) * H;
-      var glow = ctx.createRadialGradient(nx, ny, 0, nx, ny, 13);
-      glow.addColorStop(0, 'rgba(255,238,190,0.55)');
-      glow.addColorStop(1, 'rgba(255,220,150,0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(nx, ny, 13, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(255,246,220,0.95)';
-      ctx.beginPath(); ctx.arc(nx, ny, 1.9, 0, Math.PI * 2); ctx.fill();
+    /* ④ 별자리 — 같은 모양 두 겹(시차) + 왼쪽에서 오른쪽으로 그려지는 선 */
+    var prog = reduced ? 1 : Math.min(1, Math.max(0, (t - 0.25) / 1.25));
+    prog = prog < 0.5 ? 2 * prog * prog : 1 - Math.pow(-2 * prog + 2, 2) / 2;   // easeInOutQuad
+    var shown = prog * LINKS.length;
+    var baseY = H * 0.760;
+    /* 넓은 화면에서도 별자리가 화면 끝까지 늘어나지 않게 폭을 960px 로 제한합니다 */
+    var cw = Math.min(W, 960), cx0 = (W - cw) / 2;
+
+    function nodePos(k, ghost) {
+      var nd = NODES[k];
+      return [cx0 + nd[0] * cw + (ghost ? cw * GHOST_DX : 0),
+              baseY + (nd[1] - 0.72) * H + (ghost ? H * GHOST_DY : 0)];
     }
 
-    // 별똥별 한 줄 — 0.95초쯤 스쳐 지나갑니다
-    if (!reduced && t > 0.95 && t < 1.6) {
-      var p = (t - 0.95) / 0.65;
-      var sx = W * (0.78 - 0.22 * p), sy = H * (0.12 + 0.18 * p);
-      // 머리는 왼쪽 아래로 흐릅니다(dx = -0.22W, dy = +0.18H).
-      // 꼬리는 진행 방향의 정반대 — 즉 오른쪽 위로, 진행 벡터와 '같은 기울기'로 뻗어야 합니다.
-      var vx = -0.22 * W, vy = 0.18 * H;
-      var vl = Math.sqrt(vx * vx + vy * vy) || 1;
-      var tailLen = Math.min(W, H) * 0.22;              // 화면 크기에 비례한 꼬리 길이
-      var lx = sx - (vx / vl) * tailLen, ly = sy - (vy / vl) * tailLen;
-      var fade = Math.sin(Math.PI * p);                  // 0 → 1 → 0
+    /* 시차 사본 — 먼저, 아주 옅게, 조금 늦게 */
+    if (prog > 0.05) {
+      var gp = Math.min(1, (prog - 0.05) / 0.95);
+      ctx.lineWidth = 0.8;
+      for (var k2 = 0; k2 < LINKS.length; k2++) {
+        var seg2 = Math.min(1, Math.max(0, gp * LINKS.length - k2));
+        if (seg2 <= 0) break;
+        var a2 = nodePos(LINKS[k2][0], true), b2 = nodePos(LINKS[k2][1], true);
+        ctx.strokeStyle = 'rgba(150,178,232,0.10)';
+        ctx.beginPath();
+        ctx.moveTo(a2[0], a2[1]);
+        ctx.lineTo(a2[0] + (b2[0] - a2[0]) * seg2, a2[1] + (b2[1] - a2[1]) * seg2);
+        ctx.stroke();
+      }
+    }
+    /* 본선 — 가는 청백색 실선 */
+    ctx.lineWidth = 0.95;
+    ctx.strokeStyle = 'rgba(186,212,255,0.42)';
+    for (var k = 0; k < LINKS.length; k++) {
+      var seg = Math.min(1, Math.max(0, shown - k));
+      if (seg <= 0) break;
+      var p1 = nodePos(LINKS[k][0]), p2 = nodePos(LINKS[k][1]);
+      ctx.beginPath();
+      ctx.moveTo(p1[0], p1[1]);
+      ctx.lineTo(p1[0] + (p2[0] - p1[0]) * seg, p1[1] + (p2[1] - p1[1]) * seg);
+      ctx.stroke();
+    }
+    /* 별 — 차례로 켜지며 작은 빛무리를 남깁니다 */
+    for (var n = 0; n < NODES.length; n++) {
+      var appear = Math.min(1, Math.max(0, prog * (NODES.length + 1) - n));
+      if (appear <= 0) continue;
+      var nd2 = nodePos(n);
+      var gr = ctx.createRadialGradient(nd2[0], nd2[1], 0, nd2[0], nd2[1], 11);
+      gr.addColorStop(0, 'rgba(255,240,200,' + (0.40 * appear).toFixed(3) + ')');
+      gr.addColorStop(0.5, 'rgba(255,226,170,' + (0.10 * appear).toFixed(3) + ')');
+      gr.addColorStop(1, 'rgba(255,220,150,0)');
+      ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.arc(nd2[0], nd2[1], 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,248,228,' + (0.96 * appear).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(nd2[0], nd2[1], 1.55, 0, Math.PI * 2); ctx.fill();
+    }
+
+    /* ⑤ 별똥별 한 줄 — 1.0~1.7초에 아주 얇게 스칩니다 */
+    if (!reduced && t > 1.0 && t < 1.7) {
+      var p = (t - 1.0) / 0.7;
+      var sx = W * (0.80 - 0.26 * p), sy = H * (0.10 + 0.17 * p);
+      var vx = -0.26 * W, vy = 0.17 * H, vl = Math.sqrt(vx * vx + vy * vy) || 1;
+      var tail = Math.min(W, H) * 0.26;
+      var lx = sx - (vx / vl) * tail, ly = sy - (vy / vl) * tail;
+      var fade = Math.sin(Math.PI * p);
       var mg = ctx.createLinearGradient(sx, sy, lx, ly);
       mg.addColorStop(0, 'rgba(255,255,255,' + (0.85 * fade).toFixed(3) + ')');
-      mg.addColorStop(0.35, 'rgba(214,232,255,' + (0.32 * fade).toFixed(3) + ')');
+      mg.addColorStop(0.28, 'rgba(214,232,255,' + (0.28 * fade).toFixed(3) + ')');
       mg.addColorStop(1, 'rgba(186,208,255,0)');
-      ctx.strokeStyle = mg; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+      ctx.strokeStyle = mg; ctx.lineWidth = 1.3; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(lx, ly); ctx.stroke();
-      // 머리 끝의 은은한 빛점 — 꼬리 축의 끝에 아주 작게
-      var hg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 6.5);
+      var hg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 5.5);
       hg.addColorStop(0, 'rgba(255,255,255,' + (0.9 * fade).toFixed(3) + ')');
-      hg.addColorStop(0.32, 'rgba(210,228,255,' + (0.34 * fade).toFixed(3) + ')');
+      hg.addColorStop(0.35, 'rgba(210,228,255,' + (0.30 * fade).toFixed(3) + ')');
       hg.addColorStop(1, 'rgba(170,200,255,0)');
       ctx.fillStyle = hg;
-      ctx.beginPath(); ctx.arc(sx, sy, 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(sx, sy, 5.5, 0, Math.PI * 2); ctx.fill();
     }
 
     if (!leaving) raf = window.requestAnimationFrame(draw);

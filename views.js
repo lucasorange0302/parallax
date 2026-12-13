@@ -49,7 +49,9 @@
     notices: { v: 'news', t: 'notices' }, changelog: { v: 'news', t: 'notices' }, updates: { v: 'news', t: 'notices' },
     lab: { v: 'lab', t: 'lab' }, manual: { v: 'manual', t: 'manual' }, mypage: { v: 'mypage', t: 'mypage' }
   };
-  var DEFAULT = 'live';
+  /* v3.157 — 남현님 「앱 첫페이지를 오늘밤으로 해줘」: 해시 없이 들어오면 「오늘 밤」부터.
+     (예전에는 라이브 하늘이 첫 화면이라, 앱을 처음 연 사람이 별을 보기 전에 빈 하늘을 만났습니다) */
+  var DEFAULT = 'today';
 
   function sections() {
     return Array.prototype.slice.call(document.querySelectorAll('main > section[data-view]'));

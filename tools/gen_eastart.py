@@ -1,15 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🌏 PARALLAX 동양(천상열차분야지도) 성좌 그림 생성기 — v3.151
+"""🌏 PARALLAX 동양(천상열차분야지도) 성좌 그림 생성기 — v3.157
 
   data-eastern.js (window.SKY_EASTERN · Stellarium skycultures/korean) 의 **실제 별 좌표**로
   세 층의 그림을 만듭니다.
 
-  ① 사신수 · 견우 · 직녀 — 동양 전통 선화 일러스트(금빛 먹선)
+  ① 사신수 — 동양 전통 선화 일러스트(금빛 먹선)
      원본은 tools/eastart-src/ 에 둔 선화 PNG(검정 배경). 여기서 검정을 알파로 바꾸고
-     내용 경계로 잘라 줄입니다. 하늘에는 별자리 실제 좌표(구면 접평면 3점 정합)로 얹습니다.
+     내용 경계로 잘라 줄입니다.
+
+     ★ v3.157 — 배치를 28수 **본체** 별 좌표로 다시 잡았습니다 (남현님 「배치 다시 해줘」):
+       예전에는 사신수 구역(m01~m07 등)에 딸린 **부속 성좌까지** 중심 계산에 넣어, 남쪽으로
+       멀리 뻗은 성좌(고루·기진장군·이리자리 등)가 중심을 10~15° 남쪽으로 끌어내렸고, 크기도
+       30° 남짓이라 7수 본체(75~100°)의 1/3 만 덮었습니다.
+       이제는 28수 본체(01A~07A · 08A~14A · 15A~21A · 22A~28A)의 **실제 별**만으로
+         · 중심 C — 본체 별들의 구면 중심(투영 상자 가운데로 3회 다듬음)
+         · 축 A — 첫 수(머리) → 끝 수(꼬리) 방향
+         · 크기 — 본체 별의 가로(축 방향)·세로(수직) 각크기
+       를 계산합니다. 그림은 **회전 등거리 투영**(proj:'eq')으로 얹습니다 — 90° 넘는 긴 사신수도
+       tan 폭주 없이 정확히 앉고, 앱이 그림을 여러 칸으로 나눠 그려 곡률 오차도 1° 안쪽입니다.
      · 동방 청룡(각수~기수) · 서방 백호(규수~삼수) · 남방 주작(동정~진수) · 북방 현무(남두~동벽)
-     · 견우(牽牛 · 09A) · 직녀(織女 · 09E)
+       백호만 머리가 **삼수(參) 쪽**입니다 — 奎는 「兩髀之閒(두 넓적다리 사이)」이라 꼬리 끝입니다.
 
   ② 28수 · 큰 성좌 — 성도(星圖) 판(plate)
      그 성좌의 별을 금빛 별빛으로 찍고 연결선을 금선으로 긋고, 한자 이름을 인장(印章) 틀에
@@ -22,11 +33,15 @@
   네 번째 층(나머지 성좌의 은은한 광배·문양)은 그림 파일 없이 앱이 캔버스에 그립니다
   (app.js drawEastArt · eastart.js 의 문양 배정).
 
-  좌표 규약 — 별자리 중심 C 에서의 구면 접평면(gnomonic):
-     X = (v·E)/(v·C), Y = (v·N)/(v·C)   (tan 각도)
-     px = cx + X/k,  py = cy − Y/k      (k = 픽셀당 tan)
-  index.json 의 a(기준점 3개: [px, py, 적경, 적위])를 conart.js 와 같은 3점 정합으로 풀면
-  그림이 하늘의 제 별자리 위에 정확히 얹힙니다.
+  좌표 규약
+   · 성도 판·견우·직녀·삼원 — 별자리 중심 C 에서의 구면 접평면(gnomonic):
+       X = (v·E)/(v·C), Y = (v·N)/(v·C)   (tan 각도)
+       px = cx + X/k,  py = cy − Y/k      (k = 픽셀당 tan)
+     index.json 의 a(기준점 3개: [px, py, 적경, 적위])를 conart.js 와 같은 3점 정합으로 풉니다.
+   · 사신수(proj:'eq') — C 를 중심으로 A(그림 오른쪽)·B=C×A(그림 위) 축의 회전 등거리 투영:
+       경도 lon = (px − cx)·kx,  위도 lat = −(py − cy)·ky   (도)
+       v = C·cos(lat)cos(lon) + A·cos(lat)sin(lon) + B·sin(lat)
+     kx·ky 는 픽셀당 **도**입니다. 90° 가 넘는 사신수도 tan 이 터지지 않습니다.
 
   실행: python3 tools/gen_eastart.py
 """
@@ -124,6 +139,13 @@ def geometry(pairs, canvas, pad=0.88, min_span=MIN_SPAN, phi=None):
 
 
 def sky_at(item, px, py):
+    if item.get('proj') == 'eq':
+        lon = math.radians((px - item['cx']) * item['kx'])
+        lat = math.radians(-(py - item['cy']) * item['ky'])
+        v = (item['C'] * math.cos(lat) * math.cos(lon)
+             + item['E'] * math.cos(lat) * math.sin(lon)
+             + item['N'] * math.sin(lat))
+        return sky_of(v)
     X = (px - item['cx']) * item['k']
     Y = -(py - item['cy']) * item['k']
     return sky_of(item['C'] + X * item['E'] + Y * item['N'])
@@ -140,13 +162,18 @@ def anchors(item, w, h):
 def span_deg(item, w, h):
     far = 0.0
     for px, py in ((0, 0), (w, 0), (0, h), (w, h)):
+        if item.get('proj') == 'eq':
+            lon = math.radians((px - item['cx']) * item['kx'])
+            lat = math.radians(-(py - item['cy']) * item['ky'])
+            far = max(far, math.hypot(lon, lat))
+            continue
         X = (px - item['cx']) * item['k']
         Y = -(py - item['cy']) * item['k']
         far = max(far, math.atan(math.hypot(X, Y)))
     return math.degrees(far) * 2
 
 
-def fit_error(item, w, h):
+def fit_error(item, w, h, scale=None):
     """3점 정합(conart.js affine)으로 되돌렸을 때 9격자점이 실제 투영과 얼마나 어긋나는지(px)."""
     a = anchors(item, w, h)
     V = [vec(t[2], t[3]) for t in a]
@@ -179,7 +206,11 @@ def fit_error(item, w, h):
             tru = sky_at(item, px, py)
             # 적경은 cos(적위)로 좁혀 각도로
             dra = (ra - tru[0] + 540) % 360 - 180
-            worst = max(worst, math.hypot(dra * math.cos(math.radians(dec)), dec - tru[1]) * math.pi / 180 / item['k'])
+            err_deg = math.hypot(dra * math.cos(math.radians(dec)), dec - tru[1])
+            if item.get('proj') == 'eq':            # kx 는 픽셀당 「도」
+                worst = max(worst, err_deg / item['kx'])
+            else:
+                worst = max(worst, math.radians(err_deg) / item['k'])
     return worst
 
 
@@ -358,9 +389,12 @@ def draw_wall(name_h, square=False, W=320):
     return img.resize((W, W), Image.LANCZOS)
 
 
-def hero_image(src, W=380):
+def hero_image(src, W=380, rotate=0):
     """검정 배경 선화 PNG → 투명 PNG. 검정 = 알파 0, 금빛은 그대로."""
     im = Image.open(src).convert('RGB')
+    if rotate:
+        # 주작처럼 세로로 선 그림은 돌려 머리를 왼쪽으로 (반시계 = 위가 왼쪽으로)
+        im = im.rotate(rotate, expand=True, resample=Image.BICUBIC)
     a = np.asarray(im).astype(np.float32)
     mx = a.max(axis=2)
     alpha = np.clip((mx - 7.0) * 1.24, 0, 255)
@@ -382,11 +416,16 @@ def hero_image(src, W=380):
 MANSIONS = ['%02dA' % i for i in range(1, 29)]
 
 BEASTS = [
-    ('qinglong', '동방 청룡', '靑龍', ('m01', 'm07'), 'beast_qinglong.png', 30.0),
-    ('xuanwu', '북방 현무', '玄武', ('m08', 'm14'), 'beast_xuanwu.png', 30.0),
-    ('baihu', '서방 백호', '白虎', ('m15', 'm21'), 'beast_baihu.png', 30.0),
-    ('zhuque', '남방 주작', '朱雀', ('m22', 'm28'), 'beast_zhuque.png', 28.0),
+    # (id, 이름, 한자, 수 범위, 원본, 원본 회전°, 머리 쪽 수)
+    #   회전 — 주작 그림만 세로형(머리 위·꼬리 아래)이라 90° 돌려 머리를 왼쪽로.
+    #   머리 쪽 — 백호만 삼수(參) 쪽이 머리입니다(奎 = 兩髀之閒, 꼬리 끝).
+    ('qinglong', '동방 청룡', '靑龍', range(1, 8), 'beast_qinglong.png', 0, 'g0'),
+    ('xuanwu', '북방 현무', '玄武', range(8, 15), 'beast_xuanwu_clean.png', 0, 'g0'),
+    ('baihu', '서방 백호', '白虎', range(15, 22), 'beast_baihu.png', 0, 'g1'),
+    ('zhuque', '남방 주작', '朱雀', range(22, 29), 'beast_zhuque.png', 90, 'g0'),
 ]
+BEAST_KY = 0.5        # 세로/가로 배율 하한 — 7수 본체 띠(7~12:1)에 맞춰 눌러 앉힐 때
+BEAST_PAD = (1.0, 1.05)
 HERO_CONS = [('09A', 'hero_gyeonwoo.png', 13.0), ('09E', 'hero_jiknyeo.png', 11.0)]
 PLATE_EXTRA = ['P01', 'P37', 'P17', 'P27', '02B', '19H', '13G', '10R', 'H16']
 WALLS = [('jami', ['P05', 'P06'], '자미원', '紫微垣', False),
@@ -417,34 +456,57 @@ def main():
         items[iid] = {'kind': kind, 'name': name, 'hj': hj, 'w': w, 'h': h,
                       'ra': round(cra, 3), 'dec': round(cdec, 3),
                       'a': anchors(item, w, h), 'span': round(span_deg(item, w, h), 1), 'rank': rank}
+        if item.get('proj') == 'eq':            # 사신수 — 회전 등거리 투영(앱이 이 값을 씁니다)
+            ara, adec = sky_of(item['E'])
+            items[iid].update({'proj': 'eq', 'c': [round(cra, 3), round(cdec, 3)],
+                               'ax': [round(ara, 3), round(adec, 3)],
+                               'kx': round(item['kx'], 6), 'ky': round(item['ky'], 6),
+                               'cx': round(item['cx'], 2), 'cy': round(item['cy'], 2)})
         if err is not None:
             items[iid]['err'] = round(err, 2)
         report.append((iid, name, w, h, items[iid]['span'], (OUT / (iid + '.png')).stat().st_size,
                        items[iid].get('err')))
 
-    # ── ① 사신수 (일러스트 · 구역의 머리→꼬리 방향을 그림 가로로)
-    for cid, name, hj, (g0, g1), src, span in BEASTS:
-        ids = [c['i'] for c in cons if g0 <= c['g'] <= g1]
-        vs = [v for _, v in star_pairs(ids)]
-        C = centre_of(vs)
-        E, N = basis_of(C)
+    # ── ① 사신수 — 28수 본체(7수) 별 좌표로 중심·크기·머리/꼬리 방향을 다시 잡습니다 (v3.157)
+    for cid, name, hj, mans, src, rot, head_end in BEASTS:
+        ids = ['%02dA' % n for n in mans]          # 본체 7수만 — 부속 성좌는 빼야 중심이 안 내려갑니다
 
-        def pxy(v):
-            dc = float(np.dot(v, C))
-            return (float(np.dot(v, E)) / dc, float(np.dot(v, N)) / dc)
-
-        head = unit(np.mean([v for _, v in star_pairs([c['i'] for c in cons if c['g'] == g0])], axis=0))
-        tail = unit(np.mean([v for _, v in star_pairs([c['i'] for c in cons if c['g'] == g1])], axis=0))
-        hx, hy = pxy(head)
-        tx, ty = pxy(tail)
-        phi = math.atan2(ty - hy, tx - hx)
-        E2 = math.cos(phi) * E + math.sin(phi) * N
-        N2 = -math.sin(phi) * E + math.cos(phi) * N
-        img = hero_image(SRC / src)
+        def con_c(ci):
+            return unit(np.mean([v for _, v in star_pairs([ci])], axis=0))
+        pts = np.array([v for _, v in star_pairs(ids)])
+        hc, tc = (con_c(ids[0]), con_c(ids[-1])) if head_end == 'g0' else (con_c(ids[-1]), con_c(ids[0]))
+        C = centre_of(pts)
+        for _ in range(4):                         # 그림 상자 가운데 = 별 본체 상자 가운데 (3~4회면 수렴)
+            A = unit((tc - hc) - float(np.dot(tc - hc, C)) * C)
+            B = np.cross(C, A)
+            lon = np.degrees(np.arctan2(pts @ A, pts @ C))
+            lat = np.degrees(np.arcsin(np.clip(pts @ B, -1, 1)))
+            lo = math.radians((lon.max() + lon.min()) / 2.0)
+            la = math.radians((lat.max() + lat.min()) / 2.0)
+            nC = unit(C * math.cos(la) * math.cos(lo) + A * math.cos(la) * math.sin(lo) + B * math.sin(la))
+            if float(np.linalg.norm(nC - C)) < 1e-9:
+                break
+            C = nC
+        A = unit((tc - hc) - float(np.dot(tc - hc, C)) * C)
+        B = np.cross(C, A)
+        lon = np.degrees(np.arctan2(pts @ A, pts @ C))
+        lat = np.degrees(np.arcsin(np.clip(pts @ B, -1, 1)))
+        span_x, span_y = float(lon.max() - lon.min()), float(lat.max() - lat.min())
+        img = hero_image(SRC / src, rotate=rot, W=560)   # 100° 넘게 펴는 그림이라 결을 살립니다
         w, h = img.size
-        k = math.tan(math.radians(span) / 2) / (w / 2.0)
-        emit(cid, 'beast', name, hj, img,
-             dict(C=C, E=E2, N=N2, plane={}, k=k, cx=w / 2.0, cy=h / 2.0), 1)
+        kx = span_x / (w * BEAST_PAD[0])                     # 픽셀당 도
+        ky_need = span_y / (h * BEAST_PAD[1])
+        # 성도 띠(7~12:1)는 그림(1.1~1.7:1)보다 훨씬 길죽합니다. 둘 다 만족할 수는 없으니
+        # ① 길이는 7수 본체에 꼭 맞추고 ② 세로 왜곡은 「본체 띠에 맞춘 값」과 「그림 원래 비율」의
+        # 기하평균으로 잡습니다(= 왜곡 √배, 띠 밖으로 조금 넘침). 0.5 아래로는 눌러도 뭉개져서 안 됩니다.
+        r = ky_need / kx
+        ky = kx * min(1.0, max(BEAST_KY, math.sqrt(r) if r > 0 else 1.0))
+        item = dict(C=C, E=A, N=B, plane={}, proj='eq', kx=kx, ky=ky,
+                    cx=w / 2.0 - ((lon.max() + lon.min()) / 2.0) / kx,
+                    cy=h / 2.0 + ((lat.max() + lat.min()) / 2.0) / ky)
+        emit(cid, 'beast', name, hj, img, item, 1)
+        items[cid]['chain'] = [round(span_x, 1), round(span_y, 1)]
+        items[cid]['head'] = head_end
 
     # ── ② 견우 · 직녀 (일러스트)
     for ci, src, span in HERO_CONS:
