@@ -107,8 +107,18 @@ window.DDay = (function () {
   }
   function ariaFor(e) {
     var sc = scoreOf(e);
-    return esc(e.title) + ' — ' + esc(e.date) + ' 밤 하늘로 이동' +
+    return esc(titleText(e)) + ' — ' + esc(e.date) + ' 밤 하늘로 이동' +
       (sc ? ', 그 밤 관측 지수 ' + sc.score + '점(' + sc.tierName + ')' : '');
+  }
+
+  /* v3.156 — 「한국에서 안 보임」 뱃지가 옆에 붙는 카드에서 제목에 같은 말이 또 찍혔습니다
+     (「금환일식 (한국에서 안 보임)」 카드 = 뱃지 + 제목에 같은 문구 두 번). 국내에서 안 보이는
+     일정의 제목에서만 그 괄호를 덜어 내고, 「(스페인·이집트, 한국에서 안 보임)」 처럼 지역이
+     들어 있으면 지역은 남깁니다. 자료(data.js)는 손대지 않고 보이는 글자만 정리합니다. */
+  function titleText(e) {
+    var t = String(e.title || '');
+    if (e.visible !== false) return t;
+    return t.replace(/,\s*한국에서 안 보임/g, '').replace(/\s*\(\s*한국에서 안 보임\s*\)/g, '').trim();
   }
 
   function cardHtml(e, i) {
@@ -119,7 +129,7 @@ window.DDay = (function () {
       '<span class="dd-top"><span class="dd-badge" data-days="' + n + '">' + ddayLabel(n) + '</span>' +
       '<span class="dd-kind">' + icon(e.type) + ' ' + esc(e.type) + '</span>' +
       (e.visible ? '' : '<span class="dd-hide">한국에서 안 보임</span>') + '</span>' +
-      '<strong class="dd-title">' + esc(e.title) + '</strong>' +
+      '<strong class="dd-title">' + esc(titleText(e)) + '</strong>' +
       '<span class="dd-meta">' + p[0] + '.' + p[1] + '.' + p[2] + ' (' + weekday(e.date) + ') · 달 ' + esc(e.moon) + '</span>' +
       scoreHtml(e) +
       '<span class="dd-go">그날 ' + eventTime(e) + ' 하늘로 →</span>' +

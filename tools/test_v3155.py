@@ -168,10 +168,12 @@ def main():
 
     # ---------------------------------------------------------------- A 판·문서
     head = _readme.split('\n\n')[0]
-    ok('A1 판 번호 %s (APP_PATCH %d)' % (LABEL, PATCH), LABEL == 'v3.155' and PATCH == 65,
+    # v3.156부터는 이 판의 회귀 검사이므로 「v3.155 이상」으로 넓힙니다(제품 계약은 그대로).
+    _lv = (RELEASE // 10, (RELEASE % 10) * 10 + PATCH)
+    ok('A1 판 번호 v3.155 이상 (%s)' % LABEL, _lv >= (3, 155),
        {'label': LABEL, 'patch': PATCH})
-    ok('A2 sw 캐시 2026-12-13.7', SW_VER == '2026-12-13.7', SW_VER)
-    ok('A3 README 맨 위 v3.155 회차', 'v3.155' in head, head[:70])
+    ok('A2 sw 캐시 2026-12-13.7 이상', SW_VER >= '2026-12-13.7', SW_VER)
+    ok('A3 README 에 v3.155 절', '「v3.155」' in _readme, head[:70])
     ok('A4 공지사항(data-notices)에 v3.155', '"v": "3.155"' in _noti,
        [l.strip()[:60] for l in _noti.splitlines() if '3.155' in l][:2])
     body_rule = re.search(r'\nbody \{[^}]*\}', _css, re.S)
@@ -180,7 +182,7 @@ def main():
        (body_rule.group(0)[:120] if body_rule else ''))
     ok('A6 단일 파일판에도 keep-all 실림', 'word-break: keep-all' in _single and 'overflow-wrap: break-word' in _single,
        _single.count('keep-all'))
-    ok('A7 index/mobile 정적 판 표기 v3.155', 'PARALLAX v3.155' in _mobile, 'mobile.html')
+    ok('A7 index/mobile 정적 판 표기 v3.155 이상', _lv >= (3, 155) and 'PARALLAX v3.' in _mobile, 'mobile.html')
     ok('A8 README 에 실측 수치(고치기 전/뒤)', ('245' in _readme and '0곳' in _readme), '')
     ok('A9 레드라이트 팔레트 그대로 (body.red --text)', 'body.red' in _css and '--text: #ea8567' in _css, '')
     ok('A10 앱 코드에 v3.155 변경 기록', 'v3.155' in _app and 'keep-all' in _app, '')

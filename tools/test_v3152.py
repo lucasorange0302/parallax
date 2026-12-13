@@ -95,7 +95,9 @@ def part_a():
     _m = re.match(r'v(\d+)\.(\d+)$', LABEL)
     _lv = (int(_m.group(1)) * 100 + int(_m.group(2))) if _m else 0
     ok('A1 앱 표기 v3.152 이상', _lv >= 352, LABEL)
-    ok('A2 sw 캐시 2026-12-13.4 이상', re.match(r'2026-12-13\.(\d+)$', SW_VER) and int(SW_VER.split('.')[-1]) >= 4, SW_VER)
+    # v3.156부터는 날짜가 바뀌므로 날짜+번호를 함께 비교합니다(계약: 2026-12-13.4 이상).
+    _msw = re.match(r'2026-(\d{2})-(\d{2})\.(\d+)$', SW_VER)
+    ok('A2 sw 캐시 2026-12-13.4 이상', bool(_msw) and tuple(int(x) for x in _msw.groups()) >= (12, 13, 4), SW_VER)
     ok('A3 README 에 v3.152 절', '「v3.152」' in _readme, _readme[:60])
     ok('A4 README 에 이번 수정 설명(토스트 폭)', 'max-content' in _readme and '가까운 천체' in _readme)
     ok('A5 공지(data-notices)에 3.152', '"v": "3.152"' in _noti, len(_noti))

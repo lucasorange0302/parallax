@@ -9961,7 +9961,7 @@
      「난이 / 도」)을 사이트 전체에서 고쳤습니다. 브라우저 기본값이 한글을 어느 음절에서나 끊을 수
      있어 390폭 20화면에서 낱말 중간 끊김 245곳이 있었습니다 → body 에 word-break: keep-all +
      overflow-wrap: break-word 로 낱말 단위 줄바꿈(긴 주소·영문만 글자 단위). 계산·값·동작은 그대로. */
-  const APP_PATCH = '65';
+  const APP_PATCH = '66';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;

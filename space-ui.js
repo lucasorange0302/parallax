@@ -2565,7 +2565,7 @@
      ====================================================================== */
   var CF = null;
   var CFM = { x: 0, y: 0, vx: 16, vy: -9, rot: 0, spin: 7, raf: 0, last: 0, chk: 0, inited: false, over: false, overT: 0, clearT: 0,
-    tx: [], txAt: 0, tOver: false };
+    tx: [], txAt: 0, tOver: false, bOver: false, sc: 1, scT: 1 };
   var CF_KEY = 'bw.cookie.hidden.v1';
   var CF_SEL = 'button, a, input, select, textarea, [role="button"]';
   /* v3.127 — 히어로 제목 상자(h1 하나). v3.126까지 쿠키는 버튼·입력칸만 피했기 때문에
@@ -2588,6 +2588,20 @@
      소개·허브 안내 위에 쿠키가 그대로 앉아 글자를 가리던 것(2026-12-13 점검 스크린샷).
      문단 전체를 다 넣으면 쿠키가 늘 흐려지므로, 화면마다 하나뿐인 소개 줄만 골랐습니다. */
   var CF_TEXT_SEL = 'h1, .section-head h2, .panel-head, .hero-sub, .section-sub, .eyebrow, .cat-panel-lead, .uc-note, [data-cf-avoid]';
+  /* v3.156 — **읽는 글(본문·카드·체크리스트 행)** 은 제목과 다루는 법을 달리합니다.
+     지난 회차(2026-12-13 22시)에 남긴 문제: 기록관 카드 본문·관측 준비 체크리스트 행·원리 카드
+     글자 위로 40px 쿠키가 **불투명한 채** 지나가 글자 3~4자를 덮었습니다(실브라우저 실측:
+     준비·기록 39.0% · 우주 기록관 46.5% · 원리 깊이 보기 70.5% 의 자리에서 글자를 덮음).
+     · 제목 위: 지금처럼 거의 투명(.06) — 큰 글자라 원이 얹히면 바로 보입니다.
+     · 본문 위: **몸을 낮추고(0.5배) 살짝 비칩니다(불투명도 .7)** — 40px 원이 글자 4~5자를 덮던 것이
+       20px 원이 한 글자 끝을 스치는 정도가 되어, 글은 그대로 읽히고 쿠키도 사라지지 않습니다.
+       (본문까지 .06 으로 지우면 글자가 많은 화면에서 쿠키가 늘 사라져, 2026-12-13 회차의 판단대로
+        「없는 것처럼」 보입니다. 그래서 본문은 지우지 않고 작아지게 했습니다.) */
+  var CF_BODY_SEL = 'p, li, dd, dt, summary, label, figcaption, blockquote, td, th, ' +
+    '.rec-lead, .rec-src, .rec-facts span, .rec-body, .glossary-item, .checklist, .news-lead, ' +
+    /* 화면마다 글자를 담는 제 칸(실측으로 골랐습니다: 학습관 타일 제목·뉴스 카드·D-Day 카드·기록 카드) */
+    '.lu-title, .lx-txt, .lx-go, .learn-level-note, .nc-title, .nc-sum, .nc-cat, ' +
+    '.dd-title, .t-sub, .ms-meta, .ms-nick, .bd-ttl, .mn-desc, .mn-h, .op-legend-item';
 
   function cfHidden() { try { return localStorage.getItem(CF_KEY) === '1'; } catch (e) { return false; } }
   function cfSetHidden(hide, quiet) {
@@ -2639,6 +2653,15 @@
       var hr = head.getBoundingClientRect();
       if (hr.height && hr.top <= 2) top = Math.round(hr.height) + 8;
     }
+    /* v3.156 — 스크롤하면 허브 탭 띠(`.hub-tabs`)가 머리말 자리에 붙습니다. 예전에는 그 띠를
+       모른 채 울타리 위쪽을 8px 로 두어, 쿠키가 탭 버튼 사이(가로 2줄)에 갇혀 위아래로만
+       떨었습니다(실측: 기록관 390폭에서 x 125 · y 8~113 을 30초 넘게 왕복).
+       화면 위에 붙어 있는 띠의 아랫변이 울타리 위가 됩니다. */
+    var sticks = document.querySelectorAll('.hub-tabs, .subnav, .tabbar');
+    for (var i = 0; i < sticks.length; i++) {
+      var sr = sticks[i].getBoundingClientRect();
+      if (sr.height > 10 && sr.top <= 2 && sr.bottom > top) top = Math.round(sr.bottom) + 8;
+    }
     var tab = document.getElementById('tabBar');
     if (tab) {
       var tr = tab.getBoundingClientRect();
@@ -2664,9 +2687,10 @@
     }
     return out;
   }
-  /* 지금 화면에서 읽어야 하는 글자 상자(제목·문단·목록) — 쿠키가 비켜 지나갈 자리입니다. */
-  function cfTextBoxes() {
-    var out = [], els = document.querySelectorAll(CF_TEXT_SEL), W = window.innerWidth || 0, H = window.innerHeight || 0;
+  /* 지금 화면에서 읽어야 하는 글자 상자 — 쿠키가 비켜 지나갈 자리입니다.
+     kind 1 = 제목(거의 투명해짐) · kind 2 = 본문(작아지며 살짝 비침) */
+  function cfCollectText(sel, kind, out, W, H) {
+    var els = document.querySelectorAll(sel);
     for (var i = 0; i < els.length; i++) {
       var e = els[i];
       if (!e || (CF && CF.contains(e))) continue;
@@ -2679,8 +2703,13 @@
       var r = e.getBoundingClientRect();
       if (r.width < 20 || r.height < 8) continue;
       if (r.right <= 0 || r.left >= W || r.bottom <= 0 || r.top >= H) continue;
-      out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+      out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, kind: kind });
     }
+  }
+  function cfTextBoxes() {
+    var out = [], W = window.innerWidth || 0, H = window.innerHeight || 0;
+    cfCollectText(CF_TEXT_SEL, 1, out, W, H);
+    cfCollectText(CF_BODY_SEL, 2, out, W, H);
     return out;
   }
   function cfRefreshText(now, force) {
@@ -2694,29 +2723,56 @@
     if (!CF) return;
     var sz = cfSize();
     var box = { left: CFM.x, top: CFM.y, right: CFM.x + sz.w, bottom: CFM.y + sz.h };
-    var tx = CFM.tx || [], area = 0, hit = null, hitA = 0;
+    var tx = CFM.tx || [], area = [0, 0, 0], hit = [null, null, null], hitA = [0, 0, 0];
     for (var i = 0; i < tx.length; i++) {
+      var k = tx[i].kind || 1;
       var ix = Math.min(box.right, tx[i].right) - Math.max(box.left, tx[i].left);
       var iy = Math.min(box.bottom, tx[i].bottom) - Math.max(box.top, tx[i].top);
-      if (ix > 0 && iy > 0) { var a = ix * iy; area += a; if (a > hitA) { hitA = a; hit = tx[i]; } }
+      if (ix > 0 && iy > 0) { var a = ix * iy; area[k] += a; if (a > hitA[k]) { hitA[k] = a; hit[k] = tx[i]; } }
     }
     var full = sz.w * sz.h;
-    var over = CFM.tOver ? area > 0 : area > full * 0.12;
-    if (over !== CFM.tOver) {
-      CFM.tOver = over;
-      CF.classList.toggle('is-title', over);
+    var tOver = area[1] > (CFM.tOver ? 0 : full * 0.12);
+    /* 제목과 본문에 함께 걸치면 **제목 규칙이 이깁니다**(큰 글자 위에서는 아예 비치는 편이 낫습니다). */
+    var bOver = !tOver && area[2] > (CFM.bOver ? 0 : full * 0.12);
+    if (tOver !== CFM.tOver) {
+      CFM.tOver = tOver;
+      CF.classList.toggle('is-title', tOver);
     }
-    /* 제목 띠 안에서 가로로만 흐르면 오래 투명한 채로 머뭅니다 — 닿은 지 0.4초가 지나면
+    if (bOver !== CFM.bOver) {
+      CFM.bOver = bOver;
+      CF.classList.toggle('is-text', bOver);
+    }
+    /* v3.156 — 본문 위에서는 몸을 낮춥니다(0.45배). 값은 아래 cfTick 이 부드럽게 따라갑니다. */
+    CFM.scT = bOver ? 0.5 : 1;
+    if (cfReduced()) CFM.sc = CFM.scT;
+    /* 제목·본문 띠 안에서 가로로만 흐르면 오래 가려진 채로 머뭅니다 — 닿은 지 0.4초가 지나면
        위/아래 가까운 쪽으로 살짝 비켜 갑니다(자리를 옮기지 않고 속도만).
-       hideT 는 「닿기 시작한 때」라서, 문턱 근처에서 켜짐/꺼짐이 흔들려도 멈추지 않습니다. */
-    if (area > 0) { if (!CFM.hideT) CFM.hideT = now || 1; } else { CFM.hideT = 0; }
-    if (area > 0 && hit && now && CFM.hideT && now - CFM.hideT > 400) {
-      var toTop = box.top - hit.top, toBottom = hit.bottom - (box.top + sz.h);
-      var sp = Math.hypot(CFM.vx, CFM.vy) || 16;
-      var dir = Math.abs(toTop) <= Math.abs(toBottom) ? -1 : 1;
-      CFM.vx = CFM.vx * 0.45;
-      CFM.vy = dir * Math.sqrt(Math.max(1, sp * sp - CFM.vx * CFM.vx));
-      CFM.hideT = now;
+       v3.156 — **굵은 띠에는 밀지 않습니다.** 카드처럼 세로로 긴 덩어리에서는 위/아래로 비켜도
+       여전히 그 안이라, 0.4초마다 계속 밀면 위아래로 떨며 갇힙니다(실측: 기록관에서 40px 사이를
+       20번 넘게 왕복). 카드는 작아져서 지나가고, 한 줄짜리 얇은 띠(제목·행)에서만 비켜 갑니다.
+       미는 간격도 1.2초로 두어 경계에서 떨리지 않습니다. */
+    var contact = area[1] + area[2];
+    if (contact > 0) { if (!CFM.hideT) CFM.hideT = now || 1; } else { CFM.hideT = 0; CFM.nudgeKey = ''; }
+    /* v3.156 — 비켜 가기(속도 바꿈)는 **제목 띠에만** 합니다. 본문은 화면 어디에나 있어
+       피해 가면 바로 다음 글자가 걸립니다 — 실측: 원리 깊이 보기에서 20px 를 2.5초마다
+       왕복하며 떨었습니다. 본문은 작아져서(0.5배) 지나가고, 얹힌 넓이가 25% 를 넘을 때만 민다. */
+    if (area[1] > full * 0.25 && now && CFM.hideT && now - CFM.hideT > 400 && now - (CFM.nudgeAt || 0) > 2000) {
+      var h = hit[1] || null;
+      if (h) {
+        var toTop = box.top - h.top, toBottom = h.bottom - (box.top + sz.h);
+        var esc = Math.min(Math.abs(toTop), Math.abs(toBottom));
+        /* 칸은 240ms 마다 새로 만들어져 객체가 달라집니다 → 같은 자리인지 좌표로 비교합니다. */
+        var key = Math.round(h.left) + ',' + Math.round(h.top) + ',' + Math.round(h.right) + ',' + Math.round(h.bottom);
+        if (h.bottom - h.top <= 140 && esc <= 90 && key !== CFM.nudgeKey) {
+          var sp = Math.hypot(CFM.vx, CFM.vy) || 16;
+          var dir = Math.abs(toTop) <= Math.abs(toBottom) ? -1 : 1;
+          CFM.vx = CFM.vx * 0.45;
+          CFM.vy = dir * Math.sqrt(Math.max(1, sp * sp - CFM.vx * CFM.vx));
+          CFM.nudgeKey = key;           /* 같은 자리에서는 한 번만 밉니다(떨림 방지) */
+        }
+        CFM.hideT = now;
+        CFM.nudgeAt = now;
+      }
     }
   }
   function cfHit(a, b, m) {
@@ -2752,7 +2808,8 @@
        359°→0° 로 감기며 튀지 않게). */
     CF.style.transform = 'translate3d(' + CFM.x.toFixed(2) + 'px,' + CFM.y.toFixed(2) + 'px,0)';
     var btn = CF.querySelector('.cookie-float-btn');
-    if (btn) btn.style.transform = 'rotate(' + CFM.rot.toFixed(2) + 'deg)';
+    if (btn) btn.style.transform = 'rotate(' + CFM.rot.toFixed(2) + 'deg)' +
+      (CFM.sc < 0.995 ? ' scale(' + CFM.sc.toFixed(3) + ')' : '');
   }
   /* 쿠키 밑에 있는 것이 버튼·입력칸이면 살짝 투명하게.
      v3.89 — 제보 ① 「버튼 위를 지나가면 불투명해지지만 눌리긴 눌려」: 흐려진(is-over) 상태에서는
@@ -2814,8 +2871,14 @@
     else if (CFM.y >= b.bottom) { CFM.y = b.bottom; CFM.vy = -Math.abs(CFM.vy); cfNudge(); }
     CFM.rot += CFM.spin * dt;
     cfRefreshText(now);
+    cfCheckText(now);                                /* 산수만 — 매 프레임 제목·본문 위인지 확인 */
+    /* v3.156 — 본문 위로 들어가고 나올 때 크기를 부드럽게 옮깁니다(0.45 ⇄ 1).
+       CSS transition 을 쓰지 않는 이유는 회전과 같은 transform 을 쓰기 때문입니다(v3.89). */
+    if (CFM.sc !== CFM.scT) {
+      var ds = CFM.scT - CFM.sc;
+      CFM.sc = Math.abs(ds) < 0.01 ? CFM.scT : CFM.sc + ds * Math.min(1, dt * 12);
+    }
     cfApplyPos();
-    cfCheckText(now);                                /* 산수만 — 매 프레임 제목 위인지 확인 */
     if (now - CFM.chk > 180) { CFM.chk = now; cfCheckOver(); }
     cfKick();
   }
@@ -2851,11 +2914,12 @@
     CFM.rot = Math.random() * 360;
     CFM.spin = (Math.random() < 0.5 ? -1 : 1) * (5 + Math.random() * 6);
     CFM.over = false; CFM.overT = 0; CFM.clearT = 0;
-    CF.classList.remove('is-over');
+    CFM.sc = 1; CFM.scT = 1;
+    CF.classList.remove('is-over', 'is-text');
     cfRefreshText(0, true);
     cfApplyPos();
     cfCheckText();
-    if (cfReduced()) {                            /* 움직임 최소화 — 제자리에 둡니다 */
+    if (cfReduced()) {                            /* 움직임 최소화 — 제자리에 둡니다(크기만 본문에 맞춤) */
       /* v3.127 — 제자리에 두는 설정에서도 제목과 겹치지 않아야 합니다.
          (처음 그릴 때 제목이 아직 없을 수 있어, 곧바로 한 번 + 0.9초마다 자리를 다시 맞춥니다) */
       cfRefreshText(0, true);
