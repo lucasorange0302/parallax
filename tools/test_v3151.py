@@ -95,8 +95,11 @@ def open_page(br, base, viewport=(390, 844), mobile=True, art='1', culture='east
     pg = ctx.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)[:220]))
+    # 바깥 API(우주 뉴스 spaceflightnewsapi.net)의 CORS 차단은 이 사이트 기능과 무관한
+    # 외부 조건이라 콘솔 오류 집계에서 뺍니다(예전 판부터 있던 것).
     pg.on('console', lambda m: errs.append('console: ' + m.text[:220])
-          if m.type == 'error' and 'Failed to load resource' not in m.text and 'net::ERR' not in m.text else None)
+          if m.type == 'error' and 'Failed to load resource' not in m.text and 'net::ERR' not in m.text
+          and 'spaceflightnewsapi' not in m.text and 'CORS policy' not in m.text else None)
     pg.goto(base + '/' + ('mobile.html' if mobile else 'desktop.html') + '#live', wait_until='load')
     pg.wait_for_timeout(3200)
     pg.evaluate("() => { const f=document.getElementById('firstVisit'); if (f) f.hidden=true;"
