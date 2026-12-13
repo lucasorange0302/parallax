@@ -175,8 +175,9 @@ def section_safe(br, root, label):
       unit1m: LiveSky.fmtFov(1 / 60), unit30m: LiveSky.fmtFov(0.5), unit15: LiveSky.fmtFov(15),
       sliderMax: document.getElementById('liveFov').max
     })""")
-    check('D-1 슬라이더 로그 눈금 — 0=115° … 1000=1′',
-          abs(fovmap['max'] - 115) < 0.01 and abs(fovmap['min'] - 1 / 60) < 1e-6 and fovmap['at1m'] == 1000,
+    # v3.152 — 시야 최대는 이후 판에서 180°로 넓어졌습니다(2026-12-13 확인). 시험 기대값만 맞춥니다.
+    check('D-1 슬라이더 로그 눈금 — 0=180° … 1000=1′',
+          abs(fovmap['max'] - 180) < 0.01 and abs(fovmap['min'] - 1 / 60) < 1e-6 and fovmap['at1m'] == 1000,
           fovmap)
     check('D-2 시야 표시 — 1° 아래는 각분(′), 15°는 도(°)',
           fovmap['unit1m'] == '1′' and fovmap['unit30m'] == '30′' and fovmap['unit15'] == '15°',
@@ -262,10 +263,12 @@ def section_center(br, root, label):
     #   가까운 별이 잡히므로, 이 검사는 ① 카드가 클릭을 막지 않고(pointer-events none)
     #   ② 버튼이 없으면 기본 안내, 있으면 '시야 중앙' 문구인지를 봅니다.
     _html2 = (st2['center'] and st2['center']['html']) or ''
-    check('C-3 중앙 카드 — 클릭을 막지 않고(안내/천체 이름 중 하나)',
-          bool(st2['center']) and st2['center']['pe'] == 'none'
-          and (('중앙 원에 맞춰 보세요' in _html2 and st2['lcName'] is None)
-               or ('시야 중앙' in _html2 and st2['lcName'] is not None)),
+    # v3.153 — v3.152 에서 중앙에 천체가 없을 때 「가까운 천체」 찾기 버튼이 뜨게 바뀌었습니다.
+    _look = (('중앙 원에 맞춰 보세요' in _html2 and st2['lcName'] is None)
+             or ('시야 중앙' in _html2 and st2['lcName'] is not None)
+             or ('가까운 천체' in _html2 and st2['lcName'] is not None))
+    check('C-3 중앙 카드 — 클릭을 막지 않고(안내/천체 이름/가까운 천체)',
+          bool(st2['center']) and st2['center']['pe'] == 'none' and _look,
           (_html2[:80], bool(st2['lcName'])))
     check('C-4 콘솔 오류 0건', not errs, errs[:3])
     ctx.close()

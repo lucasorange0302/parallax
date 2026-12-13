@@ -9863,7 +9863,7 @@
   /* v3.152 — 라이브 하늘 하단 정돈: 긴 안내(토스트)가 화면 절반 폭에 갇혀 낱말 중간에서
      끊기고 시야 중앙 카드·조작 줄을 덮던 것을 고쳤습니다. 중앙에 천체가 없을 때는
      「가까운 천체」를 눌러 그 방향으로 시선을 맞추는 찾기를 넣었습니다. */
-  const APP_PATCH = '62';
+  const APP_PATCH = '63';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;

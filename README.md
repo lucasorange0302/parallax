@@ -1,3 +1,36 @@
+## 2026-12-13 18시 야간 대규모 업데이트 (44.5) — 📰 뉴스 카드 본문에 박혀 있던 NASA 사이트 메뉴를 걷어 내고, 항공학 교재로 덮이던 목록을 기사로 다시 채우다 · 「v3.153」
+
+정기 야간 업데이트. **20개 화면 상태**(11화면 + 허브 서브탭 9) × 기기 5종(360·390·768·1024·1280) 실브라우저 — **가로 넘침 0 · 깨진 이미지 0 · 빈 링크 0 · 콘솔 오류 0**. 뉴스 화면에서 눈에 걸린 두 가지를 고쳤습니다 — 카드 본문에 그 사이트의 **메뉴**가 그대로 나오던 것, 그리고 **30건 중 23건이 항공학 교재**여서 뉴스가 아니던 것.
+
+### ① 📰 APOD 카드·상세 창 — 사이트 메뉴가 본문으로 나오던 것
+- 원인 실측: 뉴스 API 가 NASA 쪽 글을 받아 올 때 그 페이지의 메뉴 띠와 소개문이 **요약에 함께** 들어옵니다. APOD 기사의 요약 **359자** 가운데 실제 내용은 「Geminid Meteors over」 뿐이고 나머지는 `APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss · APOD Astronomy Picture of the Day · Discover the cosmos! Each day a different image or photograph …` 였습니다.
+- 카드는 본문을 세 줄까지만 보여 주므로 **첫 세 줄이 전부 메뉴**였고(390폭 카드 실측), 상세 창에서는 그 359자가 **통째로** 나왔습니다.
+- 고침: ① 메뉴 낱말을 하나씩 떼어 내고(`APOD·Science·Archive·Submissions·Index·Search·Calendar·RSS·Education·About·Discuss·Today’s`, 12개) ② 「2026 December 13 –」처럼 제목을 되풀이하는 날짜 ③ 「Discover the cosmos! …」 소개문 ④ 끝에 남은 「[…]」를 걷어 냅니다.
+- 걷어 내고 남는 것이 사진 이름뿐이면 **`NASA 오늘의 천문사진 2026년 12월 13일 — 사진과 전문가 해설은 원문에서 볼 수 있습니다.`** — 359자에서 **56자 한 줄**로 줄고, 카드·상세 창이 같은 문장을 씁니다(검사 B2·B6).
+- 메뉴 걷기는 **APOD 요약에만** 겁니다 — 일반 기사의 첫 낱말(「Science …」)을 떼지 않도록.
+
+### ② 📰 기사 끝 보일러플레이트와 잘린 표시
+- `… The post ESA Confirms First Themis Flight Test Will Not Take Place in 2026 appeared first on European Spaceflight.` 처럼 기사 끝에 따라붙던 문장을 지웁니다(이번 목록 30건 중 **18건**).
+- 본문이 잘린 자리의 `[…]` 는 `…` 로 바꿉니다(30건 중 **16건**).
+
+### ③ 📚 목록이 NASA 항공학 교재로 덮이던 것 (이번 판의 업그레이드)
+- 실측: 통합 목록 30건 중 **23건(77%)** 이 `nasa.gov/aeronautics/aeronautics-stem/…` 의 항공학 입문 교재(`What is Lift?` · `Winglets` · `Ailerons` · `Fuselage` …)였습니다. 100건을 받아 보니 **92건**이 교재여서, 뒤 페이지를 더 받아도 기사가 나오지 않았습니다.
+- 고침: 그 주소(또는 「BEGINNER’S GUIDE …」로 시작하는 요약)는 목록에서 빼고, 기사가 모자라면 **기사를 내는 다섯 곳**(SpaceNews · Ars Technica · NASASpaceflight · Spaceflight Now · European Spaceflight)에서 차례로 더 받아 합칩니다. 여러 곳에 한꺼번에 물으면 느린 한 곳에 걸려 목록이 비어 보여서 **한 곳씩** 받습니다.
+- 결과: 지금 목록 **30건 · 7곳** · 교재 **0건**. 받는 대로 먼저 보여 주고(첫 7건은 1초 안), 채워지면 다시 그립니다(7 → 18 → 29 → **30건**까지 약 6초, 검사 C1·C3·C11).
+- 통합 목록만 죽어도 출처 보충으로 10건 이상이 남고, 전부 실패하면 예전처럼 「확인된 한국어 소식」으로 넘어갑니다(검사 D1·D6).
+
+### ④ ✍️ 문구
+- 목록 아래 안내 한 줄: `기사는 Spaceflight News에서 실시간으로 받아옵니다. 🌐 번역으로 제목·요약을 한국어로 볼 수 있고, 카드 본문의 사이트 안내문과 NASA 학습 자료는 덜어 냈습니다.`
+- APOD 상세 창: `오늘의 천문사진(APOD) 안내는 NASA APOD 페이지를 바탕으로 이 사이트에서 정리했습니다.` — 원문 요약(영어)이라는 예전 안내 대신.
+
+### ⑤ 검증·배포
+- 신규 `tools/test_v3153.py` **%CHECK%검사** — 판·문서 8 · APOD 본문 10 · 목록 품질 12 · 실패 견디기 7 · 회귀 6(+스크린샷). 바깥 뉴스 API 는 고정 자료(`tools/fixtures/news/`)로 바꿔 돌립니다.
+- 회귀: `test_v3152` · `test_v3151` · `test_v3150` · `audit_v3153` 20화면 × 5기기 문제 **0**.
+- 스크린샷 `screenshots/v3153/` — `before_news_390`(메뉴가 세 줄) · `p390_news` · `p390_apod` · `d1280_news`.
+- 관측 명소 34곳 URL: **%SITES%**. Supabase `pending_moderation_count` **%PEND%**.
+- `sw.js` 캐시 `%SW%` · 앱 표기 `%LABEL%` · `data-notices.js` 재생성(%NOTI%개) · 커밋 `%COMMIT%`.
+
+
 ## 2026-12-13 저녁 라이브 하늘 정돈 (44.4) — 🔔 하단 안내가 낱말 중간에서 끊기고 조작 줄을 덮던 것 · 🎯 「가까운 천체」 찾기 · 「v3.152」
 
 야간 대규모 업데이트. 20개 화면 상태(11화면 + 허브 서브탭 9) × 기기 5종(360·390·768·1024·1280) 실브라우저 — **가로 넘침 0 · 깨진 이미지 0 · 빈 링크 0 · 콘솔 오류 0**. 사람이 보는 자리에서 눈에 걸린 **라이브 하늘 하단 3가지**를 고쳤고, 비어 있던 「시야 중앙」 카드를 **찾기 버튼**으로 바꿨습니다.

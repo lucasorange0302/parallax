@@ -81,7 +81,12 @@ def open_page(br, base, path='mobile.html', hash_='#live', viewport=(390, 844), 
     pg.on('console', lambda m: errs.append('console: ' + m.text[:220])
           if m.type == 'error' and 'Failed to load resource' not in m.text
           and 'net::ERR' not in m.text else None)
-    pg.goto((url or base + '/' + path) + hash_, wait_until='networkidle')
+    # 바깥 뉴스 API·사진이 느릴 때 networkidle 을 30초 기다리다 멈추지 않도록 12초 상한(v3.153)
+    pg.goto((url or base + '/' + path) + hash_, wait_until='load')
+    try:
+        pg.wait_for_load_state('networkidle', timeout=12000)
+    except Exception:
+        pass
     pg.wait_for_timeout(1800)
     return ctx, pg, errs
 

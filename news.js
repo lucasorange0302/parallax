@@ -159,12 +159,128 @@
     return u;
   }
 
+  /* --------------------------------------------- 본문 정리 (v3.153) */
+  /* 바깥 뉴스 API의 요약에는 그 사이트의 메뉴·안내문이 함께 실려 옵니다.
+     NASA APOD 은 「APOD Science APOD APOD: 2026 December 13 –… Today’s APOD Archive
+     Submissions Index Search Calendar RSS Education About Discuss  APOD Astronomy Picture of the
+     Day Discover the cosmos! Each day a different image …Geminiid Meteors over […]」처럼
+     내비게이션과 소개문이 본문 앞뒤에 붙고, 기사 끝에는 「The post … appeared first on …」이
+     따라붙습니다. 카드와 상세 창에는 그런 안내문을 빼고 읽을 내용만 남깁니다. */
+  var NAV_WORD = { apod: 1, science: 1, archive: 1, submissions: 1, index: 1, search: 1,
+    calendar: 1, rss: 1, education: 1, about: 1, discuss: 1, today: 1 };
+  var APOD_BOILER = /Discover the cosmos!\s*Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer\.?/i;
+  var POST_FIRST = /\s*(?:…|\.\.\.)?\s*The post .{0,240}? appeared first on .{1,120}\.\s*$/i;
+  var MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+    july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+
+  function isApod(a) {
+    return /^APOD\b/i.test(a.title || '') || /Today['’]s APOD/i.test(a.summary || '');
+  }
+
+  /* NASA 학습 자료(항공학 입문 시리즈)는 기사가 아니라 교재 쪽입니다 — 뉴스 목록에서 뺍니다.
+     주소가 「/aeronautics/aeronautics-stem/」인 페이지와 「BEGINNER'S GUIDE …」로 시작하는 요약. */
+  function isNonNews(a) {
+    if (/\/aeronautics\/aeronautics-stem\//i.test(a.url || '')) return true;
+    var s = String(a.summary || '').replace(/^\s+/, '');
+    return /^BEGINNER['’]S GUIDE/i.test(s);
+  }
+
+  function cleanSummary(raw) {
+    var s = String(raw == null ? '' : raw).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    s = s.replace(POST_FIRST, '').trim();
+    /* 메뉴 띠는 APOD 요약에만 붙습니다 — 일반 기사의 첫 낱말을 떼지 않도록 그때만 걷어 냅니다. */
+    if (/Today['’]s APOD|^APOD\b/i.test(raw || '')) {
+      for (var guard = 0; guard < 26; guard++) {
+        var before = s;
+        s = s.replace(/^(?:…|\.\.\.|–|—|−|-|:|\||,)\s*/, '');                       /* 남은 구분 기호 */
+        s = s.replace(/^\d{4}\s+[A-Za-z]+\s+\d{1,2}\s*(?:[–—−-]\s*)?/, '');        /* 「2026 December 13 –」 제목 되풀이 */
+        s = s.replace(/^Astronomy Picture of the Day\s*/i, '');
+        var m = s.match(/^([A-Za-z][A-Za-z’'.:]*)\s+([\s\S]*)$/);
+        if (m) {
+          var w = m[1].replace(/[’']s$/i, '').replace(/[.:’']+$/, '').toLowerCase();
+          if (NAV_WORD[w]) s = m[2];
+        }
+        if (s === before) break;
+      }
+      s = s.replace(APOD_BOILER, ' ');
+    }
+    s = s.replace(/\s*\[…\]\s*/g, ' … ');      /* 잘린 자리는 「[…]」 대신 말줄임표로 */
+    s = s.replace(/\s+([.,])\s*$/, '$1');
+    return s.replace(/\s+/g, ' ').trim();
+  }
+
+  /* APOD 요약은 사진 이름만 남아 설명이 없습니다 — 날짜를 붙인 안내 한 줄로 바꿉니다. */
+  function apodLine(a) {
+    var m = String(a.title || '').match(/^APOD:\s*(\d{4})\s+([A-Za-z]+)\s+(\d{1,2})/);
+    var when = (m && MONTHS[m[2].toLowerCase()]) ? (' ' + m[1] + '년 ' + MONTHS[m[2].toLowerCase()] + '월 ' + (+m[3]) + '일') : '';
+    return 'NASA 오늘의 천문사진' + when + ' — 사진과 전문가 해설은 원문에서 볼 수 있습니다.';
+  }
+
   function normalize(a) {
-    return {
-      id: a.id, title: a.title || '', summary: a.summary || '', url: a.url || '',
+    var apod = isApod(a);
+    var body = cleanSummary(a.summary);
+    var out = {
+      id: a.id, title: a.title || '', summary: body, url: a.url || '',
       image: goodImage(a.image_url), site: a.news_site || '', date: a.published_at || '',
       cat: classify(a)
     };
+    if (apod) {
+      out.apod = true;
+      if (body.length < 60) { out.summary = ''; out.sumKo = apodLine(a); }
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------ 받아 오기 (v3.153) */
+  /* 한 곳(Spaceflight News 통합 목록)이 NASA 학습 자료 같은 비(非)기사 페이지로 덮이면
+     기사를 내는 곳에서 더 받아 와 합칩니다 — 목록이 교재로 채워지지 않게. */
+  var SUPP_SOURCES = ['SpaceNews', 'Arstechnica', 'NASASpaceflight', 'Spaceflight Now', 'European Spaceflight'];
+  var SUPP_LIMIT = 12;
+  var MAIN_MAX = 30;
+  var LIST_MAX = 30;
+  var KEEP_MIN = 18;      /* 이보다 적으면 출처별로 더 받아 옵니다 */
+  var MAIN_TIMEOUT = 8000;
+  var SUPP_TIMEOUT = 4500;
+  var SUPP_DEADLINE = 12000;   /* 보충 받기는 12초에서 끊습니다(느린 곳 하나가 화면을 붙잡지 않게) */
+
+  function pull(url, timeoutMs) {
+    var ctrl = null;
+    var opts = { headers: { Accept: 'application/json' } };
+    var t = null;
+    if (window.AbortController) {
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      t = setTimeout(function () { try { ctrl.abort(); } catch (e) { } }, timeoutMs || MAIN_TIMEOUT);
+    }
+    return fetch(url, opts).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (t) clearTimeout(t);
+      return (d && d.results) || [];
+    }).catch(function (e) {
+      if (t) clearTimeout(t);
+      throw e;
+    });
+  }
+
+  /* 여러 쪽을 id·주소로 겹침 없이 합치고 최신순으로 */
+  function mergePages(pages) {
+    var seen = {}, out = [];
+    pages.forEach(function (arr) {
+      (arr || []).forEach(function (a) {
+        if (!a || !a.title || isNonNews(a)) return;
+        var k = a.id != null ? 'i' + a.id : 'u' + (a.url || a.title);
+        if (seen[k]) return;
+        seen[k] = 1;
+        out.push(a);
+      });
+    });
+    out.sort(function (x, y) {
+      return String(y.published_at || '').localeCompare(String(x.published_at || ''));
+    });
+    return out;
   }
 
   function fetchNews(force) {
@@ -174,26 +290,45 @@
     }
     N.error = '';
     render();
-    var ctrl = null;
-    var t = setTimeout(function () {
-      try { if (ctrl) ctrl.abort(); } catch (e) { }
-    }, 9000);
-    var opts = { headers: { Accept: 'application/json' } };
-    if (window.AbortController) { ctrl = new AbortController(); opts.signal = ctrl.signal; }
-    fetch(API + '?limit=30', opts).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function (d) {
-      clearTimeout(t);
-      var items = (d.results || []).map(normalize).filter(function (x) { return x.title; });
-      if (!items.length) throw new Error('빈 목록');
+    var fails = [];
+    var safe = function (u, ms) {
+      return pull(u, ms).catch(function (e) { fails.push(e); return []; });
+    };
+    var show = function (raw, saveCache) {
+      var items = raw.slice(0, LIST_MAX).map(normalize).filter(function (x) { return x.title; });
+      if (!items.length) return;
       N.items = items;
       N.loaded = true;
       N.fallback = false;
-      setCache(items);
+      if (saveCache) setCache(items);   /* 덜어 낸 목록은 담지 않습니다(다음에 다시 채움) */
       render();
+    };
+    safe(API + '?limit=' + MAIN_MAX, MAIN_TIMEOUT).then(function (main) {
+      var kept = mergePages([main]);
+      /* 받은 게 있으면 먼저 보여 주고(기다리지 않음), 모자랄 때만 한 곳씩 더 받아 합칩니다.
+         한꺼번에 여러 곳에 물으면 느린 곳 하나에 걸려 목록이 비어 보이기 쉬워, 차례로 받습니다. */
+      if (kept.length) show(kept, kept.length >= KEEP_MIN);
+      if (kept.length >= KEEP_MIN) return null;
+      var pages = [main];
+      var t0 = Date.now();
+      var step = function (i) {
+        if (i >= SUPP_SOURCES.length || Date.now() - t0 > SUPP_DEADLINE) {
+          show(mergePages(pages), true);
+          return null;
+        }
+        return safe(API + '?limit=' + SUPP_LIMIT + '&news_site=' + encodeURIComponent(SUPP_SOURCES[i]), SUPP_TIMEOUT).then(function (arr) {
+          pages.push(arr);
+          var all = mergePages(pages);
+          if (all.length > kept.length) { kept = all; show(all, false); }
+          return step(i + 1);
+        });
+      };
+      return step(0);
+    }).then(function () {
+      if (!N.items.length) {
+        throw new Error(fails.length && fails[0] && fails[0].message ? fails[0].message : '빈 목록');
+      }
     }).catch(function (err) {
-      clearTimeout(t);
       N.loaded = true;
       N.fallback = true;
       N.error = (err && err.name === 'AbortError') ? '시간 초과' : (err && err.message ? err.message : '연결 실패');
@@ -326,7 +461,7 @@
         : '';
       var ko = !!a.koTitle && a.showKo !== false;    // 지금 한국어 번역을 보여 주는 중
       var title = ko ? a.koTitle : a.title;
-      var sum = ko ? (a.koSum || a.summary) : a.summary;
+      var sum = ko ? (a.koSum || a.summary || a.sumKo) : (a.summary || a.sumKo);
       var badge = a.ko ? '<span class="nc-ko">한국어 요약</span>'
         : (ko ? '<span class="nc-ko nc-ko-mt">🌐 기계 번역</span>' : '');
       return '<div class="news-card" role="button" tabindex="0" data-news="' + i + '" aria-label="' + esc(title) + ' 상세 보기">' +
@@ -402,8 +537,10 @@
       '<p class="nd-meta"><span class="nc-cat">' + (CAT_LABEL[a.cat] || '') + '</span>' +
       '<span>' + esc(a.site) + '</span><span>' + esc(fmtDate(a.date)) + '</span></p>' +
       '<h3 id="newsModalTitle">' + esc(ko ? a.koTitle : a.title) + '</h3>' +
-      '<p class="nd-sum">' + esc(ko ? (a.koSum || a.summary) : (a.summary || '이 기사에는 요약이 없습니다. 원문에서 확인해 주세요.')) + '</p>' +
-      (a.ko ? '<p class="nd-note">한국어 요약은 공식 자료를 바탕으로 이 사이트에서 정리한 것입니다.</p>'
+      '<p class="nd-sum">' + esc(ko ? (a.koSum || a.summary || a.sumKo || '이 기사에는 요약이 없습니다. 원문에서 확인해 주세요.')
+        : (a.summary || a.sumKo || '이 기사에는 요약이 없습니다. 원문에서 확인해 주세요.')) + '</p>' +
+      (a.sumKo ? '<p class="nd-note">오늘의 천문사진(APOD) 안내는 NASA APOD 페이지를 바탕으로 이 사이트에서 정리했습니다.</p>'
+        : a.ko ? '<p class="nd-note">한국어 요약은 공식 자료를 바탕으로 이 사이트에서 정리한 것입니다.</p>'
         : ko ? '<p class="nd-note">제목·요약의 한국어는 Google 번역의 기계 번역입니다. 정확한 내용은 원문에서 확인하세요.</p>'
           : '<p class="nd-note">요약은 Spaceflight News가 제공한 원문 요약(영어)입니다. 자세한 내용은 원문에서 확인하세요.</p>') +
       '<div class="nd-links"><a class="btn btn-primary btn-sm" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>' +
@@ -437,7 +574,7 @@
       '</div>' +
       '<p class="news-status" id="newsStatus"><span class="dot"></span>최신 소식을 불러오는 중…</p>' +
       '<div class="news-grid" id="newsGrid"></div>' +
-      '<p class="news-sub-note">기사는 Spaceflight News에서 실시간으로 받아옵니다. 카드의 <b>🌐 번역</b>을 누르면 제목·요약을 한국어로 바로 볼 수 있습니다(원문 보기로 되돌리기). 한국어 소식은 공식 기관 자료를 바탕으로 정리했습니다.</p>';
+      '<p class="news-sub-note">기사는 Spaceflight News에서 실시간으로 받아옵니다. <b>🌐 번역</b>으로 제목·요약을 한국어로 볼 수 있고, 카드 본문의 사이트 안내문과 NASA 학습 자료는 덜어 냈습니다.</p>';
 
     var chips = $('#newsChips');
     chips.addEventListener('click', function (e) {
