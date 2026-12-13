@@ -83,6 +83,11 @@ body {
   line-height: 1.62;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
+  /* v3.155 — 한글 낱말이 음절 중간에서 끊기던 것: 브라우저 기본값은 한글을 어느 음절에서나
+     끊을 수 있어 「줍니 / 다」·「난이 / 도」처럼 낱말이 갈렸습니다. 이제 낱말 단위로만 줄을 바꾸고,
+     낱말 하나가 줄보다 길 때(긴 주소·영문 이름)만 글자 단위로 넘깁니다. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
   overflow-x: hidden;      /* 예전 브라우저용 */
   overflow-x: clip;        /* v3.81 — 가로 스크롤 통이 생겨도 화면이 옆으로 흔들리지 않게(스크롤 컨테이너를 만들지 않음) */
   overscroll-behavior-y: none;

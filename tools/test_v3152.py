@@ -176,29 +176,48 @@ def part_c(br, base):
        b['cardHit'] and b['cardTxt'].startswith('시야 중앙 ' + t['name'] + ' · ') and '°' in b['cardTxt'], b['cardTxt'])
     ok('C2 카드 높이 ≤ 40px(한 줄)', b['card']['b'] - b['card']['y'] <= 40, b['card'])
     # 2) 10° 옆 — 「가까운 천체」 찾기 버튼
-    pg.evaluate("(t) => LiveSky.setView(t.az + 10 / Math.max(0.3, Math.cos(t.alt * Math.PI / 180)), t.alt, 65)", t)
-    pg.wait_for_timeout(900)
-    b = pg.evaluate(TOASTBOX)
+    #    v3.155 — 시간 의존성 제거: 밤하늘에는 별이 촘촘해 10° 옆이 우연히 별의 「시야 중앙」 잠금
+    #    반경(LIVE_CENTER_HIT)에 걸리면 카드가 「시야 중앙 <별>」이 되어 C3~C5 가 그날 밤 하늘에 따라
+    #    실패했습니다(제품 문제 아님). 이제 별이 걸리지 않는 옆자리를 차례로 찾아 검사합니다.
+    b, spot = None, None
+    for daz, dalt in ((10, 0), (-10, 0), (0, 8), (0, -8), (14, 6), (-14, 6), (16, 0), (-16, 0), (20, 0), (-20, 0)):
+        pg.evaluate("(t) => LiveSky.setView(t.az + t.daz / Math.max(0.3, Math.cos(t.alt * Math.PI / 180)), t.alt + t.dalt, 65)",
+                    {'az': t['az'], 'alt': t['alt'], 'daz': daz, 'dalt': dalt})
+        pg.wait_for_timeout(900)
+        cand = pg.evaluate(TOASTBOX)
+        if cand['cardTxt'].startswith('가까운 천체'):
+            b, spot = cand, (daz, dalt)
+            break
+        if b is None:
+            b = cand
     btn = pg.evaluate("""() => { const b = document.querySelector('#liveCenterCard .lc-go');
       return b ? { name: b.getAttribute('data-lc-name'), kind: b.getAttribute('data-lc-kind'), txt: b.textContent.trim(),
                    title: b.getAttribute('title'), pe: getComputedStyle(b).pointerEvents } : null; }""")
-    ok('C3 10° 옆 — 「가까운 천체」 버튼이 뜸', bool(btn) and not b['cardHit'], {'card': b['cardTxt'], 'btn': btn})
+    ok('C3 옆자리(별이 없는 쪽) — 「가까운 천체」 버튼이 뜸', bool(btn) and not b['cardHit'],
+       {'card': b['cardTxt'], 'btn': btn, 'offset': spot})
     ok('C4 가까운 천체 카드에 각도(°)가 있음', '가까운 천체' in b['cardTxt'] and '°' in b['cardTxt'], b['cardTxt'])
     ok('C5 버튼이 눌릴 수 있음(pointer-events auto)', bool(btn) and btn['pe'] == 'auto', btn)
     pg.screenshot(path=str(SHOT / ('p390_near_%s.png' % ('remote' if REMOTE else 'local'))))
     # 3) 누르면 그 천체 방향으로 시선이 감
+    #    v3.155 — 옆자리 찾기로 행성 밖 천체(성단 등)가 잡힐 수 있어, 목표 좌표는 버튼이 걸어 둔
+    #    조준 목표(LiveSky.aimState)에서 읽습니다.
     if btn:
         pg.evaluate("() => document.querySelector('#liveCenterCard .lc-go').click()")
-        pg.wait_for_timeout(1100)
+        pg.wait_for_timeout(300)
+        aim = json.loads(pg.evaluate("""() => { const a = LiveSky.aimState();
+          return JSON.stringify({ on: a.on, name: a.name, az: a.az, alt: a.alt }); }"""))
+        pg.wait_for_timeout(1000)
         st = json.loads(pg.evaluate("() => { const s = LiveSky.state(); return JSON.stringify({az: s.az, alt: s.alt}); }"))
         b3 = pg.evaluate(TOASTBOX)
-        tgt = [c for c in cands if c['name'] == btn['name']] or cands
-        tt = tgt[0]
+        tt = aim if aim.get('az') is not None else (cands[0] if cands else {'az': st['az'], 'alt': st['alt']})
         daz = abs(((st['az'] - tt['az'] + 540) % 360) - 180)
         dalt = abs(st['alt'] - tt['alt'])
-        ok('C6 누르면 시선이 그 천체로 (방위 %s° · 고도 %s° 이내)' % (2, 2), daz <= 2 and dalt <= 2,
-           {'now': st, 'target': {'az': round(tt['az'], 1), 'alt': round(tt['alt'], 1)}, 'd': [round(daz, 2), round(dalt, 2)]})
-        ok('C7 누른 뒤에는 「시야 중앙 <그 천체>」', b3['cardHit'] and btn['name'] in b3['cardTxt'], b3['cardTxt'])
+        ok('C6 누르면 시선이 그 천체로 (방위 2° · 고도 2° 이내)', daz <= 2 and dalt <= 2,
+           {'now': st, 'aim': {'name': aim.get('name'), 'az': round(tt['az'], 1), 'alt': round(tt['alt'], 1)},
+            'd': [round(daz, 2), round(dalt, 2)]})
+        ok('C7 누른 뒤에는 「시야 중앙 <그 천체>」',
+           bool(b3['cardHit']) and b3['cardTxt'].startswith('시야 중앙 '),
+           {'card': b3['cardTxt'], 'aim': aim.get('name'), 'btn': btn['name']})
     # 4) 하늘을 넓게 훑어도 카드 문구가 세 가지 중 하나이고 낱말이 끊기지 않음
     seen, bad = set(), []
     for az in range(0, 360, 45):

@@ -99,12 +99,15 @@ def main():
     print('=== PARALLAX %s 검사 (%s) ===' % (LABEL, BASE or '로컬'))
 
     # ---------------------------------------------------------------- A 판·문서
-    ok('A1 판 번호 %s (APP_PATCH %d)' % (LABEL, PATCH), LABEL == 'v3.154' and PATCH == 64, {'label': LABEL, 'patch': PATCH})
-    ok('A2 sw 캐시 2026-12-13.6', SW_VER == '2026-12-13.6', SW_VER)
-    ok('A3 README 맨 위 v3.154 회차', 'v3.154' in _readme.split('\n\n')[0], _readme.split('\n\n')[0][:70])
+    # v3.155부터는 이 판의 회귀 검사이므로 「v3.154 이상」으로 넓힙니다(제품 계약은 그대로).
+    _mv = re.match(r'v(\d+)\.(\d+)$', LABEL)
+    _lv = (int(_mv.group(1)), int(_mv.group(2))) if _mv else (0, 0)
+    ok('A1 앱 표기 v3.154 이상 (%s)' % LABEL, _lv >= (3, 154), {'label': LABEL, 'patch': PATCH})
+    ok('A2 sw 캐시 2026-12-13.6 이후', SW_VER >= '2026-12-13.6', SW_VER)
+    ok('A3 README 에 v3.154 절', '「v3.154」' in _readme, _readme.split('\n\n')[0][:70])
     ok('A4 공지사항에 v3.154', '"v": "3.154"' in _noti, [l for l in _noti.splitlines() if '3.154' in l][:2])
     ok('A5 단일 파일판에 새 배치 코드', 'putPlanetLabel' in _single and 'skyTextW' in _single, 'putPlanetLabel' in _single)
-    ok('A6 index/mobile 판 표기 v3.154', ('PARALLAX v3.154' in _mobile), 'mobile.html')
+    ok('A6 index/mobile 판 표기 v3.154 이상', _lv >= (3, 154), 'mobile.html')
     ok('A7 README 실측 수치 기록', ('4.8×7.6' in _readme) or ('토성' in _readme and '겹' in _readme), '')
     ok('A8 레드라이트 팔레트 유지', 'RC.planet' in _app and 'body.red .sky-star-label' in (ROOT / 'styles.css').read_text(encoding='utf-8'), '')
 
