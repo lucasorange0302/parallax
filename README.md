@@ -24,7 +24,7 @@
 - APOD 상세 창: `오늘의 천문사진(APOD) 안내는 NASA APOD 페이지를 바탕으로 이 사이트에서 정리했습니다.` — 원문 요약(영어)이라는 예전 안내 대신.
 
 ### ⑤ 검증·배포
-- 신규 `tools/test_v3153.py` **43검사** — 판·문서 8 · APOD 본문 10 · 목록 품질 12 · 실패 견디기 7 · 회귀 6(+스크린샷). 바깥 뉴스 API 는 고정 자료(`tools/fixtures/news/`)로 바꿔 돌립니다. **로컬 43/43 · Vercel 43/43 · GitHub Pages 43/43**.
+- 신규 `tools/test_v3153.py` **44검사** — 판·문서 8 · APOD 본문 11(단일 파일판 포함) · 목록 품질 12 · 실패 견디기 7 · 회귀 6(+스크린샷). 바깥 뉴스 API 는 고정 자료(`tools/fixtures/news/`)로 바꿔 돌립니다. **로컬 44/44 · Vercel 44/44 · GitHub Pages 44/44**.
 - 회귀: `test_v3152` **72/72**(로컬·Vercel) · `test_v3151` **56/56** · `test_v3150` **107/107** · `test_v3124` **42/42** · `test_live_top_safe` **26/26**. `audit_v3153` 20화면 상태 × 5기기 **문제 0**(로컬·Vercel) — 뉴스 카드 30건 · 메뉴/보일러플레이트 0 · 학습 자료 0 · 빈 본문 0.
 - 시험 도구 2건도 함께 손봤습니다 — ① 바깥 API 가 느릴 때 `networkidle` 을 30초 기다리다 멈추던 것을 **12초 상한**으로(`test_v38.open_page`), ② `test_v3152` 의 판 계약을 「v3.152 이상」, `test_live_top_safe` C-3 을 「안내/천체 이름/가까운 천체」로 넓힘(v3.152 에서 중앙 카드가 바뀐 것 반영).
 - 스크린샷 `screenshots/v3153/` — `before_news_390`(메뉴가 세 줄) · `p390_news_local/remote` · `p390_apod_local/remote` · `d1280_news_local/remote` · `live_news_390/1280` · `live_news_apod_390/1280`.

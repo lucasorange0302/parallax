@@ -165,6 +165,14 @@ def part_b(br, base):
     pg.screenshot(path=str(SHOT / ('p390_apod_%s.png' % ('remote' if REMOTE else 'local'))))
     ok('B10 APOD 쪽 콘솔 오류 0', len(errs) == 0, errs[:3])
     ctx.close()
+    # 단일 파일판(패럴랙스지도.html)도 build.py 가 같은 news.js 를 인라인했는지
+    ctx, pg, errs = open_fx(br, base, path='패럴랙스지도.html', wait=5000)
+    c2 = json.loads(pg.evaluate(CARDS))
+    ok('B11 단일 파일판 뉴스도 같은 정리(30건 · 메뉴 0 · APOD 안내 한 줄)',
+       len(c2) == 30 and not any(k in x['sum'] for x in c2 for k in JUNK[:4])
+       and 'NASA 오늘의 천문사진' in (c2[0]['sum'] if c2 else ''),
+       {'n': len(c2), 'first': c2[0]['sum'][:44] if c2 else ''})
+    ctx.close()
 
 
 # ───────────────────────────────────────────── C 목록 품질
