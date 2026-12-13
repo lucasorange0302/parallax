@@ -249,7 +249,7 @@
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.150</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.151</p>
         </div>
       </div>
     </div>
@@ -538,7 +538,7 @@
         <!-- 🌌 딥스카이 확장 ON/OFF — 라이브 뷰·전천 지도·확장 도감에 함께 적용됩니다 -->
         <button class="live-deep-chip" id="liveDeepChip" type="button" aria-pressed="true" title="딥스카이 확장을 켜고 끕니다 (끄면 확장 타일·Gaia를 불러오지 않습니다)"><span class="dt-dot" aria-hidden="true"></span>딥스카이 <b id="liveDeepState">ON</b></button>
         <!-- ✨ 별자리 그림 ON/OFF (v3.121) — Stellarium 별자리 그림 85종을 선 뒤에 은은하게 -->
-        <button class="live-deep-chip live-art-chip" id="liveArtChip" type="button" aria-pressed="false" title="별자리 그림(실루엣)을 켜고 끕니다 — 오리온의 사냥꾼, 물고기자리의 두 물고기처럼 별자리 모습을 은은하게 겹쳐 보여 줍니다"><span class="art-ico" aria-hidden="true">✨</span>별자리 그림 <b id="liveArtState">OFF</b></button>
+        <button class="live-deep-chip live-art-chip" id="liveArtChip" type="button" aria-pressed="false" title="별자리 그림을 켜고 끕니다 — 서양 모드에서는 오리온의 사냥꾼·물고기자리의 두 물고기처럼, 동양 모드에서는 사신수(청룡·백호·주작·현무)와 28수·삼원 그림이 시야 정중앙에 은은하게 겹쳐 보입니다"><span class="art-ico" aria-hidden="true">✨</span>별자리 그림 <b id="liveArtState">OFF</b></button>
         <!-- 🎯 찾기 안내 — 보낸 목표를 ✕ 로 끌 때까지 따라갑니다 -->
         <div class="live-guide" id="liveGuide" hidden>
           <div class="lguide-bar" id="liveGuideBar">
@@ -728,6 +728,8 @@
         <div class="live-actions">
           <button class="btn btn-primary btn-sm" id="liveSensorBtn" type="button" aria-pressed="false">🧭 센서로 하늘 비추기</button>
           <button class="mini-btn" id="liveLabelsBtn" type="button" aria-pressed="true">🏷 이름 표시</button>
+          <!-- v3.151 — 별자리 연결선·이름표·그림을 한 번에 보이거나 숨깁니다(전천 지도와 같은 상태) -->
+          <button class="mini-btn" id="liveConBtn" type="button" aria-pressed="true" title="별자리 연결선·이름표·그림을 함께 보이거나 숨깁니다 — 끄면 별·은하수·행성·달만 남습니다"><span aria-hidden="true">✨</span>별자리 보이기</button>
           <!-- v3.142 — 라이브 하늘의 별자리를 서양 IAU 88 ↔ 동양 천상열차 312성좌로 (도감 스위치와 같은 상태) -->
           <button class="mini-btn culture-mini" id="liveCultureBtn" type="button" aria-pressed="false"
                   title="지금은 서양 IAU 88별자리입니다 — 누르면 동양 천상열차분야지도 312성좌로 바꿉니다.">🌏 별자리 문화 · <b id="liveCultureState">서양</b></button>
@@ -777,6 +779,7 @@
           <!-- v3.142 — 전천 지도의 별자리 문화 전환(도감·라이브와 같은 상태) -->
           <button class="mini-btn culture-mini" id="skyCultureBtn" type="button" aria-pressed="false"
                   title="지금은 서양 IAU 88별자리입니다 — 누르면 동양 천상열차분야지도 312성좌로 바꿉니다.">🌏 별자리 문화 · <b id="skyCultureState">서양</b></button>
+          <button class="mini-btn" id="skyConBtn" type="button" aria-pressed="true" title="별자리 연결선·이름을 함께 보이거나 숨깁니다(라이브 하늘과 같은 상태)"><span aria-hidden="true">✨</span>별자리 보이기</button>
           <span class="skymap-culture-note" id="skyCultureNote">서양 IAU 88별자리</span>
         </div>
         <div class="skymap-wrap">
@@ -1842,7 +1845,7 @@
 
       <div class="op-cats">
         <div class="op-cat op-cat-live">
-          <p class="op-cat-head"><span aria-hidden="true">🔭</span>라이브 뷰 <span class="op-cat-n">15</span></p>
+          <p class="op-cat-head"><span aria-hidden="true">🔭</span>라이브 뷰 <span class="op-cat-n">17</span></p>
           <ul class="op-list">
             <li class="op-item">
               <span class="op-keys"><kbd>🧭 추적</kbd></span>
@@ -1907,6 +1910,14 @@
             <li class="op-item">
               <span class="op-keys"><kbd>🌏 별자리 문화</kbd></span>
               <span class="op-txt"><b>서양 IAU 88 ↔ 동양 312성좌</b><span>⚙ 조작의 「🌏 별자리 문화 · 서양/동양」을 누르면 라이브 하늘의 별자리 선과 이름이 조선 천상열차분야지도(삼원·28수 312성좌)로 바뀝니다. 전천 지도·도감과 같은 스위치입니다.</span></span>
+            </li>
+            <li class="op-item">
+              <span class="op-keys"><kbd>✨ 별자리 보이기</kbd></span>
+              <span class="op-txt"><b>별자리 통째로 숨기기</b><span>⚙ 조작의 「✨ 별자리 보이기」를 누르면 <b>연결선·이름표·그림</b>이 한 번에 사라져 별·은하수·행성·달만 남습니다. 전천 지도 위 버튼과 같은 상태이고, 다시 켜면 「✨ 별자리 그림」의 켜짐/꺼짐도 그대로 돌아옵니다.</span></span>
+            </li>
+            <li class="op-item">
+              <span class="op-keys"><kbd>✨ 별자리 그림</kbd></span>
+              <span class="op-txt"><b>동양 성좌에도 그림</b><span>「✨ 별자리 그림」을 켜면 서양 모드에서는 IAU 88별자리 그림이, 동양 모드에서는 <b>사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원</b> 그림이 시야 정중앙에 가까울수록 또렷하게 떠오릅니다. 나머지 성좌에도 금빛 광배와 전통 문양이 은은하게 깔려 312성좌가 하나도 비지 않습니다.</span></span>
             </li>
           </ul>
         </div>
@@ -2136,6 +2147,7 @@
 <script src="conart.js"></script>
 <script src="data-eastern.js"></script>
 <script src="eastern.js"></script>
+<script src="eastart.js"></script>
 <script src="stars-deep.js"></script>
 <script src="dial.js"></script>
 <script src="deep.js"></script>

@@ -1624,6 +1624,40 @@
 
   /* v3.142 — 전천 지도가 이번에 그린 별자리 문화(서양/동양)와 그린 동양 성좌 수(검증용). */
   let mapEast = { on: false, drawn: 0 };
+  /* ─────────────────────────── ✨ 별자리 보이기/숨기기 (v3.151) ──────────────
+     2026-12-13 남현님 「별자리 보이기 안보이기 기능도 추가해줘」.
+     라이브 하늘(#live)과 전천 지도(#skymap)가 **같은 상태 하나**(localStorage
+     bw.live.conShow, 기본 켜짐)를 씁니다. 끄면 서양/동양 구분 없이 별자리 연결선·
+     이름표·그림이 모두 사라지고 별·은하수·행성·달만 남습니다.
+     ✨ 별자리 그림(ConArt)의 ON/OFF 값 자체는 건드리지 않아, 다시 켜면 그대로 돌아옵니다. */
+  var CON_SHOW_KEY = 'bw.live.conShow';
+  var showCon = true;
+  try { showCon = localStorage.getItem(CON_SHOW_KEY) !== '0'; } catch (e) { }
+  function conShow() { return showCon; }
+  function conShowSync() {
+    [['#liveConBtn', '라이브'], ['#skyConBtn', '지도']].forEach(function (pr) {
+      var b = $(pr[0]);
+      if (!b) return;
+      b.setAttribute('aria-pressed', String(showCon));
+      b.innerHTML = '<span aria-hidden="true">✨</span>' + (showCon ? '별자리 보이기' : '별자리 숨김');
+    });
+  }
+  function setConShow(v) {
+    showCon = !!v;
+    try { localStorage.setItem(CON_SHOW_KEY, showCon ? '1' : '0'); } catch (e) { }
+    conShowSync();
+    liveDirty = true; kickLive();
+    try { if ($('#skyMap')) renderSkyMap(state.last || computeNight()); } catch (e) { }
+    return showCon;
+  }
+  function toggleConShow() {
+    const on = setConShow(!showCon);
+    toast(on
+      ? '✨ 별자리 보이기 — 연결선·이름·그림이 다시 보입니다.'
+      : '✨ 별자리 숨김 — 별·은하수·행성·달만 보입니다. (그림 설정은 기억합니다)');
+    return on;
+  }
+
   function renderSkyMap(c) {
     const svg = $('#skyMap');
     const lat = state.site.lat, lon = state.site.lon, jd = c.jd;
@@ -1746,7 +1780,10 @@
        서양 별자리 선은 그리지 않고, 동양 성좌의 연결선·한글 이름을 그 자리에 그립니다. */
     const eastMode = !!(window.Eastern && Eastern.on && Eastern.ready());
     mapEast = { on: eastMode, drawn: 0 };
-    if (eastMode) {
+    if (!conShow()) {
+      /* ✨ 별자리 숨김 — 지도에서도 선·이름을 그리지 않습니다(별·은하수·행성만). */
+      mapEast = { on: eastMode, drawn: 0 };
+    } else if (eastMode) {
       const _est = (Eastern.data().stars || []);
       const epos = new Array(_est.length);
       for (let i = 0; i < _est.length; i++) {
@@ -6170,7 +6207,16 @@
      (예전에는 52·66 으로 박아 두어 상태바 블러 안에 걸렸습니다) */
   function liveDeepTopY() {
     const b = live.hudBottom || liveHudBottom();
-    return (b > 0 ? b + 8 : 44) + 9;
+    let base = (b > 0 ? b + 8 : 44);
+    /* v3.151 — 2026-12-13 화면 제보(IMG_2957): 「✨ 별자리 그림」 칩이 HUD 아래 왼쪽에
+       앉으면서, 같은 자리에 그리던 「Gaia DR4 …까지」 문구가 칩 뒤로 숨어 버렸습니다.
+       칩의 실제 아래 끝을 재서 그 아래로 내립니다. */
+    const chip = $('#liveArtChip');
+    if (chip) {
+      const h = chip.offsetHeight, t = chip.offsetTop;
+      if (h > 4) base = Math.max(base, t + h);
+    }
+    return base + 9;
   }
 
   /* v3.122 — 별자리 그림 파일이 늦게 도착할 때 다시 그리기 위한 타이머 */
@@ -6178,6 +6224,8 @@
   /* v3.146 — 별자리 그림 페이드 보간을 이어 그리는 타이머.
      (v3.145 의 임시 캔버스 artCanvas 는 그림을 한 장으로 그리게 되면서 없앴습니다) */
   let artFadeT2 = 0;
+  /* v3.151 — 동양 성좌 그림 페이드 보간 타이머(같은 방식) */
+  let eaFadeT2 = 0;
 
   function kickLive() {
     if (live.sensor) { trackStart(); return; }
@@ -8221,10 +8269,14 @@
        달의 55%(코어)를 넘지 않습니다. 별은 점광원이라 크기가 늘지 않고
        광휘(halo)만 달 원반 안쪽으로 제한합니다. */
     const pxDegLive = H / fovDeg;
-    const moonRpx = clamp(pxDegLive * 0.259, 6, Math.min(W, H) * 0.24);   // 0.518°/2
-    const sunRpx = clamp(pxDegLive * 0.267, 6, Math.min(W, H) * 0.30);    // 0.533°/2
-    const starCoreCap = Math.max(1.1, moonRpx * 0.50);
-    const starHaloCap = Math.max(2.0, moonRpx * 0.72);
+    /* v3.151 — 2026-12-13 남현님 제보 「어느 각도 이상에선 달이 안 작아져」.
+       예전 하한 6px 때문에 시야 33°보다 넓히면 달·해가 12px 지름으로 붙박여 있었습니다.
+       이제 하한을 1.2px 로 낮춰 180°까지 실제 각지름(0.52°)을 따라 계속 작아집니다.
+       (별·행성의 상한도 같은 비율로 내려 상대 크기 규칙은 그대로입니다) */
+    const moonRpx = clamp(pxDegLive * 0.259, 1.2, Math.min(W, H) * 0.24);   // 0.518°/2
+    const sunRpx = clamp(pxDegLive * 0.267, 1.2, Math.min(W, H) * 0.30);    // 0.533°/2
+    const starCoreCap = Math.max(0.9, moonRpx * 0.50);
+    const starHaloCap = Math.max(1.8, moonRpx * 0.72);
     live.bodies = { moon: moonRpx, sun: sunRpx, star: 0, planets: {}, pxDeg: pxDegLive };
     /* v3.63 — 별 좌표를 프레임마다 삼각함수로 풀지 않고 회전행렬로 옮깁니다(위 커널).
        별마다 asin·atan2·sin·cos 가 사라져 프레임 시간이 눈에 띄게 줄었습니다. */
@@ -8244,6 +8296,8 @@
     live.artInfo = [];
     (function drawConArt() {
       if (!window.ConArt || !ConArt.on || !ConArt.ready()) return;
+      /* v3.151 — 「✨ 별자리 숨김」이면 그림도 함께 숨깁니다(그림 설정값은 그대로). */
+      if (!conShow()) return;
       /* v3.142 — 동양(천상열차) 모드에서는 서양 별자리 그림(실루엣)을 숨깁니다.
          그림은 IAU 88별자리 모양이라, 동양 성좌 선 위에 겹치면 서로 맞지 않습니다. */
       if (window.Eastern && Eastern.on) return;
@@ -8536,15 +8590,177 @@
         eastCam[i] = { dx: dx, dy: dy, dz: dz, den: 1 + dy };
       }
     }
-    if (eastMode) {
+    /* ─────────────────────────── 🌏 동양 성좌 그림 (v3.151) ─────────────────────
+       2026-12-13 남현님 「동양 별자리도 그림 알려줄 수 있어?」 → 「다 넣으면 안돼?」
+       · 켜는 스위치는 서양 별자리 그림과 **같은 하나**(ConArt.on · bw.live.conArt)입니다.
+       · 주요 성좌(사신수·견우·직녀·28수·삼원)는 tools/gen_eastart.py 가 실제 별 좌표로 만든
+         그림 파일을 구면 접평면 3점 정합(ConArt.affine)으로 얹습니다 — 서양과 같은 방식.
+       · 나머지 성좌는 아래 연결선 차례에서 금빛 광배 + 전통 문양으로 그립니다(312/312).
+       · 서양과 같이 **시선 정중앙**에 가까울수록 또렷하고 가장자리로 갈수록 사라집니다.
+         다만 312성좌는 서로 가까워 반경을 좁혔습니다(0.10·0.34 fov ↔ 서양 0.14·0.44 fov).
+       · 프레임 간 보간(지수 평활)으로 시선을 돌릴 때 툭 튀지 않고 피어오릅니다. */
+    const eastArtOn = !!(window.EastArt && window.ConArt && ConArt.on);
+    live.eastArtOn = eastArtOn;
+    live.eastArtDrawn = 0;
+    live.eastArtMotif = 0;
+    live.eastArtMotifs = [];
+    live.eastArt = [];
+    if (eastArtOn && EastArt.ready() && eastMode && conShow()) {
+      const eaScale = clamp((fovDeg - 6) / 14, 0, 1);
+      if (eaScale > 0.02) {
+        const eaColor = isRed() ? '#ff9a74' : '#ffe2b8';
+        const eaInner = Math.max(3, fovDeg * 0.10);
+        const eaOuter = Math.max(eaInner + 2.5, fovDeg * 0.34);
+        const FA = live.eastFade || (live.eastFade = {});
+        const nowT = (window.performance && performance.now) ? performance.now() : Date.now();
+        const dtMs = Math.min(140, Math.max(6, nowT - (live.eastFadeT || (nowT - 16))));
+        live.eastFadeT = nowT;
+        const ease = 1 - Math.exp(-dtMs / 190);
+        const dpr = live.dpr || 1;
+        const sstep = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+        let moving = false;
+        EastArt.ids().forEach(function (id) {
+          const it = EastArt.item(id);
+          if (!it) return;
+          const image = EastArt.image(id);
+          if (!image) return;
+          const aff = ConArt.affine(it);
+          if (!aff) return;
+          const w = it.w || image.naturalWidth, h = it.h || image.naturalHeight;
+
+          /* ① 그림 중심의 각거리 → 목표 투명도 → 프레임 보간 */
+          const lh0 = horOfRaDec(it.ra, it.dec, HF);
+          const ang = Math.acos(clamp(lh0.e * fwd[0] + lh0.n * fwd[1] + lh0.u * fwd[2], -1, 1)) / RAD;
+          let target = 1;
+          if (ang >= eaOuter) target = 0;
+          else if (ang > eaInner) target = Math.pow(1 - sstep((ang - eaInner) / (eaOuter - eaInner)), 1.8);
+          const prev = FA[id] == null ? target : FA[id];
+          const fade = prev + (target - prev) * ease;
+          FA[id] = fade;
+          if (Math.abs(target - fade) > 0.004) moving = true;
+          if (fade <= 0.012) return;
+
+          /* ② 그림 9점 → 화면 9점 최소제곱 아핀 (서양 drawConArt 와 같은 풀이) */
+          const FR = [0, 0.5, 1];
+          const fitU = [], fitV = [], fitX = [], fitY = [];
+          let sx = 0, sy = 0, sux = 0, svx = 0, suy = 0, svy = 0;
+          for (let jj = 0; jj < 3; jj++) {
+            for (let ii = 0; ii < 3; ii++) {
+              const u = FR[ii], v = FR[jj];
+              const sk = ConArt.pixelSky(it, aff, w * u, h * v);
+              const hv = horOfRaDec(sk.ra, sk.dec, HF);
+              const p = projectVecRaw(hv.e, hv.n, hv.u);
+              if (!p) return;
+              fitU.push(u); fitV.push(v); fitX.push(p.x); fitY.push(p.y);
+              sx += p.x; sy += p.y; sux += u * p.x; svx += v * p.x; suy += u * p.y; svy += v * p.y;
+            }
+          }
+          const Axx = (4 / 9) * sx - (1 / 3) * sux - (1 / 3) * svx;
+          const Bxx = -(1 / 3) * sx + (2 / 3) * sux;
+          const Cxx = -(1 / 3) * sx + (2 / 3) * svx;
+          const Ayy = (4 / 9) * sy - (1 / 3) * suy - (1 / 3) * svy;
+          const Byy = -(1 / 3) * sy + (2 / 3) * suy;
+          const Cyy = -(1 / 3) * sy + (2 / 3) * svy;
+          const b = Bxx / w, cc = Cxx / h;
+          const e = Byy / w, f = Cyy / h;
+          const tx = Axx, ty = Ayy;
+          if (Math.abs(b * f - cc * e) < 1e-9) return;
+
+          /* ③ 화면에 걸치는지 — 완전히 밖이면 건너뜀 */
+          const cxs = [0, w, w, 0], cys = [0, 0, h, h];
+          let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
+          for (let k = 0; k < 4; k++) {
+            const X = tx + b * cxs[k] + cc * cys[k];
+            const Y = ty + e * cxs[k] + f * cys[k];
+            bx0 = Math.min(bx0, X); bx1 = Math.max(bx1, X);
+            by0 = Math.min(by0, Y); by1 = Math.max(by1, Y);
+          }
+          if (bx1 < -4 || by1 < -4 || bx0 > W + 4 || by0 > H + 4) return;
+          if (Math.max(bx1 - bx0, by1 - by0) > Math.max(W, H) * 60) return;
+
+          /* ④ 한 장 통째로 — 종류별 기본 농도(사신수는 크니 옅게, 성도 판은 조금 진하게) */
+          const base = it.kind === 'beast' ? 0.20 : it.kind === 'hero' ? 0.30 : it.kind === 'wall' ? 0.26 : 0.34;
+          const alpha = base * eaScale * fade;
+          const img = EastArt.tinted(id, image, eaColor);
+          const M = [b, e, cc, f, tx, ty];
+          ctx.save();
+          ctx.setTransform(dpr * M[0], dpr * M[1], dpr * M[2], dpr * M[3], dpr * M[4], dpr * M[5]);
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(img, 0, 0, w, h);
+          ctx.restore();
+          live.eastArtDrawn += 1;
+          live.eastArt.push({
+            id: id, kind: it.kind, name: it.name,
+            ang: Math.round(ang * 10) / 10, fade: Math.round(fade * 1000) / 1000,
+            alpha: Math.round(alpha * 1000) / 1000,
+            center: [Math.round((tx + b * w / 2 + cc * h / 2) * 10) / 10,
+                     Math.round((ty + e * w / 2 + f * h / 2) * 10) / 10],
+            corners: [[0, 0], [w, 0], [w, h], [0, h]].map(function (q) {
+              return [Math.round((tx + b * q[0] + cc * q[1]) * 10) / 10,
+                      Math.round((ty + e * q[0] + f * q[1]) * 10) / 10];
+            })
+          });
+        });
+        if (moving && !live.sensor) {
+          clearTimeout(eaFadeT2);
+          eaFadeT2 = setTimeout(function () { liveDirty = true; kickLive(); }, 40);
+        }
+      }
+    }
+    if (eastMode && conShow()) {
       /* 동양 성좌 — 연결선 1,339구간을 서양과 같은 방식(화면 밖은 가장자리로 잘라 잇기)으로
          그리고, 이름은 아래 공통 이름표 단계에서 같은 겹침 회피로 답니다.
          색은 서양(푸른 선)과 구별되는 옥빛 민트로, 레드라이트에서는 붉은 팔레트를 씁니다. */
+      /* 🌏 v3.151 — 동양 그림층: 연결선 아래에 금빛 광배를 깔고, 그림 파일이 없는 성좌에는
+         전통 문양(sparkle·ring·lotus·cloud·wave·medallion)을 은은하게 놓습니다. 그래서
+         312성좌가 하나도 비지 않습니다. 문양·광배도 시선 정중앙 페이드(eastFade)를 따릅니다. */
+      const eaInnerM = Math.max(3, fovDeg * 0.10);
+      const eaOuterM = Math.max(eaInnerM + 2.5, fovDeg * 0.34);
+      /* 화면 픽셀 반경 — pxDeg = H / fov 이므로 (각도 × H / fov) = (비율 × H) */
+      const eaInnerPx = eaInnerM / fovDeg * H;
+      const eaOuterPx = eaOuterM / fovDeg * H;
+      const eaSpriteColor = isRed() ? '#ff9a74' : '#ffd9a6';
+      const eaEase = live.eastFade || (live.eastFade = {});
+      /* 동양 그림층 도우미 — 문양은 **별 1~3개짜리 작은 성좌**(또는 아주 작게 보이는 성좌)에만.
+         큰 성좌는 금빛 광배만으로 충분하고, 312개가 다 문양을 가지면 하늘이 어지럽습니다. */
+      const fadeOf = function (distPx) {
+        if (distPx <= eaInnerPx) return 1;
+        if (distPx >= eaOuterPx) return 0;
+        const t = (distPx - eaInnerPx) / (eaOuterPx - eaInnerPx);
+        return Math.pow(1 - t * t * (3 - 2 * t), 1.8);
+      };
+      const paintEastMotif = function (ec, x, y, bw, bh, fade) {
+        if (fade <= 0.02) return;
+        if (EastArt.item(ec.id)) return;               // 그림 파일이 있는 성좌는 판이 맡습니다
+        const smallCon = (ec.stars || 0) <= 3 || (bw < 46 && bh < 46);
+        if (!smallCon) return;
+        const rankF = ec.rank === 1 ? 1.25 : ec.rank === 2 ? 1.05 : 0.9;
+        const sz = clamp(44 + Math.sqrt(Math.max(bw, 1) * Math.max(bh, 1)) * 0.5, 44, 110);
+        const spr = EastArt.sprite(EastArt.motifOf(ec.id), eaSpriteColor);
+        ctx.save();
+        ctx.translate(x, y);
+        if (bh > bw * 1.25) ctx.rotate(Math.PI / 2);   // 세로로 긴 성좌는 문양도 세워서
+        ctx.globalAlpha = 0.26 * fade * rankF;
+        ctx.drawImage(spr, -sz / 2, -sz / 2, sz, sz);
+        ctx.restore();
+        ctx.globalAlpha = 1;
+        live.eastArtMotif = (live.eastArtMotif || 0) + 1;
+        live.eastArtMotifs.push({ id: ec.id, fade: Math.round(fade * 1000) / 1000, size: Math.round(sz),
+                                  x: Math.round(x), y: Math.round(y) });
+      };
       Eastern.list().forEach(function (ec) {
         let total = 0, shown = 0, sx = 0, sy = 0, n = 0;
+        let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity, dmin = Infinity;  // dmin = 중심까지 거리²
         const acc = function (px, py) {
           if (px < 0 || px > W || py < 0 || py > H) return;
           sx += px; sy += py; n++;
+          if (px < bx0) bx0 = px;
+          if (px > bx1) bx1 = px;
+          if (py < by0) by0 = py;
+          if (py > by1) by1 = py;
+          const ddx = px - cx, ddy = py - cy, dd2 = ddx * ddx + ddy * ddy;
+          if (dd2 < dmin) dmin = dd2;
         };
         ctx.beginPath();
         (ec.polylines || []).forEach(function (line) {
@@ -8569,8 +8785,50 @@
             acc(v0.x, v0.y); acc(v1.x, v1.y);
           }
         });
-        if (!shown || !total) return;
+        /* 시선 정중앙 페이드 — **화면 중심까지의 픽셀 거리**로 잽니다. 시선 방향이 곧 화면
+           중심이라 각거리와 같은 규칙이고, 성좌마다 적경·적위를 다시 돌리지 않아도 됩니다.
+           (0.10·0.34 fov → 픽셀로는 0.10·0.34 × 화면 높이, 시야와 무관한 값) */
+        let fadeM = eastArtOn ? fadeOf(Math.sqrt(dmin)) : 0;
+        /* 연결선이 없는 성좌(별 하나짜리 — 천일·태일·후·태자·태양수 등 30여 개)도
+           그 별이 화면에 있으면 별표 문양으로 표시해 하늘이 비지 않게 합니다. */
+        if (!total || !shown) {
+          if (!total && eastArtOn) {
+            const lines = ec.polylines || [];
+            let put = false;
+            for (let q = 0; q < lines.length && !put; q++) {
+              for (let t2 = 0; t2 < lines[q].length; t2++) {
+                const pp = eastPts[lines[q][t2]];
+                if (pp && pp.x > -40 && pp.x < W + 40 && pp.y > -40 && pp.y < H + 40) {
+                  paintEastMotif(ec, pp.x, pp.y, 0, 0, fadeOf(Math.hypot(pp.x - cx, pp.y - cy)));
+                  put = true;
+                  break;
+                }
+              }
+            }
+          }
+          return;
+        }
         const frac = shown / total;
+        /* ── 동양 그림층(연결선 바로 아래) ───────────────────────────────
+           · 금빛 광배 두 겹: 넓고 옅은 빛 + 가는 금선 — 밤하늘에 은은하게 어우러지게.
+           · 그림 파일이 없는 작은 성좌는 문양 한 점을 성좌 한가운데에.
+           · 시선 정중앙에서 멀어지면 광배·문양도 함께 옅어집니다(중앙 집중 페이드). */
+        if (eastArtOn && fadeM > 0.25 && !EastArt.item(ec.id)) {
+          const rankF = ec.rank === 1 ? 1.25 : ec.rank === 2 ? 1.05 : 0.9;
+          ctx.strokeStyle = isRed()
+            ? 'rgba(255,150,110,' + (0.085 * fadeM).toFixed(3) + ')'
+            : 'rgba(255,214,150,' + (0.085 * fadeM).toFixed(3) + ')';
+          ctx.lineWidth = 12;
+          ctx.stroke();
+          ctx.strokeStyle = isRed()
+            ? 'rgba(255,168,124,' + (0.16 * fadeM * rankF).toFixed(3) + ')'
+            : 'rgba(255,226,170,' + (0.16 * fadeM * rankF).toFixed(3) + ')';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          const mxx = n ? sx / n : cx;
+          const myy = n ? sy / n : cy;
+          paintEastMotif(ec, mxx, myy, (n ? bx1 - bx0 : 0), (n ? by1 - by0 : 0), fadeM);
+        }
         const conA = Math.min(0.72, (0.26 + 0.24 * frac) * (ec.rank === 1 ? 1.25 : ec.rank === 2 ? 1.05 : 0.9));
         ctx.strokeStyle = isRed() ? pal.con : 'rgba(150,226,196,' + conA.toFixed(3) + ')';
         ctx.lineWidth = ec.rank === 1 ? 1.6 : 1.25;
@@ -8584,7 +8842,7 @@
         live.hits.push({ x: hx, y: hy, kind: 'eastcon', key: ec.id, name: ec.name });
         conCand.push({ con: { name: ec.name, rank: ec.rank, abbr: ec.id }, x: hx, y: hy, frac: frac });
       });
-    } else {
+    } else if (conShow()) {
     D.constellations.forEach(function (con) {
       let total = 0, shown = 0, sx = 0, sy = 0, n = 0;
       /* 이름 자리 폴백용 — 화면 **안**에 있는 선분 끝점만 모읍니다.
@@ -8923,8 +9181,11 @@
          달(0.52°)보다 커지면 안 되므로 코어 55%·광채 62% 상한을 둡니다. */
       const symbolR = clamp(6.2 - pl.mag * 0.9, 3.2, 8);
       const trueR = pxDegLive * (pl.diamArcsec || 0) / 7200;      // 시지름(″)/2 → 도 → px
-      const r = Math.min(Math.max(symbolR, trueR), moonRpx * 0.55);
-      const glowR = Math.min(r * 3.2, moonRpx * 0.62);
+      /* v3.151 — 달이 아주 작아지는 넓은 시야(180°)에서도 행성은 찾을 수 있게
+         「달의 55%」 상한에 최소 1.0px 바닥을 둡니다. 달(1.2px)·별 코어(0.9px) 사이의
+         크기라 「행성은 언제나 달보다 작다」는 규칙도 지켜집니다. */
+      const r = Math.min(Math.max(symbolR, trueR), Math.max(1.0, moonRpx * 0.55));
+      const glowR = Math.min(r * 3.2, Math.max(3.0, moonRpx * 0.62));
       live.bodies.planets[pl.key] = r;
       const col = planetColor[pl.key] || pal.planet;
       const grd = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowR);
@@ -9552,7 +9813,7 @@
      묶고, ☰ 더보기 메뉴를 9묶음 29항목에서 4묶음 12항목으로 줄였습니다. 기능은 하나도 지우지
      않았고, 예전 해시(#calendar #sites #mysky #guide #glossary #science #records
      #spacearchive #notices …)는 그대로 그 허브의 알맞은 서브탭을 엽니다. */
-  const APP_PATCH = '60';
+  const APP_PATCH = '61';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;
@@ -10323,6 +10584,11 @@
   function wireConArt() {
     if (!window.ConArt) return;
     ConArt.onReady = function () { liveDirty = true; kickLive(); };
+    /* v3.151 — 동양 모드에서도 같은 스위치로 동양 성좌 그림(eastart.js)을 씁니다. */
+    if (window.EastArt) {
+      EastArt.onReady = function () { liveDirty = true; kickLive(); };
+      if (ConArt.on) EastArt.load();
+    }
     if (ConArt.on) ConArt.load();
     conArtSync();
     const b = $('#liveArtChip');
@@ -10330,11 +10596,14 @@
     b.addEventListener('click', function (ev) {
       ev.preventDefault(); ev.stopPropagation();
       const on = ConArt.toggle();
-      if (on) ConArt.load();
+      if (on) { ConArt.load(); if (window.EastArt) EastArt.load(); }
       conArtSync();
       liveDirty = true; kickLive();
+      const eastOn = !!(window.Eastern && Eastern.on);
       toast(on
-        ? '✨ 별자리 그림 ON — 별자리 선 뒤에 그림이 은은하게 겹칩니다. (Stellarium 별자리 그림)'
+        ? (eastOn
+          ? '✨ 별자리 그림 ON — 사신수(청룡·백호·주작·현무)·견우·직녀·28수 그림이 시야 정중앙에 은은하게 겹칩니다.'
+          : '✨ 별자리 그림 ON — 별자리 선 뒤에 그림이 은은하게 겹칩니다. (Stellarium 별자리 그림)')
         : '✨ 별자리 그림 OFF — 별자리 선만 보입니다.');
     });
   }
@@ -11574,6 +11843,16 @@
       return { on: inertia.on, vAz: inertia.vAz, vAlt: inertia.vAlt, t: inertia.t, moved: inertia.moved };
     },
     cancelInertia: function () { return inertCancel(); },
+    /* v3.151 — 깊이 문구(확장 성도·Gaia)가 그려진 y — 별자리 그림 칩과 겹치지 않는지 검증용 */
+    deepInfo: function () { return { textY: live.deepTextY == null ? null : Math.round(live.deepTextY), text: live.deepText || '' }; },
+    /* v3.151 — ✨ 별자리 보이기/숨기기 상태(검증·외부 호출용) */
+    conShow: function () { return conShow(); },
+    conShowState: function () {
+      return { on: conShow(), stored: (function () { try { return localStorage.getItem(CON_SHOW_KEY); } catch (e) { return null; } })(),
+               pressed: (function () { const b = $('#liveConBtn'); return b ? b.getAttribute('aria-pressed') : null; })() };
+    },
+    setConShow: function (v) { return setConShow(v); },
+    toggleConShow: function () { return toggleConShow(); },
     /* -- 검증용 — 지금까지 하늘을 그린 횟수(관성 중 한 프레임에 한 번인지 확인). */
     draws: function () { return live.draws || 0; },
     /* -- 검증용 — 시야 밖/뒤로 넘어간 별자리 선을 잘라 그린 횟수(별자리 선 코너 케이스). */
@@ -11596,6 +11875,18 @@
         stars: (live.starLabels || []).map(function (o) { return { name: o.name, x: Math.round(o.x), y: Math.round(o.y) }; }),
         dso: (live.dsoLabels || []).map(function (o) { return { name: o.name, x: Math.round(o.x), y: Math.round(o.y) }; }),
         art: (live.artInfo || []).slice()
+      };
+    },
+    /* v3.151 — 동양 성좌 그림 상태(검증용): 이번 프레임에 그린 그림 파일 목록·장수,
+       문양(광배)으로 그린 성좌 수, 그리고 312성좌가 모두 덮이는지(coverage). */
+    eastArt: function () {
+      var cov = null;
+      try { cov = window.EastArt ? EastArt.coverage() : null; } catch (e) { }
+      return {
+        on: !!(window.EastArt && window.ConArt && ConArt.on), ready: !!(window.EastArt && EastArt.ready()),
+        drawn: live.eastArtDrawn || 0, motif: live.eastArtMotif || 0,
+        items: (live.eastArt || []).slice(), motifs: (live.eastArtMotifs || []).slice(), coverage: cov,
+        missing: cov ? cov.total - cov.png - cov.motif : null
       };
     },
     /* v3.142 — 라이브 하늘의 별자리 문화 상태(검증용): 동양 모드인지, 이번 프레임에 그린
@@ -12326,6 +12617,7 @@
       this.setAttribute('aria-pressed', String(live.labels));
       liveDirty = true; kickLive();
     });
+
     $('#liveDeepBtn').addEventListener('click', function () {
       live.deep = !live.deep;
       this.setAttribute('aria-pressed', String(live.deep));
@@ -15107,6 +15399,20 @@
     });
   }
 
+  /* v3.151 — ✨ 별자리 보이기/숨기기 버튼 (라이브 하늘 ⚙ 조작 · 전천 지도) */
+  function wireConShowButtons() {
+    ['#liveConBtn', '#skyConBtn'].forEach(function (sel) {
+      const b = $(sel);
+      if (!b || b.dataset.wiredCon) return;
+      b.dataset.wiredCon = '1';
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        toggleConShow();
+      });
+    });
+    conShowSync();
+  }
+
   /* v3.142 — 라이브 뷰(⚙ 조작)와 전천 지도(#skymap)의 문화 전환 버튼.
      상태는 도감·상세 창과 같은 Eastern(localStorage bw.culture.v1) 하나입니다. */
   function wireCultureButtons() {
@@ -15595,6 +15901,7 @@
     initExtra();
     wireDeep();          // 🌌 딥스카이 확장 토글·확장 도감 탭
     wireConArt();        // ✨ 별자리 그림 토글
+    wireConShowButtons();   // ✨ 별자리 보이기/숨기기 토글 (v3.151)
     deepSyncUi();
     applyAppVersion();   // ☰ 더보기 하단·공유 카드의 「PARALLAX v3.x」
     Geo.init();          // 📍 허용된 위치 권한이면 조용히 현재 위치로 (v3.100)
