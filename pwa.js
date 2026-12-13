@@ -81,6 +81,21 @@
     });
   }
 
+  /* v3.150 — 「앱으로 설치」는 **설치할 수 있을 때만** 메뉴에 보입니다.
+     · 앱(홈 화면)으로 이미 실행 중   → 보이지 않음
+     · 이미 설치함                    → 보이지 않음
+     · file:// 로 연 단일 파일판       → 보이지 않음(설치 개념이 없음)
+     · https 로 열었고 아직 설치 전    → 보임(iOS 도 Safari 공유 → 홈 화면에 추가로 설치 가능) */
+  function canOffer() {
+    return isHttp && !isStandalone() && !installed;
+  }
+  function showGroup(on) {
+    var g = document.getElementById('morePwaGroup');
+    if (g) g.hidden = !on;
+    var item = document.getElementById('btnInstall');
+    if (item) item.hidden = !on;
+  }
+
   /* ------------------------------------------------------- 버튼 상태 갱신 */
   function label(text, note, badgeText) {
     var b = document.getElementById('pwaInstallLabel');
@@ -103,6 +118,7 @@
     var p = platform();
     // 1) 이미 앱으로 실행 중
     markStandalone();
+    showGroup(canOffer());
     if (isStandalone()) {
       label('앱으로 실행 중', '홈 화면에서 주소창 없이 열렸습니다', '실행 중');
       return;
@@ -251,6 +267,7 @@
             if (choice && choice.outcome === 'accepted') {
               installed = true;
               refresh();
+              showGroup(false);
               toast('설치를 시작했습니다. 홈 화면의 패럴랙스 아이콘으로 열 수 있습니다.');
             } else {
               refresh();
@@ -289,6 +306,7 @@
     deferred = null;
     installed = true;
     refresh();
+    showGroup(false);
     toast('패럴랙스를 설치했습니다. 홈 화면에서 바로 열 수 있습니다.');
   });
 

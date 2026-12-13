@@ -174,7 +174,8 @@ def run(base):
                and not pg.evaluate("(h) => !!document.getElementById(h)", f['h'].replace('#', ''))]
         ok('B9 기능 목록 %d개 — 없는 화면을 가리키는 항목 %s' % (len(idx), bad or '없음'),
            len(idx) >= 28 and not bad, bad[:5])
-        ok('B9b 화면 19개가 모두 목록에 있음', len(views) >= 19 and all(
+        # v3.150 — 화면이 11개(핵심 4 + 통합 허브 4 + 단독 3)로 묶였습니다.
+        ok('B9b 화면 11개가 모두 목록에 있음', len(views) == 11 and all(
             any(f['h'] == '#' + v for f in idx) for v in views), views)
         ok('B10 폰 기능 찾기 콘솔 오류 0', not errs, errs[:3])
         ctx.close()

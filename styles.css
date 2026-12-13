@@ -6945,3 +6945,209 @@ html[data-layout="desktop"] .nc-modal .nc-card { width: min(560px, 100%); }
 .nc-actions .btn[hidden] { display: none; }
 .nc-hint { margin: 8px 0 0; font-size: .7rem; color: var(--faint); text-align: center; }
 body.red .nc-frame { box-shadow: 0 18px 40px rgba(60, 0, 0, .5), inset 0 0 0 1px rgba(255, 120, 80, .18); }
+
+
+/* =========================================================================
+   v3.150 — 화면 통합(허브) · 더보기 메뉴 단순화 · 부드러운 전환
+   · 19개 화면 → 11개: 핵심 4탭 + 통합 허브 4(관측 계획·커뮤니티·학습관·소식) + 단독 3
+   · 허브 = 위쪽 서브탭 한 줄 + 그 아래 패널 하나(한 번에 하나만)
+   · 서브탭 줄은 스크롤해도 머리말 바로 아래에 붙습니다(--headh 는 views.js 가 실제로 잼)
+   · 움직임은 transform·opacity 만 씁니다(GPU). prefers-reduced-motion 이면 모두 끕니다.
+   ========================================================================= */
+
+/* ------------------------------------------------------------- 허브 서브탭 */
+.hub { padding-top: 22px; }
+.hub-tabs {
+  /* 머리말(있으면) + 상태바 안전영역(홈 화면 앱) 아래에 붙습니다. */
+  position: sticky; top: calc(var(--headh, 0px) + var(--sat-top, 0px)); z-index: 35;
+  margin: 0 0 22px; padding: 9px 0 9px;
+  background: rgba(6, 9, 17, .96);
+  border-bottom: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+}
+.hub-tabs-in {
+  display: flex; align-items: stretch; gap: 6px;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding: 1px 0;
+}
+.hub-tabs-in::-webkit-scrollbar { display: none; }
+/* 넘칠 때만 오른쪽에 흐림 힌트 — 「더 있다」를 색이 아니라 모양으로 알립니다 */
+.hub-tabs-in.is-scroll {
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 20px), transparent 100%);
+  padding-right: 20px;
+}
+.hub-tab {
+  display: flex; align-items: center; gap: 9px; flex: 0 0 auto;
+  min-height: 44px; padding: 7px 15px;
+  border: 1px solid var(--border); border-radius: 13px;
+  background: rgba(255, 255, 255, .035);
+  color: var(--muted); text-decoration: none; cursor: pointer;
+  scroll-snap-align: start;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease,
+              box-shadow .16s ease, transform .12s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hub-tab:hover { background: rgba(255, 255, 255, .07); color: var(--text); text-decoration: none; }
+}
+.hub-tab:active { transform: scale(.98); }
+.hub-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hub-tab .ht-ico { font-size: 15px; line-height: 1; }
+.hub-tab .ht-txt { display: flex; flex-direction: column; gap: 1px; line-height: 1.2; }
+.hub-tab .ht-txt b { font-size: .86rem; font-weight: 800; white-space: nowrap; }
+.hub-tab .ht-txt small { font-size: .67rem; color: var(--faint); font-weight: 600; white-space: nowrap; }
+.hub-tab.is-active {
+  background: linear-gradient(180deg, rgba(255, 212, 121, .2), rgba(255, 212, 121, .09));
+  border-color: rgba(255, 212, 121, .52);
+  color: var(--accent);
+  box-shadow: 0 10px 22px -16px rgba(255, 212, 121, .95), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+.hub-tab.is-active .ht-txt b { color: var(--accent); }
+.hub-tab.is-active .ht-txt small { color: rgba(255, 212, 121, .72); }
+
+body.red .hub-tabs { background: rgba(14, 2, 1, .96); }
+body.red .hub-tab.is-active {
+  background: linear-gradient(180deg, rgba(255, 106, 61, .24), rgba(255, 106, 61, .1));
+  border-color: rgba(255, 106, 61, .55);
+}
+body.red .hub-tab.is-active .ht-txt b { color: #ffb59a; }
+body.red .hub-tab.is-active .ht-txt small { color: rgba(255, 181, 154, .75); }
+
+/* --------------------------------------------------------------- 허브 패널 */
+.hub-panel { display: none; }
+.hub-panel.is-active {
+  display: block;
+  animation: hubIn .22s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+.hub-panel[hidden] { display: none !important; }
+@keyframes hubIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+/* 허브 안에서는 탭이 이미 이름을 말해 줍니다 — 작은 눈썹제목(eyebrow)은 겹치므로 접습니다.
+   큰 제목(h2)은 한 단계 줄여, 탭 바로 아래에서 두껍게 겹쳐 보이지 않게 합니다. */
+.hub-panel > .wrap > .section-head { margin-bottom: 20px; }
+.hub-panel .section-head .eyebrow { display: none; }
+.hub-panel .section-head h2 { font-size: clamp(1.3rem, 2.7vw, 1.8rem); margin-top: 0; }
+.hub-panel .section-head .section-sub { font-size: .95rem; }
+
+/* -------------------------------------------------- 화면(뷰) 전환 — 부드럽게 */
+main > section[data-view].is-active {
+  animation: viewIn .24s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+@keyframes viewIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ------------------------------------------------ ☰ 더보기 — 위계와 밀도 */
+.more-menu {
+  animation: moreIn .2s cubic-bezier(.22, 1, .36, 1) backwards;
+  padding: 10px 10px 6px;
+}
+@keyframes moreIn {
+  from { opacity: 0; transform: translate3d(0, -6px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.more-menu .more-group { padding: 7px 2px; }
+.more-menu .more-title {
+  margin: 0 0 3px; padding: 0 8px;
+  font-size: .66rem; letter-spacing: .09em;
+}
+.more-menu .more-item { min-height: 44px; padding: 8px; gap: 9px; border-radius: 11px; }
+.more-menu .mi-ico { width: 28px; height: 28px; font-size: 14px; border-radius: 8px; }
+.more-menu .mi-txt b { font-size: .85rem; }
+.more-menu .mi-txt small { font-size: .69rem; }
+.more-menu .more-item-lead { padding: 9px 10px; }
+.more-menu .more-ver { margin-top: 4px; padding-top: 7px; }
+/* 묶음 머리 — 왼쪽에 짧은 강조선을 두어 묶음 경계가 한눈에 보이게 */
+.more-menu .more-title::before {
+  content: ''; width: 3px; height: 11px; border-radius: 2px;
+  background: var(--accent-2); opacity: .8;
+}
+body.red .more-menu .more-title::before { background: #ff6a3d; }
+
+/* 한 줄짜리 묶음(판 고르기 · 화면/공유) */
+.mv-row, .mq-row { display: flex; gap: 6px; padding: 0 4px 2px; }
+.mv-chip, .mq-btn {
+  flex: 1 1 0; min-width: 0; min-height: 40px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 6px; border-radius: 11px;
+  border: 1px solid var(--border); background: rgba(255, 255, 255, .04);
+  color: var(--text); font: inherit; font-size: .79rem; font-weight: 700;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mv-chip:hover, .mq-btn:hover { background: rgba(255, 255, 255, .08); text-decoration: none; }
+}
+.mv-chip.is-now { border-color: rgba(255, 212, 121, .45); background: var(--accent-soft); color: var(--accent); }
+.mv-chip .ver-now {
+  font-size: .6rem; font-weight: 800; letter-spacing: .02em;
+  color: #180502; background: var(--accent); border-radius: 999px; padding: 1px 6px;
+}
+.mq-btn.is-on { border-color: rgba(255, 106, 61, .5); background: rgba(255, 106, 61, .16); color: #ffb59a; }
+body.red .mv-chip.is-now { color: #ffb59a; background: rgba(255, 106, 61, .16); border-color: rgba(255, 106, 61, .45); }
+body.red .mv-chip .ver-now { background: #ff6a3d; color: #180502; }
+.more-menu .more-group.more-pwa[hidden] { display: none; }
+
+/* 기능 찾기 결과 — 그 기능이 사는 허브 이름 */
+.mf-hub { color: var(--accent-2); font-weight: 800; }
+body.red .mf-hub { color: #ffb59a; }
+
+/* --------------------------------------------------------------- 작은 화면 */
+@media (max-width: 760px) {
+  .hub { padding-top: 14px; }
+  .hub-tabs { margin-bottom: 16px; padding: 8px 0; }
+  .hub-tab { min-height: 44px; padding: 7px 13px; gap: 7px; border-radius: 12px; }
+  .hub-tab .ht-txt small { display: none; }
+  .hub-tab .ht-txt b { font-size: .84rem; }
+  .hub-panel > .wrap > .section-head { margin-bottom: 16px; }
+}
+/* 더보기 — 폰에서는 한 줄 설명을 접어 밀도를 높입니다(이름·아이콘은 그대로 44px) */
+@media (max-width: 560px) {
+  .more-menu { padding: 8px 8px 4px; }
+  .more-menu .more-group { padding: 5px 2px; }
+  .more-menu .more-item { padding: 8px 6px; gap: 8px; min-height: 44px; }
+  .more-menu .more-title { margin-bottom: 2px; font-size: .64rem; }
+  .more-menu .mi-ico { width: 26px; height: 26px; font-size: 13px; }
+  .more-menu .more-item-lead { padding: 8px 9px; }
+  .more-menu .more-item-lead .mi-txt small { display: none; }
+  .more-version .mv-row, .more-version .mq-row { padding-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-panel.is-active,
+  main > section[data-view].is-active,
+  .more-menu { animation: none !important; }
+  .hub-tab, .more-menu .more-item, .mv-chip, .mq-btn { transition: none !important; }
+  .hub-tab:active { transform: none; }
+}
+
+/* v3.150 — 더보기 메뉴 닫힘(130ms) · app.js 가 is-closing 을 붙였다 뗍니다 */
+.more-menu.is-closing {
+  animation: moreOut .13s cubic-bezier(.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+@keyframes moreOut {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, -4px, 0) scale(.99); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more-menu.is-closing { animation: none !important; }
+}
+
+/* v3.150 — 「화면」 묶음 안에 판 고르기와 화면·공유 줄이 나란히 (묶음 하나로 합침) */
+.more-version .mq-row { margin-top: 5px; }
+.more-version .mv-row + .mq-row { padding-top: 2px; }
+/* 로그인 전 「로그인 없이도 읽기·관측·검색은 그대로입니다」 한 줄은 접어 둡니다 —
+   바로 위 「마이페이지」 줄과 「로그인 · 회원가입」 버튼이 같은 말을 이미 합니다. */
+.more-account-body .ma-guest { display: none; }
+
+/* v3.150 — 용어사전 패널: 위 탭·제목과 같은 말을 두 번 쓰지 않도록 안쪽 머리표를 접습니다
+   (검색·갈래 칩은 그대로 — 개수 알약(89)과 한 줄 안내는 위 설명문이 이미 합니다) */
+#glossaryPanel > .panel-head { display: none; }

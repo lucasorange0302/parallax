@@ -9548,7 +9548,11 @@
      좌표 줄과 섞이던 것 ② 위경도 펼침이 위도·경도·적용 세 줄로 쌓여 패널이 길어지던 것을
      고쳤습니다(CSS 만 — 계산·값·동작은 그대로). 모바일은 안내문·좌표·위경도가 제 줄을 다 쓰고,
      1150px 이하 태블릿·작은 창도 안내문이 제 줄을 씁니다. */
-  const APP_PATCH = '59';
+  /* v3.150 — 페이지 통합·더보기 단순화: 19개 화면을 11개(핵심 4탭 + 통합 허브 4 + 단독 3)로
+     묶고, ☰ 더보기 메뉴를 9묶음 29항목에서 4묶음 12항목으로 줄였습니다. 기능은 하나도 지우지
+     않았고, 예전 해시(#calendar #sites #mysky #guide #glossary #science #records
+     #spacearchive #notices …)는 그대로 그 허브의 알맞은 서브탭을 엽니다. */
+  const APP_PATCH = '60';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;
@@ -15394,15 +15398,31 @@
     /* 1) ☰ 더보기 드롭다운 */
     const btn = $('#btnMore'), menu = $('#moreMenu');
     if (btn && menu) {
-      const closeMenu = function (focus, fromHistory) {
-        if (menu.hidden) return;
+      /* v3.150 — 메뉴가 딱 닫히지 않고 130ms 동안 가볍게 사라집니다(opacity·transform 만).
+         · hidden 은 애니메이션이 끝난 뒤에 답니다 — 그래서 화면 낭독기·검사는 그대로 동작합니다.
+         · prefers-reduced-motion 이면 곧바로 닫습니다.
+         · 여는 중에는 남은 닫기 예약을 취소해, 빠르게 여닫아도 사라지지 않습니다. */
+      let closeTimer = 0;
+      const hideMenuNow = function () {
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
+        menu.classList.remove('is-closing');
         menu.hidden = true;
+      };
+      const closeMenu = function (focus, fromHistory) {
+        if (menu.hidden || menu.classList.contains('is-closing')) return;
         btn.setAttribute('aria-expanded', 'false');
         if (focus === true) btn.focus();
         /* v3.88 — ✕·바깥 누름·Escape 로 닫으면 기록 칸도 정리(버로 가기 한 번에 닫힘) */
         if (fromHistory !== true && window.SkyHist) SkyHist.dismiss('moreMenu');
+        let reduce = false;
+        try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e0) { }
+        if (reduce) { hideMenuNow(); return; }
+        menu.classList.add('is-closing');
+        closeTimer = setTimeout(hideMenuNow, 130);
       };
       const openMenu = function () {
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
+        menu.classList.remove('is-closing');
         menu.hidden = false;
         btn.setAttribute('aria-expanded', 'true');
         if (window.SkyHist) SkyHist.open('moreMenu', closeMenu);
@@ -15448,6 +15468,7 @@
         if (href && href.charAt(0) !== '#') {
           if (window.SkyHist) SkyHist.takeForNav();
           menu.hidden = true;                       // SkyHist 가 없거나 칸이 없을 때도 닫히게
+          menu.classList.remove('is-closing');
           btn.setAttribute('aria-expanded', 'false');
           return;                                   // 링크의 기본 이동을 그대로 진행
         }

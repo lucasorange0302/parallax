@@ -543,8 +543,17 @@
   function buildGallerySection() {
     var main = $('main');
     if (!main) return;
-    var sec = document.createElement('section');
-    sec.className = 'section space-archive';
+    /* v3.150 — 자료관은 이제 「우주 소식 · 자료」 허브(#news)의 서브탭 패널입니다.
+       허브가 있으면 그 안에 패널로 들어가고, 없으면(옛 판) 예전처럼 main 에 섹션으로 붙습니다. */
+    var hub = document.getElementById('hubNews');
+    var sec = document.createElement(hub ? 'div' : 'section');
+    sec.className = (hub ? 'hub-panel space-archive' : 'section space-archive');
+    if (hub) {
+      sec.setAttribute('data-panel', 'spacearchive');
+      sec.setAttribute('role', 'tabpanel');
+      sec.setAttribute('aria-labelledby', 'hubTab-spacearchive');
+      sec.hidden = true;
+    }
     sec.id = 'spacearchive';
     var tags = [['', '전체'], ['nasa', 'NASA'], ['spacex', 'SpaceX'], ['kari', '한국(KARI)'], ['esa', 'ESA·ESO'], ['jaxa', 'JAXA·기타']];
     sec.innerHTML =
@@ -572,9 +581,12 @@
       '  <div class="sa-sentinel" id="saSentinel" aria-hidden="true"></div>' +
       '  <p class="sa-note">사진은 NASA·ESA·ESO·JAXA·KARI와 SpaceX 등이 공개한 실제 촬영본입니다. 제목·설명은 원문(영어) 그대로이며, 저작자와 이용 조건은 각 사진의 원본 링크에 표시되어 있습니다.</p>' +
       '</div>';
-    var cal = $('#calendar');
-    if (cal && cal.parentNode) cal.parentNode.insertBefore(sec, cal);
-    else main.appendChild(sec);
+    if (hub) hub.appendChild(sec);
+    else {
+      var cal = $('#calendar');
+      if (cal && cal.parentNode) cal.parentNode.insertBefore(sec, cal);
+      else main.appendChild(sec);
+    }
 
     sec.addEventListener('click', function (e) {
       var chip = e.target.closest('[data-sa]');

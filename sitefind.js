@@ -5,8 +5,10 @@
    ☰ 더보기 맨 위의 한 칸에 낱말을 넣으면, 그 기능이 있는 화면과 한 줄 설명을
    바로 찾아 줍니다(누르면 그 화면으로 이동).
 
-   · 화면 19개 + 화면 안의 자주 찾는 기능(지금 볼 수 있는 것·위성 통과·용어사전 등)
+   · 화면 11개(v3.150 통합 허브) + 화면 안의 자주 찾는 기능(지금 볼 수 있는 것·위성 통과·용어사전 등)
      + 바로 실행하는 것(우주 쿠키·AI 도우미·레드라이트·앱 설치·공유)
+   · v3.150 — 19개 화면이 11개로 묶이면서, 결과 줄에 그 기능이 사는 **허브 이름**을
+     함께 적습니다(예: 「관측 계획 · 관측 일정」). 누르면 그 허브의 알맞은 서브탭이 열립니다.
    · 찾는 말은 이름 · 설명 · 동의어(예: 구름=날씨, 명소=관측지)를 모두 봅니다.
    · 이름이 먼저, 그다음 동의어, 마지막에 설명 순서로 정렬합니다.
    · 결과가 없으면 사용 설명서로 가는 길을 함께 보여 줍니다.
@@ -122,6 +124,16 @@ window.SkyFind = (function () {
     return out.slice(0, 7);
   }
 
+  /* v3.150 — 결과 줄에 「어느 허브 안에 있나」를 함께 보여 줍니다. */
+  var HUBNAME = {
+    '#calendar': '관측 계획', '#sites': '관측 계획', '#plan': '관측 계획',
+    '#board': '커뮤니티', '#mysky': '커뮤니티',
+    '#learn': '천문 학습관', '#guide': '천문 학습관', '#glossary': '천문 학습관',
+    '#science': '천문 학습관', '#records': '천문 학습관',
+    '#news': '우주 소식 · 자료', '#spacearchive': '우주 소식 · 자료', '#notices': '우주 소식 · 자료'
+  };
+  function hubOf(f) { return HUBNAME[f.h || ''] || ''; }
+
   function esc(x) {
     return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -200,7 +212,8 @@ window.SkyFind = (function () {
       var f = r.f;
       return '<a class="mf-item" href="#" data-mf="' + n + '">' +
         '<span class="mf-ico" aria-hidden="true">' + f.i + '</span>' +
-        '<span class="mf-txt"><b>' + esc(f.t) + '</b><small>' + esc(f.s) + '</small></span>' +
+        '<span class="mf-txt"><b>' + esc(f.t) + '</b><small>' +
+          (hubOf(f) ? '<span class="mf-hub">' + esc(hubOf(f)) + '</span> · ' : '') + esc(f.s) + '</small></span>' +
         (f.a ? '<span class="mf-tag">바로 실행</span>' : '') + '</a>';
     }).join('');
     ST.act = -1;

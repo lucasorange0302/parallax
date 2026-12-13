@@ -351,3 +351,24 @@ html[data-layout="desktop"] .li-head h3 { font-size: 1.35rem; }
   html[data-layout="desktop"] .site-header .header-inner { flex-wrap: wrap; row-gap: 4px; }
   html[data-layout="desktop"] .main-nav { order: 3; flex: 1 1 100%; justify-content: center; }
 }
+
+/* =========================================================================
+   v3.150 — ☰ 더보기: 29줄 → 13줄로 줄인 목차를 넓은 화면에서는 **두 단**으로 펼칩니다.
+   (머리말·설명서 카드·버전 표기는 한 줄을 다 쓰고, 네 묶음이 두 단에 나뉘어 들어갑니다)
+   ========================================================================= */
+@media (min-width: 1000px) {
+  html[data-layout="desktop"] .more-menu {
+    width: 720px;
+    max-height: min(92dvh, 820px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    align-content: start;
+    align-items: start;
+  }
+  html[data-layout="desktop"] .more-menu > .more-find,
+  html[data-layout="desktop"] .more-menu > .more-group-lead,
+  html[data-layout="desktop"] .more-menu > .more-ver { grid-column: 1 / -1; }
+  html[data-layout="desktop"] .more-menu > .more-group { border-top: 1px solid var(--border); }
+  html[data-layout="desktop"] .more-menu.is-finding { grid-template-columns: 1fr; }
+}

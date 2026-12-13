@@ -51,27 +51,26 @@
     g.className = 'more-group more-version';
     g.setAttribute('role', 'group');
     g.setAttribute('aria-label', '화면 버전');
+    /* v3.150 — 더보기 메뉴를 줄이면서, 판 고르기는 **한 줄 칩 셋**으로 접었습니다.
+       (기능은 그대로: 누르면 그 판으로 이동 · 「현재」 표시 · 자동 선택은 저장값 지우기) */
     g.innerHTML =
-      '<p class="more-title"><span aria-hidden="true">🖥️</span> 화면 버전</p>' +
-      '<a href="' + link('mobile') + '" class="more-item" role="menuitem" data-ver="mobile">' +
-      '  <span class="mi-ico" aria-hidden="true">📱</span>' +
-      '  <span class="mi-txt"><b>모바일판</b><small>한 손 조작 · 세로 화면 최적화</small></span>' +
-      (mode === 'mobile' ? '<span class="ver-now">현재</span>' : '') +
-      '</a>' +
-      '<a href="' + link('desktop') + '" class="more-item" role="menuitem" data-ver="desktop">' +
-      '  <span class="mi-ico" aria-hidden="true">🖥️</span>' +
-      '  <span class="mi-txt"><b>데스크톱판</b><small>와이드 화면 · 다단 대시보드</small></span>' +
-      (mode === 'desktop' ? '<span class="ver-now">현재</span>' : '') +
-      '</a>' +
-      '<a href="index.html?view=auto" class="more-item" role="menuitem" data-ver="auto">' +
-      '  <span class="mi-ico" aria-hidden="true">🔄</span>' +
-      '  <span class="mi-txt"><b>자동 선택</b><small>지금 화면에 맞는 판으로</small></span>' +
-      '</a>';
+      '<p class="more-title"><span aria-hidden="true">🖥️</span> 화면</p>' +
+      '<div class="mv-row" role="group" aria-label="판 고르기">' +
+      '<a href="' + link('mobile') + '" class="mv-chip' + (mode === 'mobile' ? ' is-now' : '') + '" role="menuitem" data-ver="mobile">' +
+      '  <span aria-hidden="true">📱</span> 모바일' + (mode === 'mobile' ? '<span class="ver-now">현재</span>' : '') + '</a>' +
+      '<a href="' + link('desktop') + '" class="mv-chip' + (mode === 'desktop' ? ' is-now' : '') + '" role="menuitem" data-ver="desktop">' +
+      '  <span aria-hidden="true">🖥️</span> 데스크톱' + (mode === 'desktop' ? '<span class="ver-now">현재</span>' : '') + '</a>' +
+      '<a href="index.html?view=auto" class="mv-chip" role="menuitem" data-ver="auto">' +
+      '  <span aria-hidden="true">🔄</span> 자동</a>' +
+      '</div>';
     /* v3.96 — 📘 사용 설명서(.more-group-lead)가 있으면 그 **바로 아래**에 둡니다.
        설명서를 메뉴 맨 위 첫 항목으로 두려는 것이니, 판 선택이 그 위를 막지 않게 합니다. */
-    var lead = menu.querySelector('.more-group-lead');
-    if (lead && lead.parentNode === menu) menu.insertBefore(g, lead.nextSibling);
-    else menu.insertBefore(g, menu.firstChild);
+    /* v3.150 — 판 고르기는 자주 쓰는 길이 아니므로 목차 아래쪽(앱 설치 앞)에 둡니다. */
+    var pwa = menu.querySelector('.more-pwa');
+    var dev = menu.querySelector('.more-account');
+    if (pwa && pwa.parentNode === menu) menu.insertBefore(g, pwa);
+    else if (dev && dev.parentNode === menu) menu.insertBefore(g, dev.nextSibling);
+    else menu.appendChild(g);
 
     g.addEventListener('click', function (ev) {
       var a = ev.target.closest('[data-ver]');
@@ -122,33 +121,35 @@
     var btnMoreM = document.getElementById('btnMore');
     var moreTabM = document.getElementById('tabMore');
     var scr = document.createElement('div');
-    scr.className = 'more-group more-screen';
+    scr.className = 'more-screen';
     scr.setAttribute('role', 'group');
     scr.setAttribute('aria-label', '화면과 공유');
+    /* v3.150 — 폰에서는 위쪽 머리말이 없어 레드라이트·글자 크기·공유가 여기에만 있습니다.
+       세 줄을 차지하던 것을 **한 줄 버튼 넷**으로 접었습니다. */
     scr.innerHTML =
-      '<p class="more-title"><span aria-hidden="true">🎛️</span> 화면 · 공유</p>' +
-      '<button type="button" class="more-item" data-trigger="btnRed" role="menuitemcheckbox" aria-checked="false">' +
-      '  <span class="mi-ico" aria-hidden="true">🔴</span>' +
-      '  <span class="mi-txt"><b class="ms-red">레드라이트 모드</b><small>암순응 보호 · 붉은 화면으로 전환</small></span>' +
-      '</button>' +
-      '<button type="button" class="more-item" data-trigger="btnShareTop" role="menuitem">' +
-      '  <span class="mi-ico" aria-hidden="true">🔗</span>' +
-      '  <span class="mi-txt"><b>오늘 밤 플랜 공유</b><small>카카오톡·문자에 복사</small></span>' +
-      '</button>' +
-      '<div class="more-fs" role="group" aria-label="글자 크기">' +
-      '  <span>글자 크기</span>' +
-      '  <button type="button" data-trigger="fsDown" aria-label="글자 작게">A−</button>' +
-      '  <button type="button" data-trigger="fsUp" aria-label="글자 크게">A+</button>' +
+      '<div class="mq-row" role="group" aria-label="화면과 공유">' +
+      '  <button type="button" class="mq-btn" data-trigger="btnRed" role="menuitemcheckbox" aria-checked="false" title="레드라이트 모드">' +
+      '    <span aria-hidden="true">🔴</span> <b class="ms-red">레드</b></button>' +
+      '  <button type="button" class="mq-btn" data-trigger="fsDown" aria-label="글자 작게" title="글자 작게">A−</button>' +
+      '  <button type="button" class="mq-btn" data-trigger="fsUp" aria-label="글자 크게" title="글자 크게">A+</button>' +
+      '  <button type="button" class="mq-btn" data-trigger="btnShareTop" role="menuitem" title="오늘 밤 플랜 공유">' +
+      '    <span aria-hidden="true">🔗</span> 공유</button>' +
       '</div>';
-    // 상단 바가 없어진 만큼 레드라이트·공유는 메뉴 위쪽(화면 버전 다음)에 둡니다.
-    menu.insertBefore(scr, menu.children[1] || null);
+    /* 판 고르기(「화면」 묶음)가 있으면 그 안에 한 줄로 붙입니다 — 묶음을 하나로 줄입니다. */
+    var vg = menu.querySelector('.more-version');
+    if (vg) vg.appendChild(scr);
+    else menu.insertBefore(scr, menu.children[1] || null);
 
     var syncRed = function () {
       var on = document.body.classList.contains('red');
       var lb = scr.querySelector('.ms-red');
-      if (lb) lb.textContent = on ? '레드라이트 모드 끄기' : '레드라이트 모드 켜기';
+      if (lb) lb.textContent = on ? '레드 ON' : '레드';
       var item = scr.querySelector('[data-trigger="btnRed"]');
-      if (item) item.setAttribute('aria-checked', on ? 'true' : 'false');
+      if (item) {
+        item.setAttribute('aria-checked', on ? 'true' : 'false');
+        item.classList.toggle('is-on', on);
+        item.title = on ? '레드라이트 모드 끄기' : '레드라이트 모드 켜기';
+      }
     };
     scr.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-trigger]');
