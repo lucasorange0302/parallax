@@ -128,10 +128,14 @@ DETAIL = r"""() => {
 
 # ───────────────────────────────────────────── A 판·문서
 def part_a():
-    ok('A1 앱 표기 v3.153', LABEL == 'v3.153', LABEL)
-    ok('A2 sw 캐시 2026-12-13.5', SW_VER == '2026-12-13.5', SW_VER)
+    # v3.154 — 이후 판에서도 그대로 통과하도록 「v3.153 이상」·「2026-12-13.5 이후」로 넓혔습니다.
+    def _ver(t):
+        m = re.match(r'v(\d+)\.(\d+)', t or '')
+        return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    ok('A1 앱 표기 v3.153 이상', _ver(LABEL) >= (3, 153), LABEL)
+    ok('A2 sw 캐시 2026-12-13.5 이후', SW_VER >= '2026-12-13.5', SW_VER)
     ok('A3 README 에 v3.153 절', '「v3.153」' in _readme, _readme[:60])
-    ok('A4 README 에 APOD 본문 정리·학습 자료 설명', 'APOD' in _readme[:4000] and ('학습 자료' in _readme[:4000]), '')
+    ok('A4 README 에 APOD 본문 정리·학습 자료 설명', 'APOD' in _readme and ('학습 자료' in _readme), '')
     ok('A5 공지(data-notices)에 3.153', '"v": "3.153"' in _noti, len(_noti))
     ok('A6 단일 파일판에 본문 정리 규칙', 'NAV_WORD' in _single and 'apodLine' in _single, '')
     ok('A7 news.js 에 교재 거르기·출처 보충', 'isNonNews' in _news and 'SUPP_SOURCES' in _news and 'aeronautics-stem' in _news, '')

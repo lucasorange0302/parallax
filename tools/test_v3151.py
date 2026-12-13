@@ -175,8 +175,9 @@ PAINT = """(args) => {
 
 # ------------------------------------------------------------------ A 판·문서
 def part_a():
-    ok('A1 app.js APP_PATCH 61 → v3.151', PATCH == 61, {'patch': PATCH})
-    ok('A2 sw.js 캐시 2026-12-13.3', SW_VER == '2026-12-13.3', {'ver': SW_VER})
+    # v3.152 — 판 계약을 「v3.151 이상」으로 넓힘(이후 판에서도 이 회차 그림 검사가 그대로 돕니다).
+    ok('A1 app.js APP_PATCH 61 이상 (v3.151+)', PATCH >= 61, {'patch': PATCH})
+    ok('A2 sw.js 캐시 2026-12-13.3 이상', SW_VER >= '2026-12-13.3', {'ver': SW_VER})
     pages = {n: (ROOT / (n + '.html')).read_text(encoding='utf-8') for n in ('index', 'mobile', 'desktop', '패럴랙스지도')
              if (ROOT / (n + '.html')).exists()}
     bad = [k for k, v in pages.items() if 'v3.151' not in v]

@@ -111,8 +111,9 @@ def champ(a, b):
 
 
 def files_and_version():
-    ok('A1 앱 판 = v3.134 (APP_PATCH 44)', CUR == 'v3.134', CUR)
-    ok('A2 sw VERSION = 2026-12-11.6', SW_VER == '2026-12-11.6', SW_VER)
+    # v3.135 — 판·캐시 고정 검사는 「이번 판 이상」으로
+    ok('A1 앱 판 ≥ v3.134', tuple(map(int, CUR[1:].split('.'))) >= (3, 134), CUR)
+    ok('A2 sw VERSION ≥ 2026-12-11.6', SW_VER >= '2026-12-11.6', SW_VER)
     ok('A3 정적 판 표기 = 앱 판', ('PARALLAX ' + CUR) in (ROOT / 'index.html').read_text(encoding='utf-8'), CUR)
     ok('A4 낮 보정 상수 없음 — DAY_SKY·dayF·낮 막·낮 땅빛', 'const DAY_SKY' not in _app
        and 'DAY_SKY_RED' not in _app and 'const dayF' not in _app

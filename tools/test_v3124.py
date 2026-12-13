@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🎨 PARALLAX v3.124 — 라이브뷰 낮 지평선 아래·이름표 배경 · 도감 서브탭 2×2
+"""🎨 PARALLAX v3.124 (v3.134 기준으로 정리) — 라이브뷰 낮 화면 · 이름표 배경 · 도감 서브탭 2×2
 
-  ① 낮(16:33) 지평선 아래가 밤하늘처럼 새까맣던 것 → 하늘 아래 끝 색에서 파생한 지표빛.
-  ② 낮 하늘 이름표 뒤의 어두운 네모 판 → 낮에는 판을 걷고 얇은 테두리(halo)로.
+  v3.134 — 남현님 「그냥 낮이랑 구분하지 말아줘」(2026-12-11): 낮에도 라이브 하늘을 밤하늘
+  팔레트 그대로 그립니다. 그래서 이 도구의 낮 검사도 **v3.124~v3.133 의 「낮에는 밝은 지표빛·
+  판 없는 이름표·지평선 아래 이름표 숨김」 대신 「낮에도 밤과 같은 화면」**을 봅니다.
+  (달라진 것은 하늘·땅 색과 투명도뿐 — 태양 위치·「· 낮」 안내는 그대로입니다.)
+
+  ① 낮(16:33)도 지평선 위아래가 같은 밤하늘 톤으로 이어지고, 땅이 새까맣거나 밝지 않다.
+  ② 이름표 뒤 판(fillRect)은 낮에도 밤과 똑같이 깔린다(halo 없음).
   ③ 「시야 중앙」 카드가 「· 남서」/「23°」로 꺾이고 별자리 이름이 뒤로 비치던 것.
   ④ 도감 서브탭 4개가 3+1 로 놓이던 것 → 2×2 격자.
 
@@ -135,17 +140,17 @@ def files_and_version():
     ok('A2 sw VERSION 2026-12-10.4 이상', tuple(int(x) for x in SW_VER.split('-')[-1].split('.')) >= (4,), SW_VER)
     ok('A3 정적 판 표기 = 앱 판', ('PARALLAX ' + CUR) in (ROOT / 'index.html').read_text(encoding='utf-8'),
        CUR)
-    ok('A4 낮 땅빛이 하늘 아래 끝 색에서 파생', 'function groundTones()' in _app
-       and "mixRGB(isRed() ? '#1d0805' : '#0d1c3e'" in _app, '')
-    ok('A5 이름표 — 밤에는 판, 낮에는 판 걷고 테두리', 'const plateA = clamp(1 - dayF * 1.35, 0, 1);' in _app
-       and 'ctx.strokeText(text, tx, ty);' in _app, '')
-    ok('A6 낮에는 지평선 아래 이름표를 그리지 않음', 'underGround(tx, ty, w)' in _app
-       and 'allowUnder' in _app, '')
-    ok('A7 낮 지평선 아래 별자리 선 — 본 경로에서 빼고 40% 진하기로 따로 그림',
-       'underSegs.push(a.x, a.y, b.x, b.y)' in _app and 'conA * 0.4' in _app
-       and 'const seeUnder = dayF <= 0.02;' in _app, '')
-    ok('A7b 낮 하늘·땅빛·전천 지도 낮 막이 한 상수(DAY_SKY)에서 파생',
-       "const DAY_SKY = {" in _app and 'const ds = isRed() ? DAY_SKY_RED : DAY_SKY;' in _app, '')
+    # v3.134 — 낮/밤을 가르던 코드가 모두 사라졌는지(되살아나면 낮 화면이 다시 밝아집니다)
+    ok('A4 낮 하늘·땅빛 상수(DAY_SKY)·낮 비율(dayF) 없음 — 낮/밤 팔레트 구분 없음',
+       'const DAY_SKY' not in _app and 'DAY_SKY_RED' not in _app
+       and 'function groundTones()' not in _app and 'const dayF' not in _app, '')
+    ok('A5 이름표 — 낮에도 밤과 같은 판(halo·밝기 보정 없음)',
+       'ctx.globalAlpha = ga0 * 0.9;' in _app and 'strokeText(text, tx, ty)' not in _app
+       and 'plateA' not in _app, '')
+    ok('A6 지평선 아래 이름표도 낮에 숨기지 않음', 'underGround(' not in _app, '')
+    ok('A7 별자리 선 — 낮에도 한 경로로(지평선 아래 40% 별도 그리기 없음)',
+       'underSegs' not in _app and 'const seeUnder = true;' in _app, '')
+    ok('A7b 전천 지도 낮 막 없음', 'rgba(28,58,100' not in _app and 'const veil = red' not in _app, '')
     ok('A8 도감 서브탭 2열 격자 (모바일·620px 이하)', 
        'grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr;' in _css_m
        and 'grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr;' in _css, '')
@@ -154,7 +159,7 @@ def files_and_version():
 
 
 def day_ground(br):
-    """낮 16:33 — 지평선 위아래가 이어지고, 아래에 별이 훤히 보이지 않는다."""
+    """낮 16:33 — v3.134: 낮에도 밤하늘 팔레트 그대로(지평선 위아래 이어짐·땅 어두움)."""
     ctx, pg, errs = open_live(br, aim=(180, 8, 80))
     sun = pg.evaluate("() => { const c = OneulBam.state.last || {}; return (c.sunHor||{}).alt; }")
     p = json.loads(pg.evaluate('JSON.stringify((' + PROFILE + ')([40, 0.20, 0.98, 2]))'))
@@ -164,22 +169,20 @@ def day_ground(br):
     d = [abs(a[i] - b[i]) for i in range(3)]
     ok('B2 지평선 위아래 색이 이어짐 (채널 차 ≤ 30)', max(d) <= 30, {'above': a, 'below': b, 'diff': d})
     lum = 0.299 * b[0] + 0.587 * b[1] + 0.114 * b[2]
-    # v3.133 — 남현님 「하늘도 더 어둡게」(2026-12-11 15:37)로 낮 하늘·땅을 한 단계 깊은
-    #   남색으로 낮췄습니다. 검사의 뜻은 그대로 「낮 땅이 새까맣지 않다(밤 4 수준이 아니다)」
-    #   이므로 바닥값만 70 → 50 으로 낮췄습니다.
-    ok('B3 낮 땅이 새까맣지 않음 (휘도 > 50 · 밤은 4 수준)', lum > 50, {'luminance': round(lum, 1), 'rgb': b})
-    ok('B4 땅이 하늘과 같은 색 계열 (파랑 > 빨강)', b[2] > b[0] + 20, b)
+    # v3.134 — 낮에도 밤 땅과 같은 어두운 톤(휘도 4 수준). 「새까맣지 않다」의 뜻은 남기고
+    #   숫자만 밤 기준으로 바꿉니다(별이 땅 너머로 비치는 만큼 0 은 아닙니다).
+    ok('B3 낮 땅도 밤과 같은 어두운 톤 (0 < 휘도 < 15)', 0 < lum < 15, {'luminance': round(lum, 1), 'rgb': b})
+    ok('B4 땅이 하늘과 같은 색 계열 (파랑 ≥ 빨강)', b[2] >= b[0], b)
     st = pg.evaluate(BELOW)
-    # v3.133 — 하늘·땅이 어두워진 만큼 p50 바닥만 60 → 45 로(뜻: 땅이 고르고 검지 않다).
-    ok('B5 낮 땅이 고르고 별이 훤히 보이지 않음 (p50 > 45 · 밝은 점 < 200)',
-       st['p50'] > 45 and st['nBright'] < 200, st)
+    ok('B5 낮 땅이 고르고 별이 땅 너머로 보임 (p50 < 25 · 밝은 점 > 100)',
+       st['p50'] < 25 and st['nBright'] > 100, st)
 
-    # 이름표 뒤 어두운 판 — 낮에는 fillRect 판을 아예 그리지 않아야 합니다.
+    # 이름표 뒤 어두운 판 — v3.134 부터 낮에도 밤과 똑같이 깝니다.
     nlab = pg.evaluate("() => (OneulBam.live.conLabels||[]).length + (OneulBam.live.starLabels||[]).length")
     pg.evaluate(RECORD_RECTS)
     pg.wait_for_timeout(700)
     plates = pg.evaluate("() => (window.__rects||[]).filter(s => s.indexOf('rgba(3,6,14') === 0 || s.indexOf('rgba(22,3,1') === 0).length")
-    ok('B6 낮에는 이름표 판(fillRect)을 그리지 않음 (이름표 %d개)' % nlab, nlab >= 3 and plates == 0,
+    ok('B6 낮에도 이름표 판을 밤과 똑같이 그림 (이름표 %d개)' % nlab, nlab >= 3 and plates >= 3,
        {'labels': nlab, 'plates': plates})
 
     ok('B7 콘솔 오류 0', errs == [], errs[:2])

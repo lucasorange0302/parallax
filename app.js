@@ -1642,6 +1642,8 @@
 
   /* v3.142 — 전천 지도가 이번에 그린 별자리 문화(서양/동양)와 그린 동양 성좌 수(검증용). */
   let mapEast = { on: false, drawn: 0 };
+  /* v3.154 — 전천 지도가 이번에 그린 행성·달·해 이름표의 자리와 겹친 넓이(검증용). */
+  let skyMapPlanetFits = [];
   /* ─────────────────────────── ✨ 별자리 보이기/숨기기 (v3.151) ──────────────
      2026-12-13 남현님 「별자리 보이기 안보이기 기능도 추가해줘」.
      라이브 하늘(#live)과 전천 지도(#skymap)가 **같은 상태 하나**(localStorage
@@ -1727,18 +1729,25 @@
       '<clipPath id="mwClip"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '"/></clipPath>' +
       '</defs>';
     s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="url(#skyG)" stroke="' + (red ? RC.ring : 'rgba(255,255,255,.18)') + '" stroke-width="1"/>';
+    const fixedAltLabels = [];
     [30, 60].forEach(function (alt) {
       const r = R * (90 - alt) / 90;
       s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" fill="none" stroke="' + (red ? RC.grid : 'rgba(255,255,255,.07)') + '" stroke-dasharray="3 5"/>';
       s += '<text x="' + (cx + 3) + '" y="' + (cy - r + 11) + '" class="sky-label" opacity=".55">' + alt + '°</text>';
+      fixedAltLabels.push({ x: cx + 1, y: cy - r + 1, w: 20, h: 12 });
     });
     // 방위 눈금
     for (let az = 0; az < 360; az += 30) {
       const p1 = proj(0, az), p2 = proj(3, az);
       s += '<line x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) + '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) + '" stroke="' + (red ? RC.tick : 'rgba(255,255,255,.22)') + '" stroke-width="1"/>';
     }
+    /* v3.154 — 방위 글자(북·동·남·서)와 고도 눈금(30°·60°)도 이름표가 비켜 가도록
+       자리를 모아 둡니다. 「알타이르」 이름표가 서쪽 「서」 글자와 11×3px 겹쳐
+       「알타이르서」처럼 붙어 보이던 것(2026-12-13 실측). */
+    const fixedLabels = [];
     [['북', 0], ['동', 90], ['남', 180], ['서', 270]].forEach(function (d) {
       const p = proj(-4.5, d[1]);
+      fixedLabels.push({ x: p.x - 8, y: p.y - 8, w: 16, h: 16 });
       s += '<text x="' + p.x.toFixed(1) + '" y="' + p.y.toFixed(1) + '" text-anchor="middle" dominant-baseline="middle" class="sky-cardinal">' + d[0] + '</text>';
     });
 
@@ -1871,10 +1880,14 @@
       return false;
     }
     function putLabel(txt, x, y, size, color, cls, weight) {
-      const w = txt.length * size * 0.98, h = size + 1.5;
+      /* v3.154 — 글자 폭을 어림수(글자수×크기×0.98) 대신 실제 글꼴로 재어 상자를 잡습니다.
+         어림수가 1~2px 모자라, 나란히 놓인 이름표의 잉크가 살짝 겹쳤습니다.
+         (2026-12-13 실측: 「폴룩스」·「마차부자리」 2.2×7.1px · 「리겔」·「에리다누스자리」 3.5×4.5px) */
+      const w = skyTextW(txt, size, weight || 700);
+      const h = size * 1.05 + 1;
       if (x - w / 2 < 4 || x + w / 2 > W - 4 || y - h < 2 || y > 414) return false;
-      if (overlaps(x - w / 2 - 1, y - h, w + 2, h + 1)) return false;
-      boxes.push({ x: x - w / 2 - 1, y: y - h, w: w + 2, h: h + 1 });
+      if (overlaps(x - w / 2 - 2, y - h - 2, w + 4, h + 4)) return false;
+      boxes.push({ x: x - w / 2 - 2, y: y - h - 2, w: w + 4, h: h + 4 });
       s += '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" class="' + (cls || 'sky-con-name') +
         '"' + (weight ? ' font-weight="' + weight + '"' : '') +
         ' style="fill:' + color + ';font-size:' + size + 'px">' + esc(txt) + '</text>';
@@ -1886,13 +1899,124 @@
        이름·행성·달·태양·방위·고도선만 남깁니다. 딥스카이는 라이브 뷰(drawLive)에서만 보입니다. */
 
     // ── 이름표 배치: 밝은 별 → 별자리. 겹치면 뒤 순위는 포기한다.
+    /* v3.154 — 행성·달·해 이름표도 겹침을 피해 놓습니다.
+       2026-12-13 실브라우저 실측: 「토성」과 「해왕성」이 같은 오른쪽 자리에 겹쳐 그려져
+       「토성해왕성」 한 낱말로 읽혔고(390폭 4.8×7.6px · 1280폭 6.3×9.2px), 「달」 이름표도
+       「염소자리」와 겹쳤습니다(2.7×2.9px). 예전에는 이 셋을 겹침 검사 없이 늘 오른쪽에 찍었습니다.
+       이제 오른쪽 → 왼쪽 → 위 → 아래 순으로 빈 자리를 찾아 놓고, 네 자리가 다 차 있으면
+       가장 덜 겹치는 자리를 씁니다 — 행성 이름은 어떤 경우에도 사라지지 않습니다.
+       행성·달·해는 날마다 자리가 바뀌므로 별자리 이름보다 **먼저** 자리를 잡습니다. */
+    const svgFont = (function () {
+      try { return getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif'; }
+      catch (e) { return 'system-ui, sans-serif'; }
+    })();
+    const _mc = document.createElement('canvas').getContext('2d');
+    const _wcache = {};
+    function skyTextW(txt, size, weight) {
+      const k = size + '|' + (weight || 800) + '|' + txt;
+      if (_wcache[k] != null) return _wcache[k];
+      let w = 0;
+      try {
+        _mc.font = (weight || 800) + ' ' + size + 'px ' + svgFont;
+        w = _mc.measureText(txt).width;
+      } catch (e) { w = 0; }
+      if (!w || !isFinite(w)) w = txt.length * size * 0.98;
+      return (_wcache[k] = w);
+    }
+    /** 이미 놓인 이름표와 겹친 넓이(제곱 user unit) — 0 이면 빈 자리. */
+    function hitArea(x, y, w, h) {
+      let a = 0;
+      for (let i = 0; i < boxes.length; i++) {
+        const b = boxes[i];
+        const ox = Math.min(x + w, b.x + b.w) - Math.max(x, b.x);
+        const oy = Math.min(y + h, b.y + b.h) - Math.max(y, b.y);
+        if (ox > 0 && oy > 0) a += ox * oy;
+      }
+      return a;
+    }
+    /* v3.154 — 검증용. 이번 프레임에 행성·달·해 이름표를 어디에 놓았고 얼마나 겹쳤는지. */
+    const planetFits = [];
+    skyMapPlanetFits = planetFits;
+    function putPlanetLabel(txt, x, y, size, color, r) {
+      const w = skyTextW(txt, size, 800), h = size * 1.16;
+      const cand = [
+        { ax: 'start', x: x + r + 3, y: y + size * 0.34 },      // 오른쪽
+        { ax: 'end', x: x - r - 3, y: y + size * 0.34 },        // 왼쪽
+        { ax: 'middle', x: x, y: y - r - 4 },                   // 위
+        { ax: 'middle', x: x, y: y + r + size + 2 },            // 아래
+        { ax: 'start', x: x + r + 3, y: y - r - 2 },            // 위·오른쪽
+        { ax: 'start', x: x + r + 3, y: y + r + size },         // 아래·오른쪽
+        { ax: 'end', x: x - r - 3, y: y - r - 2 },              // 위·왼쪽
+        { ax: 'end', x: x - r - 3, y: y + r + size },           // 아래·왼쪽
+        { ax: 'start', x: x + r + 13, y: y + size * 0.34 },     // 오른쪽으로 더 (행성이 몰린 밤)
+        { ax: 'end', x: x - r - 13, y: y + size * 0.34 }        // 왼쪽으로 더
+      ];
+      let pick = null, best = Infinity, bestBox = null;
+      for (let i = 0; i < cand.length; i++) {
+        const q = cand[i];
+        const bx = q.ax === 'start' ? q.x : q.ax === 'end' ? q.x - w : q.x - w / 2;
+        const box = { x: bx - 1, y: q.y - size * 0.82 - 1, w: w + 2, h: h + 2 };
+        if (box.x < 3 || box.x + box.w > W - 3 || box.y < 2 || box.y + box.h > 414) continue;
+        const area = hitArea(box.x, box.y, box.w, box.h);
+        if (area < best) { best = area; pick = q; bestBox = box; }
+        if (!area) break;
+      }
+      if (!pick) return false;
+      boxes.push(bestBox);
+      planetFits.push({ name: txt, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10,
+        anchor: pick.ax, area: Math.round(best) });
+      s += '<text x="' + pick.x.toFixed(1) + '" y="' + pick.y.toFixed(1) + '" text-anchor="' + pick.ax +
+        '" class="sky-planet-label" fill="' + color + '">' + esc(txt) + '</text>';
+      return true;
+    }
+
+    /* 행성·달·해 — 이름표가 먼저 자리를 잡도록 별자리 이름보다 앞에서 그립니다.
+       천체 점 자체도 이름표가 덮지 않게 작은 상자로 미리 잡아 둡니다. */
+    const sunAlt = c.sunHor ? c.sunHor.alt : -90;
+    function reserveDot(x, y, r) {
+      boxes.push({ x: x - r - 2, y: y - r - 2, w: r * 2 + 4, h: r * 2 + 4 });
+    }
+    c.planets.forEach(function (p) {
+      if (p.hor.alt <= 0) return;
+      const pnt = proj(p.hor.alt, p.hor.az);
+      const color = red ? RC.planet : ({
+        mercury: '#dcdcdc', venus: '#ffeab0', mars: '#ff8a6a', jupiter: '#ffd9a0',
+        saturn: '#f0e2ad', uranus: '#9fe8e0', neptune: '#9db8ff'
+      }[p.key] || '#dfe8ff');
+      s += '<circle cx="' + pnt.x.toFixed(1) + '" cy="' + pnt.y.toFixed(1) + '" r="3.4" fill="' + color + '"/>';
+      reserveDot(pnt.x, pnt.y, 3.4);
+      putPlanetLabel(p.name, pnt.x, pnt.y, 10, color, 3.4);
+    });
+    if (c.moonHor.alt > 0) {
+      const mp = proj(c.moonHor.alt, c.moonHor.az);
+      s += '<circle cx="' + mp.x.toFixed(1) + '" cy="' + mp.y.toFixed(1) + '" r="7" fill="' + (red ? RC.moon : 'rgba(255,240,200,') + (0.3 + c.phase.illum * 0.7).toFixed(2) + ')"/>';
+      reserveDot(mp.x, mp.y, 7);
+      putPlanetLabel('달', mp.x, mp.y, 10, red ? RC.moonLabel : '#ffeec8', 7);
+    }
+    /* v3.128 은 낮에 성도 위에 「낮 하늘 막」을 덮고 태양을 그렸습니다.
+       v3.134 — 2026-12-11 남현님 「그냥 낮이랑 구분하지 말아줘」: 낮에도 전천 지도를
+       밤 원판 그대로 그립니다(낮 막 없음). 태양과 「· 낮」 안내는 그대로 둡니다. */
+    if (sunAlt > -1) {
+      const sp = proj(sunAlt, c.sunHor.az);
+      s += '<circle cx="' + sp.x.toFixed(1) + '" cy="' + sp.y.toFixed(1) + '" r="12" fill="' +
+        (red ? 'rgba(255,150,110,.32)' : 'rgba(255,236,160,.38)') + '"/>';
+      s += '<circle cx="' + sp.x.toFixed(1) + '" cy="' + sp.y.toFixed(1) + '" r="6.5" fill="' +
+        (red ? '#ffb08a' : '#ffe9a8') + '"/>';
+      reserveDot(sp.x, sp.y, 12);
+      putPlanetLabel('태양 ' + Math.round(sunAlt) + '°', sp.x, sp.y, 10, red ? '#ffc0a4' : '#fff3cd', 12);
+    }
+
+    // 방위 글자·고도 눈금이 차지한 자리는 이름표가 비켜 갑니다.
+    fixedLabels.concat(fixedAltLabels).forEach(function (b) { boxes.push(b); });
+
+    // 이름표 배치: 행성·달·해 → 밝은 별 → 별자리. 겹치면 뒤 순위는 포기한다.
     ['시리우스', '베텔게우스', '리겔', '베가', '데네브', '알타이르', '카펠라', '폴룩스', '아르크투루스', '안타레스',
       '스피카', '레굴루스', '폴라리스', '알데바란', '프로키온', '포말하우트', '카노푸스', '아케르나르'].forEach(function (nm) {
       const p = visibleStars[nm];
       if (!p) return;
-      const w = nm.length * 9.5 * 0.98;
-      if (p.x + 5 + w > W - 3 || overlaps(p.x + 3, p.y - 11, w, 10)) return;
-      boxes.push({ x: p.x + 3, y: p.y - 11, w: w, h: 10 });
+      const w = skyTextW(nm, 9.5, 600);
+      if (p.x + 5 + w > W - 3 || overlaps(p.x + 3, p.y - 12, w + 2, 13)) return;
+      boxes.push({ x: p.x + 3, y: p.y - 12, w: w + 2, h: 13 });
       s += '<text x="' + (p.x + 5).toFixed(1) + '" y="' + (p.y - 4).toFixed(1) + '" class="sky-star-label">' + nm + '</text>';
     });
 
@@ -1910,41 +2034,8 @@
       if (putLabel(it.con.name, it.x, it.y, size, red ? 'rgba(255,170,140,' + op + ')' : 'rgba(190,212,255,' + op + ')', 'sky-con-name')) drawn++;
     });
 
-    // 행성
-    c.planets.forEach(function (p) {
-      if (p.hor.alt <= 0) return;
-      const pnt = proj(p.hor.alt, p.hor.az);
-      const color = red ? RC.planet : {
-        mercury: '#dcdcdc', venus: '#ffeab0', mars: '#ff8a6a', jupiter: '#ffd9a0',
-        saturn: '#f0e2ad', uranus: '#9fe8e0', neptune: '#9db8ff'
-      }[p.key];
-      s += '<circle cx="' + pnt.x.toFixed(1) + '" cy="' + pnt.y.toFixed(1) + '" r="3.4" fill="' + color + '"/>';
-      s += '<text x="' + (pnt.x + 6).toFixed(1) + '" y="' + (pnt.y - 3).toFixed(1) + '" class="sky-planet-label" fill="' + color + '">' + p.name + '</text>';
-    });
-
-    // 달
-    if (c.moonHor.alt > 0) {
-      const p = proj(c.moonHor.alt, c.moonHor.az);
-      s += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="7" fill="' + (red ? RC.moon : 'rgba(255,240,200,') + (0.3 + c.phase.illum * 0.7).toFixed(2) + ')"/>';
-      s += '<text x="' + (p.x + 9).toFixed(1) + '" y="' + (p.y + 4).toFixed(1) + '" class="sky-planet-label" fill="' + (red ? RC.moonLabel : '#ffeec8') + '">달</text>';
-    }
-
     // 천정
     s += '<circle cx="' + cx + '" cy="' + cy + '" r="1.6" fill="' + (red ? RC.zenith : 'rgba(255,255,255,.5)') + '"/>';
-
-    /* v3.128 은 낮에 성도 위에 「낮 하늘 막」을 덮고 태양을 그렸습니다.
-       v3.134 — 2026-12-11 남현님 「그냥 낮이랑 구분하지 말아줘」: 낮에도 전천 지도를
-       밤 원판 그대로 그립니다(낮 막 없음). 태양과 「· 낮」 안내는 그대로 둡니다. */
-    const sunAlt = c.sunHor ? c.sunHor.alt : -90;
-    if (sunAlt > -1) {
-      const sp = proj(sunAlt, c.sunHor.az);
-      s += '<circle cx="' + sp.x.toFixed(1) + '" cy="' + sp.y.toFixed(1) + '" r="12" fill="' +
-        (red ? 'rgba(255,150,110,.32)' : 'rgba(255,236,160,.38)') + '"/>';
-      s += '<circle cx="' + sp.x.toFixed(1) + '" cy="' + sp.y.toFixed(1) + '" r="6.5" fill="' +
-        (red ? '#ffb08a' : '#ffe9a8') + '"/>';
-      s += '<text x="' + (sp.x + 10).toFixed(1) + '" y="' + (sp.y + 4).toFixed(1) + '" class="sky-planet-label" fill="' +
-        (red ? '#ffc0a4' : '#fff3cd') + '">태양 ' + Math.round(sunAlt) + '°</text>';
-    }
 
     // --- 클릭·탭 히트 영역(투명) ---
     ['시리우스', '베텔게우스', '리겔', '베가', '데네브', '알타이르', '카펠라', '폴룩스', '아르크투루스',
@@ -9863,7 +9954,10 @@
   /* v3.152 — 라이브 하늘 하단 정돈: 긴 안내(토스트)가 화면 절반 폭에 갇혀 낱말 중간에서
      끊기고 시야 중앙 카드·조작 줄을 덮던 것을 고쳤습니다. 중앙에 천체가 없을 때는
      「가까운 천체」를 눌러 그 방향으로 시선을 맞추는 찾기를 넣었습니다. */
-  const APP_PATCH = '63';
+  /* v3.154 — 전천 지도 이름표 정리: 행성·달·해 이름표를 겹침 검사 없이 오른쪽에 찍어
+     「토성해왕성」·「달+염소자리」처럼 한 낱말로 읽히던 것을 빈 자리(오른쪽 → 왼쪽 → 위 → 아래 → 대각 →
+     더 멀리)를 찾아 놓도록 고쳤습니다. 글자 폭도 어림수 대신 실제 글꼴로 재어 상자를 잡습니다. */
+  const APP_PATCH = '64';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;
@@ -11949,6 +12043,8 @@
       };
     },
     map: function () { return { on: !!mapEast.on, drawn: mapEast.drawn || 0 }; },
+    /* v3.154 — 전천 지도 행성·달·해 이름표 배치 결과(검증용): anchor 는 놓인 방향, area 는 겹친 넓이. */
+    mapLabels: function () { return (skyMapPlanetFits || []).slice(); },
     /* -- 검증용 — v3.95: 이번 프레임에 캔버스에 실제로 쓴 별 이름(고정 20개 + 추가 후보). */
     starLabels: function () { return (live.starLabels || []).map(function (o) { return { name: o.name, mag: o.mag, x: o.x, y: o.y, fixed: !!o.fixed }; }); },
     /* v3.126 — HUD 칩과 겹쳐 이번 프레임까지 접힌 이름표 수(검증용) */
