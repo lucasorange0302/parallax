@@ -89,12 +89,17 @@ def part_a(br, base):
          and 'data-open="share"' not in idx.split('id="moreMenu"')[1].split('id="appVer"')[0],
          'moreMenu')
     app = (ROOT / 'app.js').read_text(encoding='utf-8')
-    T.ok('A5 app.js APP_RELEASE 39 · APP_PATCH 60 (v3.150)',
-         "const APP_RELEASE = '39'" in app and "const APP_PATCH = '60'" in app, 'app.js')
+    # v3.151 — 판이 올라가도 이 회귀 검사가 살아 있도록 「v3.150 이상」으로 읽습니다.
+    import re as _re
+    patch = int(_re.search(r"const APP_PATCH = '(\d*)'", app).group(1) or 0)
+    T.ok('A5 app.js APP_RELEASE 39 · APP_PATCH 60 이상 (v3.150 이후)',
+         "const APP_RELEASE = '39'" in app and patch >= 60, {'patch': patch})
     sw = (ROOT / 'sw.js').read_text(encoding='utf-8')
-    T.ok('A6 sw.js 캐시 2026-12-13.2', "var VERSION = '2026-12-13.2'" in sw, 'sw.js')
+    swv = _re.search(r"var VERSION = '([^']+)'", sw).group(1)
+    T.ok('A6 sw.js 캐시 2026-12-13.2 이상', swv.startswith('2026-12-1') and swv >= '2026-12-13.2', swv)
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')[:4000]
-    T.ok('A7 README 최상단이 v3.150 기록', 'v3.150' in readme.split('##')[1], readme.split('##')[1][:80])
+    T.ok('A7 README 최상단에 v3.150 이후 기록',
+         bool(_re.search(r'v3\.1(5|6|7|8|9)\d', readme.split('##')[1])), readme.split('##')[1][:80])
     notices = (ROOT / 'data-notices.js').read_text(encoding='utf-8')[:60000]
     T.ok('A8 data-notices.js 에 v3.150 이 들어감', '3.150' in notices, 'data-notices')
 
@@ -356,7 +361,7 @@ def part_h(br, base):
         .map(e => e.getAttribute('data-nav'))})""")
     T.ok('H2 라이브 화면에서는 「라이브」 탭이 켜짐', (not st['on']) and st['nav'] == ['live'], st)
     ver = pg.evaluate("() => (document.querySelector('[data-app-version]') || {}).textContent || ''")
-    T.ok('H3 앱 표기 PARALLAX v3.150', ver.strip() == 'PARALLAX v3.150', ver)
+    T.ok('H3 앱 표기 PARALLAX v3.150 이상', ver.strip().startswith('PARALLAX v3.1') and ver.strip() >= 'PARALLAX v3.150', ver)
     ctx.close()
 
     ctx, pg, errs = T.open_page(br, base, 'desktop.html', '#learn', viewport=(1280, 800), mobile=False)

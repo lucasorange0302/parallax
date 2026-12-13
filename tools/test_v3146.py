@@ -118,8 +118,8 @@ def section_source():
     m = re.search(r"const APP_PATCH = '(\d*)'", _app)
     ok('A1 app.js APP_PATCH ≥ 56 → v3.146 이상', bool(m) and int(m.group(1) or 0) >= 56,
        {'patch': m.group(1) if m else None})
-    ok('A2 sw.js VERSION ≥ 2026-12-12.8', SW_VER.startswith('2026-12-12.') and int(SW_VER.split('.')[-1]) >= 8,
-       {'ver': SW_VER})
+    # v3.151 — 판이 올라가도 살아 있게 「2026-12-12.8 이상」으로 읽습니다.
+    ok('A2 sw.js VERSION ≥ 2026-12-12.8', SW_VER >= '2026-12-12.8', {'ver': SW_VER})
     pages = {}
     for n in ('index', 'mobile', 'desktop', '패럴랙스지도'):
         p = ROOT / (n + '.html')
