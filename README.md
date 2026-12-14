@@ -23,10 +23,10 @@
 
 ### ④ 검증·배포
 - 신규 `tools/test_v3162.py` **39검사** — 판·문서 7 · 접기/펼침 11(첫 방문 펼침 · 접으면 카드가 올라옴 · 줄 문구 · 값 유지 · 관측지 변경 반영 · 새로고침 기억 · 6폭) · 카드 발치 8(1280·1024 각각) · 문구·색 4 · 회귀 9 — **로컬 39/39 · Vercel 39/39 · GitHub Pages 39/39**.
-- 회귀: `audit_v3152` 20화면 × 5기기 **문제 0** · `test_v3161` **28/28** · `test_v3160` **27/27** · `test_v3159` **91/91** · `audit_flows_1213` 흐름 **30/30** (모두 로컬).
+- 회귀: `audit_v3152` 20화면 × 5기기 **문제 0**(로컬·Vercel) · `test_v3161` **28/28** · `test_v3160` **27/27** · `test_v3159` **91/91** · `audit_flows_1213` 흐름 **30/30** (모두 로컬).
 - 관측 명소 34곳: 정상 28 · 방화벽 차단 2(강화 마니산·제주별빛누리) · 404 위장 2(영양 반딧불이·영천 보현산) · 응답 없음 2(김해천문대·부산시민천문대) — 정남진은 첫 점검에서 연결 실패였으나 재확인 200(일시적). **주소를 바꿀 근거 없음**(지난 회차와 같은 구성). Supabase `pending_moderation_count()` **게시판 0 · 댓글 0 · 사진 0**.
-- `sw.js` 캐시 `2026-12-14.7` · 앱 표기 `v3.162` · `data-notices.js` 재생성 — 커밋 `%s`·`%s` — Vercel·Pages **HTTP 200 + `v3.162` + `2026-12-14.7`**.
-- 스크린샷 `screenshots/v3162/` — `before/`(고치기 전 390·1280 화면 8종 + 카드) · `after_m390_today_open`·`after_m390_today_folded`·`after_m360_today_folded`·`after_land844_folded`·`after_d1280_today_open`·`after_m390_card_actions`·`after_d1280_card_actions`·`after_m390_today_folded_red`.
+- `sw.js` 캐시 `2026-12-14.7` · 앱 표기 `v3.162` · `data-notices.js` 재생성(134개) — 커밋 `850256d`(제품) — Vercel·Pages **HTTP 200 + `v3.162` + `2026-12-14.7`**.
+- 스크린샷 `screenshots/v3162/` — 고치기 전 `before/`(390·1280 화면 8종) · `before_card_1280x800_stretched_buttons`(179px 로 늘어나고 안내·인쇄가 잘린 카드) · `before_card_390x844_stacked_buttons`(두 버튼이 두 줄) / 고친 뒤 `after_m390_today_open`·`after_m390_today_folded`·`after_m360_today_folded`·`after_land844_folded`·`after_d1280_today_open`·`after_m390_card_actions`·`after_d1280_card_actions`·`after_m390_today_folded_red`(로컬·Vercel).
 
 ### 남긴 판단 / 참고
 - 접기를 **자동으로 켜지 않았습니다**. 지역을 고르는 순간 접히면 날짜·시각까지 이어서 바꾸려는 손을 가로막기 때문입니다. 접기는 사용자가 한 번 정하는 선택으로 두고 기억합니다.
