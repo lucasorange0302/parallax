@@ -570,6 +570,20 @@
   }
 
   /* --------------------------------------------------------------- 히어로 */
+  /* v3.162 — 관측지·날짜 요약 줄(패널을 접었을 때 보이는 한 줄).
+     접힌 채로도 어느 지역·어느 밤·몇 시인지 바로 읽히게 합니다. */
+  function cpShortWhen(shownDate, timeLabel) {
+    const m = Number(shownDate.slice(5, 7)), d = Number(shownDate.slice(8, 10));
+    const clock = String(timeLabel || '').replace(/\s*\((지금|타임랩스)\)$/, '');
+    return m + '/' + d + ' (' + weekdayKR(shownDate) + ') ' + clock;
+  }
+  function syncCpBar(site, shownDate, timeLabel) {
+    const place = $('#cpBarPlace'), when = $('#cpBarWhen');
+    /* 접힌 한 줄은 넓은 여유가 있어 하늘 어둠(Bortle)까지 같이 적습니다 — 어디서 보는 밤인지 한눈에. */
+    if (place) place.textContent = site.name + (site.bortle ? ' · Bortle ' + site.bortle : '');
+    if (when) when.textContent = cpShortWhen(shownDate, timeLabel);
+  }
+
   function renderHero(c) {
     const n = c.night, site = state.site;
     const timeLabel = state.simJd != null
@@ -718,6 +732,9 @@
         el.addEventListener('click', function () { openObject(el.getAttribute('data-obj')); });
       });
     }
+
+    /* v3.162 — 패널을 접어 둔 채로도 지금 보고 있는 관측지·날짜가 요약 줄에 그대로 남습니다. */
+    syncCpBar(site, shownDate, timeLabel);
   }
 
   /* ------------------------------------------------- 시간별 구름양 패널 */
@@ -10074,7 +10091,10 @@
   /* v3.161 — 17시 대규모 업데이트: 「밤새 지수가 비슷할 때」 12~12점 → 12점,
      쌍둥이자리 유성우 카드의 달 문구(가는 달 → 달 23%), 데스크톱 라이브 하늘 화면 높이 맞춤,
      가로 칩 줄 끝 페이드. (layout.js·layout-desktop.css·styles.css·data.js) */
-  const APP_PATCH = '71';
+  /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
+     (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
+     버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
+  const APP_PATCH = '72';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;
@@ -14969,6 +14989,36 @@
       refreshDeclination(prevDecl);
       toast('관측지 좌표를 적용했습니다.');
     });
+
+    /* v3.162 — 관측지·날짜 패널 접기: 값을 고른 뒤 한 줄로 접어 두면
+       「오늘 밤」 카드(관측 지수·달·어두운 시간)가 첫 화면에 바로 보입니다.
+       · 처음 온 사람(저장된 관측지 없음)은 펼친 채로 시작합니다.
+       · 한 번 접으면 그 선택을 기억합니다(ob.cpClosed) — 다시 온 날은 접힌 채로. */
+    const cpPanel = $('#controlPanel'), cpBarBtn = $('#cpBarBtn'), cpCollapseBtn = $('#cpCollapseBtn');
+    function cpSetCollapsed(on, persist) {
+      if (!cpPanel || !cpBarBtn) return;
+      const collapsed = !!on && (document.documentElement.getAttribute('data-layout') || '') === 'mobile';
+      cpPanel.classList.toggle('is-collapsed', collapsed);
+      cpBarBtn.setAttribute('aria-expanded', String(!collapsed));
+      if (cpCollapseBtn) cpCollapseBtn.setAttribute('aria-expanded', String(!collapsed));
+      cpBarBtn.title = collapsed ? '눌러서 관측지·날짜를 바꿉니다' : '눌러서 관측지·날짜를 한 줄로 접습니다';
+      const act = $('#cpBarAct');
+      if (act) act.textContent = collapsed ? '변경' : '접기';
+      if (persist !== false) store.set('cpClosed', collapsed);
+    }
+    if (cpBarBtn) {
+      cpBarBtn.addEventListener('click', function () { cpSetCollapsed(false); });
+      if (cpCollapseBtn) cpCollapseBtn.addEventListener('click', function () {
+        cpSetCollapsed(true);
+        /* 접은 뒤에는 방금 고른 관측지·날짜가 보이도록 패널 머리로 살짝 올립니다. */
+        try {
+          const r = cpPanel.getBoundingClientRect();
+          if (r.top < 0 || r.top > window.innerHeight * 0.6) cpPanel.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        } catch (e) { }
+      });
+      const savedCp = store.get('cpClosed', null);
+      cpSetCollapsed(savedCp === null ? !!store.get('site', null) : !!savedCp, false);
+    }
 
     $('#btnGeo').addEventListener('click', function () {
       if (!navigator.geolocation) { toast('이 브라우저는 위치 기능을 지원하지 않습니다.'); return; }

@@ -281,7 +281,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.161</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.162</p>
         </div>
       </div>
     </div>
@@ -332,6 +332,14 @@ body.red #bwSplash .bws-veil{
 
     <!-- 관측지·날짜 선택 -->
     <div class="control-panel" id="controlPanel">
+      <!-- v3.162 — 고른 뒤에는 한 줄 요약으로 접어 「오늘 밤」 카드가 먼저 보이게 합니다. -->
+      <button class="cp-bar" id="cpBarBtn" type="button" aria-expanded="true" aria-controls="cpBody" title="눌러서 관측지·날짜를 한 줄로 접습니다">
+        <span class="cp-bar-pin" aria-hidden="true">📍</span>
+        <span class="cp-bar-place" id="cpBarPlace">관측지 · 날짜</span>
+        <span class="cp-bar-when" id="cpBarWhen"></span>
+        <span class="cp-bar-act" id="cpBarAct">접기</span>
+      </button>
+      <div class="cp-body" id="cpBody">
       <div class="control-row control-row-region">
         <label class="field field-prov">
           <span class="field-label">시·도</span>
@@ -360,12 +368,13 @@ body.red #bwSplash .bws-veil{
         <!-- v3.143 — 전국 지역별 관측 지수 지도로 바로 (관측지 고르는 자리 옆) -->
         <a class="mini-btn krmap-jump" id="krMapJump" href="#sites" title="시·도 17곳과 관측 명소 34곳의 오늘 밤 관측 지수를 지도에서 한눈에 보고, 눌러서 관측지를 바꿉니다"><span aria-hidden="true">🗺️</span> 전국 관측 지수 지도</a>
         <span class="coord-note" id="coordNote">37.5665°N · 126.9780°E · Bortle 8</span>
-        <span class="region-hint" id="regionHint">시·도 → 시·군·구 순서로 좁혀집니다 · 2026.7 행정구역 기준</span>
+        <span class="rh-line"><span class="region-hint" id="regionHint">2026.7 행정구역 기준</span><button class="link-btn cp-collapse" id="cpCollapseBtn" type="button" aria-controls="cpBody" aria-expanded="true" title="관측지·날짜를 한 줄로 접어 오늘 밤 카드를 먼저 봅니다">⌃ 접기</button></span>
         <div class="custom-coords" id="customCoords" hidden>
           <label class="field field-sm"><span class="field-label">위도</span><input type="number" id="latInput" step="0.0001" min="-90" max="90" inputmode="decimal"></label>
           <label class="field field-sm"><span class="field-label">경도</span><input type="number" id="lonInput" step="0.0001" min="-180" max="180" inputmode="decimal"></label>
           <button class="btn btn-sm" id="btnApplyCoords">적용</button>
         </div>
+      </div>
       </div>
     </div>
 
@@ -1047,7 +1056,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">전국 관측 명소</p>
       <h2>집에서 30분, <span class="grad">별이 쏟아지는 곳</span>까지</h2>
-      <p class="section-sub">수도권부터 제주까지 34곳. 하늘의 어둠(Bortle)·해발과 운영시간·요금·예약 방식, 주차·화장실·계절 요령을 공식 페이지로 확인해 정리했습니다. <b>Bortle은 추정값</b>입니다.</p>
+      <p class="section-sub">수도권부터 제주까지 34곳. 어둠(Bortle)·해발·운영시간·요금·예약 방식과 주차·화장실·계절 요령을 공식 안내로 확인해 정리했습니다. <b>Bortle은 추정값</b>입니다.</p>
     </div>
 
     <!-- v3.143 — 🗺️ 전국 지역별 관측 지수 지도 (시·도 17 · 관측 명소 34) / v3.144 — 오늘 밤 ↔ 내일 밤 -->

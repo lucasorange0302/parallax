@@ -221,6 +221,41 @@ body.red .nav-link.is-active { color: #1a0402; }
   backdrop-filter: blur(14px);
 }
 .control-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+
+/* v3.162 — 관측지·날짜를 한 줄로 접는 요약 줄(접힘/펼침).
+   · 펼쳤을 때: 패널 머리줄「📍 관측지·날짜」 + 오른쪽 「접기」
+   · 접혔을 때: 「📍 서울 · 12/14 (월) 18:16」 + 오른쪽 「변경」
+   접으면 「오늘 밤」 카드(관측 지수·달·어두운 시간)가 첫 화면으로 올라옵니다.
+   넓은 화면은 패널이 이미 한 줄(≈100px)이라 접지 않습니다 — 모바일 판에서만 보입니다. */
+.cp-bar {
+  display: none; align-items: center; gap: 7px; width: 100%;
+  min-height: 32px; padding: 0 1px; margin: -2px 0 10px;
+  background: none; border: 0; border-radius: 8px;
+  color: var(--text); font: 700 .84rem var(--font); text-align: left;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background .16s ease;
+}
+html[data-layout="mobile"] .control-panel.is-collapsed .cp-bar { display: flex; }
+.cp-bar:hover { background: rgba(255, 255, 255, .035); }
+.cp-bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cp-bar-pin { flex: 0 0 auto; font-size: .9rem; line-height: 1; }
+.cp-bar-place { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-bar-when { flex: 0 0 auto; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cp-bar-act {
+  flex: 0 0 auto; margin-left: auto; padding-left: 4px;
+  color: var(--accent-3); font-size: .76rem; font-weight: 700; letter-spacing: .01em;
+}
+.cp-bar-act::after { content: ' ⌄'; font-size: .72rem; }
+.control-panel.is-collapsed .cp-bar { margin-bottom: 0; }
+.control-panel.is-collapsed .cp-body { display: none; }
+/* 접기 — 펼친 패널의 마지막 안내줄 끝에 작게 붙습니다(줄을 더 쓰지 않음). */
+.cp-collapse { display: none; }
+.rh-line { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+html[data-layout="mobile"] .rh-line { grid-column: 1 / -1; }
+html[data-layout="mobile"] .control-panel:not(.is-collapsed) .cp-collapse {
+  display: inline-flex; align-items: center; margin-left: auto; padding: 0 2px;
+  min-height: 24px; color: var(--accent-3); font-size: .74rem; font-weight: 700; text-decoration: none;
+}
 /* 시·도 → 시·군·구 2단계 선택 */
 .control-row-region .field-prov { flex: 0 0 196px; }
 .control-row-region .field-dist { flex: 1 1 232px; max-width: 280px; }
@@ -6974,12 +7009,15 @@ body.red .krmap-jump { color: #ffb08a; border-color: rgba(255, 120, 80, .42); ba
      (전에는 「버튼 + 안내문 + 인쇄 링크」가 세 줄로 쌓여 사이드 칸이 길었습니다.)
    · 카드 미리보기 창은 그림을 화면 폭에 맞춰 보여 주고, 저장·공유 버튼을 손끝 높이(46px)로.
    ========================================================================= */
-.sum-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.sum-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; align-items: start; }
 .sum-actions .btn { margin-top: 0; min-height: 44px; padding: 0 10px; font-size: .8rem; gap: 6px; white-space: nowrap; }
 .sum-actions .btn svg { flex: 0 0 auto; }
-.summary-side .sum-actions { flex: 1 1 100%; }
+/* v3.162 — 세로 flex 안에서 「flex-basis: 100%」 가 *높이* 100% 로 잡혀, 데스크톱에서
+   「플랜 복사」·「카드 저장」이 179px 짜리 큰 네모로 늘어나고 아래 안내·인쇄가 카드 밖으로
+   밀려나 있던 것을 바로잡았습니다(기준 높이는 내용만큼). */
+.summary-side .sum-actions { flex: 0 0 auto; width: 100%; }
 @media (max-width: 980px) {
-  .summary-side .sum-actions { flex: 1 1 100%; margin-top: 6px; }
+  .summary-side .sum-actions { flex: 0 0 auto; width: 100%; margin-top: 6px; }
   .summary-side .sum-actions .btn { margin-top: 0; }
 }
 

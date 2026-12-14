@@ -43,9 +43,10 @@ html[data-layout="desktop"] .control-row .field select,
 html[data-layout="desktop"] .control-row .field input { width: 100%; min-width: 0; }
 html[data-layout="desktop"] .field select, html[data-layout="desktop"] .field input { padding: 10px 12px; }
 /* v3.149 — 1150px 이하(태블릿·작은 창)에서는 4번째 칸이 65~89px 로 줄어 안내문이 다섯 줄로
-   쪼개졌습니다. 그 폭에서는 안내문이 제 줄을 다 쓰게 합니다(1280 넓은 화면은 그대로). */
+   쪼개졌습니다. 그 폭에서는 안내문이 제 줄을 다 쓰게 합니다(1280 넓은 화면은 그대로).
+   v3.162 — 안내문과 「접기」를 한 줄 상자(.rh-line)로 묶었으므로 그 상자를 지정합니다. */
 @media (max-width: 1150px) {
-  html[data-layout="desktop"] .control-row-sub > .region-hint { grid-column: 1 / -1; }
+  html[data-layout="desktop"] .control-row-sub > .rh-line { grid-column: 1 / -1; }
 }
 /* v3.149 — 위경도 펼침은 어느 폭에서도 제 줄을 다 씁니다(칸에 갇혀 세로로 쌓이던 것). */
 html[data-layout="desktop"] .control-row-sub > .custom-coords { grid-column: 1 / -1; }
