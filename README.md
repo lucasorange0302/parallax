@@ -20,8 +20,9 @@
 
 ### ④ 검증·배포
 - 신규 `tools/test_v3161.py` **27검사** — 판·문서 6 · 밤새 지수 문구 4 · 데스크톱 무대 5(4크기+1280 대조) · 칩 줄 페이드 6 · 회귀 6(20화면 × 390·1280 넘침·콘솔·레드라이트·단일 파일판·기존 버튼 이름).
-- 스크린샷 `screenshots/v3161/` — 고치기 전 `before/`(390·1280 화면 7종) · 고친 뒤 `after_m390_today`·`after_m390_catalog`·`after_m360_today`·`after_t768_live`·`after_d1024_live`·`after_d1280_live`·`after_d1280_today`·`after_m390_live_red`.
-- `sw.js` 캐시 `2026-12-14.6` · 앱 표기 `v3.161` · `data-notices.js` 재생성 · 커밋 해시는 아래 「배포」에 적습니다.
+- **로컬 27/27 · Vercel 27/27 · GitHub Pages 27/27**. 회귀: `test_v3159` **91/91**(로컬) · `test_v3160` **27/27**(로컬·Vercel) · `audit_v3152` 20화면 × 5기기 **문제 0**(로컬·실서버).
+- 스크린샷 `screenshots/v3161/` — 고치기 전 `before/`(390·1280 화면 7종 + 오늘 밤 전체) · 고친 뒤 `after_m390_today`·`after_m390_catalog`·`after_m360_today`·`after_t768_live`·`after_d1024_live`·`after_d1280_live`·`after_d1280_today`·`after_m390_live_red`.
+- `sw.js` 캐시 `2026-12-14.6` · 앱 표기 `v3.161` · `data-notices.js` 재생성(133개) · 커밋 `131e5d7`(제품) — Vercel(`https://parallax-kr.vercel.app`)·GitHub Pages(`https://lucasorange0302.github.io/parallax/`) 모두 **HTTP 200 + `v3.161` + 캐시 `2026-12-14.6`** 확인(`/`·`desktop.html`·단일 파일판 포함 200).
 
 ### 남긴 판단 / 참고
 - 1280×800 에서 무대 아래 **시간 도크**(재생·다이얼)는 여전히 화면 밖입니다. 하늘을 386px 까지 줄여야 도크까지 한 화면에 들어오는데, 하늘을 그만큼 줄이는 것보다 스크롤 한 번이 낫다고 보아 **하늘 우선**으로 두었습니다.
