@@ -174,7 +174,7 @@ def main():
     try:
         # ------------------------------------------------------------- A 판·문서
         ok('A1 앱 판 v3.159 이상', PATCH >= 69 and LABEL >= 'v3.159', LABEL)
-        ok('A2 sw 캐시 2026-12-14.4 이상', SW_VER >= '2026-12-14.4', SW_VER)
+        ok('A2 sw 캐시 2026-12-14.4 이상', tuple(int(x) for x in re.findall(r'\d+', SW_VER)) >= (2026, 12, 14, 4), SW_VER)
         ok('A3 세 판 표기 v3.159', all(('PARALLAX ' + LABEL) in d for d in (_index, _mobile, _desktop)), LABEL)
         ok('A4 카드 창 노드 — 길게 누르기용 그림·복사·안내( id )',
            all(s in _index for s in ('id="nightCardImg"', 'id="ncCopy"', 'id="ncHint"', 'id="ncFrame"')), '')

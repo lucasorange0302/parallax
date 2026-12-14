@@ -145,7 +145,8 @@ def main():
     try:
         # ------------------------------------------------------------ A 판·문서
         ok('A1 앱 판 v3.163', PATCH >= 73 and LABEL >= 'v3.163', {'patch': PATCH, 'label': LABEL})
-        ok('A2 sw 캐시 2026-12-14.8 이상', SW_VER >= '2026-12-14.8', SW_VER)
+        ok('A2 sw 캐시 2026-12-14.8 이상',
+           tuple(int(x) for x in re.findall(r'\d+', SW_VER)) >= (2026, 12, 14, 8), SW_VER)
         ok('A3 세 판 표기 + 단일 파일판에 새 규칙',
            all(('PARALLAX ' + LABEL) in d for d in (_index, _mobile, _desktop))
            and 'sb-it' in _single and 'ddayRailCal' in _single,
@@ -271,8 +272,10 @@ def main():
             pg.evaluate("document.body.classList.add('red')")
             pg.wait_for_timeout(700)
             b2 = pg.evaluate(BASIS)
-            ok('D3 레드라이트에서도 근거 줄이 붉게 (rgb(176, 85, 64))',
-               b2 and b2['color'].replace(' ', '') == 'rgb(176,85,64)', b2 and b2['color'])
+            # v3.165 — 레드라이트 --muted 를 #b05540(3.69:1) → #d0734c(5.45:1) 로 올려
+            #   「근거 줄이 붉고, 카드 위에서 읽힌다」는 뜻은 그대로 두고 값만 새 팔레트로.
+            ok('D3 레드라이트에서도 근거 줄이 붉게 (rgb(208, 115, 76))',
+               b2 and b2['color'].replace(' ', '') == 'rgb(208,115,76)', b2 and b2['color'])
             pg.screenshot(path=str(SHOT / ('after_m390_basis_red_%s.png' % TAG)))
             ctx.close()
 

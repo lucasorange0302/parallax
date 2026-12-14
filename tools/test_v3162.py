@@ -120,7 +120,7 @@ def main():
     try:
         # ------------------------------------------------------------ A 판·문서
         ok('A1 앱 판 v3.162 이상', PATCH >= 72 and LABEL >= 'v3.162', {'patch': PATCH, 'label': LABEL})
-        ok('A2 sw 캐시 2026-12-14.7 이상', SW_VER >= '2026-12-14.7', SW_VER)
+        ok('A2 sw 캐시 2026-12-14.7 이상', tuple(int(x) for x in re.findall(r'\d+', SW_VER)) >= (2026, 12, 14, 7), SW_VER)
         ok('A3 세 판 표기 + 단일 파일판에 접기 규칙',
            all(('PARALLAX ' + LABEL) in d for d in (_index, _mobile, _desktop))
            and 'cp-bar' in _single and 'is-collapsed' in _single and 'cpCollapseBtn' in _single,
