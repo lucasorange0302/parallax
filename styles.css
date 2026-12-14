@@ -7175,3 +7175,27 @@ body.red .mf-hub { color: #ffb59a; }
 /* v3.150 — 용어사전 패널: 위 탭·제목과 같은 말을 두 번 쓰지 않도록 안쪽 머리표를 접습니다
    (검색·갈래 칩은 그대로 — 개수 알약(89)과 한 줄 안내는 위 설명문이 이미 합니다) */
 #glossaryPanel > .panel-head { display: none; }
+
+/* v3.158 — 가로로 든 폰에서 오른쪽 조작 줄(🛰·🔍·🔭·⭐·＋·70°·－)이 화면 위로 넘쳐
+   첫 버튼이 잘리고 위쪽 칩(센서·딥스카이)을 덮던 것.
+   실측(고치기 전): 844×390 조작 줄 y −5(🛰 5px 잘림) · 740×360 y −35(35px 잘림) ·
+   667×375 y −20 · 그리고 844×390 에서 🛰 가 「센서」 칩(x 790~834 · y 10~35)을, 🔍 가
+   「딥스카이 OFF」 칩(y 43~68)을 덮었습니다. 세로 길이 305px 가 화면 높이(312px)보다 길어서입니다.
+   높이가 470px 이하인 가로 화면에서는 **두 칸으로 접어** 188px 로 낮춥니다(버튼 44px 그대로 —
+   손가락 닿는 면을 줄이지 않습니다). 한 줄로 둘 때 칩 아래(68px)를 비켜 가려면 화면 높이가
+   480px 넘어야 하는데(조작 줄 305 + 아래 12 + 칩 68 + 위 여백), 932×430 에서도 🔍 가 딥스카이
+   칩을 1,100px² 덮었습니다. 세로 화면·데스크톱 판은 이 규칙의 영향을 받지 않습니다. */
+@media (max-height: 470px) {
+  html[data-layout="mobile"] .live-zoom {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    gap: 4px 6px;
+    justify-items: center;
+    align-items: center;
+    right: 8px;
+    bottom: 8px;
+  }
+  html[data-layout="mobile"] .live-fov-val { min-width: 30px; text-align: center; }
+}

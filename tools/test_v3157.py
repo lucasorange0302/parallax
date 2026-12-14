@@ -295,11 +295,13 @@ def aim(pg, ra, dec, fov=60):
 
 # ======================================================================== A 판·문서
 def part_a():
-    ok('A1 판 번호 %s (APP_PATCH %d)' % (LABEL, PATCH), LABEL == 'v3.157' and PATCH == 67,
+    # v3.158 — 이 회차 검사가 이후 판에서도 돌도록 판 계약을 「v3.157 이상」으로 넓혔습니다.
+    _rel, _pat = (int(x) for x in LABEL[1:].split('.'))
+    ok('A1 판 번호 %s (v3.157 이상)' % LABEL, (_rel, _pat) >= (3, 157),
        {'label': LABEL, 'patch': PATCH})
-    ok('A2 sw 캐시 2026-12-14.2', SW_VER == '2026-12-14.2', SW_VER)
+    ok('A2 sw 캐시 2026-12-14.2 이상', SW_VER >= '2026-12-14.2', SW_VER)
     head = _readme.split('\n\n')[0]
-    ok('A3 README 맨 위 v3.157 회차', 'v3.157' in head, head[:80])
+    ok('A3 README 에 v3.157 회차 기록', 'v3.157' in _readme, head[:80])
     ok('A4 공지사항(data-notices)에 v3.157', '"v": "3.157"' in _noti,
        [l.strip()[:60] for l in _noti.splitlines() if '3.157' in l][:2])
     pages = {n: (ROOT / (n + '.html')).read_text(encoding='utf-8') for n in ('index', 'mobile', 'desktop', '패럴랙스지도')
