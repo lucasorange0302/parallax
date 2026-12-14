@@ -7,8 +7,12 @@
    · v3.147 — 「밤의 띠」: 17시 → 다음 날 07시를 한 줄로 그려 그 밤의 어둠·달·시간별 지수를
      한눈에 보여 줍니다(화면의 밤 타임라인·시간별 차트와 같은 값). 달은 위상 그림으로,
      구역 색은 낮 → 박명 → 완전한 어둠의 다섯 단계입니다.
-   · 저장은 canvas.toBlob → <a download>, 공유는 navigator.share(파일)이 되는 기기에서만
-     버튼을 보입니다(아이폰 사파리·크롬 안드로이드). 둘 다 없으면 「이미지로 저장」만.
+   · v3.159 — 아이폰 「이미지로 저장」이 갤러리(사진 앱)에 들어가게:
+     손에 든 기기(아이폰·아이패드·안드로이드)에서는 「사진 앱에 저장」이 **공유 창**을 열고,
+     공유 창의 「이미지 저장」이 사진 앱 저장입니다(웹에서 사진 앱에 넣는 표준 길).
+     공유 창은 누른 손짓 안에서만 열리므로 PNG 를 미리 한 벌 만들어 두고, 만든 그림은
+     미리보기 위에 같은 크기의 <img> 로도 얹어 **길게 눌러 「사진에 추가」** 로도 저장됩니다.
+     안 되는 기기에서는 예전처럼 <a download> 로 내려받습니다.
    · 레드라이트 모드에서는 붉은 팔레트로 그립니다(밤에 눈부시지 않게).
    ========================================================================= */
 (function () {
@@ -527,21 +531,19 @@
     if (!modal) return false;
     var sub = el('ncSub');
     if (sub) sub.textContent = subText(d);
-    var sh = el('ncShare');
-    if (sh) {
-      var canShareFile = false;
-      try {
-        canShareFile = !!(navigator.canShare && window.File &&
-          navigator.canShare({ files: [new File([new Blob([''], { type: 'image/png' })], 'a.png', { type: 'image/png' })] }));
-      } catch (e) { canShareFile = false; }
-      sh.hidden = !canShareFile;
-    }
+    /* 지난 카드의 그림이 남지 않게 — 새 그림은 prepare() 가 얹습니다(v3.159) */
+    var img = el('nightCardImg');
+    if (img) { img.hidden = true; img.removeAttribute('src'); }
+    syncActions();
     prevFocus = document.activeElement;
     modal.hidden = false;
     openState = true;
     document.body.style.overflow = 'hidden';
     var b = el('ncSave'); if (b && b.focus) { try { b.focus({ preventScroll: true }); } catch (e) { } }
     document.addEventListener('keydown', onKey, true);
+    /* 공유할 PNG 는 창이 뜬 다음에 만들어 둡니다 — 창이 늦게 뜨지 않게.
+       그 전에 「저장」을 누르면 save() 가 같은 손짓 안에서 만듭니다. */
+    setTimeout(function () { if (openState && last) prepare(); }, 60);
     return true;
   }
 
@@ -559,44 +561,212 @@
     if (e.key === 'Escape' && openState) { e.stopPropagation(); close(); }
   }
 
-  /* ------------------------------------------------------------ 저장·공유 */
-  function save() {
+  /* ============================================================ v3.159 저장·공유
+     아이폰 사파리(그리고 홈 화면 앱)는 <a download> 로 사진 앱에 넣지 못합니다 —
+     파일 앱의 내려받기 폴더로 가거나, 홈 화면 앱에서는 아무 일도 일어나지 않습니다.
+     사진 앱(갤러리)에 넣는 웹의 표준 길은 **공유 창**(navigator.share)이고, 공유 창의
+     「이미지 저장」이 곧 사진 앱 저장입니다. 그래서 누르는 즉시 공유 창을 엽니다.
+
+     · 공유 창은 사용자의 손짓(누름) 안에서만 열립니다. canvas.toBlob 은 다음 차례에 끝나
+       손짓이 끊기므로, PNG 를 문자열→Blob→File 로 **동기**로 한 벌 만들어 둡니다.
+       (창이 뜬 직후에 미리 만들고, 누를 때 아직 없으면 save() 가 같은 손짓 안에서 만듭니다.)
+     · 같은 그림을 <img> 로 미리보기 위에 얹어 두어, 길게 눌러 iOS 기본 메뉴의
+       「사진에 추가」로도 저장할 수 있습니다.
+     · 공유가 막힌 기기·브라우저에서는 예전처럼 <a download> 로 내려받습니다.
+     ============================================================ */
+  var sayTimer = null;
+  function say(msg) {
+    var t = el('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(function () { t.classList.remove('show'); }, 2800);
+  }
+
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    /* 아이패드 사파리는 맥으로 자신을 소개합니다 — 손가락이 여러 개면 아이패드 */
+    return /Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+  }
+  function isMobile() { return isIOS() || /Android/i.test(navigator.userAgent || ''); }
+  function canCopy() {
+    return !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem);
+  }
+  function canShareWith(file) {
+    try {
+      return !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+    } catch (e) { return false; }
+  }
+  /** 아직 File 이 없을 때(창을 여는 순간) 물어보는 용도 — 빈 PNG 한 장으로 가능 여부만 */
+  function canShareAny() {
+    try {
+      if (!navigator.share || !navigator.canShare || !window.File) return false;
+      var probe = new File([new Blob([''], { type: 'image/png' })], 'a.png', { type: 'image/png' });
+      return !!navigator.canShare({ files: [probe] });
+    } catch (e) { return false; }
+  }
+
+  function blobFromDataUrl(u) {
+    var s = String(u || '');
+    var comma = s.indexOf(',');
+    if (comma < 0) return null;
+    var bin = atob(s.slice(comma + 1));
+    var n = bin.length, arr = new Uint8Array(n);
+    for (var i = 0; i < n; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: 'image/png' });
+  }
+
+  /** 그린 카드를 PNG 한 벌(dataURL·Blob·File)로 — 같은 그림을 두 번 인코딩하지 않습니다. */
+  function prepare() {
+    if (!last || !last.canvas) return null;
+    if (last.file && last.file.size) return last.file;
+    try {
+      var url = last.canvas.toDataURL('image/png');
+      var blob = blobFromDataUrl(url);
+      if (!blob) return null;
+      last.dataUrl = url;
+      last.blob = blob;
+      try { last.file = new File([blob], fileName(last.data), { type: 'image/png' }); }
+      catch (e) { last.file = null; }
+    } catch (e) { return null; }
+    /* 길게 눌러 저장 — 미리보기 위에 같은 그림을 얹습니다 */
+    var img = el('nightCardImg');
+    if (img) {
+      if (img.getAttribute('src') !== last.dataUrl) img.setAttribute('src', last.dataUrl);
+      img.hidden = false;
+    }
+    return last.file || last.blob;
+  }
+
+  function fileOf() { return (last && last.file && last.file.size) ? last.file : null; }
+
+  function done(name, bytes, how, extra) {
+    var out = { name: name, bytes: bytes, how: how };
+    if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) out[k] = extra[k]; } }
+    if (last) last.save = out;
+    return out;
+  }
+
+  function download(blob, name) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 5000);
+      return true;
+    } catch (e) { return false; }   /* 내려받기가 막힌 브라우저 — 아래 값으로도 확인할 수 있게 남깁니다 */
+  }
+
+  /** 「저장」 한 번 — 손에 든 기기는 공유 창(사진 앱 저장), 나머지는 내려받기. */
+  function deliver(file, d, name, opts) {
+    if (!opts.download && isMobile() && canShareWith(file)) {
+      var p;
+      try {
+        p = navigator.share({ files: [file], title: 'PARALLAX · 오늘 밤 카드' });
+      } catch (e) { p = null; }
+      if (p && typeof p.then === 'function') {
+        return p.then(function () {
+          say('공유 창에서 「이미지 저장」을 고르면 사진 앱에 들어갑니다.');
+          return done(name, file.size, 'share');
+        }, function (err) {
+          var code = (err && err.name) || 'error';
+          if (code === 'AbortError') return done(name, file.size, 'share-cancel');   /* 사용자가 닫음 — 조용히 */
+          /* 공유가 막히면(권한·정책·홈 화면 앱) 예전처럼 내려받기 + 길게 누르기 안내 */
+          download(file, name);
+          say('공유 창을 열지 못해 파일로 내려받았습니다 — 위 카드를 길게 눌러 「사진에 추가」를 눌러도 됩니다.');
+          return done(name, file.size, 'download-fallback', { shareError: code });
+        });
+      }
+    }
+    download(file, name);
+    say(isMobile()
+      ? '위 카드를 길게 눌러 「사진에 추가」를 누르면 사진 앱에 저장됩니다.'
+      : '내려받기 폴더에 PNG 로 저장했습니다.');
+    return Promise.resolve(done(name, file.size, 'download'));
+  }
+
+  /**
+   * 이미지로 저장.
+   * 돌려주는 값은 예전 그대로 {name, bytes} 이고, 어떻게 저장했는지(how)를 덧붙입니다 —
+   * 'share'(공유 창) · 'share-cancel'(사용자가 닫음) · 'download' · 'download-fallback'.
+   */
+  function save(opts) {
+    opts = opts || {};
     var cv = last && last.canvas;
     if (!cv) return Promise.resolve(null);
-    var d = last.data;
+    var d = last.data, name = fileName(d);
+    var file = fileOf();
+    if (!file) prepare();                 /* 같은 손짓 안에서 — 공유 창이 열리려면 여기서 끝내야 합니다 */
+    file = fileOf();
+    if (file) return deliver(file, d, name, opts);
+    /* File 을 만들 수 없는 브라우저 — 예전처럼 비동기 toBlob 으로 내려받기 */
     return new Promise(function (resolve) {
-      function done(blob) {
+      if (!cv.toBlob) return resolve(null);
+      cv.toBlob(function (blob) {
         if (!blob) return resolve(null);
-        var name = fileName(d);
-        try {
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url;
-          a.download = name;
-          a.rel = 'noopener';
-          document.body.appendChild(a);
-          a.click();
-          setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 5000);
-        } catch (e) { /* 다운로드가 막힌 브라우저 — 아래 값으로도 확인할 수 있게 남깁니다 */ }
-        last.save = { name: name, bytes: blob.size };
-        resolve(last.save);
-      }
-      if (cv.toBlob) cv.toBlob(done, 'image/png');
-      else resolve(null);
+        last.blob = blob;
+        download(blob, name);
+        resolve(done(name, blob.size, 'download'));
+      }, 'image/png');
     });
   }
 
   function share() {
-    var cv = last && last.canvas;
-    if (!cv || !navigator.canShare) return false;
-    cv.toBlob(function (blob) {
-      if (!blob) return;
-      var f = new File([blob], fileName(last.data), { type: 'image/png' });
-      if (!navigator.canShare({ files: [f] })) return;
-      navigator.share({ files: [f], title: 'PARALLAX · 오늘 밤 하늘',
+    var file = fileOf();
+    if (!file) prepare();
+    file = fileOf();
+    if (!file || !canShareWith(file)) return false;
+    try {
+      navigator.share({ files: [file], title: 'PARALLAX · 오늘 밤 하늘',
         text: '오늘 밤 하늘 — ' + last.data.region + ' ' + last.data.dateLabel }).catch(function () { });
-    }, 'image/png');
+    } catch (e) { return false; }
     return true;
+  }
+
+  /** 그림을 클립보드로 — 카카오톡·메시지에 바로 붙여넣기 */
+  function copy() {
+    var file = fileOf();
+    if (!file) prepare();
+    if (!last || !last.blob || !canCopy()) return Promise.resolve(false);
+    var blob = last.blob;
+    return new Promise(function (resolve) {
+      var item;
+      try { item = new ClipboardItem({ 'image/png': blob }); }
+      catch (e) { return resolve(false); }
+      navigator.clipboard.write([item]).then(function () {
+        say('카드를 복사했습니다 — 카카오톡·메시지에 붙여넣으세요.');
+        resolve(true);
+      }, function () {
+        say('이 브라우저에서는 그림 복사가 안 됩니다 — 「사진 앱에 저장」을 눌러 주세요.');
+        resolve(false);
+      });
+    });
+  }
+
+  /* 버튼 이름·안내를 이 기기에 맞춥니다 — 아이폰은 「사진 앱에 저장」이 공유 창을 엽니다. */
+  function syncActions() {
+    var save = el('ncSave'), sh = el('ncShare'), cp = el('ncCopy'), hint = el('ncHint');
+    var shareOk = canShareAny();
+    var mobile = isMobile();
+    if (save) save.textContent = (mobile && shareOk) ? '사진 앱에 저장' : '이미지로 저장';
+    /* 아이폰은 「사진 앱에 저장」이 곧 공유라서, 같은 창을 여는 버튼을 둘 두지 않습니다. */
+    if (sh) sh.hidden = !(shareOk && !(mobile && shareOk));
+    if (cp) cp.hidden = !canCopy();
+    if (hint) {
+      if (mobile && shareOk) {
+        hint.textContent = isIOS()
+          ? '「사진 앱에 저장」을 누른 뒤 공유 창에서 「이미지 저장」을 고르면 사진 앱(갤러리)에 들어갑니다. 위 카드를 길게 눌러 「사진에 추가」를 눌러도 됩니다.'
+          : '「사진 앱에 저장」을 누르면 공유 창이 열립니다 — 「이미지 저장」을 고르세요. 위 카드를 길게 눌러도 됩니다.';
+      } else {
+        hint.textContent = '「이미지로 저장」을 누르면 내려받기 폴더에 PNG 로 저장됩니다. 위 카드를 길게 눌러 저장할 수도 있습니다.';
+      }
+    }
   }
 
   /* --------------------------------------------------------------- 연결 */
@@ -609,6 +779,7 @@
         if (e.target.closest('[data-nc-close]')) close();
         if (e.target.closest('#ncSave')) save();
         if (e.target.closest('#ncShare')) share();
+        if (e.target.closest('#ncCopy')) copy();
       });
     }
   }
@@ -621,7 +792,10 @@
     build: build,
     data: data,
     open: open, close: close,
-    save: save, share: share,
+    save: save, share: share, copy: copy,
+    prepare: prepare,
+    canShare: canShareAny,
+    isIOS: isIOS,
     fileName: fileName,
     subText: subText,
     isOpen: function () { return openState; },

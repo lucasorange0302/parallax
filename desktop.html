@@ -281,7 +281,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.158</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.159</p>
         </div>
       </div>
     </div>
@@ -2125,12 +2125,13 @@ body.red #bwSplash .bws-veil{
     <button class="modal-close" type="button" data-nc-close="1" aria-label="닫기">&times;</button>
     <h2 class="nc-title" id="ncTitle"><span aria-hidden="true">🖼</span> 오늘 밤 카드</h2>
     <p class="nc-sub" id="ncSub">10초 요약을 1080×1350 그림 한 장으로. 이 기기에서 그려 인터넷 없이도 저장됩니다.</p>
-    <div class="nc-frame"><canvas id="nightCardCanvas" width="1080" height="1350" aria-label="오늘 밤 요약 카드 미리보기"></canvas></div>
+    <div class="nc-frame" id="ncFrame"><canvas id="nightCardCanvas" width="1080" height="1350" aria-label="오늘 밤 요약 카드 미리보기"></canvas><img id="nightCardImg" alt="오늘 밤 요약 카드 — 길게 눌러 사진 앱에 저장" hidden></div>
     <div class="nc-actions">
       <button class="btn btn-primary" type="button" id="ncSave">이미지로 저장</button>
       <button class="btn btn-ghost" type="button" id="ncShare" hidden>공유</button>
+      <button class="btn btn-ghost" type="button" id="ncCopy" hidden>복사</button>
     </div>
-    <p class="nc-hint">아이폰은 사진 앱에 저장한 뒤 카카오톡으로 보내면 가장 깔끔합니다.</p>
+    <p class="nc-hint" id="ncHint">「이미지로 저장」을 누르면 내려받기 폴더에 PNG 로 저장됩니다. 위 카드를 길게 눌러 저장할 수도 있습니다.</p>
   </div>
 </div>
 
