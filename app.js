@@ -905,8 +905,10 @@
       const mean = Math.round(scoreBest.mean);
       const tierName = skcTier(mean).name;
       if (scoreBest.flat) {
-        html += '<p class="cc-recommend">🌙 밤새 관측 지수가 비슷합니다 <b>' + scoreBest.min + '~' + scoreBest.max + '점</b>' +
-          '<span>' + skcTier(Math.round(scoreBest.meanAll)).name + ' · 어느 시각이든 비슷합니다</span></p>';
+        /* v3.161 — 밤새 값이 모두 같을 때 「12~12점」이라 적히던 것을 「12점」으로. */
+        html += '<p class="cc-recommend">🌙 밤새 관측 지수가 비슷합니다 <b>' +
+          (scoreBest.min === scoreBest.max ? scoreBest.min + '점' : scoreBest.min + '~' + scoreBest.max + '점') + '</b>' +
+          '<span>' + skcTier(Math.round(scoreBest.meanAll)).name + '</span></p>';
       } else {
         const cw = hours.filter(function (x) { return x.score != null && x.abs >= scoreBest.fromAbs && x.abs <= scoreBest.toAbs && x.cloud != null; });
         const cmean = cw.length ? Math.round(cw.reduce(function (a, x) { return a + x.cloud; }, 0) / cw.length) : null;
@@ -10069,7 +10071,10 @@
      (night-card.js): 손에 든 기기에서는 공유 창을 열고, 미리보기를 길게 눌러도 저장되게. */
   /* v3.160 — 그 버튼 이름을 v3.159 이전처럼 「이미지로 저장」으로 되돌림(남현님 요청).
      손에 든 기기에서 누르면 여전히 공유 창이 열려 사진 앱으로 저장됩니다 — 기능 그대로, 이름만 원복. */
-  const APP_PATCH = '70';
+  /* v3.161 — 17시 대규모 업데이트: 「밤새 지수가 비슷할 때」 12~12점 → 12점,
+     쌍둥이자리 유성우 카드의 달 문구(가는 달 → 달 23%), 데스크톱 라이브 하늘 화면 높이 맞춤,
+     가로 칩 줄 끝 페이드. (layout.js·layout-desktop.css·styles.css·data.js) */
+  const APP_PATCH = '71';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;
@@ -14303,7 +14308,8 @@
       const win = bestScoreWindow(nightHourSeries(state.dateStr, site.lat, site.lon, site.bortle));
       if (win) {
         if (win.flat) {
-          lines.push('🎯 밤새 관측 지수가 비슷합니다: ' + win.min + '~' + win.max + '점 · 어느 시각이든 비슷');
+          lines.push('🎯 밤새 관측 지수가 비슷합니다: ' +
+            (win.min === win.max ? win.min + '점' : win.min + '~' + win.max + '점'));
         } else {
           const hrs = win.fromAbs === win.toAbs ? hh(win.fromAbs) + '시'
             : hh(win.fromAbs) + '시–' + hh(win.toAbs) + '시';

@@ -178,8 +178,12 @@
      그만큼 무대가 아래로 밀려 하단 ⚙ 조작·🎯 방향 맞추기 줄이 탭 바 뒤로 들어갑니다.
      무대가 실제로 시작하는 위치를 재어 CSS 변수 --live-top 으로 넘기면,
      layout-mobile.css 가 '화면 높이 - 탭 바 - 여유 - --live-top' 으로 높이를 잡아
-     조작 버튼이 늘 탭 바 위로 올라옵니다. */
-  if (mode === 'mobile') {
+     조작 버튼이 늘 탭 바 위로 올라옵니다.
+     v3.161 — 데스크톱에서도 같은 값을 재어 씁니다. 1280×800 같은 노트북 화면에서
+     무대가 68vh(542px)까지 커지며 아래로 83px 넘쳐, 확대/축소 열과 시간 도크를 보려면
+     스크롤해야 했습니다. layout-desktop.css 가 '화면 높이 - --live-top - 여유'로
+     높이를 제한해 하늘·조작·확대 열이 한 화면에 들어옵니다. */
+  if (mode === 'mobile' || mode === 'desktop') {
     var syncLiveTop = function () {
       var stage = document.getElementById('liveStage');
       var sec = document.querySelector('main > section[data-view="live"]');
@@ -204,8 +208,65 @@
     });
     window.addEventListener('orientationchange', function () { setTimeout(syncLiveTop, 200); });
     window.addEventListener('load', function () { syncLiveTop(); setTimeout(syncLiveTop, 900); });
+    /* 글자 크기(A− A+)를 바꾸면 히어로 높이가 달라집니다 — 그때도 다시 잽니다. */
+    var fsb = document.querySelectorAll('[data-fontsize], #btnFsMinus, #btnFsPlus, #btnFsReset');
+    Array.prototype.forEach.call(fsb, function (b2) {
+      b2.addEventListener('click', function () { setTimeout(syncLiveTop, 60); setTimeout(syncLiveTop, 400); });
+    });
     syncLiveTop();
   }
+
+  /* 9) 가로로 넘치는 칩·탭 줄 — 끝 페이드 마감 ------------------------------
+     좁은 화면에서 다음 칩이 글자 중간에서 뚝 끊겨 보이던 자리들을, 넘치는 줄에만
+     오른쪽 끝 페이드를 붙여 「옆으로 더 있다」로 읽히게 합니다(styles.css).
+     스크롤 위치에 따라 좌·우 페이드를 따로 켜고, 끝에 닿으면 그쪽은 꺼집니다. */
+  (function () {
+    var SEL = '#quickActions, #ddayRail, .chip-row, .hub-tabs-in';
+    var rows = [];
+    function refresh(el) {
+      if (!el) return;
+      var over = el.scrollWidth - el.clientWidth;
+      var fade = over > 2;
+      /* 페이드 폭은 남은 거리에 맞춰 줄입니다 — 10px 만 남았는데 26px 를 지우면
+         아직 보이는 마지막 칩까지 흐려집니다. */
+      var l = Math.max(0, Math.min(26, Math.round(el.scrollLeft)));
+      var r = Math.max(0, Math.min(26, Math.round(over - el.scrollLeft)));
+      el.style.setProperty('--fade-l', l + 'px');
+      el.style.setProperty('--fade-r', r + 'px');
+      if (el.classList.contains('is-hscroll') !== fade) el.classList.toggle('is-hscroll', fade);
+      el.classList.toggle('is-faded-l', fade && l > 1);
+      el.classList.toggle('is-faded-r', fade && r > 1);
+    }
+    function collect() {
+      var list = document.querySelectorAll(SEL);
+      Array.prototype.forEach.call(list, function (el) {
+        if (el.getAttribute('data-edge') !== '1') {
+          el.setAttribute('data-edge', '1');
+          el.addEventListener('scroll', function () { refresh(el); }, { passive: true });
+          if (window.MutationObserver) {
+            try { new MutationObserver(function () { refresh(el); }).observe(el, { childList: true }); } catch (e) { }
+          }
+          if (window.ResizeObserver) {
+            try { new ResizeObserver(function () { refresh(el); }).observe(el); } catch (e) { }
+          }
+        }
+        refresh(el);
+      });
+      rows = Array.prototype.slice.call(list);
+    }
+    function collectSoon() {
+      collect();
+      window.requestAnimationFrame(collect);
+      setTimeout(collect, 260);
+      setTimeout(collect, 900);
+    }
+    window.addEventListener('load', collectSoon);
+    window.addEventListener('resize', function () { setTimeout(collect, 80); });
+    window.addEventListener('orientationchange', function () { setTimeout(collect, 220); });
+    window.addEventListener('hashchange', function () { setTimeout(collect, 150); });
+    document.addEventListener('parallax:view', function () { setTimeout(collect, 150); });
+    if (document.readyState === 'complete') collectSoon(); else collect();
+  })();
 
   /* 5) 인쇄할 때는 지금 판 이름을 남깁니다 -------------------------------- */
   document.body.setAttribute('data-version', me.label);

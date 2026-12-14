@@ -121,8 +121,8 @@ def main():
     srv, base = (None, BASE) if BASE else T.local_server()
     try:
         # ------------------------------------------------------------- A 판·문서
-        ok('A1 앱 판 v3.160', PATCH == 70 and LABEL == 'v3.160', LABEL)
-        ok('A2 sw 캐시 2026-12-14.5', SW_VER == '2026-12-14.5', SW_VER)
+        ok('A1 앱 판 v3.160 이상', PATCH >= 70 and LABEL >= 'v3.160', LABEL)
+        ok('A2 sw 캐시 2026-12-14.5 이상', SW_VER >= '2026-12-14.5', SW_VER)
         ok('A3 세 판 표기 v3.160', all(('PARALLAX ' + LABEL) in d for d in (_index, _mobile, _desktop)), LABEL)
         ok('A4 README 에 v3.160 절 · 공지사항에 3.160',
            'v3.160' in _readme and '"3.160"' in _noti, {'readme': _readme.count('v3.160'), 'noti': _noti.count('3.160')})

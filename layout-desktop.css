@@ -272,6 +272,15 @@ html[data-layout="desktop"] body.red .app-side { background: linear-gradient(180
 /* 라이브 화면을 조금 더 크게 */
 html[data-layout="desktop"] #live .section-head { max-width: 900px; margin-bottom: 20px; }
 html[data-layout="desktop"] #live .live-stage { max-height: 68vh; }
+/* v3.161 — 노트북 화면 높이에 맞춰 무대를 줄입니다.
+   1280×800 에서 무대가 68vh(542px)까지 커지면 무대 아래쪽 83px 이 화면 밖으로 나가,
+   확대/축소 열·시야 중앙 카드·시간 도크를 보려면 스크롤해야 했습니다.
+   layout.js 가 실제 무대 꼭대기를 재어 --live-top 으로 넘깁니다(글자 크기에 따라 히어로가
+   커져도 값이 같이 바뀝니다). 화면이 낮으면 min-height 도 함께 줄여 잘림을 없냅니다. */
+html[data-layout="desktop"] #live .live-stage {
+  max-height: min(68vh, calc(100dvh - var(--live-top, 341px) - 18px));
+  min-height: min(320px, calc(100dvh - var(--live-top, 341px) - 18px));
+}
 html[data-layout="desktop"] .grid-1 { grid-template-columns: minmax(0, 1fr); }
 /* 데스크톱은 좌측 레일에 바로가기가 있으므로 떠 있는 독을 쓰지 않습니다 */
 html[data-layout="desktop"] .space-dock { display: none !important; }

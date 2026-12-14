@@ -5412,6 +5412,30 @@ input[type="range"] { touch-action: manipulation; }
 .dday-rail, .sg-thumbs, .li-thumbs, .chip-row, .ms-grid {
   scroll-padding-inline: 14px;
 }
+
+/* v3.161 — 가로로 넘치는 칩·탭 줄의 끝 페이드를 **스크롤 위치에 맞춰** 켜고 끕니다.
+   전에는 .chip-row·.quick-actions·.hub-tabs-in.is-scroll 에 페이드가 늘 걸려 있어,
+   끝까지 굴려도 마지막 칩이 흐려졌고 넘치지 않는 줄도 오른쪽이 지워졌습니다.
+   layout.js 가 넘치는 줄에만 is-hscroll, 좌·우 끝에 is-faded-l/is-faded-r 을 붙입니다. */
+html[data-layout] .hub-tabs-in {
+  -webkit-mask-image: none; mask-image: none;
+}
+html[data-layout] .chip-row:not(.is-hscroll),
+html[data-layout] .quick-actions:not(.is-hscroll) {
+  -webkit-mask-image: none; mask-image: none;
+}
+html[data-layout] .is-hscroll.is-faded-r {
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - var(--fade-r, 26px)), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - var(--fade-r, 26px)), transparent 100%);
+}
+html[data-layout] .is-hscroll.is-faded-l {
+  -webkit-mask-image: linear-gradient(270deg, #000 0, #000 calc(100% - var(--fade-l, 26px)), transparent 100%);
+  mask-image: linear-gradient(270deg, #000 0, #000 calc(100% - var(--fade-l, 26px)), transparent 100%);
+}
+html[data-layout] .is-hscroll.is-faded-l.is-faded-r {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l, 26px), #000 calc(100% - var(--fade-r, 26px)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l, 26px), #000 calc(100% - var(--fade-r, 26px)), transparent 100%);
+}
 /* 안쪽을 굴릴 때 뒤 화면이 같이 끌려가지 않도록 */
 .sm-info, .li-card, .ms-modal-card, .ms-form-card, .pwa-sheet-card, .more-menu, .modal-card,
 .sd-panel, .ai-settings, .ltc-dock, .sg-shot, .catphoto.is-modal, .sm-media {

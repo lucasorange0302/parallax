@@ -77,6 +77,8 @@ html[data-layout="mobile"] .quick-actions {
   display: flex; flex-wrap: nowrap; gap: 8px; margin: 14px -14px 0; padding: 2px 14px 6px;
   overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
   scrollbar-width: none;
+  /* v3.161 — 스냅이 첫 칩을 14px 왼쪽으로 밀어 두어(scrollLeft 14) 첫 칩이 잘려 보이던 것 */
+  scroll-padding-inline: 14px;
   -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
   mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
 }
