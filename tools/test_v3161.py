@@ -123,15 +123,15 @@ def main():
            all(('PARALLAX ' + LABEL) in d for d in (_index, _mobile, _desktop))
            and 'is-faded-r' in _single
            and 'scoreBest.min === scoreBest.max' in _single
-           and '달 23% · 21:52 월몰' in _single,
+           and '23% · 21:52 월몰' in _single,
            {'label_in_pages': [('PARALLAX ' + LABEL) in d for d in (_index, _mobile, _desktop)],
             'fade_css': 'is-faded-r' in _single, 'flat_fix': 'scoreBest.min === scoreBest.max' in _single})
         ok('A4 README 에 v3.161 절 · 공지사항에 3.161',
            'v3.161' in _readme and '"3.161"' in _noti,
            {'readme': _readme.count('v3.161'), 'noti': _noti.count('3.161')})
-        ok('A5 유성우 카드 달 문구 — 달 23% · 21:52 월몰',
-           '달 23% · 21:52 월몰' in _data and '가는 달 21:52' not in _data,
-           {'has_new': '달 23% · 21:52 월몰' in _data, 'old_left': '가는 달 21:52' in _data})
+        ok('A5 유성우 카드 달 문구 — 23% · 21:52 월몰(카드가 「달」을 붙임)',
+           '23% · 21:52 월몰' in _data and '가는 달 21:52' not in _data and '달 달' not in _data,
+           {'has_new': '23% · 21:52 월몰' in _data, 'old_left': '가는 달 21:52' in _data})
         ok('A6 라이브 히어로 설명 2문장(센서 설명 제거)',
            '드래그하거나 방향 버튼으로 360° 돌려 보고, 별을 누르면 그 천체 정보가 열립니다.' in _index
            and '센서를 켜면 폰을 든 대로 따라오고' not in _index,
@@ -156,6 +156,15 @@ def main():
                 ok('B3 값이 하나면 「N점」', True, '이번 날씨엔 비슷한 밤이 아님(다른 항목으로 확인)')
             ok('B4 AI 답변·복사 계획 줄도 같은 규칙',
                "win.min === win.max ? win.min + '점'" in _app, 'app.js')
+            ev = json.loads(pg.evaluate("""() => {
+              const t = (document.querySelector('#ddayRail') || document.body).innerText || '';
+              const i = t.indexOf('쌍둥이자리');
+              const around = i >= 0 ? t.slice(i, i + 220) : '';
+              return JSON.stringify({ around: around.replace(/\\s+/g, ' ').slice(0, 200),
+                                     double: t.includes('달 달') });
+            }"""))
+            ok('B5 유성우 카드가 화면에서 「달 23% · 21:52 월몰」로 읽힘',
+               ('달 23% · 21:52 월몰' in ev['around']) and not ev['double'], ev)
 
             # ---------------------------------------------------- C 데스크톱 무대
             for (w, h) in [(1280, 800), (1440, 900), (1024, 768), (1920, 1080)]:
