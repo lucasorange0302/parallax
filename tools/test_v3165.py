@@ -64,9 +64,8 @@ BLUE = r"""() => {
   function parse(c){ const m = String(c).match(/rgba?\(([^)]+)\)/); if(!m) return null;
     const p = m[1].split(',').map(parseFloat); return {r:p[0], g:p[1], b:p[2], a:p.length>3?p[3]:1}; }
   const out = [];
-  const v = document.querySelector('section[data-view]:not([hidden])');
-  if (!v) return out;
-  v.querySelectorAll('*').forEach(el => {
+  // 화면 본문 + 머리말·탭·바닥까지 (v3.165 — 머리말 「딥스카이 OFF」 회색 칩이 빠져 있었음)
+  document.body.querySelectorAll('*').forEach(el => {
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) < 0.05) return;
     if (/sepia|grayscale/.test(cs.filter)) return;                 // 붉게 물든 사진·띠

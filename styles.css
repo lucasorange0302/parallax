@@ -3550,6 +3550,15 @@ body.red .lu-observe { border-left-color: rgba(255, 106, 61, .5); }
 body.red .live-deep-chip { color: #ffc9b1; background: rgba(30, 6, 3, .66); border-color: rgba(255, 120, 90, .4); }
 body.red .live-deep-chip[aria-pressed="false"] { color: #d8a394; border-color: rgba(255, 140, 110, .28); }
 body.red .krl-key.kr-t0, body.red .krl-score.kr-t0 { color: #8a5a4c; }
+/* 딥스카이 「OFF」 상태의 회색 점·글자(#7c88a3·#9aa6c0)도 레드라이트에서는 웜톤으로 */
+body.red .deep-toggle[aria-pressed="false"] .dt-dot,
+body.red .deep-switch[aria-pressed="false"] .dt-dot,
+body.red .live-deep-chip[aria-pressed="false"] .dt-dot,
+body.red #deepMenuBtn[aria-pressed="false"] .dt-dot { background: #ae6e58; box-shadow: 0 0 0 2px rgba(174, 110, 88, .18); }
+body.red .deep-toggle[aria-pressed="false"] .dt-state,
+body.red .deep-switch[aria-pressed="false"] em,
+body.red .live-deep-chip[aria-pressed="false"] b,
+body.red #deepMenuBtn[aria-pressed="false"] #deepMenuState { color: #ae6e58; }
 /* 밤의 띠(.tw-bar)는 배경색을 JS 가 인라인으로 넣어 CSS 색이 먹지 않습니다.
    명암 단계(밝음→어두움)는 남기고 색만 적색으로 옮깁니다. */
 body.red .tw-bar { filter: grayscale(1) sepia(1) saturate(3.2) hue-rotate(-35deg) brightness(.85); }
