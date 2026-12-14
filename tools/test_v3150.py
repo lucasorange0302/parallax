@@ -83,10 +83,10 @@ def part_a(br, base):
     want = sorted([k for v in HUBS.values() for k in v if k != 'spacearchive'])
     T.ok('A2 정적 허브 패널 12개(자료관 1개는 space-ui.js 가 만듦)', sorted(panels) == want, panels)
     T.ok('A3 허브 4개 · 서브탭 13개', sum(len(v) for v in HUBS.values()) == 13, HUBS)
-    T.ok('A4 더보기 메뉴에서 more-core·중복 쿠키/공유 항목이 사라짐',
+    T.ok('A4 더보기 메뉴에서 more-core·중복 쿠키 항목이 사라지고, 공유는 v3.166에 한 줄로 복원',
          'more-core' not in idx.split('id="moreMenu"')[1].split('id="appVer"')[0]
          and 'data-open="cookie"' not in idx.split('id="moreMenu"')[1].split('id="appVer"')[0]
-         and 'data-open="share"' not in idx.split('id="moreMenu"')[1].split('id="appVer"')[0],
+         and idx.split('id="moreMenu"')[1].split('id="appVer"')[0].count('data-open="share"') == 1,
          'moreMenu')
     app = (ROOT / 'app.js').read_text(encoding='utf-8')
     # v3.151 — 판이 올라가도 이 회귀 검사가 살아 있도록 「v3.150 이상」으로 읽습니다.
@@ -163,12 +163,12 @@ def part_d(br, base):
       return {items, groups, h: Math.round(m.getBoundingClientRect().height), scroll: m.scrollHeight,
               core: !!m.querySelector('.more-core'), cookieDup: !!m.querySelector('.more-group [data-open=\\"cookie\\"]'),
               shareDup: !!m.querySelector('.more-group [data-open=\\"share\\"]')}; }""")
-    T.ok('D1 더보기 항목 13개 이하 (전 29개 → 절반 이하)', len(m['items']) <= 13, m['items'])
+    T.ok('D1 더보기 항목 15개 이하 (전 29개 → 절반 이하 · v3.166 공유·출처 2줄 포함)', len(m['items']) <= 15, m['items'])
     T.ok('D2 상단이 기능 찾기 + 사용 설명서', m['groups'][0] == '사용 설명서', m['groups'])
     for g in ['관측 · 커뮤니티', '배움 · 소식', '설정 · 실행', '도움 · 내 계정']:
         T.ok('D3 묶음 「%s」 있음' % g, g in m['groups'], m['groups'])
-    T.ok('D4 중복 항목(하단 탭 4개 · 쿠키 열기 · 공유) 정리됨',
-         not m['core'] and not m['cookieDup'] and not m['shareDup'], m)
+    T.ok('D4 중복 항목(하단 탭 4개 · 쿠키 열기) 정리됨 · 공유는 더보기에 한 줄(v3.166 복원)',
+         not m['core'] and not m['cookieDup'] and m['shareDup'], m)
     T.ok('D5 메뉴 길이가 전(2,188px)의 절반 수준', m['scroll'] <= 1300, m['scroll'])
     SHOT.mkdir(parents=True, exist_ok=True)
     pg.screenshot(path=str(SHOT / 'm390_more_menu.png'))

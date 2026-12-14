@@ -177,8 +177,9 @@ def main():
     srv, base = (None, BASE) if REMOTE else T.local_server()
     try:
         # ------------------------------------------------------------ A 판·문서·소스
-        ok('A1 앱 판 v3.165', PATCH == 75 and LABEL == 'v3.165', {'patch': PATCH, 'label': LABEL})
-        ok('A2 sw 캐시 2026-12-14.10', SW_VER == '2026-12-14.10', SW_VER)
+        ok('A1 앱 판 v3.165 이상', PATCH >= 75 and tuple(int(x) for x in LABEL[1:].split('.')) >= (3, 165),
+           {'patch': PATCH, 'label': LABEL})
+        ok('A2 sw 캐시 2026-12-14.10 이상', tuple(int(x) for x in re.split(r'[.\-]', SW_VER)) >= (2026, 12, 14, 10), SW_VER)
         ok('A3 세 판 표기 + 단일 파일판에 새 규칙',
            all(('PARALLAX ' + LABEL) in d for d in (_index, _mobile, _desktop))
            and '.nc-img' in _single and '--muted: #d0734c;' in _single,
