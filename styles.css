@@ -7284,3 +7284,37 @@ body.red .mf-hub { color: #ffb59a; }
   }
   html[data-layout="mobile"] .live-fov-val { min-width: 30px; text-align: center; }
 }
+
+/* =========================================================================
+   v3.163 — 읽히는 최소 글자 (2026-12-14 20시 야간 대규모 업데이트)
+   전 화면 390px 실측(고치기 전): 11px 미만 글자 **1,344개** — 우주 소식 태그 10px ·
+   용어사전 갈래표 9.6px · 달력 칸 점수 8.64px · 시간 눈금 8px 까지 내려가 있었습니다.
+   휴대폰에서 8~10px 은 「있는지 없는지 모르는 글자」라, 값은 그대로 두고 크기만
+   두 단으로 올렸습니다 — ① 읽는 글자(라벨·태그·안내) 11.2~11.5px ② 칸 안 숫자 10.2~10.6px.
+   (칸 안 숫자는 폭이 정해진 달력·표 안이라 11px 까지 올리면 칸을 넘칩니다.)
+   ========================================================================= */
+.site-tag, .site-region-tag { font-size: .72rem; }
+.gloss-group-tag { font-size: .7rem; white-space: nowrap; }
+.badge { font-size: .72rem; }
+.type-tag, .event-type { font-size: .7rem; }
+.event-date small { font-size: .72rem; }
+.dd-kind, .dd-meta, .dd-go, .dd-rating { font-size: .72rem; }
+.mp-act-lab, .ms-meta, .ms-nick { font-size: .72rem; }
+.state-tag, .live-chip, .tm-chip { font-size: .7rem; }
+.lf-tick, .chip-num, .lu-badge, .aim-btn, .dd-hide { font-size: .72rem; }
+.ease { font-size: .68rem; }
+.hour-meta { font-size: .72rem; }
+.hour-moon { font-size: .7rem; }
+.sa-tag, .sa-tag.is-inst { font-size: .72rem; }
+.sa-meta { font-size: .72rem; }
+/* 달력 칸·표 안 숫자 — 폭이 정해진 자리라 한 단만 (8 → 10.24 · 8.64 → 10.24) */
+.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .64rem; }
+.skc-dow { font-size: .66rem; }
+.ms-date, .ms-pct { font-size: .66rem; }
+.cc-val, .cc-h { font-size: .66rem; }
+/* v3.163 — 점수 근거 조각(.sb-it): 가운뎃점과 앞말을 한 덩어리로 묶어 줄 끝에 「·」만 남지 않게 */
+.score-basis .sb-it { display: inline-flex; align-items: baseline; gap: .22em; }
+/* v3.163 — 한 단 더: 관측 지수 등급 알약(.score-tier) · 쉬움 표시(.ease) · 구름 칸(.cc-sc) */
+.score-tier { font-size: .7rem; }
+.ease { font-size: .7rem; }
+.cc-sc { font-size: .66rem; }

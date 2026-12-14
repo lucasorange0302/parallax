@@ -7405,6 +7405,40 @@ body.red .mf-hub { color: #ffb59a; }
   html[data-layout="mobile"] .live-fov-val { min-width: 30px; text-align: center; }
 }
 
+/* =========================================================================
+   v3.163 — 읽히는 최소 글자 (2026-12-14 20시 야간 대규모 업데이트)
+   전 화면 390px 실측(고치기 전): 11px 미만 글자 **1,344개** — 우주 소식 태그 10px ·
+   용어사전 갈래표 9.6px · 달력 칸 점수 8.64px · 시간 눈금 8px 까지 내려가 있었습니다.
+   휴대폰에서 8~10px 은 「있는지 없는지 모르는 글자」라, 값은 그대로 두고 크기만
+   두 단으로 올렸습니다 — ① 읽는 글자(라벨·태그·안내) 11.2~11.5px ② 칸 안 숫자 10.2~10.6px.
+   (칸 안 숫자는 폭이 정해진 달력·표 안이라 11px 까지 올리면 칸을 넘칩니다.)
+   ========================================================================= */
+.site-tag, .site-region-tag { font-size: .72rem; }
+.gloss-group-tag { font-size: .7rem; white-space: nowrap; }
+.badge { font-size: .72rem; }
+.type-tag, .event-type { font-size: .7rem; }
+.event-date small { font-size: .72rem; }
+.dd-kind, .dd-meta, .dd-go, .dd-rating { font-size: .72rem; }
+.mp-act-lab, .ms-meta, .ms-nick { font-size: .72rem; }
+.state-tag, .live-chip, .tm-chip { font-size: .7rem; }
+.lf-tick, .chip-num, .lu-badge, .aim-btn, .dd-hide { font-size: .72rem; }
+.ease { font-size: .68rem; }
+.hour-meta { font-size: .72rem; }
+.hour-moon { font-size: .7rem; }
+.sa-tag, .sa-tag.is-inst { font-size: .72rem; }
+.sa-meta { font-size: .72rem; }
+/* 달력 칸·표 안 숫자 — 폭이 정해진 자리라 한 단만 (8 → 10.24 · 8.64 → 10.24) */
+.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .64rem; }
+.skc-dow { font-size: .66rem; }
+.ms-date, .ms-pct { font-size: .66rem; }
+.cc-val, .cc-h { font-size: .66rem; }
+/* v3.163 — 점수 근거 조각(.sb-it): 가운뎃점과 앞말을 한 덩어리로 묶어 줄 끝에 「·」만 남지 않게 */
+.score-basis .sb-it { display: inline-flex; align-items: baseline; gap: .22em; }
+/* v3.163 — 한 단 더: 관측 지수 등급 알약(.score-tier) · 쉬움 표시(.ease) · 구름 칸(.cc-sc) */
+.score-tier { font-size: .7rem; }
+.ease { font-size: .7rem; }
+.cc-sc { font-size: .66rem; }
+
 </style>
 <!-- 홈 화면 설치(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7907,7 +7941,7 @@ body.red .mf-hub { color: #ffb59a; }
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.162</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.163</p>
         </div>
       </div>
     </div>
@@ -8433,7 +8467,7 @@ body.red .mf-hub { color: #ffb59a; }
     <div class="section-head">
       <p class="eyebrow">전천 지도</p>
       <h2>지금 하늘을 <span class="grad">한 장에</span></h2>
-      <p class="section-sub">머리 위 하늘 전체를 한 장으로 펼칩니다. 은하수와 별·행성·달을 누르면 지금 고도·방위와 출몰 시각이 열리고, 아래 도크로 밤새 하늘의 움직임을 재생할 수 있습니다.</p>
+      <p class="section-sub">머리 위 하늘 전체를 한 장에 펼칩니다. 은하수·별·행성·달을 누르면 지금 고도·방위와 출몰 시각이 열리고, 아래 도크로 밤새 움직임을 재생합니다.</p>
     </div>
     <div class="grid-1">
       <!-- 전천 지도 -->
@@ -8622,7 +8656,7 @@ body.red .mf-hub { color: #ffb59a; }
     <div class="section-head">
       <p class="eyebrow">2026 ~ 2027</p>
       <h2>놓치면 아쉬운 <span class="grad">하늘의 일정</span></h2>
-      <p class="section-sub">한국천문연구원(KASI) 월별 천문현상, IMO 유성우 달력, NASA 일식·월식 자료로 확인한 일정입니다. 시각은 한국 표준시(KST). 아래 <b>밤하늘 달력</b>에서 한 달의 관측 지수와 일정을 한눈에 보고, 날짜를 눌러 그날 밤으로 갈 수 있습니다.</p>
+      <p class="section-sub">한국천문연구원(KASI)·IMO 유성우·NASA 일식·월식 자료로 확인한 일정입니다. 시각은 한국 표준시(KST). <b>밤하늘 달력</b>에서 날짜를 누르면 그날 밤으로 갑니다.</p>
       <p class="fresh-note">일정 최종 확인일 <b>2026-11-26</b> · 지난 일정은 숨기고, 아래 <b>다음 천문 이벤트</b>는 오늘 날짜를 기준으로 자동으로 바뀝니다.</p>
     </div>
 
@@ -8855,7 +8889,7 @@ body.red .mf-hub { color: #ffb59a; }
     <div class="section-head">
       <p class="eyebrow">📸 내가 찍은 하늘 · 사진 게시판</p>
       <h2>내가 담은 <span class="grad">밤하늘</span>을 한 장씩 모아 봅니다</h2>
-      <p class="section-sub">자료관이 우주기관의 사진이라면, 여기는 <b>내가 직접 찍은 사진</b>을 올리는 곳입니다. 무엇을 언제 어디서 어떤 장비로 담았는지 함께 적으면, 같은 하늘을 노리는 다음 사람에게 좋은 길잡이가 됩니다. 보기·검색은 로그인 없이, 사진 올리기는 이메일 로그인 후에 할 수 있습니다.</p>
+      <p class="section-sub">자료관이 우주기관 사진이라면, 여기는 <b>내가 직접 찍은 사진</b>을 올리는 곳입니다. 언제·어디서·어떤 장비로 담았는지 적어 두면 다음 사람에게 좋은 길잡이가 됩니다. 보기·검색은 로그인 없이, 올리기는 이메일 로그인 후에.</p>
     </div>
     <div class="ms-bar">
       <button class="btn btn-primary btn-sm" type="button" data-ms-new>＋ 사진 올리기</button>
@@ -9095,7 +9129,7 @@ body.red .mf-hub { color: #ffb59a; }
     <div class="section-head">
       <p class="eyebrow">🏆 우주 최고 기록관</p>
       <h2>우주에서 <span class="grad">제일 큰 것</span>부터 <span class="grad">제일 먼 것</span>까지</h2>
-      <p class="section-sub">제일 큰 블랙홀, 제일 큰 별, 밤하늘에서 제일 밝은 별… 숫자만 보면 잘 안 그려지죠. 태양과 해왕성 궤도를 옆에 놓고 <b>같은 축척으로 직접 그린 그림</b>으로 견주어 봤어요. 카드를 눌러 펼치고, 하늘에서 볼 수 있는 천체는 🎯 라이브뷰에서 찾기로 그 방향까지 찾아가 보세요.</p>
+      <p class="section-sub">제일 큰 블랙홀, 제일 큰 별, 제일 밝은 별… 숫자만으로는 잘 안 그려지죠. 태양과 해왕성 궤도를 <b>같은 축척으로 직접 그린 그림</b>으로 견줬습니다. 카드를 누르면 펼쳐지고, 하늘에서 볼 수 있는 천체는 🎯 라이브뷰에서 찾기로 그 방향까지 갑니다.</p>
     </div>
     <div id="recordsApp"></div>
   </div>
@@ -9701,7 +9735,7 @@ body.red .mf-hub { color: #ffb59a; }
     <div class="section-head">
       <p class="eyebrow">👤 마이페이지 · 내 계정과 내 기록</p>
       <h2>내 계정 · <span class="grad">즐겨찾기</span> · 내가 남긴 글</h2>
-      <p class="section-sub">로그인·닉네임·이메일을 여기서 관리하고, 계정에 저장한 ⭐ 즐겨찾기와 내가 쓴 글·사진·댓글을 한자리에서 봅니다. 로그인하지 않아도 이 기기에 남은 관측 기록·퀴즈 기록은 그대로 보입니다.</p>
+      <p class="section-sub">로그인·닉네임·이메일을 관리하고, 저장한 ⭐ 즐겨찾기와 내가 쓴 글·사진·댓글을 봅니다. 로그인하지 않아도 이 기기의 관측·퀴즈 기록은 그대로 남습니다.</p>
     </div>
     <div class="mp-grid">
       <div class="panel mp-account" id="mpAccount" aria-live="polite"></div>
@@ -19288,8 +19322,12 @@ window.SkyHist = (function () {
       const rb = rainShortHtml(c.rain);
       if (rb) bits.push('<span class="sb-rain">' + rb + '</span>');
       bits.push('<span title="' + esc(moonBasisTitle(c)) + '">달 ' + Math.round(c.phase.illum * 100) + '%</span>');
-      bits.push('<span>Bortle ' + (site.bortle || '?') + '</span>');
-      basis.innerHTML = bits.join('<i aria-hidden="true">·</i>');
+      /* v3.163 — Bortle 은 카드 머리줄(「서울 · Bortle 8」)이 이미 말합니다. 여기서 또 적으면
+         좁은 카드에서 세 번째 조각이 다음 줄로 넘어가 「달 24% ·」처럼 가운뎃점만 줄 끝에 남았습니다.
+         조각을 .sb-it 으로 묶어, 줄이 바뀌어도 가운뎃점이 줄 끝에 홀로 남지 않게 했습니다. */
+      basis.innerHTML = bits.map(function (h, i) {
+        return '<span class="sb-it">' + (i ? '<i aria-hidden="true">·</i>' : '') + h + '</span>';
+      }).join('');
       basis.title = (c.cloud != null
         ? bWord + ' 구름 ' + Math.round(c.cloud) + '%는 관측 지수에 가장 크게 반영됩니다(85% 이상은 관측이 어렵습니다). 강수량·강수확률이 높으면 추가로 감점합니다.'
         : '구름 예보가 없어 맑은 하늘(구름 0%)을 가정했습니다.')
@@ -28711,7 +28749,7 @@ window.SkyHist = (function () {
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '72';
+  const APP_PATCH = '73';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;

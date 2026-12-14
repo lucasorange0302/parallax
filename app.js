@@ -671,8 +671,12 @@
       const rb = rainShortHtml(c.rain);
       if (rb) bits.push('<span class="sb-rain">' + rb + '</span>');
       bits.push('<span title="' + esc(moonBasisTitle(c)) + '">달 ' + Math.round(c.phase.illum * 100) + '%</span>');
-      bits.push('<span>Bortle ' + (site.bortle || '?') + '</span>');
-      basis.innerHTML = bits.join('<i aria-hidden="true">·</i>');
+      /* v3.163 — Bortle 은 카드 머리줄(「서울 · Bortle 8」)이 이미 말합니다. 여기서 또 적으면
+         좁은 카드에서 세 번째 조각이 다음 줄로 넘어가 「달 24% ·」처럼 가운뎃점만 줄 끝에 남았습니다.
+         조각을 .sb-it 으로 묶어, 줄이 바뀌어도 가운뎃점이 줄 끝에 홀로 남지 않게 했습니다. */
+      basis.innerHTML = bits.map(function (h, i) {
+        return '<span class="sb-it">' + (i ? '<i aria-hidden="true">·</i>' : '') + h + '</span>';
+      }).join('');
       basis.title = (c.cloud != null
         ? bWord + ' 구름 ' + Math.round(c.cloud) + '%는 관측 지수에 가장 크게 반영됩니다(85% 이상은 관측이 어렵습니다). 강수량·강수확률이 높으면 추가로 감점합니다.'
         : '구름 예보가 없어 맑은 하늘(구름 0%)을 가정했습니다.')
@@ -10094,7 +10098,7 @@
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '72';
+  const APP_PATCH = '73';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;

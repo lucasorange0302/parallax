@@ -221,7 +221,9 @@
      오른쪽 끝 페이드를 붙여 「옆으로 더 있다」로 읽히게 합니다(styles.css).
      스크롤 위치에 따라 좌·우 페이드를 따로 켜고, 끝에 닿으면 그쪽은 꺼집니다. */
   (function () {
-    var SEL = '#quickActions, #ddayRail, .chip-row, .hub-tabs-in';
+    /* v3.163 — 끝맺음이 없던 줄을 더했습니다: 밤하늘 달력의 날짜 줄(#ddayRailCal — 폰 1,308px·
+       태블릿 960px 넘침), 도감 탭(.cat-tabs — 768 에서 128px 넘침), 데이터 표(.table-scroll). */
+    var SEL = '#quickActions, #ddayRail, #ddayRailCal, .chip-row, .hub-tabs-in, .cat-tabs,\n      .learn-tabs, .lab-tabs, .tier-tabs, .site-regions, .main-nav, .ws-chips, .ltc-chips,\n      .table-scroll, .fov-presets, .ms-bar, .more-core';
     var rows = [];
     function refresh(el) {
       if (!el) return;
