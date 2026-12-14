@@ -7391,3 +7391,115 @@ body.red .bd-like.is-liked { background: rgba(255, 106, 61, .16); border-color: 
 }
 .bd-likes.is-liked { color: var(--accent); font-weight: 800; }
 .bd-likes.is-liked::after { content: " · 내가 공감"; font-weight: 600; opacity: .8; }
+
+/* =========================================================================
+   v3.166 — 📜 자료 출처 및 라이선스 (2026-12-15)
+   「비상업적 포트폴리오 목적」과 외부 자료 출처를 한 창에서 확인합니다.
+   창은 licenses.js 가 만들고, 여기서는 모양만 정합니다(레드라이트 포함).
+   ========================================================================= */
+/* 출처 링크 — 문장 속에 섞여도 눌러야 할 곳으로 읽히게 */
+.src-link {
+  font: inherit; color: var(--accent-3); background: none; border: 0; padding: 0;
+  text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px;
+  cursor: pointer; line-height: inherit;
+}
+.src-link:hover { color: var(--accent); }
+body.red .src-link { color: var(--accent); }
+.src-all-btn { margin-left: auto; }
+.source-panel .panel-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* 설명서 5번 — 자료 출처 요약 */
+.mn-lic-lead { margin: 0 0 12px; font-size: .9rem; color: var(--muted); line-height: 1.68; }
+.mn-lic-lead b { color: var(--text); }
+.mn-lic-list { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 7px; }
+.mn-lic-list li {
+  position: relative; padding: 9px 12px 9px 34px; border-radius: var(--radius-sm);
+  background: var(--panel); border: 1px solid var(--border); font-size: .82rem; color: var(--muted);
+  line-height: 1.6;
+}
+.mn-lic-list li::before {
+  content: "·"; position: absolute; left: 15px; top: 8px; color: var(--accent); font-weight: 900;
+}
+.mn-lic-list li b { color: var(--text); }
+.mn-lic-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0; }
+.mn-lic-note { font-size: .76rem; color: var(--faint); }
+
+/* 창 */
+.lic { position: fixed; inset: 0; z-index: 9997; display: grid; place-items: center; padding: 16px; }
+.lic[hidden] { display: none; }
+.lic-backdrop {
+  position: absolute; inset: 0; background: rgba(3, 6, 13, .8);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.lic-card {
+  position: relative; width: min(860px, 100%); max-height: min(90dvh, 940px);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel-solid) 42%);
+  border: 1px solid var(--border-hi); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 22px 22px 18px; outline: none;
+  animation: sheetFlowIn .26s cubic-bezier(.22, .68, .32, 1) both;
+}
+body.lic-lock { overflow: hidden; }
+.lic-x {
+  position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--panel); border: 1px solid var(--border);
+  color: var(--muted); font-size: 1rem; cursor: pointer; z-index: 2;
+}
+.lic-x:hover { color: var(--text); border-color: var(--border-hi); }
+.lic-kicker {
+  margin: 0 0 4px; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); font-weight: 800;
+}
+.lic-title { margin: 0 0 10px; font-size: clamp(1.12rem, 2.6vw, 1.42rem); line-height: 1.34; letter-spacing: -.02em; }
+.lic-lead { margin: 0 0 14px; font-size: .86rem; color: var(--muted); line-height: 1.72; }
+.lic-lead b { color: var(--text); }
+.lic-toc {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px;
+  padding: 10px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, .03);
+  border: 1px solid var(--border);
+}
+.lic-toc > button {
+  font: inherit; font-size: .76rem; color: var(--muted); background: none; text-decoration: none;
+  padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border); line-height: 1.3;
+  min-height: 30px; display: inline-flex; align-items: center; cursor: pointer; text-align: left;
+}
+.lic-toc > button:hover { color: var(--text); border-color: var(--border-hi); }
+.lic-sec { margin: 0 0 18px; scroll-margin-top: 8px; }
+.lic-h {
+  margin: 0 0 8px; font-size: .94rem; font-weight: 800; color: var(--text);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; letter-spacing: -.01em;
+}
+.lic-h small { font-size: .74rem; font-weight: 600; color: var(--faint); letter-spacing: 0; }
+.lic-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.lic-item {
+  padding: 10px 12px; border-radius: var(--radius-sm); background: var(--panel);
+  border: 1px solid var(--border);
+}
+.lic-line1 { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lic-n { font-size: .86rem; font-weight: 800; color: var(--text); text-decoration: none; }
+a.lic-n:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.lic-tag {
+  font-size: .68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: var(--accent-2-soft); color: var(--accent-2); border: 1px solid rgba(126, 224, 192, .32);
+  text-decoration: none; white-space: nowrap;
+}
+a.lic-tag-l:hover { border-color: var(--accent-2); }
+.lic-u { margin: 5px 0 0; font-size: .79rem; color: var(--muted); line-height: 1.62; }
+.lic-c { margin: 4px 0 0; font-size: .74rem; color: var(--faint); line-height: 1.55; }
+.lic-list-txt { gap: 6px; }
+.lic-list-txt li {
+  font-size: .81rem; color: var(--muted); line-height: 1.66;
+  padding: 8px 12px; border-radius: var(--radius-sm); background: var(--panel); border: 1px solid var(--border);
+}
+.lic-list-txt li b { color: var(--text); }
+.lic-foot { margin: 4px 0 12px; font-size: .76rem; color: var(--faint); }
+.lic-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+body.red .lic-tag { background: rgba(255, 106, 61, .16); color: #ffb99a; border-color: rgba(255, 106, 61, .34); }
+body.red .lic-toc { background: rgba(255, 106, 61, .06); }
+@media (max-width: 520px) {
+  .lic { padding: 8px; }
+  .lic-card { max-height: 94dvh; padding: 18px 14px 14px; }
+  .lic-toc { padding: 8px; gap: 5px; }
+  .lic-toc > button { font-size: .72rem; padding: 4px 8px; }
+  .lic-item { padding: 9px 10px; }
+}

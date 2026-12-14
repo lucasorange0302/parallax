@@ -84,6 +84,11 @@ window.SkyFind = (function () {
       k: '설치 앱 홈화면 추가 pwa 바로가기' },
     { i: '🔗', t: '오늘 밤 플랜 공유', s: '카카오톡 · 문자로 복사', a: 'share',
       k: '공유 보내기 카톡 카카오톡 문자 복사 링크' },
+    /* v3.166 — 더보기의 「패럴랙스 공유하기」(QR·링크 복사·공유 시트)와 자료 출처 창 */
+    { i: '📱', t: '패럴랙스 공유하기 (QR 코드)', s: 'QR 코드 · 링크 복사 · 공유 시트', a: 'sharecard',
+      k: '공유 큐알 qr 코드 링크 복사 추천 보여주기 친구 소개 공유하기 카톡' },
+    { i: '📜', t: '자료 출처 및 라이선스', s: '비상업적 학습·포트폴리오 · 외부 자료 전부', a: 'license',
+      k: '출처 라이선스 저작권 자료 카피라이트 비상업 포트폴리오 데이터 출처 표기 cc by' },
     { i: '💬', t: '사용자 피드백', s: '오류 · 건의 보내기', a: 'feedback',
       k: '피드백 건의 의견 오류 버그 알려주기 문의' }
   ];
@@ -162,6 +167,8 @@ window.SkyFind = (function () {
       else if (f.a === 'red') { var r = $('#btnRed'); if (r) r.click(); }
       else if (f.a === 'install') { var p = $('#btnInstall'); if (p) p.click(); }
       else if (f.a === 'share') { var sh = $('#btnShareTop'); if (sh) sh.click(); }
+      else if (f.a === 'sharecard') { var sc = document.querySelector('#moreMenu [data-open="share"]'); if (sc) sc.click(); }
+      else if (f.a === 'license' && window.Licenses) window.Licenses.open();
       else if (f.a === 'nightcard') {
         if (window.__views) window.__views.go('today');
         setTimeout(function () { if (window.NightCard) NightCard.open(); }, 140);

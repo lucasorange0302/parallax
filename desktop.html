@@ -263,6 +263,15 @@ body.red #bwSplash .bws-veil{
           </div>
           <div class="more-group" role="group" aria-label="도움 · 내 계정">
             <p class="more-title"><span aria-hidden="true">👤</span> 도움 · 내 계정</p>
+            <!-- v3.166 — v3.150 단순화 때 빠졌던 공유 버튼을 되살렸습니다. openShareCard()(QR·링크 복사·공유 시트)가 그대로 살아 있어 여기 한 줄만 있으면 됩니다. -->
+            <button type="button" class="more-item" data-open="share" role="menuitem">
+              <span class="mi-ico" aria-hidden="true">🔗</span>
+              <span class="mi-txt"><b>패럴랙스 공유하기</b><small>QR 코드 · 링크 복사 · 공유 시트</small></span>
+            </button>
+            <button type="button" class="more-item" data-lic-open="guide" role="menuitem">
+              <span class="mi-ico" aria-hidden="true">📜</span>
+              <span class="mi-txt"><b>자료 출처 및 라이선스</b><small>비상업적 학습·포트폴리오 · 외부 자료 전부</small></span>
+            </button>
             <button type="button" class="more-item" data-open="feedback" role="menuitem">
               <span class="mi-ico" aria-hidden="true">💬</span>
               <span class="mi-txt"><b>사용자 피드백</b><small>버그 제보 · 기능 제안 · 칭찬</small></span>
@@ -281,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.165</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.166</p>
         </div>
       </div>
     </div>
@@ -475,7 +484,7 @@ body.red #bwSplash .bws-veil{
     <div class="panel cloud-panel" id="cloudPanel">
       <div class="panel-head">
         <h2>시간별 구름양·강수 <span class="cloud-pill" id="cloudPill">—</span></h2>
-        <span class="panel-note" id="cloudNote">Open-Meteo 시간별 구름양·강수 예보 · 오늘 18시 → 내일 06시</span>
+        <span class="panel-note" id="cloudNote">구름·강수 예보: <a class="src-link" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="Open-Meteo — CC BY 4.0">Open-Meteo</a> · 오늘 18시 → 내일 06시</span>
       </div>
       <div class="cloud-chart" id="cloudChart" aria-live="polite"></div>
       <div class="cloud-legend" id="cloudLegend">
@@ -923,7 +932,7 @@ body.red #bwSplash .bws-veil{
         <span id="ucPage">1 / 1</span>
         <button class="mini-btn" type="button" id="ucNext">다음 →</button>
       </div>
-      <p class="cat2-src">좌표·등급 출처: OpenNGC (CC BY-SA 4.0), HYG Database v4.1 (CC BY-SA 2.5), NASA/IPAC 외계행성 아카이브, d3-celestial Messier, Stellarium 별자리 선. 적색편이로 계산한 거리는 추정값입니다.</p>
+      <p class="cat2-src">좌표·등급 출처: OpenNGC (CC BY-SA 4.0), HYG Database v4.1 (CC BY-SA 2.5), NASA/IPAC 외계행성 아카이브, d3-celestial Messier (BSD-3), Stellarium 별자리 선·그림 (Free Art License 1.3 · GPL-2.0-or-later). 적색편이로 계산한 거리는 추정값입니다. <button class="src-link" type="button" data-lic-open="guide">출처·라이선스 전체</button></p>
     </div>
 
     <div class="cat-panel" id="panelConstellations" role="tabpanel" aria-labelledby="tabConst" hidden>
@@ -970,7 +979,7 @@ body.red #bwSplash .bws-veil{
         <div class="chip-row deep-regions" id="deepRegions" role="group" aria-label="하늘 구역 바로 보기"></div>
         <div class="deep-result" id="deepResult"><p class="muted">구역을 고르거나 Gaia ID·좌표를 넣어 보세요.</p></div>
         <p class="panel-foot deep-foot">
-          출처 — 확장 성도: HYG Database v4.1 (CC BY-SA 2.5) · Gaia: ESA/Gaia/DPAC — DR4 gaiadr4.gaia_source · DR3 VizieR I/355/gaiadr3 (CC BY-NC).
+          출처 — 확장 성도: HYG Database v4.1 (CC BY-SA 2.5) · Gaia: ESA/Gaia/DPAC — DR4 gaiadr4.gaia_source · DR3 VizieR I/355/gaiadr3 (CC BY-NC 3.0 IGO, 출처 표기 「ESA, Gaia DPAC」).
           Gaia 조회는 네트워크가 필요하고, 오프라인이거나 응답이 없으면 <b>로컬 확장 성도만</b> 조용히 보여 줍니다.
         </p>
       </div>
@@ -1036,7 +1045,7 @@ body.red #bwSplash .bws-veil{
     <div class="event-list" id="eventList"></div>
 
     <div class="panel source-panel">
-      <div class="panel-head"><h2>자료 출처와 오차</h2></div>
+      <div class="panel-head"><h2>자료 출처와 오차</h2><button class="mini-btn src-all-btn" type="button" data-lic-open="guide">📜 전체 출처·라이선스</button></div>
       <ul class="source-list">
         <li>한국천문연구원(KASI) 월별 천문현상·「2026년도 주목할 천문현상」·「2027년 주목할 천문현상」 — 유성우 극대, 월식·일식, 보름달 시각</li>
         <li>국제유성기구(IMO) 2027 Meteor Shower Calendar — 극대 시각(UT), ZHR, 달 조건</li>
@@ -1046,6 +1055,8 @@ body.red #bwSplash .bws-veil{
         <li>시·도 → 시·군·구 지역 좌표·인구: Wikidata 행정구역(2026년 7월 1일 시행 기준, CC0). 2026년 7월 광주광역시·전라남도가 전남광주통합특별시로 통합되고 인천광역시가 2군 9구로 개편된 내용을 반영했습니다.</li>
         <li>광공해(Bortle) 등급은 측정값이 아니라 시·군·구 인구와 도시까지의 거리로 추정한 값입니다. 전국 관측지 46곳의 기존 등급을 기준으로 눈금을 맞췄습니다(오차 약 ±0.5등급).</li>
         <li>천체 사진: NASA Image and Video Library(images-api.nasa.gov) 검색 결과와 NASA SkyView(DSS2·2MASS·WISE·ROSAT) 실제 하늘 탐사 사진. NASA 공개 이미지는 저작권 없이 쓸 수 있으며, 사진마다 관측 기관을 표시합니다.</li>
+        <li>구름·강수 확률: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> 공개 예보 API (CC BY 4.0). 예보가 없는 날은 구름 0%(맑음)로 두고 계산하며 화면에도 그렇게 적습니다.</li>
+        <li>자북 편각: NOAA/NCEI <b>WMM2025</b> 세계자기모델(2025.0~2030.0) 12차 구면조화식을 코드로 옮겨 관측지의 편각을 계산합니다(해수면·세속변화 포함).</li>
         <li>일출·일몰·박명·월출·월몰은 2분 간격 고도 표본화로 계산해 ±1~2분 오차가 있습니다.</li>
       </ul>
     </div>
@@ -1805,7 +1816,7 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <div class="mn-block">
-      <h3 class="mn-h"><span class="mn-h-no" aria-hidden="true">3</span>더보기 주요 기능 <small>4묶음 · 12줄</small></h3>
+      <h3 class="mn-h"><span class="mn-h-no" aria-hidden="true">3</span>더보기 주요 기능 <small>4묶음 · 14줄</small></h3>
       <p class="mn-find-tip"><span aria-hidden="true">🧩</span><span>비슷한 화면끼리 묶었습니다 — 「관측 계획」·「커뮤니티」·「천문 학습관」·「우주 소식 · 자료」는 한 화면 위쪽 탭으로 갈아 끼웁니다. 예전 주소(#calendar·#guide·#notices …)로 들어와도 그 탭이 바로 열립니다.</span></p>
       <p class="mn-find-tip"><span aria-hidden="true">🔎</span><span>어디 있는지 모르겠으면 <b>☰ 더보기 맨 위 「기능 찾기」</b>에 낱말을 넣으세요 — 예: 구름 · 유성우 · 퀴즈.</span></p>
       <div class="mn-cats">
@@ -1870,6 +1881,16 @@ body.red #bwSplash .bws-veil{
             <span class="mn-row-txt"><b>로그인 · 마이페이지</b><small>글쓰기 로그인 · 비밀번호 찾기 · 즐겨찾기</small></span>
             <span class="mn-row-go" aria-hidden="true">→</span>
           </a>
+          <button class="mn-row" type="button" data-share-open>
+            <span class="mn-row-ico" aria-hidden="true">🔗</span>
+            <span class="mn-row-txt"><b>패럴랙스 공유하기</b><small>QR 코드 · 링크 복사 · 공유 시트</small></span>
+            <span class="mn-row-go" aria-hidden="true">열기</span>
+          </button>
+          <button class="mn-row" type="button" data-lic-open="guide">
+            <span class="mn-row-ico" aria-hidden="true">📜</span>
+            <span class="mn-row-txt"><b>자료 출처 및 라이선스</b><small>비상업적 학습·포트폴리오 · 외부 자료 전부</small></span>
+            <span class="mn-row-go" aria-hidden="true">열기</span>
+          </button>
         </div>
       </div>
     </div>
@@ -2066,6 +2087,23 @@ body.red #bwSplash .bws-veil{
       </ul>
       <p class="mn-foot">설명이 부족한 곳이 있으면 <b>더보기 → 💬 사용자 피드백</b>으로 알려 주세요. 바로 고칩니다.</p>
     </div>
+
+    <!-- v3.166 — 비상업적 포트폴리오 목적과 외부 자료 출처를 설명서 안에서도 한눈에 -->
+    <div class="mn-block" id="mnLicense">
+      <h3 class="mn-h"><span class="mn-h-no" aria-hidden="true">5</span>자료 출처 및 라이선스 <small>비상업적 학습·포트폴리오</small></h3>
+      <p class="mn-lic-lead">패럴랙스는 <b>비상업적 학습·포트폴리오 목적</b>으로 만드는 개인 프로젝트입니다. 광고·구독·유료 판매가 없고, 어떤 외부 자료도 재판매하지 않습니다. 화면에 쓰는 외부 자료마다 <b>제공 기관·라이선스·원문 링크</b>를 한 창에 모아 두었습니다.</p>
+      <ul class="mn-lic-list">
+        <li><b>하늘</b> — HYG v4.1 (CC BY-SA 2.5) · OpenNGC (CC BY-SA 4.0) · d3-celestial (BSD-3) · ESA/Gaia DPAC DR4·DR3 (CC BY-NC 3.0 IGO) · Stellarium skycultures (그림 Free Art License 1.3 · 동양 데이터 GPL-2.0-or-later)</li>
+        <li><b>천문력·날씨</b> — KASI · IMO · NASA GSFC Eclipse · NAOJ · AstroPixels · Open-Meteo (CC BY 4.0) · NOAA/NCEI WMM2025</li>
+        <li><b>사진</b> — NASA Image &amp; Video Library · NASA SkyView (DSS2·2MASS·WISE·ROSAT) · CDS HiPS hips2fits · ESA·JAXA·KARI(KOGL 1유형)·Wikimedia Commons·Flickr (사진 카드마다 credit 표기)</li>
+        <li><b>뉴스·위성</b> — Spaceflight News API (저작권은 각 언론사) · Google 번역 · CelesTrak GP · satellite.js (MIT) · NOAA SWPC</li>
+        <li><b>플랫폼</b> — Supabase · Vercel · Pollinations AI · (방문자가 넣은 경우) Google Gemini·OpenAI 키</li>
+      </ul>
+      <p class="mn-lic-actions">
+        <button class="btn btn-primary btn-sm" type="button" data-lic-open="guide">📜 자료 출처 및 라이선스 전체 보기</button>
+        <span class="mn-lic-note">최종 확인 2026-12-15 · 잘못된 표기는 「사용자 피드백」으로 알려 주시면 바로 고치거나 내립니다.</span>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -2221,6 +2259,7 @@ body.red #bwSplash .bws-veil{
 <script src="news.js"></script>
 <script src="data-notices.js"></script>
 <script src="notices.js"></script>
+<script src="licenses.js"></script>
 <script src="sitefind.js"></script>
 <script src="feedback.js"></script>
 <script src="views.js"></script>

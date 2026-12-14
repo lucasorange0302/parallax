@@ -579,7 +579,7 @@
       '    <span class="sa-more-note" id="saMoreNote"></span>' +
       '  </div>' +
       '  <div class="sa-sentinel" id="saSentinel" aria-hidden="true"></div>' +
-      '  <p class="sa-note">사진은 NASA·ESA·ESO·JAXA·KARI와 SpaceX 등이 공개한 실제 촬영본입니다. 제목·설명은 원문(영어) 그대로이며, 저작자와 이용 조건은 각 사진의 원본 링크에 표시되어 있습니다.</p>' +
+      '  <p class="sa-note">사진은 NASA·ESA·ESO·JAXA·KARI와 SpaceX 등이 공개한 실제 촬영본입니다. 제목·설명은 원문(영어) 그대로이며, 저작자와 이용 조건은 각 사진의 원본 링크에 표시되어 있습니다. <b>KARI 사진은 KOGL 제1유형(출처 표시)</b>, Wikimedia Commons·Flickr 사진은 원본의 <b>CC BY / CC BY-SA</b> 조건을 따릅니다. 사진 카드마다 촬영·제공 기관(credit)을 적습니다. <button class="src-link" type="button" data-lic-open="guide">출처·라이선스 전체</button></p>' +
       '</div>';
     if (hub) hub.appendChild(sec);
     else {

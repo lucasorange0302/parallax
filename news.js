@@ -574,7 +574,7 @@
       '</div>' +
       '<p class="news-status" id="newsStatus"><span class="dot"></span>최신 소식을 불러오는 중…</p>' +
       '<div class="news-grid" id="newsGrid"></div>' +
-      '<p class="news-sub-note">기사는 Spaceflight News에서 실시간으로 받아옵니다. <b>🌐 번역</b>으로 제목·요약을 한국어로 볼 수 있고, 카드 본문의 사이트 안내문과 NASA 학습 자료는 덜어 냈습니다.</p>';
+      '<p class="news-sub-note">기사는 <b>Spaceflight News API</b>에서 실시간으로 받아옵니다. 제목·요약·원문 링크만 보여 주며 <b>기사 저작권은 각 언론사</b>(NASASpaceflight·SpaceNews·Ars Technica 등)에 있습니다. <b>🌐 번역</b>은 Google 번역을 거친 기계 번역입니다. 카드 본문의 사이트 안내문과 NASA 학습 자료는 덜어 냈습니다. <button class="src-link" type="button" data-lic-open="guide">출처·라이선스 전체</button></p>';
 
     var chips = $('#newsChips');
     chips.addEventListener('click', function (e) {

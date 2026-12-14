@@ -743,6 +743,8 @@
 
   /* ------------------------------------------------- 시간별 구름양 패널 */
   let wxSeq = 0;
+  /* v3.166 — Open-Meteo 는 데이터가 CC BY 4.0 이라 값이 보이는 자리에 출처 링크를 둡니다. */
+  const OM_LINK = '<a class="src-link" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="Open-Meteo — CC BY 4.0">Open-Meteo</a>';
 
   function kstClock(ts) {
     const d = new Date(ts + 9 * 3600000);
@@ -783,7 +785,7 @@
       chart.innerHTML = '<div class="cc-skel" aria-hidden="true">' +
         Array.apply(null, Array(13)).map(function () { return '<span></span>'; }).join('') + '</div>';
       if (pill) { pill.textContent = '확인 중'; pill.className = 'cloud-pill'; }
-      if (note) note.textContent = 'Open-Meteo 시간별 예보 · 오늘 18시 → 내일 06시';
+      if (note) note.innerHTML = OM_LINK + ' 시간별 예보 · 오늘 18시 → 내일 06시';
       if (foot) foot.textContent = '관측 지점의 시간별 구름양을 불러오는 중입니다.';
       return;
     }
@@ -797,7 +799,7 @@
         '<span>' + esc(why) + ' 관측 지수는 <b>맑음 기준(구름 0%)</b>으로 계산했습니다.</span>' +
         '<button class="mini-btn cc-retry" type="button" id="cloudRetry">↻ 다시 시도</button></div>';
       if (pill) { pill.textContent = '예보 없음'; pill.className = 'cloud-pill is-none'; }
-      if (note) note.textContent = 'Open-Meteo · ' + (wx.reason === 'range' ? '예보 범위 밖' : '연결 실패');
+      if (note) note.innerHTML = OM_LINK + ' · ' + (wx.reason === 'range' ? '예보 범위 밖' : '연결 실패');
       if (foot) foot.textContent = '인터넷 연결을 확인한 뒤 다시 시도해 보세요. 예보가 없는 날은 구름을 0%로 두고 계산합니다.';
       const rb = $('#cloudRetry');
       if (rb) rb.addEventListener('click', function () {
@@ -993,7 +995,7 @@
       pill.title = bHour == null ? '그 밤(어두운 시간) 평균 구름 — 관측 지수에 반영된 값과 같습니다'
         : '고른 시각(' + hh(bHour) + '시) 한 시간 구름 — 관측 지수에 반영된 값과 같습니다';
     }
-    if (note) note.textContent = 'Open-Meteo · ' + kstClock(wx.fetchedAt) + ' 갱신 · 오늘 18시 → 내일 06시';
+    if (note) note.innerHTML = OM_LINK + ' · ' + kstClock(wx.fetchedAt) + ' 갱신 · 오늘 18시 → 내일 06시';
     if (foot) {
       const rr = shownRain;
       const mm = rr ? (Number(rr.mm) || 0) : 0;
@@ -10098,7 +10100,7 @@
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '75';
+  const APP_PATCH = '76';
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;
