@@ -167,7 +167,7 @@ window.ShareBoard = (function () {
         (isPending(p) ? (isAdmin() ? ' <span class="bd-pend">⏳ 승인 대기</span>' : ' <span class="bd-pend">⏳ 검토 대기 중</span>') : '') + '</h3>' +
         '<p class="bd-body">' + esc(String(p.body || '').slice(0, 140)) + '</p>' +
         '<div class="bd-meta"><span>' + esc(validNick(p.nick)) + '</span><span>' + esc(when(p.created_at)) + '</span>' +
-        '<span class="bd-likes">👍 ' + (Number(p.likes) || 0) + '</span></div>' +
+        '<span class="bd-likes' + (isLiked(p.id) ? ' is-liked' : '') + '">👍 ' + (Number(p.likes) || 0) + '</span></div>' +
         '</article>';
     }).join('');
     var c = $('#bdCount');
@@ -214,7 +214,10 @@ window.ShareBoard = (function () {
       '  <p class="bd-detail-meta">' + esc(validNick(p.nick)) + ' · ' + esc(when(p.created_at)) + '</p>' +
       '  <div class="bd-detail-body">' + esc(p.body || '').replace(/\n/g, '<br>') + '</div>' +
       '  <div class="bd-detail-acts">' +
-      '    <button class="mini-btn bd-like" type="button" data-bd-like="' + esc(p.id) + '">👍 공감 <span id="bdLikeN">' + (Number(p.likes) || 0) + '</span></button>' +
+      '    <button class="mini-btn bd-like' + (isLiked(p.id) ? ' is-liked' : '') + '" type="button" data-bd-like="' + esc(p.id) + '"'
+      + ' aria-pressed="' + (isLiked(p.id) ? 'true' : 'false') + '"'
+      + ' title="' + (isLiked(p.id) ? '다시 누르면 공감을 취소합니땀' : '한 번 누르면 공감이 남습니다') + '">👍 공감 <span id="bdLikeN">' + (Number(p.likes) || 0) + '</span>'
+      + (isLiked(p.id) ? '<em class="bd-like-cancel">취소</em>' : '') + '</button>' +
       (isPending(p) && isAdmin() ? '<button class="btn btn-primary btn-sm" type="button" data-bd-approve="' + esc(p.id) + '">✅ 승인</button>' : '') +
       (manage ? '<button class="mini-btn" type="button" data-bd-edit="' + esc(p.id) + '">✏ 수정</button>' +
         '<button class="mini-btn bd-del" type="button" data-bd-del="' + esc(p.id) + '">🗑 삭제</button>' : '') +
@@ -279,30 +282,80 @@ window.ShareBoard = (function () {
     return mine ? '내 댓글 ' + mine + '개는 수정·삭제할 수 있어요' : '';
   }
 
+  /* --------------------------------------------------------------- 공감 토글
+     v3.164 — 「공감을 눌렀는데 취소가 안 된다」 제보.
+     전에는 한 번 누르면 +1 만 하고 버튼을 잠가, 다시 눌러도 아무 일이 없었습니다.
+     이제 누를 때마다 켜고 끕니다:
+       · 서버는 toggle_like_board_post(p_id, p_like) 하나로 +1/-1 을 함께 처리합니다
+         (0 아래로는 내려가지 않습니다 — greatest(0, …)).
+       · 이 기기에서 이미 누른 글은 localStorage(ob.boardLiked)에 남겨, 새로고침·재방문
+         뒤에도 「누른 글」로 보이고 다시 눌러 취소할 수 있습니다(로그인 없이 그대로).
+       · 토글 함수가 아직 없는 서버에서는 예전 like_board_post 로 누르기만 되돌려 동작합니다. */
+  var LIKED_KEY = 'ob.boardLiked';
+  function likedMap() {
+    try { var m = JSON.parse(localStorage.getItem(LIKED_KEY) || '{}'); return (m && typeof m === 'object') ? m : {}; } catch (e) { return {}; }
+  }
+  function isLiked(pid) { return !!likedMap()[pid]; }
+  function setLiked(pid, on2) {
+    var m = likedMap();
+    if (on2) m[pid] = 1; else delete m[pid];
+    try { localStorage.setItem(LIKED_KEY, JSON.stringify(m)); } catch (e) { }
+  }
+  function likeRpc(pid, want) {
+    return sbFetch(SB.url + '/rest/v1/rpc/toggle_like_board_post', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_id: pid, p_like: !!want })
+    }).then(function (r) {
+      if (r.ok) return r.json();
+      if (r.status === 404 && want) {
+        return sbFetch(SB.url + '/rest/v1/rpc/like_board_post', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_id: pid })
+        }).then(function (r2) {
+          if (!r2.ok) throw new Error('HTTP ' + r2.status);
+          return r2.json();
+        });
+      }
+      throw new Error('HTTP ' + r.status);
+    });
+  }
+  function paintLike(pid, val) {
+    var b = document.querySelector('[data-bd-like="' + pid + '"]');
+    var on2 = isLiked(pid);
+    if (b) {
+      b.disabled = false;
+      b.classList.toggle('is-liked', on2);
+      b.setAttribute('aria-pressed', on2 ? 'true' : 'false');
+      b.title = on2 ? '다시 누르면 공감을 취소합니다' : '한 번 누르면 공감이 남습니다';
+      var n = b.querySelector('#bdLikeN');
+      if (n && typeof val === 'number') n.textContent = val;
+      var em = b.querySelector('.bd-like-cancel');
+      if (on2 && !em) { em = document.createElement('em'); em.className = 'bd-like-cancel'; em.textContent = '취소'; b.appendChild(em); }
+      else if (!on2 && em) em.remove();
+    }
+  }
   function like(pid, btn) {
     if (!on()) { toast('인터넷에 연결되면 공감을 누를 수 있습니다.'); return; }
     if (B.like[pid]) return;
+    var want = !isLiked(pid);
     B.like[pid] = 1;
     if (btn) btn.disabled = true;
-    sbFetch(SB.url + '/rest/v1/rpc/like_board_post', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_id: pid })
-    }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function (n) {
+    likeRpc(pid, want).then(function (n) {
+      setLiked(pid, want);
       var row = findRow(pid);
-      var val = (typeof n === 'number') ? n : ((row ? Number(row.likes) || 0 : 0) + 1);
+      var val = (typeof n === 'number') ? n : Math.max(0, (row ? Number(row.likes) || 0 : 0) + (want ? 1 : -1));
       if (row) row.likes = val;
-      var el = document.getElementById('bdLikeN');
-      if (el) el.textContent = val;
+      delete B.like[pid];
       render();
-      toast('공감을 눌렀습니다 👍');
+      paintLike(pid, val);
+      toast(want ? '공감을 눌렀습니다 👍' : '공감을 취소했습니다');
     }).catch(function () {
       delete B.like[pid];
       if (btn) btn.disabled = false;
-      toast('공감을 보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
+      paintLike(pid);
+      toast(want ? '공감을 보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.' : '공감을 취소하지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
     });
   }
 

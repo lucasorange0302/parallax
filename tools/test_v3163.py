@@ -22,6 +22,8 @@
   E 문구      — 다섯 화면 길이와 남겨야 할 숫자·조건
   F 보호·회귀 — 기본 첫 화면 · 「이미지로 저장」 이름 · 전천 지도 문화 2줄 고정 · 개인 위치 없음 ·
                 20화면 × 390·1280 넘침 0 · 콘솔 0 · 단일 파일판
+  G 공감 토글 — (v3.164 긴급) 소스 계약 · 서버 +1/−1/바닥/없는 글 · 누르기 → 새로고침 유지 →
+                다시 눌러 취소 · 사진첩에는 공감 없음
 
   로컬 : LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tools/test_v3163.py
   실서버: python3 tools/test_v3163.py https://parallax-kr.vercel.app
@@ -30,6 +32,7 @@ import json
 import pathlib
 import re
 import sys
+import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_v38 as T
@@ -42,6 +45,8 @@ REMOTE = bool(BASE)
 TAG = 'remote' if REMOTE else 'local'
 SHOT = pathlib.Path('/workspace/screenshots/v3163')
 SHOT.mkdir(parents=True, exist_ok=True)
+SHOT2 = pathlib.Path('/workspace/screenshots/v3164')   # v3.164 공감 토글 화면
+SHOT2.mkdir(parents=True, exist_ok=True)
 
 _sw = (ROOT / 'sw.js').read_text(encoding='utf-8')
 _app = (ROOT / 'app.js').read_text(encoding='utf-8')
@@ -54,6 +59,7 @@ _index = (ROOT / 'index.html').read_text(encoding='utf-8')
 _mobile = (ROOT / 'mobile.html').read_text(encoding='utf-8')
 _desktop = (ROOT / 'desktop.html').read_text(encoding='utf-8')
 _single = (ROOT / '패럴랙스지도.html').read_text(encoding='utf-8')
+_board = (ROOT / 'board.js').read_text(encoding='utf-8')
 SW_VER = re.search(r"var VERSION = '([^']+)';", _sw).group(1)
 PATCH = int(re.search(r"const APP_PATCH = '(\d*)'", _app).group(1) or 0)
 RELEASE = int(re.search(r"const APP_RELEASE = '(\d+)'", _app).group(1))
@@ -362,6 +368,112 @@ def main():
             ok('F6 단일 파일판 — %s · 근거 줄 .sb-it (오류 0)' % src['label'],
                LABEL in (src['label'] or '') and src['items'] >= 2 and not errs, {'src': src, 'errs': errs[:2]})
             pg.screenshot(path=str(SHOT / ('after_single_today_%s.png' % TAG)))
+            ctx.close()
+
+            # ------------------------------------------------- G 공감 토글 (v3.164)
+            ok('G1 소스 — 토글 RPC · 이 기기 기억 · 눌림 표시',
+               'toggle_like_board_post' in _board and "ob.boardLiked" in _board
+               and 'is-liked' in _board and 'aria-pressed' in _board
+               and 'bd-like-cancel' in _board and '.bd-like.is-liked' in _css
+               and 'var want = !isLiked(pid)' in _board,   # 누를 때마다 켜고 끄기
+               {'rpc': 'toggle_like_board_post' in _board, 'store': 'ob.boardLiked' in _board,
+                'cancel_btn': 'bd-like-cancel' in _board})
+
+            SBU = 'https://plwiefzmfqsfsriohzpd.supabase.co'
+            SBK = re.search(r"key: '([^']+)'", _board).group(1)
+
+            def rpc(pid, like):
+                req = urllib.request.Request(
+                    SBU + '/rest/v1/rpc/toggle_like_board_post',
+                    data=json.dumps({'p_id': pid, 'p_like': like}).encode(),
+                    headers={'apikey': SBK, 'Authorization': 'Bearer ' + SBK,
+                             'Content-Type': 'application/json'})
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    return json.loads(r.read().decode())
+
+            def likes_of(pid):
+                req = urllib.request.Request(
+                    SBU + '/rest/v1/board_posts?select=id,likes&id=eq.' + pid,
+                    headers={'apikey': SBK, 'Authorization': 'Bearer ' + SBK})
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    d = json.loads(r.read().decode())
+                return (d[0]['likes'] if d else None)
+
+            seed = post_id = None
+            ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#board', viewport=(390, 844), mobile=True)
+            pg.wait_for_timeout(3000)
+            hide_overlays(pg)
+            pg.evaluate("try { localStorage.removeItem('ob.boardLiked'); } catch (e) {}")
+            pg.reload(wait_until='load')
+            pg.wait_for_timeout(2800)
+            hide_overlays(pg)
+            seed = pg.evaluate("() => { const a = document.querySelector('#bdList .bd-post'); return a ? a.getAttribute('data-bd-open') : null; }")
+            start_likes = likes_of(seed) if seed else None
+            ok('G2 서버 토글 RPC — +1 / −1 / 바닥 0 / 없는 글 null (시드 글 %s)' % (seed or '없음'),
+               seed is not None and start_likes is not None
+               and rpc(seed, False) == max(0, start_likes - 1)
+               and rpc(seed, False) == max(0, max(0, start_likes - 1) - 1)
+               and rpc(seed, True) == max(0, max(0, start_likes - 1) - 1) + 1
+               and rpc('00000000-0000-0000-0000-000000000000', True) is None,
+               {'seed': seed, 'start': start_likes})
+            # 위 검사로 값이 달라졌으면 처음 값으로 되돌립니다
+            cur = likes_of(seed) if seed else None
+            for _ in range(5):
+                if cur is None or start_likes is None or cur == start_likes:
+                    break
+                cur = rpc(seed, cur < start_likes)
+            restored = likes_of(seed) if seed else None
+
+            if seed:
+                pg.evaluate("() => { const a = document.querySelector('#bdList .bd-post'); if (a) a.click(); }")
+                pg.wait_for_timeout(1200)
+                before = int(pg.evaluate("() => (document.getElementById('bdLikeN')||{}).textContent || '0'"))
+                pg.screenshot(path=str(SHOT2 / ('like_before_%s.png' % TAG)))
+                pg.click('[data-bd-like]')
+                pg.wait_for_timeout(1600)
+                st = pg.evaluate("""() => { const b = document.querySelector('[data-bd-like]');
+                    return {n: (document.getElementById('bdLikeN')||{}).textContent, cls: b.className,
+                            pressed: b.getAttribute('aria-pressed'), cancel: !!b.querySelector('.bd-like-cancel'),
+                            stored: localStorage.getItem('ob.boardLiked') || '', disabled: b.disabled}; }""")
+                ok('G3 화면 — 누르면 숫자 +1 · 「취소」 표시 · aria-pressed=true (잠기지 않음)',
+                   int(st['n']) == before + 1 and 'is-liked' in st['cls'] and st['pressed'] == 'true'
+                   and st['cancel'] and (not st['disabled']) and seed in st['stored'],
+                   {'before': before, 'now': st})
+                pg.screenshot(path=str(SHOT2 / ('like_after_%s.png' % TAG)))
+
+                pg.reload(wait_until='load')
+                pg.wait_for_timeout(2800)
+                hide_overlays(pg)
+                pg.evaluate("() => { const a = document.querySelector('#bdList .bd-post'); if (a) a.click(); }")
+                pg.wait_for_timeout(1400)
+                st2 = pg.evaluate("""() => { const b = document.querySelector('[data-bd-like]');
+                    return {n: (document.getElementById('bdLikeN')||{}).textContent, cls: b ? b.className : '',
+                            pressed: b ? b.getAttribute('aria-pressed') : null, cancel: !!(b && b.querySelector('.bd-like-cancel')),
+                            rowLiked: !!document.querySelector('#bdList .bd-likes.is-liked')}; }""")
+                ok('G4 새로고침 뒤에도 「내가 공감」 유지 (localStorage 기억)',
+                   int(st2['n']) == before + 1 and 'is-liked' in st2['cls'] and st2['pressed'] == 'true'
+                   and st2['cancel'] and st2['rowLiked'], st2)
+                pg.screenshot(path=str(SHOT2 / ('like_reload_%s.png' % TAG)))
+
+                pg.click('[data-bd-like]')
+                pg.wait_for_timeout(1600)
+                st3 = pg.evaluate("""() => { const b = document.querySelector('[data-bd-like]');
+                    return {n: (document.getElementById('bdLikeN')||{}).textContent, cls: b.className,
+                            pressed: b.getAttribute('aria-pressed'), cancel: !!b.querySelector('.bd-like-cancel'),
+                            stored: localStorage.getItem('ob.boardLiked') || ''}; }""")
+                now = likes_of(seed)
+                ok('G5 다시 눌러 취소 — 숫자 −1 · 표시 사라짐 · 서버 값 처음대로',
+                   int(st3['n']) == before and 'is-liked' not in st3['cls'] and st3['pressed'] == 'false'
+                   and (not st3['cancel']) and seed not in st3['stored'] and now == start_likes,
+                   {'now': st3, 'db': now, 'start': start_likes, 'restored': restored})
+                pg.screenshot(path=str(SHOT2 / ('like_canceled_%s.png' % TAG)))
+            else:
+                ok('G2~G5 공감 토글 — 게시판에 글이 없어 건너뜀', False, 'no post')
+
+            photos_like = pg.evaluate("() => document.querySelectorAll('#mysky [data-like], #mysky .like-btn, #gallery [data-like]').length")
+            ok('G6 「내가 찍은 하늘」 사진첩에는 공감 버튼이 없다(같은 수정 대상 없음)',
+               photos_like == 0 and 'likes' not in (ROOT / 'photo-ui.js').read_text(encoding='utf-8'),
+               {'dom': photos_like})
             ctx.close()
 
             br.close()

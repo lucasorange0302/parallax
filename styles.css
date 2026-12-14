@@ -7318,3 +7318,21 @@ body.red .mf-hub { color: #ffb59a; }
 .score-tier { font-size: .7rem; }
 .ease { font-size: .7rem; }
 .cc-sc { font-size: .66rem; }
+
+/* =========================================================================
+   v3.164 — 게시판 공감 토글 (2026-12-14 21시 긴급)
+   「공감을 눌렀는데 취소가 안 된다」 제보로 버튼을 켜고 끄는 토글로 바꿨습니다.
+   이미 누른 글은 채운 색 + 「취소」 표시로 보이고, 다시 누르면 0 아래로 내려가지 않게
+   취소됩니다(서버 toggle_like_board_post). 목록의 👍 숫자도 같은 상태를 따릅니다.
+   ========================================================================= */
+.bd-like.is-liked {
+  background: var(--accent-soft); border-color: rgba(255, 212, 121, .55);
+  color: var(--accent); font-weight: 800;
+}
+body.red .bd-like.is-liked { background: rgba(255, 106, 61, .16); border-color: rgba(255, 106, 61, .5); color: var(--accent); }
+.bd-like .bd-like-cancel {
+  font-style: normal; margin-left: 5px; padding-left: 6px;
+  border-left: 1px solid currentColor; opacity: .78; font-weight: 600;
+}
+.bd-likes.is-liked { color: var(--accent); font-weight: 800; }
+.bd-likes.is-liked::after { content: " · 내가 공감"; font-weight: 600; opacity: .8; }
