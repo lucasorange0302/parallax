@@ -10103,9 +10103,9 @@
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '77';
-  /* v3.167 — 12시 낮 정기 점검: 달 나이(월령)를 「황경차 ÷ 360 × 평균 삭망월」에서
-     **직전 삭(황경차 0°)에서 실제로 흐른 시간**으로 고쳤습니다(최대 0.85일 → 0.00일). */
+  const APP_PATCH = '78';
+  /* v3.168 — 17시 야간 대규모 업데이트: 「오늘 밤」 빠른 칩을 오늘 날짜로 다시 계산합니다
+     (지나간 12/14 쌍둥이자리 칩 대신 다음 유성우·다음 주목 현상이 붙습니다). */
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;
@@ -14138,9 +14138,117 @@
     });
   }
 
+  /* ======================================================================
+     v3.168 — 「오늘 밤」 빠른 칩을 오늘 날짜로 다시 계산합니다
+     · v3.167까지는 「✷ 12/14 쌍둥이자리」·「☄️ 1/4 사분의자리」처럼 날짜를 박아 두어,
+       절정일이 지나도 지난 밤을 가리키는 칩이 그대로 남았습니다.
+     · 지금은 D.events(2026~2027 천문 캘린더)에서 오늘 이후 가장 가까운 **유성우**와
+       **주목할 행성·달 현상**을 골라 이름·날짜를 채웁니다. 날이 바뀌면 다음 일정으로
+       저절로 넘어가고, 캘린더 자료가 끝난 뒤에도 유성우 칩은 해마다 같은 날짜
+       (아래 연간 표 — IMO 유성우 달력의 극대일)로 이어집니다.
+     · 칩이 가리키는 **밤**: 그 현상을 가장 잘 보는 밤의 날짜와 시각입니다.
+       극대 시각이 새벽(00~05시)이면 그 밤은 전날 저녁부터이므로 하루 앞당깁니다
+       (예: 사분의자리 1/4 03:00 → 1/3 밤).
+     ====================================================================== */
+  const QA_METEOR_ANNUAL = [
+    [1, 3, '사분의자리', '03:00'], [4, 22, '거문고자리'], [5, 6, '물병자리 에타'],
+    [7, 30, '남쪽 물병자리 델타'], [8, 12, '페르세우스자리'], [10, 21, '오리온자리'],
+    [11, 17, '사자자리'], [12, 14, '쌍둥이자리'], [12, 22, '작은곰자리']
+  ];
+  const QA_ICON = { '유성우': '☄️', '행성': '🪐', '달': '🌕', '일식': '🌞', '월식': '🌘' };
+  let quickChipDay = '';
+
+  function qaTwo(n) { return ('0' + n).slice(-2); }
+
+  /** 그 현상을 가장 잘 보는 밤 — {date: 그 밤의 날짜, time: 시각} */
+  function qaNight(e) {
+    if (e.night) return { date: e.night, time: e.at || '22:00' };
+    let time = e.at || '22:00';
+    const m = String(e.title || '').match(/\((\d{1,2}):(\d{2})\)/);   // 제목 끝의 (04:00)
+    if (m && Number(m[1]) < 6) time = m[1] + ':' + m[2];
+    if (Number(time.slice(0, 2)) < 6) return { date: addDays(e.date, -1), time: time };
+    return { date: e.date, time: time };
+  }
+
+  /** 칩에 들어갈 짧은 이름 — 「12/22 작은곰자리」 */
+  function qaChipLabel(e) {
+    let name = String(e.title || '').replace(/\s*\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+    name = name.replace(/\s*—.*$/, '').replace(/\s*유성우\s*극대$/, '').replace(/\s*\d+(\.\d+)?\s*°/g, '').trim();
+    if (e.type === '달') name = /삭/.test(e.title) ? '삭' : (/보름/.test(e.title) ? '보름달' : '달');
+    if (name.length > 12) name = name.slice(0, 11).trim() + '…';
+    return {
+      md: Number(e.date.slice(5, 7)) + '/' + Number(e.date.slice(8, 10)),
+      name: name, icon: QA_ICON[e.type] || '✨'
+    };
+  }
+
+  /** 캘린더 자료가 끝난 뒤의 유성우 — 해마다 같은 극대일로 다음 회차를 계산합니다. */
+  function qaAnnualMeteor(today) {
+    const y = Number(today.slice(0, 4));
+    for (let k = 0; k < 3; k++) {
+      for (let i = 0; i < QA_METEOR_ANNUAL.length; i++) {
+        const r = QA_METEOR_ANNUAL[i];
+        const date = (y + k) + '-' + qaTwo(r[0]) + '-' + qaTwo(r[1]);
+        if (date >= today) {
+          return { date: date, type: '유성우', title: r[2] + ' 유성우 극대', at: r[3] || '22:00' };
+        }
+      }
+    }
+    return null;
+  }
+
+  function quickChipPlan() {
+    const today = todayKST();
+    const evs = (D.events || []).slice()
+      .filter(function (e) { return e && e.date && e.date >= today && e.visible !== false; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    return {
+      today: today,
+      meteor: evs.filter(function (e) { return e.type === '유성우'; })[0] || qaAnnualMeteor(today),
+      event: evs.filter(function (e) { return e.type === '행성' || e.type === '달'; })[0] || null
+    };
+  }
+
+  function renderQuickChips() {
+    const plan = quickChipPlan();
+    quickChipDay = plan.today;
+    [['meteor', plan.meteor], ['event', plan.event]].forEach(function (slot) {
+      const btn = document.querySelector('#quickActions [data-preset="' + slot[0] + '"]');
+      if (!btn) return;
+      const e = slot[1];
+      if (!e) { btn.hidden = true; btn.removeAttribute('data-date'); return; }
+      const night = qaNight(e);
+      const lab = qaChipLabel(e);
+      const shown = nightDateFor(night.date, night.time);
+      const when = Number(shown.slice(5, 7)) + '월 ' + Number(shown.slice(8, 10)) + '일 ' + night.time;
+      const full = String(e.title || '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+      btn.innerHTML = '<span aria-hidden="true">' + lab.icon + '</span>' + lab.md + ' ' + lab.name;
+      btn.setAttribute('data-date', night.date);
+      btn.setAttribute('data-time', night.time);
+      btn.title = full + ' — ' + when + ' 기준으로 엽니다';
+      btn.setAttribute('aria-label', full + ' · ' + when);
+      btn.hidden = false;
+    });
+  }
+
   function applyPreset(name) {
     if (name === 'weekend') { startWeekend(); return; }
     if (name === 'dark') { clearWeekend(); startDark(); return; }
+    /* v3.168 — 다음 유성우·다음 주목 현상 칩 (예전 이름 gem·qua 도 이 칸으로 옵니다) */
+    if (name === 'meteor' || name === 'event' || name === 'gem' || name === 'qua') {
+      const key = (name === 'event') ? 'event' : 'meteor';
+      const btn = document.querySelector('#quickActions [data-preset="' + key + '"]');
+      const d = btn && btn.getAttribute('data-date');
+      if (!d) { renderQuickChips(); return; }
+      clearWeekend();
+      state.preset = key;
+      const t = btn.getAttribute('data-time') || '22:00';
+      setViewDate(d, t);
+      syncQuickPresets(key);
+      const shown = nightDateFor(d, t);
+      toast(Number(shown.slice(5, 7)) + '월 ' + Number(shown.slice(8, 10)) + '일 ' + t + ' 기준으로 바꿨습니다.');
+      return;
+    }
     clearWeekend();
     state.preset = name;
     let dateStr = todayKST(), timeStr = '';
@@ -14165,6 +14273,11 @@
 
     $$('#quickActions .qa-btn').forEach(function (b) {
       b.addEventListener('click', function () { applyPreset(b.getAttribute('data-preset')); });
+    });
+    /* v3.168 — 다음 유성우·다음 현상 칩을 오늘 날짜로 채우고, 날이 바뀌면 다시 채웁니다. */
+    renderQuickChips();
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && quickChipDay && quickChipDay !== todayKST()) renderQuickChips();
     });
     // 이번 주말 전환 칩 — 누른 밤으로 바로 바꿉니다(이벤트를 한 번만 답니다).
     const wbar = $('#weekendSwitch');
@@ -16385,6 +16498,11 @@
     /* v3.167 — ☰ 더보기 「화면」 바의 🔗 공유(layout.js)와 위쪽 「패럴랙스 공유하기」가
        **같은 공유 카드**를 열도록 내보냅니다(QR · 링크 복사 · 공유 시트). */
     shareCard: function () { openShareCard(); },
+    /* v3.168 — 「오늘 밤」 빠른 칩의 재료(검증용). 오늘 이후 가장 가까운 유성우와
+       주목할 행성·달 현상, 그리고 칩을 다시 채우는 함수입니다. */
+    quickChips: function () { return quickChipPlan(); },
+    renderQuickChips: function () { renderQuickChips(); },
+    quickChipNight: function (e) { return qaNight(e); },
     /* v3.139 — 복사되는 플랜 글(검증·미리보기용) */
     planText: function () { return buildShareText(state.last || computeNight()); },
     /* v3.145 — 🖼 「오늘 밤 카드」의 재료. 화면(10초 요약)에 적힌 숫자와 **같은 출처**에서 뽑습니다 —

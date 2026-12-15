@@ -315,17 +315,20 @@ html[data-layout="desktop"] .li-head h3 { font-size: 1.35rem; }
   html[data-layout="desktop"] .summary-side .btn { flex: 1 1 100%; margin-top: 4px; }
   html[data-layout="desktop"] .summary-side .side-hint { flex: 1 1 100%; text-align: left; }
 
-  /* 관측지 컨트롤: 5칸 → 3줄 (시·도 / 시·군·구 + 내 위치 / 날짜 + 시각) */
+  /* 관측지 컨트롤: 5칸 → 3줄
+     v3.168 — 예전 배치는 「시·도 | 시·군·구」 다음 줄에 **내 위치 | 날짜**, 그 다음 줄에 시각만
+     놓여(시각이 두 칸을 다 씀) 날짜와 시각이 서로 다른 줄에 어긋났습니다.
+     이제 「시·도 | 시·군·구」 → 「날짜 | 시각」 → 「내 위치」 순서로 가지런히 놓습니다. */
   html[data-layout="desktop"] .control-row-region {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "prov dist" "geo date" "time time";
+    grid-template-areas: "prov dist" "date time" "geo geo";
     gap: 10px 12px;
   }
   html[data-layout="desktop"] .control-row-region > .field-prov { grid-area: prov; }
-  html[data-layout="desktop"] .control-row-region > .field-dist { grid-area: dist; }
-  html[data-layout="desktop"] .control-row-region > #btnGeo { grid-area: geo; width: 100%; justify-self: stretch; }
+  html[data-layout="desktop"] .control-row-region > .field-dist { grid-area: dist; max-width: none; }
+  html[data-layout="desktop"] .control-row-region > #btnGeo { grid-area: geo; width: auto; justify-self: start; }
   html[data-layout="desktop"] .control-row-region > .field-date { grid-area: date; }
-  html[data-layout="desktop"] .control-row-region > .field-time { grid-area: time; }
+  html[data-layout="desktop"] .control-row-region > .field-time { grid-area: time; max-width: none; }
 
   /* 라이브 하늘: 컨트롤 열을 아래로 내려 하늘 그림을 넓게 */
   html[data-layout="desktop"] .live-panel {

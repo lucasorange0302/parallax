@@ -259,14 +259,25 @@ def early(br):
     ok('E6 22:00 은 그날 밤', e['jdDate'][:10] == day, e['jdDate'])
 
     # E7~E9 — 새벽 시각을 쓰는 다른 입구도 같은 밤을 가리키는가
-    pg.click('[data-preset="qua"]')
+    #  v3.168 — 「1/4 사분의자리」 고정 칩은 오늘 날짜 기준 「다음 유성우」 칩으로 바뀌었습니다.
+    #  그 칩이 사분의자리를 가리킬 때(절정 전)는 예전과 같은 밤 규칙을 그대로 씁니다.
+    met = pg.evaluate("""() => { const b = document.querySelector('#quickActions [data-preset="meteor"]');
+        return b ? {text: b.textContent.trim(), date: b.getAttribute('data-date'), time: b.getAttribute('data-time')} : null; }""")
+    pg.click('[data-preset="meteor"]')
     pg.wait_for_timeout(1000)
     q = pg.evaluate(STATE)
-    ok('E7 빠른 선택 「1/4 사분의자리」 — 화면은 1월 4일 03:00',
-       q['date'].startswith('1월 4일') and '03:00' in q['date'] and q['jdDate'][:10] == '2027-01-04', q['date'])
-    ok('E8 그 카드 점수 = 1/3 밤 지수(새벽 시각의 밤 날짜)',
-       q['hero'] == pg.evaluate("() => OneulBam.nightScore('2027-01-03').score"),
-       {'hero': q['hero'], 'night13': pg.evaluate("() => OneulBam.nightScore('2027-01-03').score")})
+    if met and '사분의자리' in met['text']:
+        ok('E7 빠른 선택 「1/4 사분의자리」 — 화면은 1월 4일 03:00',
+           q['date'].startswith('1월 4일') and '03:00' in q['date'] and q['jdDate'][:10] == '2027-01-04', q['date'])
+    else:
+        sh = pg.evaluate("""() => { const b = document.querySelector('#quickActions [data-preset="meteor"]');
+            return b.getAttribute('data-date') + ' ' + b.getAttribute('data-time'); }""")
+        ok('E7 빠른 선택 「다음 유성우」 칩 — 칩이 가리키는 밤으로 이동',
+           q['date'] != '' and q['date'].startswith('%d월 %d일' % (int(sh[5:7]), int(sh[8:10]))), {'chip': sh, 'card': q['date']})
+    ok('E8 그 카드 점수 = 그 밤 지수(새벽 시각의 밤 날짜)',
+       q['hero'] == pg.evaluate("() => OneulBam.nightScore(%s).score" % json.dumps(q['state']['date'])),
+       {'hero': q['hero'], 'night': q['state']['date'],
+        'nightScore': pg.evaluate("() => OneulBam.nightScore(%s).score" % json.dumps(q['state']['date']))})
     hit = pg.evaluate("""() => { const b = [...document.querySelectorAll('#ddayRail .dd-card')]
       .filter(x => x.textContent.indexOf('동지') >= 0)[0]; if (!b) return null; b.click(); return b.getAttribute('data-dd'); }""")
     if hit is not None:

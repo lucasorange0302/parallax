@@ -37,8 +37,8 @@ def open_(br, view, w=390, h=844, path='mobile.html', mobile=True):
 
 def today(br):
     ctx, pg, errs = open_(br, 'today')
-    # 1) 프리셋 5종
-    for preset in ['weekend', 'dark', 'gem', 'qua', 'tonight']:
+    # 1) 프리셋 5종 (v3.168 — 고정 날짜 칩 gem·qua 는 오늘 기준 「다음 유성우·다음 현상」으로 바뀜)
+    for preset in ['weekend', 'dark', 'meteor', 'event', 'tonight']:
         pg.click('[data-preset="%s"]' % preset)
         pg.wait_for_timeout(1200)
         st = pg.evaluate("""() => ({

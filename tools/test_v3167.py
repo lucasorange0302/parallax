@@ -130,7 +130,8 @@ def part_b(br, base):
     st = json.loads(pg.evaluate(SHARE_STATE))
     T.ok('B3 누르면 더보기 메뉴가 닫히고 공유 카드가 열림', st.get('open') and st.get('menu'), st)
     T.ok('B4 QR 25×25(여백 4모듈) · 주소 · 판 표기', st.get('qr') == '0 0 33 33'
-         and st.get('url') == 'https://parallax-kr.vercel.app' and 'v3.167' in (st.get('ver') or ''), st)
+         and st.get('url') == 'https://parallax-kr.vercel.app'
+         and _vnum(st.get('ver')) >= _vnum('v3.167'), st)   # v3.168 — 판 번호는 오르므로 이상으로 봅니다
     T.ok('B5 「링크 복사」·「공유 시트」 버튼이 함께 있음',
          any('링크 복사' in b for b in st.get('btns', [])) and any('공유 시트' in b for b in st.get('btns', [])),
          st.get('btns'))

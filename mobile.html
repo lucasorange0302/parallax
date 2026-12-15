@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.167</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.168</p>
         </div>
       </div>
     </div>
@@ -321,15 +321,17 @@ body.red #bwSplash .bws-veil{
     <div class="hero-head">
       <p class="eyebrow">오늘 밤, 어디서 무엇을 볼까</p>
       <h1>대한민국 어디서든,<br><span class="grad">오늘 밤 하늘</span>을 10초 만에.</h1>
-      <p class="hero-sub">지역과 날짜만 고르면 달 위상·어두운 시간·지금 떠 있는 천체·촬영 설정까지 한 번에 계산합니다.</p>
+      <p class="hero-sub">지역과 날짜만 고르면 달 위상·어두운 시간·촬영 설정을 한 번에 계산합니다.</p>
       <p class="boot-note" id="bootNote" role="status" aria-live="polite"><span class="bn-dot" aria-hidden="true"></span>오늘 밤 하늘을 계산하고 있어요…</p>
 
+      <!-- v3.168 — 마지막 두 칩은 app.js 가 **오늘 날짜 기준**으로 채웁니다
+           (다음 유성우 · 다음 주목 행성/달 현상). 절정일이 지나면 다음 일정으로 저절로 바뀝니다. -->
       <div class="quick-actions" id="quickActions" role="group" aria-label="빠른 날짜 선택">
         <button class="qa-btn is-active" data-preset="tonight" type="button"><span aria-hidden="true">🌙</span>오늘 밤</button>
         <button class="qa-btn" data-preset="weekend" type="button"><span aria-hidden="true">📅</span>이번 주말</button>
         <button class="qa-btn" data-preset="dark" type="button"><span aria-hidden="true">🌟</span>별 보기 좋은 날</button>
-        <button class="qa-btn" data-preset="gem" type="button"><span aria-hidden="true">✨</span>12/14 쌍둥이자리</button>
-        <button class="qa-btn" data-preset="qua" type="button"><span aria-hidden="true">☄️</span>1/4 사분의자리</button>
+        <button class="qa-btn qa-btn-night" data-preset="meteor" type="button" hidden></button>
+        <button class="qa-btn qa-btn-night" data-preset="event" type="button" hidden></button>
       </div>
 
       <!-- 이번 주말 — 금·토·일 밤 중 더 좋은 밤으로 바로 전환 (「이번 주말」 프리셋일 때만 보입니다) -->
@@ -389,7 +391,7 @@ body.red #bwSplash .bws-veil{
 
     <!-- 지금이 낮일 때의 안내 (밤 기준으로 한 번에 바꾸기) -->
     <div class="day-note" id="dayNote" role="status" hidden>
-      <span id="dayNoteText">☀️ 지금은 낮입니다 — 아래 고도·추천은 지금 하늘 기준이에요. 밤에 볼 대상을 보려면 시각을 바꿔 주세요.</span>
+      <span id="dayNoteText">☀️ 지금은 낮입니다 — 아래는 지금 하늘 기준이에요. 밤하늘은 시각을 바꿔 보세요.</span>
       <button class="mini-btn" id="btnNight22" type="button">🌙 오늘 밤 22:00로 보기</button>
     </div>
 

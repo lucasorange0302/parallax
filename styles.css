@@ -217,6 +217,17 @@ body.red .nav-link.is-active { color: #1a0402; }
 .hero-head h1 { margin-bottom: .35em; }
 .hero-sub { color: var(--muted); font-size: 1rem; max-width: 620px; }
 
+/* v3.168 — 디자인 마감: 제목은 줄바꿈을 고르게(balance), 숫자는 고정폭(tabular-nums)으로
+   값이 바뀔 때 흔들리지 않게, 요약 카드는 위쪽 가는 빛 한 줄로 한 겹 더 깊게. */
+.hero-head h1, .section-head h2, .panel-head h2 { text-wrap: balance; }
+#heroScoreNum, #heroDarkWindow, #heroDarkHours, .summary-date, .sum-big,
+.sum-side-row strong, .cp-bar-when, .qa-btn { font-variant-numeric: tabular-nums; }
+.summary-card { box-shadow: 0 26px 62px -30px rgba(0, 0, 0, .85); }
+.summary-card::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent-soft) 32%, var(--border-hi) 62%, transparent);
+}
+
 /* ---------------------------------------------------------- 컨트롤 패널 */
 .control-panel {
   position: relative;
@@ -1369,17 +1380,31 @@ h2 { letter-spacing: -0.025em; }
 .qa-btn {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 9px 15px; border-radius: 99px; cursor: pointer;
-  border: 1px solid var(--border-hi); background: rgba(255, 255, 255, .05);
-  color: var(--text); font: inherit; font-size: .82rem; font-weight: 700;
-  min-height: var(--tap); transition: all .16s;
+  border: 1px solid var(--border-hi);
+  /* v3.168 — 납작한 한 장 대신 얇은 위쪽 빛을 얹어 칩이 화면 위에 놓인 것처럼 보이게 */
+  background: linear-gradient(180deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .035));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
+  color: var(--text); font: inherit; font-size: .82rem; font-weight: 700; letter-spacing: -.01em;
+  min-height: var(--tap);
+  transition: background .18s, border-color .18s, color .18s, box-shadow .18s, transform .18s;
 }
-.qa-btn span { font-size: .95rem; }
+.qa-btn span { font-size: .95rem; line-height: 1; }
 @media (hover: hover) and (pointer: fine) {
-.qa-btn:hover{ border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.qa-btn:hover{ border-color: var(--accent); color: var(--accent); transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 8px 18px -12px rgba(0, 0, 0, .8); }
 }
+.qa-btn:active { transform: scale(.97); }
 
-.qa-btn.is-active { background: var(--accent); color: #17130a; border-color: var(--accent); }
+.qa-btn.is-active {
+  background: var(--accent); color: #17130a; border-color: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 22px -12px rgba(255, 212, 121, .75);
+}
 body.red .qa-btn.is-active { color: #180502; }
+/* v3.168 — 「다음 유성우·다음 현상」 칩: 아이콘이 이미 구분해 주므로 점은 찍지 않고,
+   테두리만 아주 조금 밝혀 「오늘 날짜로 채워진 칸」임을 은은하게 알립니다. */
+.qa-btn-night[hidden] { display: none; }
+.qa-btn-night { border-color: var(--border-hi); }
+.qa-btn-night:hover { border-color: var(--accent); }
 
 /* --------------------------------------------- 이번 주말 — 금·토·일 전환 칩
    「📅 이번 주말」 프리셋이 켜졌을 때만 #quickActions 아래에 뜹니다.
@@ -2143,8 +2168,9 @@ body.red .ac-peak { color: #ffd2c2; }
   .summary-grid { grid-template-columns: 1fr; gap: 12px; }
   .sum-moon { justify-content: flex-start; }
   .score-ring { justify-self: start; }
-  .quick-actions { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; scrollbar-width: none; }
-  .quick-actions::-webkit-scrollbar { display: none; }
+  /* v3.168 — 칩 다섯 개를 한 줄에 밀어 넣어 마지막 칩이 잘리던 것을 두 줄로 접습니다.
+     「다음 유성우·다음 현상」 칩까지 폰에서 스크롤 없이 보입니다. */
+  .quick-actions { flex-wrap: wrap; gap: 6px; }
   .qa-btn { flex: 0 0 auto; }
   .weekend-switch { gap: 6px 8px; margin-top: 8px; }
   .ws-chips { gap: 5px; }
