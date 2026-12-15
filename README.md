@@ -20,7 +20,8 @@
 ### ④ 검증·배포
 - `tools/test_v3167.py` **30검사** — 판·소스 계약 8(공유 카드 분기·`shareCard` API·토스트 safe-area·안내 문구·단일 파일판) · 「화면」 바 공유 12(버튼 크기·열림·QR 25×25·링크 복사·토스트가 탭 바 위·공유 시트·닫기 3종·레드라이트·5폭) · 토스트 자리 3 · 달 나이 3(DE421 8날짜 ≤0.05일) · 회귀 2(20화면 × 5기기 넘침 0·콘솔 0). **로컬 30/30**.
 - 회귀: `test_v3166` **56/56** · `test_v3150` **107/107** · `test_v3165` 22/22 · `test_v3163` 41/41 · `audit_v3152` 20화면 × 5기기 **문제 0** · `audit_flows_1213` **30/30**.
-- `sw.js` 캐시 `2026-12-15.2` · 앱 `v3.167` · 공지 재생성. 스크린샷 `screenshots/v3167/` — `before_*_today_card`(5.4일) ↔ `after_*_today_card`(6.1일) · `after_m390_more_screen_bar` · `after_m390_state_from_more_share` · `after_m390_share_card_copy_toast`.
+- `sw.js` 캐시 `2026-12-15.2` · 앱 `v3.167` · 공지 재생성(139개) · 커밋 **`8605d21`**(제품) · Vercel·GitHub Pages **HTTP 200 + `v3.167` + `2026-12-15.2`** 실서버 확인(`test_v3167` **Vercel 30/30 · GitHub Pages 30/30**).
+- 스크린샷 `screenshots/v3167/` — `before_*_today_card`(**5.4일**) ↔ `after_*_today_card`(**6.1일**) · `after_m390_more_screen_bar` · `after_m390_state_from_more_share`(더보기 → 공유 카드) · `after_m390_share_card_copy_toast` · `m390_share_card_from_more`·`m390_share_card_red`·`r_m390_*`(실서버).
 
 ### 남긴 판단
 - 「화면」 바 공유를 **플랜 복사**가 아니라 **공유 카드**로 바꿨습니다 — 홈 화면 앱에서 클립보드가 막혀도 화면에 창이 뜨므로 「눌렀는데 아무 일 없음」이 사라지고, 위쪽 「패럴랙스 공유하기」와 동작이 같아집니다. 플랜 글 복사는 머리말 「공유」(데스크톱)에 그대로 있습니다.
