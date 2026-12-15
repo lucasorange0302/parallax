@@ -7666,24 +7666,23 @@ body.red #planetTable tr::before { background: linear-gradient(90deg, transparen
 .filter-summary .fs-vals.is-on { color: var(--text); font-weight: 700; }
 .filter-summary .fs-btn { flex: 0 0 auto; min-height: 36px; padding: 4px 11px; }
 
-@media (max-width: 640px) {
-  /* v3.172 — 검색어가 있으면 필터 3줄과 정렬 줄을 접습니다.
-     390 실측: 첫 결과 카드가 y 812(화면 844)·836(360, 화면 800) — 한 장도 보이지 않았습니다. */
-  #panelObjects.is-search .chip-row,
-  #panelObjects.is-search .sort-row,
-  #panelObjects.is-search .uc-head { display: none; }
-  #panelObjects.is-search .filter-bar { gap: 8px; margin-bottom: 10px; }
-  /* 검색어가 있는 동안에는 필터를 펼쳐 두어도 이 줄이 남습니다 — 「필터 접기」로 다시 접습니다. */
-  #panelObjects.has-query .filter-summary {
-    display: flex; align-items: center; gap: 8px;
-    padding: 6px 7px 6px 10px; border-radius: 12px;
-    border: 1px solid var(--border); background: rgba(255, 255, 255, .03);
-  }
-  #panelObjects.is-search .result-count {
-    font-size: .82rem; color: var(--text); margin: 0 0 10px; padding-left: 2px;
-  }
-  #panelObjects.is-search .catalog-grid { gap: 10px; }
+/* v3.172 — 검색어가 있으면 필터 3줄과 정렬 줄을 접습니다. 폭이 아니라 「화면 높이」가 문제였습니다:
+   390×844 첫 결과 카드 y 812(한 장도 안 보임) · 360×800 y 836 · 1024×768 y 732(카드 36px만 보임) ·
+   1280×800 y 733. 접으면 카드가 검색창 아래 200px 안쪽으로 올라옵니다. */
+#panelObjects.is-search .chip-row,
+#panelObjects.is-search .sort-row,
+#panelObjects.is-search .uc-head { display: none; }
+#panelObjects.is-search .filter-bar { gap: 8px; margin-bottom: 10px; }
+/* 검색어가 있는 동안에는 필터를 펼쳐 두어도 이 줄이 남습니다 — 「필터 접기」로 다시 접습니다. */
+#panelObjects.has-query .filter-summary {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 7px 6px 10px; border-radius: 12px;
+  border: 1px solid var(--border); background: rgba(255, 255, 255, .03);
 }
+#panelObjects.is-search .result-count {
+  font-size: .82rem; color: var(--text); margin: 0 0 10px; padding-left: 2px;
+}
+#panelObjects.is-search .catalog-grid { gap: 10px; }
 body.red .filter-summary .fs-lb { border-color: rgba(255, 140, 100, .3); }
 
 /* ── 관측 명소 34 목록 — 이름을 줄이지 않습니다 ───────────────────────── */

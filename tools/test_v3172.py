@@ -256,12 +256,28 @@ def part_b(br, base):
     pg.wait_for_timeout(1300)
     d = J(pg.evaluate(CAT))
     pg.screenshot(path=str(SHOT / ('%sd1280_cat_search.png' % ('r_' if REMOTE else ''))))
-    T.ok('B13 1280 — 넓은 화면에서는 검색해도 필터 줄이 그대로 보인다',
-         d['chips']['vis'] and d['sort']['vis'] and not d['summary']['vis'],
-         {'chips': d['chips'], 'summary': d['summary']})
-    T.ok('B14 1280 — 결과 카드도 그대로 보임 · 넘침 0 · 오류 0',
-         d['n'] == 1 and d['card']['y'] < d['vh'] and d['over'] == 0 and not errs,
-         {'card': d['card'], 'errs': errs[:2]})
+    T.ok('B13 1280 — 넓은 화면에서도 검색 중에는 필터를 접고 요약 줄을 남긴다',
+         d['isSearch'] and not d['chips']['vis'] and not d['sort']['vis'] and d['summary']['vis'],
+         {'cls': d['cls'], 'chips': d['chips'], 'summary': d['summary']})
+    T.ok('B14 1280 — 첫 결과 카드가 화면 안 · 넘침 0 · 오류 0',
+         d['n'] == 1 and d['card']['b'] <= d['vh'] and d['over'] == 0 and not errs,
+         {'card': d['card'], 'vh': d['vh'], 'errs': errs[:2]})
+    ctx.close()
+
+    # 1024×768(가로 태블릿·작은 노트북) — 화면이 낮아도 결과가 보입니다
+    ctx, pg, errs = T.open_page(br, base, 'desktop.html', '#catalog', viewport=(1024, 768), mobile=False)
+    pg.evaluate("try { document.getElementById('firstVisit').hidden = true; } catch (e) {}")
+    pg.wait_for_timeout(1400)
+    inp = pg.query_selector('#searchInput')
+    inp.click()
+    inp.type('M42', delay=30)
+    pg.wait_for_timeout(1300)
+    d = J(pg.evaluate(CAT))
+    pg.screenshot(path=str(SHOT / ('%st1024_cat_search.png' % ('r_' if REMOTE else ''))))
+    T.ok('B15 1024×768 — 낮은 화면에서도 결과 카드가 150px 이상 보인다',
+         d['isSearch'] and d['card'] and d['card']['b'] <= d['vh'] + 12
+         and d['vh'] - d['card']['y'] >= 150 and d['over'] == 0,
+         {'card': d['card'], 'vh': d['vh'], 'errs': errs[:2]})
     ctx.close()
 
 
