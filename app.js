@@ -1388,40 +1388,109 @@
   }
 
   /* --------------------------------------------------------------- 행성표 */
+  /* v3.171 — 「관측」 판정을 **실제 어두운 시간**으로 잽니다.
+     예전에는 출 시각의 시간대(1~11시)만 보고 「새벽」이라 적었습니다. 2026-12-15 밤 수성은
+     07:00에 떠서 16:32에 지는, 어두운 시간(18:49~06:06)에는 한 번도 지평선 위로 오지 않는
+     행성인데도 표에는 「새벽」으로 보였습니다 — 밤에 나가도 볼 수 없는 행성입니다.
+     이제 천문박명~새벽 사이를 5분 간격으로 훑어 ① 어두운 시간에 고도 8° 위로 오면 그 가장
+     좋은 시각(초저녁·밤중·새벽) ② 박명 띠에서만 보이면 「박명」 ③ 낮에만 떠 있으면 「어려움」
+     으로 나눕니다. 판정 근거는 배지 title(넓은 화면)과 카드 아래 한 줄(좁은 화면)에 적습니다.
+     계산은 7행 × 약 150표본 ≈ 3ms 라 한 밤·한 관측지 단위로 기억해 둡니다. */
+  const PLANET_NIGHT_MEMO = { key: '', v: null };
+  function planetNightWindows(c) {
+    const key = [state.dateStr, state.site.lat.toFixed(2), state.site.lon.toFixed(2),
+                 c.darkStart == null ? 'x' : c.darkStart.toFixed(4),
+                 c.darkEnd == null ? 'x' : c.darkEnd.toFixed(4)].join('|');
+    if (PLANET_NIGHT_MEMO.key === key) return PLANET_NIGHT_MEMO.v;
+    const step = 5 / 1440;
+    const dark = (c.darkStart != null && c.darkEnd != null && c.darkEnd > c.darkStart)
+      ? [c.darkStart, c.darkEnd] : null;
+    const sunset = c.night ? c.night.sunset : null;
+    const sunrise = c.night ? c.night.sunrise : null;
+    const twi = [];
+    if (dark && sunset != null && dark[0] > sunset) twi.push([sunset, dark[0]]);
+    if (dark && sunrise != null && sunrise > dark[1]) twi.push([dark[1], sunrise]);
+    const out = {};
+    (c.planets || []).forEach(function (p) {
+      let darkMin = 0, bestAlt = -99, bestJd = null, twiMin = 0;
+      if (dark) {
+        for (let jd = dark[0]; jd <= dark[1]; jd += step) {
+          const alt = A.altitudeOf(p.key, jd, state.site.lat, state.site.lon);
+          if (alt >= 8) {
+            darkMin += 5;
+            if (alt > bestAlt) { bestAlt = alt; bestJd = jd; }
+          }
+        }
+      }
+      twi.forEach(function (w) {
+        for (let jd = w[0]; jd <= w[1]; jd += step) {
+          if (A.altitudeOf(p.key, jd, state.site.lat, state.site.lon) >= 5) twiMin += 5;
+        }
+      });
+      out[p.key] = { darkMin: darkMin, bestAlt: bestAlt, bestJd: bestJd, twiMin: twiMin };
+    });
+    PLANET_NIGHT_MEMO.key = key;
+    PLANET_NIGHT_MEMO.v = out;
+    return out;
+  }
+  /* 어두운 시간 중 가장 좋은 시각의 이름 — 18~20시 초저녁 · 21~01시 밤중 · 02~05시 새벽 */
+  function darkSlotName(jd) {
+    const h = Number(A.fmtClock(jd).slice(0, 2));
+    if (h >= 12 && h < 21) return '초저녁';
+    if (h >= 21 || h < 2) return '밤중';
+    return '새벽';
+  }
+
   function renderPlanets(c) {
     const tb = $('#planetTable tbody');
     const sunUp = c.sunHor && c.sunHor.alt > 0;
+    const win = planetNightWindows(c);
     const rows = c.planets.map(function (p) {
-      const hor = p.hor, ni = p.nightInfo;
-      let vis, cls;
-      const riseHour = ni.riseJd ? Number(A.fmtClock(ni.riseJd).slice(0, 2)) : null;
-      const setHour = ni.setJd ? Number(A.fmtClock(ni.setJd).slice(0, 2)) : null;
-      if (ni.neverUp) { vis = '관측 불가'; cls = 'badge-bad'; }
+      const hor = p.hor, ni = p.nightInfo, w = win[p.key] || {};
+      const darkMin = w.darkMin || 0, twiMin = w.twiMin || 0;
+      let vis, cls, why = '';
+      if (ni.neverUp) {
+        vis = '관측 불가'; cls = 'badge-bad';
+        why = '이 위도에서는 지평선 위로 오지 않습니다.';
+      }
       // 해가 떠 있으면 '좋음'이 아니라 '낮'(맨눈으로는 안 보임)으로 표시합니다.
-      else if (sunUp && hor.alt >= 8) { vis = '낮'; cls = 'badge-mid'; }
+      else if (sunUp && hor.alt >= 8) {
+        vis = '낮'; cls = 'badge-mid';
+        why = '지금은 해가 떠 있어 맨눈으로는 보기 어렵습니다. 시각을 밤으로 바꾸면 밤 기준으로 보여 드립니다.';
+      }
       else if (hor.alt >= 20) { vis = '좋음'; cls = 'badge-good'; }
       else if (hor.alt >= 8) { vis = '낮음'; cls = 'badge-mid'; }
-      else if (ni.maxAlt >= 15) {
-        // 아직 안 떴지만 밤중에 볼 수 있음 → 어느 시간대인지 구분
-        if (riseHour !== null && riseHour >= 1 && riseHour < 12) { vis = '새벽'; cls = 'badge-mid'; }
-        else if (setHour !== null && setHour >= 15) { vis = '초저녁'; cls = 'badge-mid'; }
-        else { vis = '밤중'; cls = 'badge-mid'; }
+      else if (darkMin >= 30) {
+        // 아직 안 떴지만 오늘 밤 어두운 시간에 볼 수 있음 → 가장 좋은 시각으로 부릅니다.
+        vis = darkSlotName(w.bestJd); cls = 'badge-mid';
+        why = '어두운 시간 중 가장 좋은 때 ' + A.fmtClock(w.bestJd) +
+              ' · 고도 ' + Math.round(w.bestAlt) + '°';
       }
-      else { vis = '어려움'; cls = 'badge-bad'; }
+      else if (twiMin >= 20) {
+        vis = '박명'; cls = 'badge-mid';
+        why = '어두운 시간에는 지평선 아래 — 박명에 ' + twiMin + '분 남짓 낮게 보입니다 · 출 ' +
+              A.fmtClock(ni.riseJd) + ' · 몰 ' + A.fmtClock(ni.setJd);
+      }
+      else {
+        vis = '어려움'; cls = 'badge-bad';
+        why = '오늘 밤 어두운 시간에는 지평선 위로 오지 않습니다 · 출 ' +
+              A.fmtClock(ni.riseJd) + ' · 몰 ' + A.fmtClock(ni.setJd) + '(낮)';
+      }
       const color = {
         mercury: '#c9c9c9', venus: '#ffeab0', mars: '#ff8a6a', jupiter: '#ffd9a0',
         saturn: '#f0e2ad', uranus: '#9fe8e0', neptune: '#9db8ff'
       }[p.key];
-      return '<tr>' +
+      return '<tr' + (why ? ' data-note="' + esc(why) + '"' : '') + '>' +
         '<td class="pname"><i class="dot-color" style="background:' + color + '"></i>' + esc(p.name) + '</td>' +
-        '<td>' + (p.mag > 0 ? '+' : '') + nf(p.mag, 1) + '</td>' +
-        '<td>' + (hor.alt > 0 ? Math.round(hor.alt) + '°' : '—') + '</td>' +
-        '<td>' + (hor.alt > 0 ? dirName(hor.az) : '—') + '</td>' +
-        '<td>' + nf(p.diamArcsec, 1) + '″</td>' +
-        '<td>' + A.fmtClock(ni.riseJd) + '</td>' +
-        '<td>' + A.fmtClock(ni.maxJd) + '</td>' +
-        '<td>' + A.fmtClock(ni.setJd) + '</td>' +
-        '<td><span class="badge ' + cls + '"' + (vis === '낮' ? ' title="지금은 해가 떠 있어 맨눈으로는 보기 어렵습니다. 시각을 밤으로 바꾸면 밤 기준으로 보여 드립니다."' : '') + '>' + vis + '</span></td>' +
+        '<td data-l="등급">' + (p.mag > 0 ? '+' : '') + nf(p.mag, 1) + '</td>' +
+        '<td data-l="고도">' + (hor.alt > 0 ? Math.round(hor.alt) + '°'
+          : '<span class="pm">지평선↓</span><span class="pd">—</span>') + '</td>' +
+        '<td data-l="방위">' + (hor.alt > 0 ? dirName(hor.az) : '—') + '</td>' +
+        '<td data-l="시지름">' + nf(p.diamArcsec, 1) + '″</td>' +
+        '<td data-l="출">' + A.fmtClock(ni.riseJd) + '</td>' +
+        '<td data-l="남중">' + A.fmtClock(ni.maxJd) + '</td>' +
+        '<td data-l="몰">' + A.fmtClock(ni.setJd) + '</td>' +
+        '<td><span class="badge ' + cls + '"' + (why ? ' title="' + esc(why) + '"' : '') + '>' + vis + '</span></td>' +
         '<td><button class="aim-btn" data-aim-planet="' + p.key + '" title="라이브뷰에서 이 방향으로 찾기">🎯</button></td>' +
         '</tr>';
     });
@@ -3170,7 +3239,7 @@
     }
     const note = $('#ucNote');
     if (note) {
-      note.textContent = '대표 천체·내장 도감·확장 성도(OpenNGC·IC·외계행성)·HYG 별·별자리 88개를 한 목록에서 함께 찾습니다.';
+      note.textContent = '대표 천체·확장 성도(OpenNGC·IC·외계행성)·HYG 별·별자리 88개를 한 목록에서 찾습니다.';
     }
     /* v3.126 — 정렬이 「관측 쉬운 순」일 때만 장비 배지 설명을 펼칩니다 */
     const easeNote = $('#ucEase');
@@ -10141,7 +10210,7 @@
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '80';
+  const APP_PATCH = '81';
   /* v3.170 — 21시 야간 대규모 업데이트: 「시간대별로 무엇을 볼까」가 한 천체에 몰리지 않게.
      12/15 밤 계획은 유성우 하나가 21~03시 일곱 칸을 채웠습니다(시간마다 따로 1등만 뽑았기 때문).
      ① 이 밤 전체 1순위 천체는 그 천체가 가장 좋은 시각 한 칸에만 ② 나머지 시각은 고도 20° 이상

@@ -7579,3 +7579,73 @@ body.red .lic-toc { background: rgba(255, 106, 61, .06); }
   .lic-toc > button { font-size: .72rem; padding: 4px 8px; }
   .lic-item { padding: 9px 10px; }
 }
+
+/* =========================================================================
+   v3.171 — 「오늘 밤 행성」: 좁은 화면에서는 표를 카드로 펼칩니다.
+   390 화면에서 표 폭이 560px 라 「관측」 배지와 🎯 찾기가 화면 밖(오른쪽)에
+   숨어 있었고, 가로로 밀 수 있다는 안내도 없었습니다(2026-12-15 23시 실측:
+   관측 열 오른쪽 끝 515px · 찾기 575px vs 보이는 폭 360px).
+   같은 표를 10열 그대로 카드로 펼쳐 관측 판정과 찾기를 바로 보이게 하고,
+   판정 근거(가장 좋은 시각 · 박명 · 낮에만 떠 있음)는 카드 아래 한 줄로 붙입니다.
+   넓은 화면은 지금의 표를 그대로 씁니다.
+   ========================================================================= */
+#planetTable .pm { display: none; }   /* 넓은 화면은 「—」 그대로 */
+@media (max-width: 560px) {
+  .planet-scroll { overflow: visible; margin: 0; padding: 0; }
+  #planetTable { display: block; min-width: 0; font-size: .9rem; }
+  #planetTable thead { display: none; }
+  #planetTable tbody { display: flex; flex-direction: column; gap: 8px; }
+  #planetTable tr {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr max-content max-content;
+    align-items: baseline; gap: 4px 10px;
+    padding: 10px 12px 11px; border-radius: 14px;
+    border: 1px solid var(--border);
+    background: linear-gradient(172deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .015) 62%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 6px 16px rgba(4, 8, 18, .28);
+  }
+  /* 위쪽 가는 빛 — 「시간대별로 무엇을 볼까」 칸과 같은 결 */
+  #planetTable tr::before {
+    content: ''; position: absolute; left: 12px; right: 12px; top: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 212, 121, .28), transparent);
+  }
+  /* 판정 근거 한 줄 — 근거가 있는 행에만(data-note) 붙습니다 */
+  #planetTable tr::after {
+    content: attr(data-note); grid-row: 4; grid-column: 1 / -1; margin-top: 1px;
+    font-size: .68rem; line-height: 1.45; color: var(--faint);
+  }
+  #planetTable tr:not([data-note])::after { content: none; }
+  #planetTable td {
+    display: inline-flex; align-items: baseline; gap: 4px;
+    padding: 0; border: 0; min-width: 0; white-space: nowrap;
+  }
+  #planetTable td::before {
+    content: attr(data-l); font-size: .64rem; font-weight: 700; letter-spacing: .02em; color: var(--faint);
+  }
+  #planetTable td:nth-child(1) { grid-row: 1; grid-column: 1; font-size: 1rem; }
+  #planetTable td:nth-child(9) { grid-row: 1; grid-column: 2; justify-self: end; }
+  #planetTable td:nth-child(10) { grid-row: 1; grid-column: 3; justify-self: end; }
+  #planetTable td:nth-child(2) { grid-row: 2; grid-column: 1; }
+  #planetTable td:nth-child(3) { grid-row: 2; grid-column: 2; }
+  #planetTable td:nth-child(4) { grid-row: 2; grid-column: 3; }
+  #planetTable td:nth-child(6) { grid-row: 3; grid-column: 1; }
+  #planetTable td:nth-child(7) { grid-row: 3; grid-column: 2; }
+  #planetTable td:nth-child(8) { grid-row: 3; grid-column: 3; }
+  /* 시지름은 좁은 화면에서 뺍니다 — 카드에 10열을 다 넣으면 360에서 넘칩니다.
+     등급·고도·방위·출·남중·몰이 「볼 수 있나 · 지금 어디 · 언제」에 먼저 답합니다. */
+  #planetTable td:nth-child(5) { display: none; }
+  #planetTable td:nth-child(1)::before,
+  #planetTable td:nth-child(9)::before,
+  #planetTable td:nth-child(10)::before { content: none; }
+  /* 좁은 화면에서만 보이는 값 — 「지평선 아래」를 짧게 */
+  #planetTable td .pm { display: inline; }
+  #planetTable td .pd { display: none; }
+  #planetTable .badge { font-size: .72rem; padding: 3px 9px; }
+  #planetTable .aim-btn { min-height: 30px; padding: 4px 10px; }
+  #planetTable .aim-btn::after { content: ' 찾기'; font-size: .72rem; }
+}
+body.red #planetTable tr {
+  background: linear-gradient(172deg, rgba(255, 140, 100, .07), rgba(255, 255, 255, .01) 62%);
+  box-shadow: inset 0 1px 0 rgba(255, 150, 110, .08), 0 6px 16px rgba(20, 3, 1, .42);
+}
+body.red #planetTable tr::before { background: linear-gradient(90deg, transparent, rgba(255, 120, 80, .4), transparent); }
