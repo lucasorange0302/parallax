@@ -91,7 +91,9 @@ def part_a():
     T.ok('A11 단일 파일판에도 복습 판이 들어감',
          'function startReview()' in single and "id=\"quizReview\"" in single, '')
 
-    T.ok('A12 index.html 정적 판 표기 v3.169', 'PARALLAX v3.169' in idx, '')
+    T.ok('A12 index.html 정적 판 표기 v3.169 이상',
+         _vnum(re.search(r'PARALLAX (v[\d.]+)', idx).group(1)) >= _vnum('v3.169'),
+         re.search(r'PARALLAX (v[\d.]+)', idx).group(1))
 
 
 # ------------------------------------------------------------------ 퀴즈 조작 도우미
