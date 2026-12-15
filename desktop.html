@@ -896,6 +896,12 @@ body.red #bwSplash .bws-veil{
           <input type="search" id="searchInput" placeholder="이름·번호 검색 (M42 · HIP 91262 · 백조)" aria-label="천체 검색">
           <button class="clear-btn" id="searchClear" type="button" aria-label="검색어 지우기" hidden>×</button>
         </div>
+        <!-- v3.172 — 검색 중에는 위 필터를 이 한 줄로 접습니다(좁은 화면). 결과가 검색창 바로 아래에. -->
+        <div class="filter-summary" id="filterSummary">
+          <span class="fs-lb">필터</span>
+          <span class="fs-vals" id="filterSummaryVals">없음</span>
+          <button class="mini-btn fs-btn" type="button" id="filterSummaryBtn" aria-expanded="false" aria-controls="typeFilters equipFilters seasonFilters">필터 열기</button>
+        </div>
         <div class="chip-row" id="typeFilters" data-group="type"></div>
         <div class="chip-row" id="equipFilters" data-group="equip"></div>
         <div class="chip-row" id="seasonFilters" data-group="season"></div>
@@ -917,12 +923,6 @@ body.red #bwSplash .bws-veil{
           </label>
           <label class="check-inline"><input type="checkbox" id="onlyVisible"> 오늘 밤 지평선 위에 뜨는 것만</label>
           <button class="mini-btn" id="filterReset" type="button">필터 초기화</button>
-        </div>
-        <!-- v3.172 — 검색 중에는 위 필터를 이 한 줄로 접습니다(좁은 화면). 결과가 검색창 바로 아래에. -->
-        <div class="filter-summary" id="filterSummary">
-          <span class="fs-lb">필터</span>
-          <span class="fs-vals" id="filterSummaryVals">없음</span>
-          <button class="mini-btn fs-btn" type="button" id="filterSummaryBtn" aria-expanded="false" aria-controls="typeFilters equipFilters seasonFilters">필터 열기</button>
         </div>
       </div>
       <!-- v3.122 — 대표 도감과 「전체 도감」을 한 목록으로. 수·안내는 여기 한 곳에서만 보여 줍니다. -->

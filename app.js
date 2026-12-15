@@ -2482,6 +2482,7 @@
     if (!panel) return;
     const inp = $('#searchInput');
     const q = inp ? inp.value.trim() : '';
+    panel.classList.toggle('has-query', !!q);
     panel.classList.toggle('is-search', !!q && !UC.filtersOpen);
     const vals = $('#filterSummaryVals');
     if (vals) {

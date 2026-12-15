@@ -7673,7 +7673,8 @@ body.red #planetTable tr::before { background: linear-gradient(90deg, transparen
   #panelObjects.is-search .sort-row,
   #panelObjects.is-search .uc-head { display: none; }
   #panelObjects.is-search .filter-bar { gap: 8px; margin-bottom: 10px; }
-  #panelObjects.is-search .filter-summary {
+  /* 검색어가 있는 동안에는 필터를 펼쳐 두어도 이 줄이 남습니다 — 「필터 접기」로 다시 접습니다. */
+  #panelObjects.has-query .filter-summary {
     display: flex; align-items: center; gap: 8px;
     padding: 6px 7px 6px 10px; border-radius: 12px;
     border: 1px solid var(--border); background: rgba(255, 255, 255, .03);

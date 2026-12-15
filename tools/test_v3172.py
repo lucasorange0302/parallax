@@ -138,7 +138,7 @@ def part_a():
          and '#panelObjects.is-search .chip-row' in cst
          and '#panelObjects.is-search .sort-row' in cst
          and '#panelObjects.is-search .uc-head' in cst
-         and '#panelObjects.is-search .filter-summary' in cst, '')
+         and '#panelObjects.has-query .filter-summary' in cst, '')
 
     T.ok('A8 kr-map.js — 명소 목록: 이름 전체 + Bortle·해발·거리(krl-facts)',
          "'<div class=\"krl-grid is-site\">'" in km and 'krl-facts' in km
@@ -218,6 +218,16 @@ def part_b(br, base):
          and d['sumExpanded'] == 'true', {'cls': d['cls'], 'btn': d['sumBtn'], 'exp': d['sumExpanded']})
     T.ok('B10 390 — 필터를 펼친 뒤에도 결과 카드는 그대로 · 넘침 0 · 오류 0',
          d['n'] >= 1 and d['over'] == 0 and not errs, {'n': d['n'], 'errs': errs[:2]})
+
+    # 다시 접기 — 검색어가 남아 있는 동안에도 「필터 접기」로 결과 우선 화면으로 돌아옵니다
+    d_open = d
+    pg.evaluate("() => document.getElementById('filterSummaryBtn').click()")
+    pg.wait_for_timeout(700)
+    d = J(pg.evaluate(CAT))
+    T.ok('B10b 390 — 「필터 접기」로 다시 접힌다(요약 줄은 남는다)',
+         d_open['summary']['vis'] and d['isSearch'] and not d['chips']['vis']
+         and d['sumBtn'] == '필터 열기' and d['summary']['vis'],
+         {'open_sum': d_open['summary'], 'cls': d['cls'], 'btn': d['sumBtn']})
     ctx.close()
 
     # 360 — 가장 좁은 화면
