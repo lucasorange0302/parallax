@@ -96,7 +96,7 @@ def main():
                 globals()['BASE'] = base
             run(br, 390, 844, True)
             run(br, 1280, 800, False)
-            if TAG == 'after':
+            if TAG in ('after', 'remote'):
                 run(br, 390, 844, True, red=True, review=True)
             br.close()
     finally:
