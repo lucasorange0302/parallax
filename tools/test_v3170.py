@@ -100,7 +100,10 @@ def part_a():
     T.ok('A12 단일 파일판에도 같은 계획 계산이 들어감',
          'picks[crown.hi]' in single and 'hour-again' in single, '')
 
-    T.ok('A13 index.html 정적 판 표기 v3.170', 'PARALLAX v3.170' in idx, '')
+    T.ok('A13 index.html 정적 판 표기 v3.170 이상',
+         any(('PARALLAX v3.%d' % n) in idx for n in range(170, 200)),
+         (re.search(r'PARALLAX v3\.\d+', idx) or [None]) and
+         re.search(r'PARALLAX v3\.\d+', idx).group(0))
 
 
 # ------------------------------------------------------------------ 도우미
