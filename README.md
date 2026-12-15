@@ -1,3 +1,40 @@
+## 2026-12-15 08시 등굣길 업데이트 (44.18) — 🔗 더보기 공유 버튼 복원 · 📜 자료 출처 및 라이선스(비상업적 포트폴리오) 「v3.166」
+
+남현님 요청 두 가지(2026-12-15 08:09): **「비상업적 포트폴리오 목적으로 만들었긴 한데 외부 자료의 출처를 다시 한번 명백히 해줘」** · **「더보기의 공유 버튼을 누르면 전처럼 qr코드랑 링크 복사·공유 버튼이 안 떠」**. 앞은 오래 미뤄 둔 숙제였고, 뒤는 v3.150 단순화 때 생긴 회귀였습니다.
+
+### ① 🔗 더보기 공유 버튼 — 단순화 때 빠졌던 한 줄을 되살림
+- 원인은 **버튼 한 줄**이었습니다. `app.js` 의 `openShareCard()`(QR 25×25 격자·주소·링크 복사·공유 시트)와 `if (act === 'share')` 핸들러는 그대로 살아 있었는데, v3.150 에 `#moreMenu` 를 29줄 → 13줄로 줄일 때 `index.html` 의 `data-open="share"` 줄만 사라져 **부를 방법이 없었습니다**.
+- `☰ 더보기 → 👤 도움 · 내 계정` 맨 위에 **「🔗 패럴랙스 공유하기 — QR 코드 · 링크 복사 · 공유 시트」** 를 복원했습니다. 상단 헤더의 `공유`(오늘 밤 플랜 복사)와는 다른 버튼이고, 설명서의 「더보기 주요 기능」 도 12줄 → **14줄**로 사실에 맞췄습니다.
+- 실측(390·1280): 누르면 메뉴가 닫히고 카드가 열립니다 — **QR `viewBox="0 0 33 33"`(25×25 + 여백 4모듈)**, 주소 `https://parallax-kr.vercel.app`, 판 표기 `v3.166` · **「🔗 링크 복사」 → 클립보드에 주소 + 「공유 링크를 복사했어요!」** · `navigator.share` 가 있는 브라우저에서만 **「📤 공유 시트」**(제목·설명·주소가 그대로 넘어감, 실측) · 닫기 **✕·배경·Esc** 세 가지 모두.
+- 레드라이트에서도 QR 은 **흰 바탕 + 검정 모듈**(카메라 인식) 그대로이고, 360·390·768·1024·1280 다섯 폭에서 카드가 화면 안에 들어옵니다(가로 넘침 0).
+
+### ② 📜 자료 출처 및 라이선스 — 8갈래 47항목을 한 창에
+- 새 파일 `licenses.js` 가 **「자료 출처 및 라이선스」** 창을 그립니다. 맨 위에서 **비상업적 학습·포트폴리오 목적**(광고·구독·유료 판매 없음, 외부 자료 재판매 없음)을 먼저 밝히고, 갈래마다 **무엇을 어느 화면에서 쓰는지 · 어느 기관·저작자의 것인지 · 어떤 라이선스인지 · 원문 주소**를 적었습니다.
+- 갈래 8개: **하늘·천체 데이터**(HYG v4.1 CC BY-SA 2.5 · OpenNGC CC BY-SA 4.0 · d3-celestial BSD-3 · ESA Gaia DR4/DR3 CC BY-NC 3.0 IGO · Stellarium modern/korean · Exoplanet Archive · NSSDC · 《보천가》 계열) · **천문력·날씨·자기장**(KASI · IMO · NASA GSFC Eclipse · NAOJ · AstroPixels · Open-Meteo CC BY 4.0 · WMM2025) · **사진**(NASA Image & Video Library · SkyView DSS2/2MASS/WISE/ROSAT · CDS HiPS hips2fits 5종 · ESA · JAXA · KARI KOGL 1유형 · Wikimedia Commons · Flickr · SpaceX) · **지도·지역**(Wikidata CC0 · 통계청 경계 · 명소 34곳 공식 안내 · 카카오맵 링크) · **뉴스**(Spaceflight News API · 언론사 저작권 · Google 번역 · 검증된 한국어 소식) · **위성·우주기상**(CelesTrak · satellite.js MIT · Launch Library 2 · NOAA SWPC · SDO·EPIC) · **서비스·플랫폼**(Supabase · Vercel · Pollinations · Gemini/OpenAI 키 · Hugging Face) · **직접 만든 것**(계산·글·그림·UI).
+- 라이선스 표 **22곳**(CC BY/BY-SA/BY-NC/CC0 · BSD-3 · MIT · GPL-2.0-or-later · Free Art License 1.3 · KOGL 1유형 · NASA 공개 자료 · 미국 정부 저작물)과 원문 링크 **58개**. **목록의 원문 주소 36곳은 전부 이 저장소 코드·문서에 실재하는 주소**입니다(검사 A20 — 지어낸 출처 0).
+- 라이선스가 요구하는 credit 을 그대로 적었습니다 — Gaia **「ESA, Gaia DPAC」**, 별자리 그림 **「Johan Meuris / Stellarium Project, Free Art License 1.3 (수정: 투명 PNG 변환·구면 재투영)」**, KARI **KOGL Type 1**, 뉴스 **기사 저작권은 각 언론사**.
+- 여는 곳 **6곳** — ☰ 더보기 · 사용 설명서 5번 · 달력 「자료 출처와 오차」의 「📜 전체 출처·라이선스」 · 도감 출처 줄 · 뉴스 발치 · 자료관 발치. 목차 버튼으로 갈래를 바로 옮겨 가고, 배경 스크롤은 잠기며, 레드라이트에서도 파란 면 0(실측).
+
+### ③ 화면에 붙은 출처 표기도 빠진 곳을 채움
+- **오늘 밤 구름** — CC BY 4.0 은 값 옆에 출처 링크를 요구합니다. 「Open-Meteo」가 이제 `open-meteo.com` **링크**로 보입니다(정적 문구·불러오는 중·갱신 세 자리 모두).
+- **달력 「자료 출처와 오차」** — Open-Meteo(CC BY 4.0)·WMM2025 줄을 더하고, 머리에 전체 출처 버튼.
+- **도감** — `d3-celestial (BSD-3)` · `Stellarium 별자리 선·그림 (Free Art License 1.3 · GPL-2.0-or-later)` · 확장 성도 Gaia 표기에 `CC BY-NC 3.0 IGO, 「ESA, Gaia DPAC」`.
+- **뉴스** — 「제목·요약·원문 링크만, 기사 저작권은 각 언론사 · 번역은 Google 번역을 거친 기계 번역」.
+- **자료관** — 「KARI 는 KOGL 제1유형(출처 표시), Wikimedia Commons·Flickr 는 원본의 CC BY/CC BY-SA」.
+
+### ④ 검증·배포
+- `tools/test_v3166.py` **56검사** — 판·문서·소스 계약 20(공유 줄 1개·licenses.js 4판 등록·가짜 출처 0 포함) · 공유 버튼 15(QR 격자·클립보드·공유 시트·닫기 3종·레드라이트·5폭) · 라이선스 창 12(6곳에서 열림·9갈래 47항목·라이선스 22·원문 링크 58·목차 이동·스크롤 잠금·레드라이트·5폭) · 화면별 표기 6 · 20화면 × 5기기 넘침 0·콘솔 오류 0 · 레드라이트 5화면. **로컬 56/56 · Vercel 56/56 · GitHub Pages 56/56**.
+- 회귀: `test_v3150` **107/107**(로컬·Vercel) · `test_v3165` **22/22**(로컬·Vercel). 두 검사의 판·캐시 버전 고정값과 `test_v3150` 의 「더보기에 공유 없음」·항목 13개 이하를 이 판의 사실에 맞춰 고쳤습니다(제품 동작은 그대로).
+- `sw.js` 캐시 `2026-12-15.1` · 앱 `v3.166` · `licenses.js` 를 `build.py`·`sw.js` CORE 에 등록(오프라인에서도 출처 창이 열림) · 공지 **138개** 재생성.
+- 커밋 `a8ec495`(제품)·`93cc9fb`(검사)·이 문서. Vercel·GitHub Pages·옛 주소(byeolneoul.vercel.app) **HTTP 200 + `v3.166` + `2026-12-15.1`**, `licenses.js` **200**, 단일 파일판 **200** 실서버 확인.
+- 스크린샷 `screenshots/v3166/` — `before_more_menu_390`(v3.165, 공유 줄 없음) ↔ `after_more_menu_390`(v3.166, 공유·출처 2줄) · `after_share_card_390`·`after_share_card_red_390` · `after_license_390_top`·`_sky`·`_photo`·`_red`·`after_license_1280` · `after_manual_license_390` · `after_calendar_source_390` · `after_catalog_source_390` · `screenshots/v3166_remote/`(실서버).
+
+### 남긴 판단
+- **라이선스 칸이 빈 자료**(KASI · IMO · NAOJ · AstroPixels · 통계청 · CelesTrak · Spaceflight News API · Supabase · Vercel · Pollinations …)는 공개 자료지만 제공처가 라이선스를 명시하지 않은 것들입니다. 추정해 적지 않고 **이름·원문 링크·쓰는 곳만** 적었습니다.
+- **NASA·NOAA 자료**는 미국 정부 저작물(퍼블릭 도메인)로 표기했습니다 — 사진은 NASA 미디어 이용 지침에 따라 촬영 기관을 함께 적습니다.
+- **Stellarium 그림(Free Art License 1.3)** 은 저작자·수정 사실·원본 위치를 밝혀야 하므로 라이선스 창과 이 문서에 함께 적었습니다. 원본은 `skycultures/modern/illustrations`, 이 사이트는 회색조 PNG → 투명 PNG(320px) 변환과 구면 접평면 재투영만 했습니다.
+- **Gaia(CC BY-NC 3.0 IGO)** 는 비상업 이용만 하며, 상업 이용 계획이 생기면 ESA 사전 허가가 필요하다는 점을 창 안에 적어 두었습니다.
+
 ## 2026-12-14 22시 야간 대규모 업데이트 (44.17) — 🔴 레드라이트 마감 2차: 밤에 읽히지 않던 글자 2,430 → 114 · 컬러로 빛나던 사진 14종 · 남색 카드 면 → 「v3.165」
 
 22시 정기 회차. **20개 화면 × 5기기**(360·390·768·1024·1280) 실브라우저 점검 — **가로 넘침 0 · 콘솔 오류 0 · 깨진 이미지 0 · 문제 묶음 0**. 이번 판은 남현님이 늘 강조한 **밤에 쓰는 화면**을 실측으로 잡았습니다. 레드라이트 모드는 암순응(로돕신)을 지키려고 켜는 것인데, 2026-11-27 마감 때 없던 화면·부품이 그 뒤에 늘어나 **남색 카드와 컬러 사진이 그대로 빛나고 있었고, 회색 글자는 카드 위에서 3.4~3.7:1 로 읽히지 않았습니다**.
