@@ -954,6 +954,7 @@
   /* ------------------------------------------------------------- 상태 */
   var st = {
     scope: 1, level: 1, total: DEFAULT_TOTAL, qs: [], i: 0, score: 0, answered: false, wrong: [], short: 0,
+    review: false,               // v3.169 — 이 판이 「틀린 문제만 다시 풀기(복습)」인지
     t0: 0, dur: 0,               // 이번 판 시작 시각 · 걸린 시간(ms)
     submitted: false,            // 이번 판을 온라인 랭킹에 올렸는지
     myId: null, myRank: 0,       // 방금 올린 기록의 id · 전체 순위
@@ -1294,13 +1295,14 @@
   function renderIntro() {
     var shell = $('#quizShell');
     if (!shell) return;
+    st.review = false;           // v3.169 — 처음 화면으로 돌아오면 복습 표시를 지웁니다
     shell.innerHTML =
       '<div class="quiz-intro">' +
         '<div class="quiz-hero">' +
           '<p class="quiz-eyebrow">🎯 오늘 밤 하늘 퀴즈</p>' +
           '<h3>도감에서 배운 것을 <span class="grad">' + st.total + '문제</span>로 확인해 보세요</h3>' +
-          '<p class="quiz-lead">문제 범위와 난이도를 따로 고릅니다. 문제는 지금 도감에 들어 있는 실제 ' +
-            '천체에서 만들어지고, 틀려도 결과 화면에서 그 천체를 바로 찾아가 볼 수 있습니다.</p>' +
+          '<p class="quiz-lead">범위·난이도·문항 수를 따로 고릅니다. 문제는 도감의 실제 천체로 만들고, ' +
+            '틀린 문제는 결과 화면에서 다시 풀거나 그 천체를 찾아갈 수 있습니다.</p>' +
           '<div class="quiz-setup">' +
             '<p class="quiz-step-label"><b>①</b> 문제 범위</p>' +
             '<div class="quiz-scopes" role="group" aria-label="문제 범위">' +
@@ -1339,12 +1341,25 @@
 
   function start() {
     st.qs = buildQuestions(st.scope, st.level, st.total);
-    st.i = 0; st.score = 0; st.answered = false; st.wrong = [];
+    st.i = 0; st.score = 0; st.answered = false; st.wrong = []; st.review = false;
     st.short = st.qs.length < st.total ? st.total : 0;
     st.t0 = Date.now(); st.dur = 0;
     st.submitted = false; st.myId = null; st.myRank = 0;
     st.sending = false; st.sendMsg = ''; st.sendFail = false;
     if (!st.qs.length) { renderIntro(); return; }
+    renderQuestion();
+  }
+
+  /* v3.169 — 「틀린 문제만 다시 풀기」. 결과 화면이 약속하던 「틀린 문제만 다시 보면 완성」을
+     실제로 한 번 더 풀 수 있게 합니다. 이 판은 최고 기록·랭킹에 들어가지 않습니다. */
+  function startReview() {
+    if (!st.wrong.length) { renderDone(); return; }
+    st.qs = st.wrong.map(function (w) { return w.q; });
+    st.i = 0; st.score = 0; st.answered = false; st.wrong = [];
+    st.review = true; st.short = 0;
+    st.t0 = Date.now(); st.dur = 0;
+    st.submitted = false; st.myId = null; st.myRank = 0;
+    st.sending = false; st.sendMsg = ''; st.sendFail = false;
     renderQuestion();
   }
 
@@ -1358,15 +1373,17 @@
       '<div class="quiz-play">' +
         '<div class="quiz-bar">' +
           '<div class="quiz-prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + st.qs.length +
-            '" aria-valuenow="' + (st.i + 1) + '" aria-label="문제 진행">' +
+            '" aria-valuenow="' + (st.i + 1) + '" aria-label="' + (st.review ? '복습 진행' : '문제 진행') + '">' +
             '<span style="width:' + pct + '%"></span>' +
           '</div>' +
-          '<div class="quiz-bar-row"><span class="quiz-step">문제 <b>' + (st.i + 1) + '</b> / ' + st.qs.length + '</span>' +
-            '<span class="quiz-ctx">' + esc(scopeMeta().name) + ' · ' + esc(levelMeta().name) + '</span>' +
-            '<span class="quiz-score">맞힌 문제 <b>' + st.score + '</b></span></div>' +
+          '<div class="quiz-bar-row"><span class="quiz-step">' + (st.review ? '복습 ' : '문제 ') +
+            '<b>' + (st.i + 1) + '</b> / ' + st.qs.length + '</span>' +
+            '<span class="quiz-ctx">' + (st.review ? '오답 복습 · ' : '') + esc(scopeMeta().name) + ' · ' + esc(levelMeta().name) + '</span>' +
+            '<span class="quiz-score">' + (st.review ? '고친 문제 ' : '맞힌 문제 ') + '<b>' + st.score + '</b></span></div>' +
         '</div>' +
-        (st.short ? '<p class="quiz-note">이 범위·난이도에서는 중복 없이 <b>' + st.qs.length + '문제</b>까지만 만들 수 있어 ' +
-          st.qs.length + '문제로 진행합니다.</p>' : '') +
+        (st.review ? '<p class="quiz-note quiz-review-note">틀린 문제만 다시 풉니다 — 최고 기록·랭킹에는 들어가지 않습니다.</p>' :
+          (st.short ? '<p class="quiz-note">이 범위·난이도에서는 중복 없이 <b>' + st.qs.length + '문제</b>까지만 만들 수 있어 ' +
+            st.qs.length + '문제로 진행합니다.</p>' : '')) +
         '<p class="quiz-kind">' + kindLabel(q.kind) + '</p>' +
         '<h3 class="quiz-q" id="quizQ">' + esc(q.q) + '</h3>' +
         '<div class="quiz-opts" role="group" aria-labelledby="quizQ">' +
@@ -1613,23 +1630,32 @@
     var shell = $('#quizShell');
     var s = st.score, n = st.qs.length;
     st.dur = st.t0 ? Math.max(0, Date.now() - st.t0) : 0;
-    var rec = saveBestRec(st.scope, st.level, n, s, st.dur);
-    var newRecord = rec.better;
+    /* v3.169 — 복습 판은 최고 기록을 건드리지 않습니다(같은 종목의 기록이 복습 점수로 덮이지 않게). */
+    var review = !!st.review;
+    var rec = review ? null : saveBestRec(st.scope, st.level, n, s, st.dur);
+    var newRecord = !!(rec && rec.better);
     var msg, star;
-    if (s === n) { msg = '전부 맞혔습니다. 하늘 지도 없이도 오늘 밤 별을 찾아갈 수 있겠어요.'; star = '🏆'; }
-    else if (s >= n - 2) { msg = '아주 좋습니다. 틀린 문제만 다시 보면 완성입니다.'; star = '🌟'; }
+    if (review) {
+      star = st.wrong.length ? '✨' : '✅';
+      msg = st.wrong.length
+        ? '틀린 ' + n + '문제 중 ' + s + '문제를 고쳤습니다. 남은 ' + st.wrong.length + '문제를 다시 풀어 보세요.'
+        : '틀린 ' + n + '문제를 모두 고쳤습니다. 이제 오늘 밤 하늘에서 찾아보세요.';
+    }
+    else if (s === n) { msg = '전부 맞혔습니다. 하늘 지도 없이도 오늘 밤 별을 찾아갈 수 있겠어요.'; star = '🏆'; }
+    else if (s >= n - 2) { msg = '아주 좋습니다. 틀린 ' + st.wrong.length + '문제만 다시 풀면 완성입니다.'; star = '🌟'; }
     else if (s >= Math.ceil(n / 2)) { msg = '기본은 잡혔습니다. 틀린 천체를 도감에서 한 번씩 열어 보세요.'; star = '✨'; }
     else { msg = '처음이면 충분합니다. 쉬움부터 다시 하면 금방 늘어요.'; star = '🌱'; }
 
     /* 온라인 랭킹에 올릴 수 있는 판인가 — 문제 수가 5·10·20·50·100 이고, 시간이 문항당 0.3초 이상.
        (제약은 DB에도 같은 값으로 걸려 있고, 여기서는 그 전에 안내만 합니다) */
     var mk = modeKey(st.scope, st.level, n);
-    var canRank = COUNTS.indexOf(n) >= 0;
+    var canRank = !review && COUNTS.indexOf(n) >= 0;
     var okTime = st.dur >= n * 300;
 
     var wrongHtml = '';
     if (st.wrong.length) {
-      wrongHtml = '<div class="quiz-wrong"><h4>다시 볼 천체</h4><ul>' +
+      wrongHtml = '<div class="quiz-wrong"><h4>' + (review ? '아직 틀린 천체 ' : '틀린 천체 ') +
+        '<span class="qw-count">' + st.wrong.length + '개</span></h4><ul>' +
         st.wrong.map(function (w) {
           var o = w.q.obj;
           return '<li><div class="qw-txt"><b>' + esc(o ? o.name : w.q.answer) + '</b>' +
@@ -1637,32 +1663,44 @@
             '<div class="qw-btns">' + linksFor(o) + '</div></li>';
         }).join('') + '</ul></div>';
     }
+    var reviewBtn = st.wrong.length
+      ? '<button type="button" class="btn-primary quiz-review-go" id="quizReview">❌ ' +
+        (review ? '틀린 ' + st.wrong.length + '문제 또 풀기' : '틀린 ' + st.wrong.length + '문제 다시 풀기') + '</button>'
+      : '';
+    var actions = review
+      ? '<div class="quiz-actions">' + reviewBtn +
+        '<button type="button" class="btn-ghost" id="quizRetry">같은 설정으로 새로 풀기</button>' +
+        '<button type="button" class="btn-ghost" id="quizOther">범위·난이도 바꾸기</button></div>'
+      : '<div class="quiz-actions">' + reviewBtn +
+        '<button type="button" class="' + (reviewBtn ? 'btn-ghost' : 'btn-primary') + '" id="quizRetry">같은 설정 다시</button>' +
+        '<button type="button" class="btn-ghost" id="quizOther">범위·난이도 바꾸기</button></div>';
     shell.innerHTML =
       '<div class="quiz-done">' +
-        '<div class="quiz-result">' +
+        '<div class="quiz-result' + (review ? ' is-review' : '') + '">' +
           '<span class="quiz-star" aria-hidden="true">' + star + '</span>' +
           '<p class="quiz-scorebig"><b>' + s + '</b> / ' + n + '</p>' +
-          '<p class="quiz-ctx-line">' + esc(scopeMeta().name) + ' · ' + esc(levelMeta().name) + '</p>' +
+          '<p class="quiz-ctx-line">' + (review ? '오답 복습 · ' : '') + esc(scopeMeta().name) + ' · ' + esc(levelMeta().name) + '</p>' +
           '<p class="quiz-msg">' + msg + '</p>' +
           '<p class="quiz-dur">걸린 시간 <b>' + fmtDur(st.dur) + '</b> · 문제당 ' + fmtDur(st.dur / Math.max(1, n)) + '</p>' +
-          (newRecord ? '<p class="quiz-new">새 최고 기록입니다!</p>'
-            : '<p class="quiz-best">' + bestLine(n) + '</p>') +
-          '<div class="quiz-actions">' +
-            '<button type="button" class="btn-primary" id="quizRetry">같은 설정 다시</button>' +
-            '<button type="button" class="btn-ghost" id="quizOther">범위·난이도 바꾸기</button>' +
-          '</div>' +
+          (review ? '<p class="quiz-best">복습은 최고 기록·랭킹에 들어가지 않습니다.</p>'
+            : (newRecord ? '<p class="quiz-new">' + (rec.prev ? '새 최고 기록입니다!' : '이 조합의 첫 기록입니다.') + '</p>'
+              : '<p class="quiz-best">' + bestLine(n) + '</p>')) +
+          actions +
         '</div>' +
         wrongHtml +
-        (canRank && okTime
-          ? '<div class="quiz-rank-slot" id="quizRank" aria-live="polite"></div>'
-          : '<div class="quiz-rank-slot" id="quizRank"><p class="quiz-nick-msg">' +
-            (canRank ? '이번 판은 시간이 너무 짧아 랭킹에 올릴 수 없습니다.' : '이번 판은 중복 없이 ' + n + '문제로 진행되어 랭킹에 올릴 수 없습니다.') +
-            '</p></div>') +
+        (review
+          ? '<div class="quiz-rank-slot" id="quizRank"></div>'
+          : (canRank && okTime
+            ? '<div class="quiz-rank-slot" id="quizRank" aria-live="polite"></div>'
+            : '<div class="quiz-rank-slot" id="quizRank"><p class="quiz-nick-msg">' +
+              (canRank ? '이번 판은 시간이 너무 짧아 랭킹에 올릴 수 없습니다.' : '이번 판은 중복 없이 ' + n + '문제로 진행되어 랭킹에 올릴 수 없습니다.') +
+              '</p></div>')) +
       '</div>';
+    if (reviewBtn) $('#quizReview').addEventListener('click', startReview);
     $('#quizRetry').addEventListener('click', start);
     $('#quizOther').addEventListener('click', function () { renderIntro(); });
     bindLinks(shell);
-    if (canRank && okTime) paintResultRank(mk, s, n);
+    if (!review && canRank && okTime) paintResultRank(mk, s, n);
   }
 
   /* ------------------------------------------------------------- 시작 */

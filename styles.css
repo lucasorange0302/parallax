@@ -4530,16 +4530,27 @@ body.red .quiz-count.is-active { border-color: #ff6a3d; background: rgba(255, 10
 .quiz-result {
   text-align: center; padding: 24px 18px; border-radius: var(--radius);
   border: 1px solid var(--border); background: linear-gradient(160deg, var(--panel-hi), var(--bg-2));
+  /* v3.169 — 결과 카드에 한 겹 깊이: 위쪽 가는 빛 + 더 깊은 그림자(사이트의 다른 카드와 같은 결) */
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .06);
 }
+.quiz-result.is-review { border-color: var(--border-hi); }
 .quiz-star { font-size: 2.2rem; line-height: 1; }
 .quiz-scorebig { margin: 6px 0 2px; font-size: 1rem; color: var(--muted); }
-.quiz-scorebig b { font-size: 2.2rem; color: var(--accent); line-height: 1.1; }
+.quiz-scorebig b { font-size: 2.2rem; color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums; }
 .quiz-msg { margin: 4px auto 6px; max-width: 44ch; color: var(--text); font-size: .95rem; line-height: 1.6; }
 .quiz-new { margin: 0 0 4px; font-size: .84rem; font-weight: 800; color: var(--accent-2); }
 .quiz-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
 .quiz-actions .btn-primary, .quiz-actions .btn-ghost { min-height: 44px; }
+/* v3.169 — 「틀린 문제 다시 풀기」가 이 화면의 첫 번째 행동임을 한 줄로 보여 줍니다 */
+.quiz-actions .quiz-review-go { flex: 1 1 100%; }
+.quiz-review-note { border-style: solid; border-color: var(--border-hi); }
 .quiz-wrong { margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel); }
 .quiz-wrong h4 { margin: 0 0 8px; font-size: .92rem; }
+.qw-count {
+  margin-left: 2px; padding: 1px 7px; border-radius: 99px; font-size: .74rem; font-weight: 800;
+  color: var(--accent); background: var(--accent-soft); font-variant-numeric: tabular-nums;
+}
+body.red .qw-count { color: #ff8a5c; background: rgba(255, 106, 61, .16); }
 .quiz-wrong ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .quiz-wrong li { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .qw-txt { display: flex; flex-direction: column; min-width: 0; }
