@@ -2162,25 +2162,63 @@
     const midnight = A.jdFromDate(A.localMidnight(state.dateStr));
     const startH = midnight + Math.ceil((darkFrom - midnight) * 24) / 24;
     const endH = midnight + Math.floor((darkTo - midnight) * 24 - 0.2) / 24;
-    const rows = [];
+    /* v3.170 — 한 천체가 밤새 계획을 독차지하지 않게.
+       ① 「이 밤의 1순위」 천체는 **그 천체가 가장 좋은 시각** 한 칸을 먼저 잡고,
+       ② 나머지 시각은 그 시각 고도 20° 이상 후보 중 **아직 계획에 없는 천체**로 채웁니다.
+       ③ 마땅한 후보가 없을 때만 같은 천체를 잇고 「이어서」로 밝힙니다.
+       (예전에는 시간마다 따로 1등만 뽑아, 12/15 밤에는 유성우 하나가 21~03시 일곱 칸을 채웠습니다.) */
+    const hours = [];
+    const nowHour = A.fmtClock(A.jdFromDate(new Date())).slice(0, 2);
+    const isTonight = state.dateStr === todayKST();
     // 1시간 간격, 최대 9개
     for (let jd = startH, k = 0; jd <= endH && k < 9; jd += 1 / 24, k++) {
-      const list = recommend(c, 2, 1, { jd: jd, ignoreMoon: false });
-      const r = list[0];
-      if (!r) continue;
-      const moonUp = A.equatorialToHorizontal(c.moonPos.raH, c.moonPos.decD, state.site.lat, state.site.lon, jd).alt > 0;
-      rows.push(
-        '<div class="hour-cell">' +
-        '<div class="hour-time">' + A.fmtClock(jd) + '</div>' +
-        '<div class="hour-obj" data-obj="' + esc(r.obj.id) + '">' + esc(r.obj.name) + '</div>' +
-        '<div class="hour-meta">' + esc(r.why) + ' · ' + (r.obj.mag > 0 ? '+' : '') + nf(r.obj.mag, 1) + '등</div>' +
-        '<div class="hour-moon">' + (moonUp ? '달 떠 있음 ' + nf(c.phase.illum * 100) + '%' : '달 없음') + '</div>' +
-        '</div>'
-      );
+      const list = recommend(c, 2, 10, { jd: jd, ignoreMoon: false });
+      if (!list.length) continue;
+      const up = list.filter(function (x) { return x.pos && x.pos.hor.alt >= 20; });
+      hours.push({ jd: jd, pool: up.length ? up : list });
     }
+    let crown = null;          /* { hi, item } — 이 밤 전체에서 가장 값이 큰 (천체, 시각) */
+    hours.forEach(function (h, hi) {
+      h.pool.forEach(function (x) {
+        if (!crown || x.value > crown.item.value) crown = { hi: hi, item: x };
+      });
+    });
+    const used = {};
+    const picks = [];
+    if (crown) { used[crown.item.obj.id] = 1; picks[crown.hi] = { item: crown.item, again: false }; }
+    hours.forEach(function (h, hi) {
+      if (picks[hi]) return;
+      const top = h.pool[0];
+      let r = null;
+      for (let i = 0; i < h.pool.length; i++) {
+        if (!used[h.pool[i].obj.id] && h.pool[i].value >= top.value * 0.5) { r = h.pool[i]; break; }
+      }
+      let again = false;
+      if (!r) { r = top; again = !!used[top.obj.id]; }
+      used[r.obj.id] = 1;
+      picks[hi] = { item: r, again: again };
+    });
+    const rows = hours.map(function (h, hi) {
+      const pk = picks[hi];
+      if (!pk) return '';
+      const r = pk.item, jd = h.jd, again = pk.again;
+      const moonUp = A.equatorialToHorizontal(c.moonPos.raH, c.moonPos.decD, state.site.lat, state.site.lon, jd).alt > 0;
+      const isNow = isTonight && A.fmtClock(jd).slice(0, 2) === nowHour;
+      return '<div class="hour-cell' + (isNow ? ' is-now' : '') + (again ? ' is-again' : '') + '">' +
+        '<div class="hour-time">' + A.fmtClock(jd) + (isNow ? '<span class="hour-now">지금</span>' : '') + '</div>' +
+        '<div class="hour-obj" role="button" tabindex="0" data-obj="' + esc(r.obj.id) + '">' + esc(r.obj.name) +
+        (again ? '<span class="hour-again" title="이 시간에는 다른 후보가 없어 같은 천체를 이어 봅니다">이어서</span>' : '') + '</div>' +
+        '<div class="hour-meta">' + esc(r.why) + ' · ' + (r.obj.mag > 0 ? '+' : '') + nf(r.obj.mag, 1) + '등</div>' +
+        '<div class="hour-moon' + (moonUp ? '' : ' no-moon') + '">' + (moonUp ? '달 떠 있음 ' + nf(c.phase.illum * 100) + '%' : '달 없음') + '</div>' +
+        '</div>';
+    });
     box.innerHTML = rows.length ? rows.join('') : '<p class="muted small">계산할 시간대가 없습니다.</p>';
     $$('#hourlyPlan .hour-obj').forEach(function (el) {
-      el.addEventListener('click', function () { openObject(el.getAttribute('data-obj')); });
+      const go = function () { openObject(el.getAttribute('data-obj')); };
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); }
+      });
     });
   }
 
@@ -10103,7 +10141,12 @@
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '79';
+  const APP_PATCH = '80';
+  /* v3.170 — 21시 야간 대규모 업데이트: 「시간대별로 무엇을 볼까」가 한 천체에 몰리지 않게.
+     12/15 밤 계획은 유성우 하나가 21~03시 일곱 칸을 채웠습니다(시간마다 따로 1등만 뽑았기 때문).
+     ① 이 밤 전체 1순위 천체는 그 천체가 가장 좋은 시각 한 칸에만 ② 나머지 시각은 고도 20° 이상
+     후보 중 아직 계획에 없는 천체로 ③ 마땅한 후보가 없을 때만 같은 천체를 잇고 「이어서」로 표시.
+     지금 시각 칸 표시 · 키보드(Enter/Space)로 상세 열기 · 「이 명소으로」 → 「이 명소로」 고침. */
   /* v3.169 — 19시 야간 대규모 업데이트: 퀴즈 결과의 「틀린 문제 다시 풀기(복습)」 — 결과 화면에서
      틀린 문제만 모아 한 번 더 풀고, 남은 문제를 이어서 또 풉니다. 복습 판은 최고 기록·랭킹에
      들어가지 않습니다. (quiz.js·styles.css — 이 주석은 판 표기용) */

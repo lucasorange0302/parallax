@@ -775,6 +775,45 @@ body.red .culture-mini[aria-pressed="true"] {
 .hour-meta { font-size: .7rem; color: var(--faint); }
 .hour-moon { font-size: .66rem; color: var(--faint); margin-top: 2px; }
 
+/* v3.170 — 시간대별 계획: 「시각 · 천체 · 위치 · 달」이 한 줄기로 읽히게 다듬고,
+   지금 시각 칸과 이어 보는 칸을 구분합니다. */
+.hourly-plan { gap: 9px; }
+.hour-cell {
+  position: relative; overflow: hidden;
+  background: linear-gradient(172deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .015) 62%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 6px 16px rgba(4, 8, 18, .28);
+}
+.hour-cell::before {
+  content: ''; position: absolute; left: 10px; right: 10px; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 212, 121, .35), transparent);
+}
+.hour-time { display: flex; align-items: center; gap: 6px; }
+.hour-now {
+  font-size: .6rem; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(255, 212, 121, .32);
+}
+.hour-cell.is-now {
+  border-color: rgba(255, 212, 121, .38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 20px rgba(255, 212, 121, .1);
+}
+.hour-cell.is-now::before { background: linear-gradient(90deg, transparent, rgba(255, 212, 121, .7), transparent); }
+.hour-obj { display: flex; align-items: center; gap: 5px; text-wrap: balance; }
+.hour-again {
+  font-size: .58rem; font-weight: 700; padding: 1px 5px; border-radius: 999px; flex: none;
+  color: var(--faint); border: 1px solid var(--border); background: rgba(255, 255, 255, .04);
+}
+.hour-cell.is-again .hour-obj { color: var(--muted); }
+.hour-moon.no-moon { color: var(--accent-2); }
+@media (hover: hover) and (pointer: fine) {
+.hour-cell:hover { border-color: var(--border-hi); }
+}
+body.red .hour-cell {
+  background: linear-gradient(172deg, rgba(255, 140, 100, .07), rgba(255, 255, 255, .01) 62%);
+  box-shadow: inset 0 1px 0 rgba(255, 150, 110, .08), 0 6px 16px rgba(20, 3, 1, .42);
+}
+body.red .hour-cell::before { background: linear-gradient(90deg, transparent, rgba(255, 120, 80, .4), transparent); }
+body.red .hour-now { background: rgba(255, 106, 61, .18); color: #ffb08a; border-color: rgba(255, 120, 80, .4); }
+
 /* ------------------------------------------------------ 이번 달 어두운 밤 */
 .best-nights { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
 .best-night {
@@ -8172,7 +8211,7 @@ body.red .lic-toc { background: rgba(255, 106, 61, .06); }
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.169</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.170</p>
         </div>
       </div>
     </div>
@@ -8415,10 +8454,10 @@ body.red .lic-toc { background: rgba(255, 106, 61, .06); }
     <div class="panel" data-dash="hourly">
       <div class="panel-head">
         <h2>시간대별로 무엇을 볼까</h2>
-        <span class="panel-note">일몰부터 새벽까지, 그 시각 가장 잘 보이는 대상</span>
+        <span class="panel-note">정시마다 그 시각 가장 잘 보이는 천체</span>
       </div>
       <div class="hourly-plan" id="hourlyPlan"></div>
-      <p class="panel-foot">각 시간은 정시 기준이며, 고도 20° 이상이고 달빛 영향을 덜 받는 대상을 우선 골랐습니다.</p>
+      <p class="panel-foot">정시 기준 · 고도 20° 이상을 우선하고, 같은 천체가 이어지면 「이어서」로 표시합니다.</p>
     </div>
 
     <!-- 앞으로 30일 별 보기 좋은 날 -->
@@ -21096,25 +21135,63 @@ window.SkyHist = (function () {
     const midnight = A.jdFromDate(A.localMidnight(state.dateStr));
     const startH = midnight + Math.ceil((darkFrom - midnight) * 24) / 24;
     const endH = midnight + Math.floor((darkTo - midnight) * 24 - 0.2) / 24;
-    const rows = [];
+    /* v3.170 — 한 천체가 밤새 계획을 독차지하지 않게.
+       ① 「이 밤의 1순위」 천체는 **그 천체가 가장 좋은 시각** 한 칸을 먼저 잡고,
+       ② 나머지 시각은 그 시각 고도 20° 이상 후보 중 **아직 계획에 없는 천체**로 채웁니다.
+       ③ 마땅한 후보가 없을 때만 같은 천체를 잇고 「이어서」로 밝힙니다.
+       (예전에는 시간마다 따로 1등만 뽑아, 12/15 밤에는 유성우 하나가 21~03시 일곱 칸을 채웠습니다.) */
+    const hours = [];
+    const nowHour = A.fmtClock(A.jdFromDate(new Date())).slice(0, 2);
+    const isTonight = state.dateStr === todayKST();
     // 1시간 간격, 최대 9개
     for (let jd = startH, k = 0; jd <= endH && k < 9; jd += 1 / 24, k++) {
-      const list = recommend(c, 2, 1, { jd: jd, ignoreMoon: false });
-      const r = list[0];
-      if (!r) continue;
-      const moonUp = A.equatorialToHorizontal(c.moonPos.raH, c.moonPos.decD, state.site.lat, state.site.lon, jd).alt > 0;
-      rows.push(
-        '<div class="hour-cell">' +
-        '<div class="hour-time">' + A.fmtClock(jd) + '</div>' +
-        '<div class="hour-obj" data-obj="' + esc(r.obj.id) + '">' + esc(r.obj.name) + '</div>' +
-        '<div class="hour-meta">' + esc(r.why) + ' · ' + (r.obj.mag > 0 ? '+' : '') + nf(r.obj.mag, 1) + '등</div>' +
-        '<div class="hour-moon">' + (moonUp ? '달 떠 있음 ' + nf(c.phase.illum * 100) + '%' : '달 없음') + '</div>' +
-        '</div>'
-      );
+      const list = recommend(c, 2, 10, { jd: jd, ignoreMoon: false });
+      if (!list.length) continue;
+      const up = list.filter(function (x) { return x.pos && x.pos.hor.alt >= 20; });
+      hours.push({ jd: jd, pool: up.length ? up : list });
     }
+    let crown = null;          /* { hi, item } — 이 밤 전체에서 가장 값이 큰 (천체, 시각) */
+    hours.forEach(function (h, hi) {
+      h.pool.forEach(function (x) {
+        if (!crown || x.value > crown.item.value) crown = { hi: hi, item: x };
+      });
+    });
+    const used = {};
+    const picks = [];
+    if (crown) { used[crown.item.obj.id] = 1; picks[crown.hi] = { item: crown.item, again: false }; }
+    hours.forEach(function (h, hi) {
+      if (picks[hi]) return;
+      const top = h.pool[0];
+      let r = null;
+      for (let i = 0; i < h.pool.length; i++) {
+        if (!used[h.pool[i].obj.id] && h.pool[i].value >= top.value * 0.5) { r = h.pool[i]; break; }
+      }
+      let again = false;
+      if (!r) { r = top; again = !!used[top.obj.id]; }
+      used[r.obj.id] = 1;
+      picks[hi] = { item: r, again: again };
+    });
+    const rows = hours.map(function (h, hi) {
+      const pk = picks[hi];
+      if (!pk) return '';
+      const r = pk.item, jd = h.jd, again = pk.again;
+      const moonUp = A.equatorialToHorizontal(c.moonPos.raH, c.moonPos.decD, state.site.lat, state.site.lon, jd).alt > 0;
+      const isNow = isTonight && A.fmtClock(jd).slice(0, 2) === nowHour;
+      return '<div class="hour-cell' + (isNow ? ' is-now' : '') + (again ? ' is-again' : '') + '">' +
+        '<div class="hour-time">' + A.fmtClock(jd) + (isNow ? '<span class="hour-now">지금</span>' : '') + '</div>' +
+        '<div class="hour-obj" role="button" tabindex="0" data-obj="' + esc(r.obj.id) + '">' + esc(r.obj.name) +
+        (again ? '<span class="hour-again" title="이 시간에는 다른 후보가 없어 같은 천체를 이어 봅니다">이어서</span>' : '') + '</div>' +
+        '<div class="hour-meta">' + esc(r.why) + ' · ' + (r.obj.mag > 0 ? '+' : '') + nf(r.obj.mag, 1) + '등</div>' +
+        '<div class="hour-moon' + (moonUp ? '' : ' no-moon') + '">' + (moonUp ? '달 떠 있음 ' + nf(c.phase.illum * 100) + '%' : '달 없음') + '</div>' +
+        '</div>';
+    });
     box.innerHTML = rows.length ? rows.join('') : '<p class="muted small">계산할 시간대가 없습니다.</p>';
     $$('#hourlyPlan .hour-obj').forEach(function (el) {
-      el.addEventListener('click', function () { openObject(el.getAttribute('data-obj')); });
+      const go = function () { openObject(el.getAttribute('data-obj')); };
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); }
+      });
     });
   }
 
@@ -29037,7 +29114,12 @@ window.SkyHist = (function () {
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '79';
+  const APP_PATCH = '80';
+  /* v3.170 — 21시 야간 대규모 업데이트: 「시간대별로 무엇을 볼까」가 한 천체에 몰리지 않게.
+     12/15 밤 계획은 유성우 하나가 21~03시 일곱 칸을 채웠습니다(시간마다 따로 1등만 뽑았기 때문).
+     ① 이 밤 전체 1순위 천체는 그 천체가 가장 좋은 시각 한 칸에만 ② 나머지 시각은 고도 20° 이상
+     후보 중 아직 계획에 없는 천체로 ③ 마땅한 후보가 없을 때만 같은 천체를 잇고 「이어서」로 표시.
+     지금 시각 칸 표시 · 키보드(Enter/Space)로 상세 열기 · 「이 명소으로」 → 「이 명소로」 고침. */
   /* v3.169 — 19시 야간 대규모 업데이트: 퀴즈 결과의 「틀린 문제 다시 풀기(복습)」 — 결과 화면에서
      틀린 문제만 모아 한 번 더 풀고, 남은 문제를 이어서 또 풉니다. 복습 판은 최고 기록·랭킹에
      들어가지 않습니다. (quiz.js·styles.css — 이 주석은 판 표기용) */
@@ -36873,7 +36955,7 @@ window.KrMap = (function () {
       '</div>' +
       '<div class="krc-grid">' + rows.join('') + '</div>' +
       '<div class="krc-actions">' +
-        '<button type="button" class="btn btn-sm btn-primary" id="krMapGo">📍 이 ' + (e.kind === 'region' ? '지역' : '명소') + '으로 관측지 변경</button>' +
+        '<button type="button" class="btn btn-sm btn-primary" id="krMapGo">📍 이 ' + (e.kind === 'region' ? '지역으로 관측지 변경' : '명소로 관측지 변경') + '</button>' +
         (e.kind === 'site' && e.site.siteUrl
           ? '<a class="mini-btn" href="' + esc(e.site.siteUrl) + '" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a>' : '') +
       '</div>';

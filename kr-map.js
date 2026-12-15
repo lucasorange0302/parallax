@@ -474,7 +474,7 @@ window.KrMap = (function () {
       '</div>' +
       '<div class="krc-grid">' + rows.join('') + '</div>' +
       '<div class="krc-actions">' +
-        '<button type="button" class="btn btn-sm btn-primary" id="krMapGo">📍 이 ' + (e.kind === 'region' ? '지역' : '명소') + '으로 관측지 변경</button>' +
+        '<button type="button" class="btn btn-sm btn-primary" id="krMapGo">📍 이 ' + (e.kind === 'region' ? '지역으로 관측지 변경' : '명소로 관측지 변경') + '</button>' +
         (e.kind === 'site' && e.site.siteUrl
           ? '<a class="mini-btn" href="' + esc(e.site.siteUrl) + '" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a>' : '') +
       '</div>';
