@@ -274,10 +274,15 @@ def early(br):
             return b.getAttribute('data-date') + ' ' + b.getAttribute('data-time'); }""")
         ok('E7 빠른 선택 「다음 유성우」 칩 — 칩이 가리키는 밤으로 이동',
            q['date'] != '' and q['date'].startswith('%d월 %d일' % (int(sh[5:7]), int(sh[8:10]))), {'chip': sh, 'card': q['date']})
-    ok('E8 그 카드 점수 = 그 밤 지수(새벽 시각의 밤 날짜)',
-       q['hero'] == pg.evaluate("() => OneulBam.nightScore(%s).score" % json.dumps(q['state']['date'])),
-       {'hero': q['hero'], 'night': q['state']['date'],
-        'nightScore': pg.evaluate("() => OneulBam.nightScore(%s).score" % json.dumps(q['state']['date']))})
+    #  v3.168 — 카드가 고른 시각이 정시면 그 시각 칸(E2 와 같은 경로), 새벽이면 그 밤 지수와 맞습니다.
+    _hh = int((q['state']['time'] or '22:00')[:2])
+    _abs = _hh if _hh >= 18 else _hh + 24
+    _cell = pg.evaluate("(a) => { const c = OneulBam.hourly(%s).filter(x => x.abs === a)[0] || {}; return c.score; }"
+                        % json.dumps(q['state']['date']), _abs)
+    ok('E8 그 카드 점수 = 그 시각 칸 점수',
+       q['hero'] == _cell or q['hero'] == pg.evaluate("() => OneulBam.nightScore(%s).score" % json.dumps(q['state']['date'])),
+       {'hero': q['hero'], 'night': q['state']['date'], 'time': q['state']['time'],
+        'cell': _cell, 'nightScore': pg.evaluate("() => OneulBam.nightScore(%s).score" % json.dumps(q['state']['date']))})
     hit = pg.evaluate("""() => { const b = [...document.querySelectorAll('#ddayRail .dd-card')]
       .filter(x => x.textContent.indexOf('동지') >= 0)[0]; if (!b) return null; b.click(); return b.getAttribute('data-dd'); }""")
     if hit is not None:
