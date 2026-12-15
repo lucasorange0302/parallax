@@ -2452,8 +2452,50 @@
         b.classList.add('is-active');
         UC.page = 0;                       // v3.122 — 필터를 바꾸면 첫 페이지부터
         renderCatalog(state.last);
+        syncCatSearchMode();
       });
     });
+  }
+
+  /* ─────────────────────────────── 🔎 도감 검색 모드 (v3.172) ────────────────
+     390·360 실측: 검색창 아래로 필터 3줄(칩 126px) + 정렬·별자리·초기화(138px)가
+     버티고 있어 **첫 결과 카드가 y 812(390)·836(360)** — 화면 높이 844·800 에서
+     카드가 한 장도 보이지 않았습니다. 검색어를 넣으면 아무 일도 없는 것처럼 보였습니다.
+     그래서 좁은 화면(≤640px)에서는 검색 중에 필터를 **한 줄 요약**으로 접고,
+     「필터 열기」로 언제든 되돌립니다. 필터 값 자체는 그대로 적용됩니다.
+     데스크톱은 필터 줄이 215px 뿐이므로 그대로 둡니다(CSS 미디어 쿼리). */
+  const CAT_EQ_WORD = { '1': '맨눈', '2': '쌍안경', '3': '망원경', '4': '사진·고급' };
+  function catFilterWords() {
+    const w = [];
+    if (state.filter.type && state.filter.type !== 'all') w.push(state.filter.type);
+    if (state.filter.equip && state.filter.equip !== 'all') w.push(CAT_EQ_WORD[state.filter.equip] || '');
+    if (state.filter.season && state.filter.season !== 'all') w.push(state.filter.season);
+    if (UC.con) {
+      const c = (D.constellations || []).filter(function (x) { return x.abbr === UC.con; })[0];
+      w.push(c ? c.name : UC.con);
+    }
+    if ($('#onlyVisible') && $('#onlyVisible').checked) w.push('지평선 위');
+    return w.filter(Boolean);
+  }
+  function syncCatSearchMode() {
+    const panel = $('#panelObjects');
+    if (!panel) return;
+    const inp = $('#searchInput');
+    const q = inp ? inp.value.trim() : '';
+    panel.classList.toggle('is-search', !!q && !UC.filtersOpen);
+    const vals = $('#filterSummaryVals');
+    if (vals) {
+      const w = catFilterWords();
+      vals.textContent = w.length ? w.join(' · ') : '없음';
+      vals.classList.toggle('is-on', w.length > 0);
+    }
+    const btn = $('#filterSummaryBtn');
+    if (btn) {
+      btn.textContent = UC.filtersOpen ? '필터 접기' : '필터 열기';
+      btn.setAttribute('aria-expanded', UC.filtersOpen ? 'true' : 'false');
+    }
+    const sc = $('#searchClear');
+    if (sc && inp) sc.hidden = !inp.value;
   }
 
   /* 전체(하늘 전체) 도감 수 — data-catalog.js 의 SPACE_CATALOG.meta.count(2,589). */
@@ -2598,7 +2640,8 @@
      카드로 만듭니다. 이름·번호 검색은 StarIndex 가, 상세 카드는 SpaceUI 가 맡습니다. */
   const UC = {
     page: 0, con: '', viewKey: '', rows: null, catN: -1, starN: -1,
-    view: null, total: 0, pages: 1, labels: null, starCount: 0
+    view: null, total: 0, pages: 1, labels: null, starCount: 0,
+    filtersOpen: false   // v3.172 — 검색 중 필터 줄을 펼쳐 두었는가
   };
   const UC_SEASONS = ['봄', '여름', '가을', '겨울'];
   const UC_RAD = Math.PI / 180;
@@ -3215,9 +3258,10 @@
     if (cc) {
       if (q) {
         const stars = UC.starHits ? UC.starHits.length : 0;
-        cc.innerHTML = '🔎 <b>' + esc(q) + '</b> — 별자리 <b>' + (UC.conHits ? UC.conHits.length : 0) +
-          '</b> · 천체 <b>' + (UC.total - stars - (UC.conHits ? UC.conHits.length : 0)).toLocaleString('en-US') +
-          '개</b> · HYG 별 <b>' + stars + '개</b> 중 <b>' + UC.total.toLocaleString('en-US') + '개</b> 표시';
+        const cons = UC.conHits ? UC.conHits.length : 0;
+        cc.innerHTML = '🔎 <b>' + esc(q) + '</b> — <b>' + UC.total.toLocaleString('en-US') + '개</b> 찾음' +
+          '<span class="cc-sort"> · 천체 ' + (UC.total - stars - cons).toLocaleString('en-US') +
+          ' · 별자리 ' + cons + ' · HYG 별 ' + stars + '</span>';
       } else {
         const narrowed = state.filter.type !== 'all' || state.filter.equip !== 'all' || state.filter.season !== 'all' ||
           !!UC.con || !!($('#onlyVisible') && $('#onlyVisible').checked);
@@ -3255,6 +3299,7 @@
     if (next) next.disabled = UC.page >= UC.pages - 1;
 
     ucBindCards(c);
+    syncCatSearchMode();   // v3.172 — 필터 요약(검색 중 접힌 줄)도 같이 맞춥니다
   }
 
   function ucBindCards(c) {
@@ -3349,7 +3394,7 @@
     });
     const con = $('#conSelect');
     if (con) con.addEventListener('change', function () {
-      UC.con = con.value; UC.page = 0; renderCatalog(state.last || computeNight());
+      UC.con = con.value; UC.page = 0; renderCatalog(state.last || computeNight()); syncCatSearchMode();
     });
     /* 확장 색인·HYG 별이 늦게 도착하면 다시 그립니다. */
     document.addEventListener('parallax:catalog', function () {
@@ -10210,7 +10255,7 @@
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '81';
+  const APP_PATCH = '82';
   /* v3.170 — 21시 야간 대규모 업데이트: 「시간대별로 무엇을 볼까」가 한 천체에 몰리지 않게.
      12/15 밤 계획은 유성우 하나가 21~03시 일곱 칸을 채웠습니다(시간마다 따로 1등만 뽑았기 때문).
      ① 이 밤 전체 1순위 천체는 그 천체가 가장 좋은 시각 한 칸에만 ② 나머지 시각은 고도 20° 이상
@@ -14431,7 +14476,9 @@
         $('#searchInput').value = '';
         state.filter.q = '';
         sc.hidden = true;
+        UC.filtersOpen = false;            // v3.172 — 검색을 지우면 필터 줄이 돌아옵니다
         renderCatalog(state.last || computeNight());
+        syncCatSearchMode();
         $('#searchInput').focus();
       });
     }
@@ -14444,9 +14491,17 @@
       if ($('#onlyVisible')) $('#onlyVisible').checked = false;
       if ($('#sortSelect')) $('#sortSelect').value = 'mess';
       UC.con = ''; UC.page = 0;
+      UC.filtersOpen = false;
       if ($('#conSelect')) $('#conSelect').value = '';
       renderCatalog(state.last || computeNight());
+      syncCatSearchMode();
       toast('도감 필터를 초기화했습니다.');
+    });
+    /* v3.172 — 검색 중 필터 줄 펼치기/접기 */
+    const fsb = $('#filterSummaryBtn');
+    if (fsb) fsb.addEventListener('click', function () {
+      UC.filtersOpen = !UC.filtersOpen;
+      syncCatSearchMode();
     });
     // 용어사전 검색
     const gi = $('#glossSearch'), gc = $('#glossClear');
@@ -15327,8 +15382,8 @@
     initNav();
 
     // 도감 정렬·필터
-    if ($('#sortSelect')) $('#sortSelect').addEventListener('change', function () { UC.page = 0; renderCatalog(state.last); });
-    if ($('#onlyVisible')) $('#onlyVisible').addEventListener('change', function () { UC.page = 0; renderCatalog(state.last); });
+    if ($('#sortSelect')) $('#sortSelect').addEventListener('change', function () { UC.page = 0; renderCatalog(state.last); syncCatSearchMode(); });
+    if ($('#onlyVisible')) $('#onlyVisible').addEventListener('change', function () { UC.page = 0; renderCatalog(state.last); syncCatSearchMode(); });
     // 명소 거리 정렬
     if ($('#btnSortSites')) $('#btnSortSites').addEventListener('click', function () {
       state.siteSortNear = !state.siteSortNear;
@@ -15356,6 +15411,10 @@
     $('#searchInput').addEventListener('input', function (e) {
       clearTimeout(searchTimer);
       const v = e.target.value;
+      /* v3.172 — 결과가 검색창 바로 아래 보이도록, 검색 중에는 필터를 한 줄로 접습니다.
+         검색어를 지우면 필터 줄이 그대로 돌아옵니다(필터 값은 처음부터 계속 적용). */
+      if (!v.trim()) UC.filtersOpen = false;
+      syncCatSearchMode();
       /* v3.121 — HYG 11만 6천 별 색인은 처음 검색할 때 한 번만 받습니다. */
       if (v && window.StarIndex) StarIndex.load();
       searchTimer = setTimeout(function () {
@@ -15363,6 +15422,7 @@
         UC.page = 0;                       // v3.122 — 새 검색은 첫 페이지부터
         renderCatalog(state.last);
       }, 140);
+      syncCatSearchMode();
     });
     if (window.StarIndex) {
       StarIndex.onReady(function (ok) {

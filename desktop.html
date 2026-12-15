@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.171</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.172</p>
         </div>
       </div>
     </div>
@@ -879,7 +879,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">천체 · 별자리 도감</p>
       <h2>오늘 밤 볼 수 있는 것들, <span class="grad">전부</span> 여기 있습니다</h2>
-      <p class="section-sub"><b>검색창 하나</b>로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진 · 상세 정보 · 라이브뷰에서 찾기가 함께 열립니다.</p>
+      <p class="section-sub"><b>검색창 하나</b>로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진 · 상세 · 라이브뷰 찾기가 열립니다.</p>
     </div>
 
     <div class="cat-tabs" role="tablist" aria-label="도감 보기 전환">
@@ -917,6 +917,12 @@ body.red #bwSplash .bws-veil{
           </label>
           <label class="check-inline"><input type="checkbox" id="onlyVisible"> 오늘 밤 지평선 위에 뜨는 것만</label>
           <button class="mini-btn" id="filterReset" type="button">필터 초기화</button>
+        </div>
+        <!-- v3.172 — 검색 중에는 위 필터를 이 한 줄로 접습니다(좁은 화면). 결과가 검색창 바로 아래에. -->
+        <div class="filter-summary" id="filterSummary">
+          <span class="fs-lb">필터</span>
+          <span class="fs-vals" id="filterSummaryVals">없음</span>
+          <button class="mini-btn fs-btn" type="button" id="filterSummaryBtn" aria-expanded="false" aria-controls="typeFilters equipFilters seasonFilters">필터 열기</button>
         </div>
       </div>
       <!-- v3.122 — 대표 도감과 「전체 도감」을 한 목록으로. 수·안내는 여기 한 곳에서만 보여 줍니다. -->
@@ -1069,7 +1075,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">전국 관측 명소</p>
       <h2>집에서 30분, <span class="grad">별이 쏟아지는 곳</span>까지</h2>
-      <p class="section-sub">수도권부터 제주까지 34곳. Bortle·해발·운영시간·요금·예약·주차·화장실·계절 요령을 공식 안내로 확인해 정리했습니다. <b>Bortle은 추정값</b>입니다.</p>
+      <p class="section-sub">34곳의 Bortle·해발·운영시간·요금·예약·주차·화장실·계절 요령을 공식 안내로 정리했습니다. <b>Bortle은 추정값</b>입니다.</p>
     </div>
 
     <!-- v3.143 — 🗺️ 전국 지역별 관측 지수 지도 (시·도 17 · 관측 명소 34) / v3.144 — 오늘 밤 ↔ 내일 밤 -->

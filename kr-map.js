@@ -95,6 +95,15 @@ window.KrMap = (function () {
     if (v == null || !isFinite(v)) return '—';
     return (Math.round(v * Math.pow(10, n)) / Math.pow(10, n)).toFixed(n);
   }
+  /* v3.172 — 지금 고른 관측지에서 그 명소까지의 직선거리(km). 목록에서 「가까운 곳」을 바로 봅니다. */
+  function distKm(a, b) {
+    if (!a || !b || a.lat == null || b.lat == null) return 0;
+    var R = 6371, rad = Math.PI / 180;
+    var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+  }
   function todayKST() {
     var d = new Date(Date.now() + 9 * 3600000);
     return d.toISOString().slice(0, 10);
@@ -439,6 +448,11 @@ window.KrMap = (function () {
     function row(k, v, title) {
       rows.push('<div class="krc-row"' + (title ? ' title="' + esc(title) + '"' : '') + '><span>' + k + '</span><b>' + v + '</b></div>');
     }
+    /* v3.172 — 긴 값은 이름 아래로 내려 적는 두 줄짜리 행(운영·예약·교통).
+       오른쪽 정렬 굵은 글씨로는 운영 시간·교통편이 읽히지 않습니다. */
+    function rowWide(k, v, hint) {
+      rows.push('<div class="krc-row is-wide" title="' + esc(hint || '') + '"><span>' + k + '</span><b>' + v + '</b></div>');
+    }
     if (sc) {
       row('관측 지수', '<span class="score-tier ' + t.key + '">' + sc.score + '점 · ' + sc.tierName + '</span>',
         PARSEBasisLong(sc, (e.kind === 'region' ? e.name + ' ' + e.sub : e.name) + ' · ' + nightLabel(nightDate())));
@@ -460,6 +474,15 @@ window.KrMap = (function () {
           : ''), '22:00 기준 달 조명률 · 그 밤 달이 지평선 아래에 있던 시간');
       }
       row('Bortle', String(sc.bortle), '광공해 등급(1=가장 어두움, 9=도심) — 추정값');
+      if (e.kind === 'site') {
+        /* v3.172 — 지도에서 명소를 눌렀을 때, 카드 목록까지 내려가지 않고도
+           「오늘 문을 하나 · 예약이 필요한가 · 얼마인가 · 어떻게 가는가」를 여기서 답합니다. */
+        var s = e.site || {};
+        if (s.hours) rowWide('운영', esc(s.hours), '운영 시간·휴무 — 공식 안내를 확인하세요');
+        if (s.booking) rowWide('예약', esc(s.booking), '예약 방식');
+        if (s.fare) rowWide('요금', esc(s.fare), '요금');
+        if (s.access) rowWide('교통', esc(s.access), '찾아가는 길');
+      }
       if (wxa !== 'ok') {
         rows.push('<p class="krc-warn">☁️ 이 지역 구름 예보를 받지 못해 <b>맑은 하늘로 셈한 값</b>입니다(달·Bortle 기준).</p>');
       }
@@ -506,13 +529,24 @@ window.KrMap = (function () {
     var box = $('#krMapList');
     if (!box) return;
     if (S.layer === 'site') {
+      var here = (OB() && OB().state) ? OB().state.site : null;
       var rows = D().sites.map(function (s, i) { return { s: s, i: i, sc: cur().siteScores ? cur().siteScores[i] : null }; })
         .sort(function (a, b) { return ((b.sc && b.sc.score) || -1) - ((a.sc && a.sc.score) || -1); });
-      box.innerHTML = '<p class="krl-head">관측 명소 34곳 — ' + esc(nightLabel(nightDate())) + ' 높은 순</p>' +
-        '<div class="krl-grid">' + rows.map(function (r) {
+      /* v3.172 — 예산: 390 실측에서 3열 칸(104px)에 「양평 중미...」처럼 **34곳 이름이
+         모두 잘려** 있었습니다. 이름은 천체관측지에서 가장 먼저 읽는 정보이므로
+         좁은 화면에서는 한 줄에 한 곳씩 — 이름 전체 + Bortle·해발·거리 — 로 적습니다. */
+      box.innerHTML = '<p class="krl-head">관측 명소 34곳 · ' + esc(nightLabel(nightDate())) + ' 높은 순 <small>거리는 지금 관측지에서 · 누르면 지도에서 보여 줍니다</small></p>' +
+        '<div class="krl-grid is-site">' + rows.map(function (r) {
           var t = r.sc ? tierOf(r.sc.score) : null;
-          return '<button type="button" class="krl-item' + (S.sel === 's:' + r.i ? ' is-sel' : '') + '" data-krl="s:' + r.i + '">' +
-            '<span class="krl-name">' + esc(r.s.name) + '</span>' +
+          var facts = [esc(r.s.region), 'Bortle ' + nf(r.s.bortle, 1).replace(/\.0$/, '')];
+          if (r.s.elev) facts.push('해발 ' + r.s.elev + 'm');
+          if (here) facts.push(Math.round(distKm(here, r.s)) + 'km');
+          var label = r.s.name + (r.sc ? ' — 관측 지수 ' + r.sc.score + '점, 눌러 지도에서 보기' : ' — 눌러 지도에서 보기');
+          return '<button type="button" class="krl-item is-site' + (S.sel === 's:' + r.i ? ' is-sel' : '') + '"' +
+            ' data-krl="s:' + r.i + '" aria-label="' + esc(label) + '"' +
+            ' title="' + esc(label + (here ? ' · 지금 관측지에서 ' + Math.round(distKm(here, r.s)) + 'km' : '')) + '">' +
+            '<span class="krl-main"><span class="krl-name">' + esc(r.s.name) + '</span>' +
+            '<span class="krl-facts">' + facts.join(' · ') + '</span></span>' +
             '<span class="krl-score ' + (t ? 'kr-' + t.key : 'kr-t0') + '">' + (r.sc ? r.sc.score : '–') + '</span>' +
             '</button>';
         }).join('') + '</div>';
