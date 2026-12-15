@@ -28,6 +28,15 @@ import test_v38 as T
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def _vnum(v):
+    m = re.search(r'v(\d+)\.(\d+)', v or '')
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+
+
+def _swnum(v):
+    return tuple(int(x) for x in re.findall(r'\d+', v or ''))
 BASE = (sys.argv[1] if len(sys.argv) > 1 else '').rstrip('/')
 REMOTE = bool(BASE)
 SHOT = pathlib.Path('/workspace/screenshots') / ('v3166_remote' if REMOTE else 'v3166')
@@ -116,10 +125,10 @@ def part_a(br, base):
     patch = int(re.search(r"const APP_PATCH = '(\d*)'", app).group(1) or 0)
     rel = int(re.search(r"const APP_RELEASE = '(\d+)'", app).group(1))
     label = 'v%d.%d' % (rel // 10, (rel % 10) * 10 + patch)
-    T.ok('A1 판 표기 v3.166 (APP_RELEASE 39 · APP_PATCH 76)', label == 'v3.166', label)
+    T.ok('A1 판 표기 v3.166 이상 (APP_RELEASE 39 · APP_PATCH 76+)', _vnum(label) >= _vnum('v3.166'), label)
 
     swv = re.search(r"var VERSION = '([^']+)'", sw).group(1)
-    T.ok('A2 sw.js 캐시 2026-12-15.1', swv == '2026-12-15.1', swv)
+    T.ok('A2 sw.js 캐시 2026-12-15.1 이상', _swnum(swv) >= _swnum('2026-12-15.1'), swv)
 
     menu = idx.split('id="moreMenu"')[1].split('id="appVer"')[0]
     T.ok('A3 더보기에 공유 줄이 정확히 1개 (v3.150에 빠졌던 것 복원)',
@@ -153,8 +162,9 @@ def part_a(br, base):
     T.ok('A17 Gaia 표기에 「ESA, Gaia DPAC」 credit', 'ESA, Gaia DPAC' in idx, '')
     T.ok('A18 레드라이트에서도 라이선스 창 색이 붉게 (body.red 규칙)',
          'body.red .lic-tag' in css, '')
-    T.ok('A19 README 머리말이 v3.166', ('v3.166' in readme.split('## ')[1] if '## ' in readme else False)
-         or 'v3.166' in readme, readme.split('\n')[0][:90])
+    T.ok('A19 README 머리말이 v3.166 이상', _vnum(('v' + re.search(r'v(\d+\.\d+)', readme.split('\n')[0]).group(1))
+         if re.search(r'v(\d+\.\d+)', readme.split('\n')[0]) else 'v0') >= _vnum('v3.166'),
+         readme.split('\n')[0][:90])
 
     # 가짜 출처 0 — 목록의 모든 원문 주소 호스트가 이 저장소 다른 파일에도 나와야 합니다.
     hrefs = re.findall(r"h: '([^']+)'", lic)
@@ -208,7 +218,8 @@ def part_b(br, base):
     T.ok('B3 QR 코드 — 25×25 격자(여백 4모듈 → viewBox "0 0 33 33") · 흰 바탕',
          st and st['qr'] and st['viewBox'] == '0 0 33 33' and 'rgb(255, 255, 255)' in (st['qrWhite'] or ''), st and st['viewBox'])
     T.ok('B4 주소 표기 https://parallax-kr.vercel.app + 판 표기 v3.166',
-         st and st['url'] == 'https://parallax-kr.vercel.app' and st['ver'] == 'PARALLAX v3.166', st and [st['url'], st['ver']])
+         st and st['url'] == 'https://parallax-kr.vercel.app' and _vnum(st['ver'].split('PARALLAX ')[-1]) >= _vnum('v3.166'),
+         st and [st['url'], st['ver']])
     T.ok('B5 「🔗 링크 복사」 버튼 있음', st and any('링크 복사' in b for b in st['btns']), st and st['btns'])
     T.ok('B6 카드가 390 화면 안에 들어옴(가로 넘침 0)',
          st and st['cardW'] <= 390 - 20 and st['qrW'] >= 180, st and [st['cardW'], st['qrW']])

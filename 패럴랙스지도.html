@@ -8135,7 +8135,7 @@ body.red .lic-toc { background: rgba(255, 106, 61, .06); }
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.166</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.167</p>
         </div>
       </div>
     </div>
@@ -15554,12 +15554,29 @@ window.Astro = (function () {
   }
 
   /* ----------------------------------------------------------- 달 위상 */
+  const SYNODIC = 29.530588853;
+  function elongDeg(jd) { return mod(moonPos(jd).lambdaD - sunPos(jd).lambdaD, 360); }
+
+  /* v3.167 — 월령(달 나이)은 「황경차 ÷ 360 × 평균 삭망월」로 세면 달의 각속도가 근지점·원지점에서
+     달라져 최대 0.85일 어긋납니다(2026-12-19 9.25 ↔ 실제 10.09일 · 2026-12-15 5.42 ↔ 6.09일).
+     직전 삭(황경차 0°) 시각을 실제로 찾아 그때부터 흐른 시간을 셉니다(달력·카드·AI 답변이 같은 값). */
+  function ageSinceNewMoon(jd) {
+    const approx = mod(moonPos(jd).lambdaD - sunPos(jd).lambdaD, 360) / 360 * SYNODIC;
+    let a = jd - approx - 1.5, b = jd - approx + 1.5;   // a: 삭 이전(황경차 360° 근처) · b: 삭 이후
+    if (!(elongDeg(a) > 180 && elongDeg(b) < 180)) return approx;   // 예상 밖이면 평균값으로
+    for (let k = 0; k < 22; k++) {
+      const m = (a + b) / 2;
+      if (elongDeg(m) > 180) a = m; else b = m;
+    }
+    return jd - (a + b) / 2;
+  }
+
   function moonPhase(jd) {
     const sun = sunPos(jd);
     const moon = moonPos(jd);
     // 황경차
     let phase = mod(moon.lambdaD - sun.lambdaD, 360) / 360; // 0=삭, 0.5=망
-    const age = phase * 29.530588853;
+    const age = ageSinceNewMoon(jd);
     const illum = (1 - Math.cos(phase * 2 * Math.PI)) / 2;
     // 달-지구 거리에 따른 밝기 보정(간단)
     let name;
@@ -15573,7 +15590,7 @@ window.Astro = (function () {
     else name = '그믐달';
     return {
       phase: phase,          // 0~1 (0 삭, 0.25 상현, 0.5 망, 0.75 하현)
-      age: age,
+      age: age,              // 직전 삭에서 흐른 실제 일수 (v3.167)
       illum: illum,
       name: name,
       waxing: phase < 0.5,
@@ -19034,7 +19051,10 @@ window.SkyHist = (function () {
     let ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
-    if (!ok) toast('복사가 차단되었습니다. 아래 미리보기를 길게 눌러 복사하세요.');
+    /* v3.167 — 아이폰 홈 화면 앱에서는 비동기 콜백 안의 execCommand 가 손짓 만료로 막힙니다.
+       그때 「아래 미리보기를 길게 눌러」 라고 했지만 그런 미리보기가 없어 막막했습니다.
+       실제로 할 수 있는 길(공유 카드의 「공유 시트」)을 알려 줍니다. */
+    if (!ok) toast('복사가 막혔어요 — ☰ 더보기 → 🔗 공유에서 「공유 시트」로 보내세요.');
     return ok;
   }
 
@@ -28974,7 +28994,9 @@ window.SkyHist = (function () {
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '76';
+  const APP_PATCH = '77';
+  /* v3.167 — 12시 낮 정기 점검: 달 나이(월령)를 「황경차 ÷ 360 × 평균 삭망월」에서
+     **직전 삭(황경차 0°)에서 실제로 흐른 시간**으로 고쳤습니다(최대 0.85일 → 0.00일). */
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;
@@ -35251,6 +35273,9 @@ window.SkyHist = (function () {
         lat, lon, Number(bortle) || 6, dstr);
     },
     bestHourWindow: function (list) { return bestScoreWindow(list); },
+    /* v3.167 — ☰ 더보기 「화면」 바의 🔗 공유(layout.js)와 위쪽 「패럴랙스 공유하기」가
+       **같은 공유 카드**를 열도록 내보냅니다(QR · 링크 복사 · 공유 시트). */
+    shareCard: function () { openShareCard(); },
     /* v3.139 — 복사되는 플랜 글(검증·미리보기용) */
     planText: function () { return buildShareText(state.last || computeNight()); },
     /* v3.145 — 🖼 「오늘 밤 카드」의 재료. 화면(10초 요약)에 적힌 숫자와 **같은 출처**에서 뽑습니다 —

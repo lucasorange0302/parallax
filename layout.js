@@ -132,7 +132,7 @@
       '    <span aria-hidden="true">🔴</span> <b class="ms-red">레드</b></button>' +
       '  <button type="button" class="mq-btn" data-trigger="fsDown" aria-label="글자 작게" title="글자 작게">A−</button>' +
       '  <button type="button" class="mq-btn" data-trigger="fsUp" aria-label="글자 크게" title="글자 크게">A+</button>' +
-      '  <button type="button" class="mq-btn" data-trigger="btnShareTop" role="menuitem" title="오늘 밤 플랜 공유">' +
+      '  <button type="button" class="mq-btn" data-trigger="btnShareTop" role="menuitem" title="PARALLAX 공유 — QR 코드 · 링크 복사 · 공유 시트">' +
       '    <span aria-hidden="true">🔗</span> 공유</button>' +
       '</div>';
     /* 판 고르기(「화면」 묶음)가 있으면 그 안에 한 줄로 붙입니다 — 묶음을 하나로 줄입니다. */
@@ -155,6 +155,20 @@
       var b = ev.target.closest('[data-trigger]');
       if (!b) return;
       var id = b.getAttribute('data-trigger');
+      /* v3.167 — 남현님 아이폰 실기기 제보(2026-12-15 13:01): 이 버튼을 눌러도 아무 일도 보이지 않았습니다.
+         전에는 숨은 머리말 「공유」(#btnShareTop)를 대신 눌러 **오늘 밤 플랜 글 복사**만 했는데,
+         ① 아이폰 홈 화면 앱(PWA)에서는 클립보드 쓰기가 막혀 복사가 되지 않고
+         ② 되더라도 안내 토스트가 하단 탭 바에 붙어 있어 무엇이 일어났는지 보이지 않았습니다.
+         이제 위쪽 「🔗 패럴랙스 공유하기」와 **같은 공유 카드**(QR · 링크 복사 · 공유 시트)를 엽니다 —
+         누르면 바로 화면에 창이 뜨므로 홈 화면 앱에서도 확실히 반응합니다. */
+      if (id === 'btnShareTop' && window.OneulBam && window.OneulBam.shareCard) {
+        if (btnMoreM) btnMoreM.setAttribute('aria-expanded', 'false');
+        menu.hidden = true;
+        if (moreTabM) moreTabM.setAttribute('aria-expanded', 'false');
+        window.OneulBam.shareCard();
+        syncRed();
+        return;
+      }
       var target = document.getElementById(id);
       if (target) target.click();
       if (id === 'btnRed' || id === 'btnShareTop') {

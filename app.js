@@ -160,7 +160,10 @@
     let ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
-    if (!ok) toast('복사가 차단되었습니다. 아래 미리보기를 길게 눌러 복사하세요.');
+    /* v3.167 — 아이폰 홈 화면 앱에서는 비동기 콜백 안의 execCommand 가 손짓 만료로 막힙니다.
+       그때 「아래 미리보기를 길게 눌러」 라고 했지만 그런 미리보기가 없어 막막했습니다.
+       실제로 할 수 있는 길(공유 카드의 「공유 시트」)을 알려 줍니다. */
+    if (!ok) toast('복사가 막혔어요 — ☰ 더보기 → 🔗 공유에서 「공유 시트」로 보내세요.');
     return ok;
   }
 
@@ -10100,7 +10103,9 @@
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '76';
+  const APP_PATCH = '77';
+  /* v3.167 — 12시 낮 정기 점검: 달 나이(월령)를 「황경차 ÷ 360 × 평균 삭망월」에서
+     **직전 삭(황경차 0°)에서 실제로 흐른 시간**으로 고쳤습니다(최대 0.85일 → 0.00일). */
   function appVersionLabel() {
     const n = parseInt(APP_RELEASE, 10) || 0;
     const p = parseInt(APP_PATCH, 10) || 0;
@@ -16377,6 +16382,9 @@
         lat, lon, Number(bortle) || 6, dstr);
     },
     bestHourWindow: function (list) { return bestScoreWindow(list); },
+    /* v3.167 — ☰ 더보기 「화면」 바의 🔗 공유(layout.js)와 위쪽 「패럴랙스 공유하기」가
+       **같은 공유 카드**를 열도록 내보냅니다(QR · 링크 복사 · 공유 시트). */
+    shareCard: function () { openShareCard(); },
     /* v3.139 — 복사되는 플랜 글(검증·미리보기용) */
     planText: function () { return buildShareText(state.last || computeNight()); },
     /* v3.145 — 🖼 「오늘 밤 카드」의 재료. 화면(10초 요약)에 적힌 숫자와 **같은 출처**에서 뽑습니다 —

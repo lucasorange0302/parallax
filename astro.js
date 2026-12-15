@@ -298,12 +298,29 @@ window.Astro = (function () {
   }
 
   /* ----------------------------------------------------------- 달 위상 */
+  const SYNODIC = 29.530588853;
+  function elongDeg(jd) { return mod(moonPos(jd).lambdaD - sunPos(jd).lambdaD, 360); }
+
+  /* v3.167 — 월령(달 나이)은 「황경차 ÷ 360 × 평균 삭망월」로 세면 달의 각속도가 근지점·원지점에서
+     달라져 최대 0.85일 어긋납니다(2026-12-19 9.25 ↔ 실제 10.09일 · 2026-12-15 5.42 ↔ 6.09일).
+     직전 삭(황경차 0°) 시각을 실제로 찾아 그때부터 흐른 시간을 셉니다(달력·카드·AI 답변이 같은 값). */
+  function ageSinceNewMoon(jd) {
+    const approx = mod(moonPos(jd).lambdaD - sunPos(jd).lambdaD, 360) / 360 * SYNODIC;
+    let a = jd - approx - 1.5, b = jd - approx + 1.5;   // a: 삭 이전(황경차 360° 근처) · b: 삭 이후
+    if (!(elongDeg(a) > 180 && elongDeg(b) < 180)) return approx;   // 예상 밖이면 평균값으로
+    for (let k = 0; k < 22; k++) {
+      const m = (a + b) / 2;
+      if (elongDeg(m) > 180) a = m; else b = m;
+    }
+    return jd - (a + b) / 2;
+  }
+
   function moonPhase(jd) {
     const sun = sunPos(jd);
     const moon = moonPos(jd);
     // 황경차
     let phase = mod(moon.lambdaD - sun.lambdaD, 360) / 360; // 0=삭, 0.5=망
-    const age = phase * 29.530588853;
+    const age = ageSinceNewMoon(jd);
     const illum = (1 - Math.cos(phase * 2 * Math.PI)) / 2;
     // 달-지구 거리에 따른 밝기 보정(간단)
     let name;
@@ -317,7 +334,7 @@ window.Astro = (function () {
     else name = '그믐달';
     return {
       phase: phase,          // 0~1 (0 삭, 0.25 상현, 0.5 망, 0.75 하현)
-      age: age,
+      age: age,              // 직전 삭에서 흐른 실제 일수 (v3.167)
       illum: illum,
       name: name,
       waxing: phase < 0.5,
