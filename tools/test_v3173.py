@@ -140,8 +140,9 @@ def part_a():
          and '<button class="live-chip live-daychip" id="liveDayChip" type="button" hidden' in idx,
          '')
 
+    # v3.174 계약 갱신 — 칩이 「🌆 아직 박명」도 맡으면서 켜고 끄는 줄이 `if (dayChip) { ... }` 안으로 들어갔습니다.
     T.ok('A5 app.js — 해 고도 −17.6° 기준으로 낮 칩·안내를 함께 켜고 끔',
-         'const dayNow = sunAlt > -17.6;' in app and "if (dayChip) dayChip.hidden = !dayNow;" in app
+         'const dayNow = sunAlt > -17.6;' in app and "dayChip.hidden = !dayNow;" in app
          and "if (hint) hint.hidden = !dayNow;" in app, '')
 
     T.ok('A6 app.js — 낮 칩을 누르면 하늘 시각 카드를 엶',
@@ -175,8 +176,9 @@ def part_a():
          and '폰은 ☰ 더보기 「화면」 줄의 A− · A+' in idx
          and '「설정 · 실행」의 「🍪 떠다니는 우주 쿠키」' in idx, '')
 
+    # v3.174 계약 갱신 — 같은 항목이 「🌆 아직 박명」까지 맡으면서 제목이 「낮·박명에는 밤하늘 기준 안내」로.
     T.ok('A12 설명서 — 새 「☀️ 지금은 낮」 항목이 라이브 묶음에 있음',
-         '<kbd>☀️ 지금은 낮</kbd>' in idx and '낮에는 밤하늘 기준 안내' in idx, '')
+         '<kbd>☀️ 지금은 낮</kbd>' in idx and '낮·박명에는 밤하늘 기준 안내' in idx, '')
 
 
 # ------------------------------------------------------------------ B 사용 설명서
@@ -202,7 +204,7 @@ def part_b(br, base):
          and '☰ 더보기 → 「설정 · 실행」의 「🍪 떠다니는 우주 쿠키」' in d['txt'],
          '')
     T.ok('B4 390 — 「☀️ 지금은 낮」 항목이 보인다 · 빠른 실행 0건',
-         '☀️ 지금은 낮' in d['txt'] and '낮에는 밤하늘 기준 안내' in d['txt']
+         '☀️ 지금은 낮' in d['txt'] and '낮·박명에는 밤하늘 기준 안내' in d['txt']
          and '빠른 실행' not in d['txt'], '')
     T.ok('B5 390 — 설명서 가로 넘침 0 · 콘솔 오류 0', d['over'] == 0 and not errs,
          {'over': d['over'], 'errs': errs[:2]})

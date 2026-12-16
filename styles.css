@@ -2307,6 +2307,10 @@ html[data-layout="mobile"] #live .live-hud-top .live-daychip {
 }
 html[data-layout="mobile"] #live .live-hud-top .live-daychip[hidden] { display: none; }
 html[data-layout="mobile"] #live .live-hud-top .live-daychip:active { transform: scale(.97); }
+/* v3.174 — 해가 진 뒤 ~ 천문박명 끝(18:49) 에는 「🌆 아직 박명」 — 자리·크기는 그대로, 색만 저녁빚으로. */
+html[data-layout="mobile"] #live .live-hud-top .live-daychip.is-dusk {
+  color: #ffd2b0; background: rgba(255, 176, 120, .14); border-color: rgba(255, 176, 120, .46);
+}
 body.red #live .live-hud-top .live-daychip { color: #ffd0bd; background: rgba(255, 106, 61, .16); border-color: rgba(255, 130, 95, .5); }
 @media (max-width: 560px) {
   .tm-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; width: 100%; align-items: center; }
@@ -5783,8 +5787,11 @@ body.bd-open { overflow: hidden; }
 .cookie-float.is-title .cookie-float-btn { pointer-events: none; cursor: default; }
 /* v3.156 — 읽는 글(본문·카드·체크리스트 행) 위에서는 **몸을 낮추고 살짝 비칩니다**.
    40px 원이 글자 4~5자를 덮던 것이 18px 원(0.45배)이 한 글자 끝을 스치는 정도가 됩니다.
-   크기(0.45배)는 space-ui.js 가 매 프레임 transform 에 붙여 부드럽게 옮깁니다. */
-.cookie-float.is-text { opacity: .7; transition-duration: .18s; }
+   크기(0.45배)는 space-ui.js 가 매 프레임 transform 에 붙여 부드럽게 옮깁니다.
+   v3.174 — 판정을 **글자 줄 상자**로 바꾸었습니다(space-ui.js cfTextUnder). 그래서 이 상태는
+   실제 글자가 있는 줄 위에서만 붙고, 빈 자리·문단 사이에서는 쿠키가 다시 보입니다.
+   불투명도도 .70 → .22 로 낮춰 한 글자를 스칠 때도 글자가 또렷합니다. */
+.cookie-float.is-text { opacity: .22; transition-duration: .18s; }
 .cookie-float.is-text .cookie-float-btn { pointer-events: none; cursor: default; }
 /* v3.89 — 제보 「흐려지지만 눌리긴 눌려」: 흐려진 동안에는 쿠키가 포인터를 받지 않아
    아래 버튼·입력칸이 그대로 눌립니다. */

@@ -2602,13 +2602,15 @@
     /* 화면마다 글자를 담는 제 칸(실측으로 골랐습니다: 학습관 타일 제목·뉴스 카드·D-Day 카드·기록 카드) */
     '.lu-title, .lx-txt, .lx-go, .learn-level-note, .nc-title, .nc-sum, .nc-cat, ' +
     '.dd-title, .t-sub, .ms-meta, .ms-nick, .bd-ttl, .mn-desc, .mn-h, .op-legend-item';
+  /* v3.174 — 아래 두 선택자 목록은 **옛 길(대체 경로)** 입니다. elementsFromPoint·Range 를
+     쓸 수 없는 브라우저에서만 씁니다. 지금은 글자 줄 상자로 직접 재는 cfTextUnder() 가 먼저입니다. */
 
   function cfHidden() { try { return localStorage.getItem(CF_KEY) === '1'; } catch (e) { return false; } }
   function cfSetHidden(hide, quiet) {
     try { localStorage.setItem(CF_KEY, hide ? '1' : '0'); } catch (e) { }
     cfApplyHidden();
     if (!quiet) toastLocal(hide
-      ? '🍪 떠다니는 쿠키를 숨겼습니다. ☰ 더보기 → 「떠다니는 우주 쿠키」에서 다시 켤 수 있어요.'
+      ? '🍪 떠다니는 쿠키를 숨겼습니다 · ☰ 더보기 「설정 · 실행」에서 다시 켤 수 있어요.'
       : '🍪 떠다니는 우주 쿠키를 다시 켰습니다.');
   }
   function cfPaintToggle() {
@@ -2706,7 +2708,91 @@
       out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, kind: kind });
     }
   }
+  /* 옛 길(대체 경로) 상자 모으기 — v3.174 부터는 cfBoxesLegacy() 만 부릅니다. */
+
+  /* =====================================================================
+     v3.174 — 쿠키 아래에 **실제 글자가 있는지** 글자 줄 상자로 잽니다.
+     ---------------------------------------------------------------------
+     2026-12-16 17시 회차 실측(390, 12초 표본):
+       · 우주 기록관 — 표본 40 중 38(95%)이 글자 위, 그중 7.8초 연속 · 불투명도 0.06(is-title)
+       · 도감        — 표본 40 중 40(100%)이 글자 위, **12초 내내** · 불투명도 0.06
+     원인: 예전에는 `h1`·`.section-head h2`·`.section-sub` 같은 **상자의 네모**만 봤습니다.
+       그래서 ① 소개 문단 상자의 **빈 자리**(줄 끝 바깥·문단 사이)를 지날 때도 is-title 이 붙어
+       쿠키가 12초 동안 거의 사라졌고, ② 반대로 목록에 없는 글자(첫 방문 지역 안내·카드 본문)는
+       아예 몰라서 40px 원이 글자를 그대로 덮었습니다(2026-12-16 스크린샷: 「지금은 서울 기준으로…」).
+     고침: 쿠키 원 안의 다섯 점(가운데 + 네 귀퉁이)에서 elementsFromPoint 로 그 자리의 요소를 얻고,
+       그 요소의 **글자 노드**를 Range.getClientRects() 로 줄 상자로 잘라 점이 그 안에 있는지만 봅니다.
+       → 글자가 실제로 있는 줄에서만 흐려지고, 빈 자리에서는 쿠키가 다시 보입니다.
+       큰 글자(≥20px: 화면 제목·패널 제목)는 예전처럼 거의 투명(.06),
+       본문은 몸을 낮추고(0.45배) 더 비치게(.22) 한 뒤, 줄 상자 밖으로 **세로로 비켜** 빠져나갑니다
+       (줄은 25px 안팎이라 0.3~0.5초면 벗어납니다 — 상자 판정 때는 세로로 긴 덩어리라 비킬 수 없었습니다).
+     ===================================================================== */
+  function cfLineRects(node) {
+    var out = [];
+    try {
+      var rg = document.createRange();
+      rg.selectNodeContents(node);
+      var rs = rg.getClientRects();
+      for (var i = 0; i < rs.length; i++) if (rs[i].width > 1.5 && rs[i].height > 4) out.push(rs[i]);
+    } catch (e) { }
+    return out;
+  }
+  /* 그 점 위에 글자가 있나 — 있으면 그 글자 줄 상자와 글자 크기(px) */
+  function cfPointText(x, y) {
+    if (x < 0 || y < 0 || x > (window.innerWidth || 0) || y > (window.innerHeight || 0)) return null;
+    var els;
+    try { els = document.elementsFromPoint(x, y); } catch (e) { return null; }
+    if (!els || !els.length) return null;
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (!e || e.nodeType !== 1) continue;
+      if (CF && (e === CF || CF.contains(e))) continue;
+      if (e.closest && e.closest('#cookieFloat')) continue;
+      var cs;
+      try { cs = getComputedStyle(e); } catch (err) { continue; }
+      if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+      var fs = parseFloat(cs.fontSize) || 15;
+      for (var n = e.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType !== 3 || !n.nodeValue || !n.nodeValue.replace(/\s+/g, '')) continue;
+        var lines = cfLineRects(n);
+        for (var j = 0; j < lines.length; j++) {
+          var r = lines[j];
+          if (x >= r.left - 1 && x <= r.right + 1 && y >= r.top - 1 && y <= r.bottom + 1) {
+            return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, font: fs };
+          }
+        }
+      }
+    }
+    return null;
+  }
+  /* 쿠키 원 안에서 가장 큰 글자(제목일수록 큼)를 골라 돌려줍니다. 없으면 null. */
+  function cfTextUnder() {
+    if (!document.elementsFromPoint || !document.createRange) return undefined;   /* 옛 길로 */
+    var sz = cfSize();
+    /* v3.174 — 몸을 낮춤 상태(0.45배)에서는 **보이는 원**만큼만 봅니다.
+       40px 상자 꼭짓점으로 재면 보이는 18px 원보다 11px 밖의 글자까지 걸립니다.
+       단, 이미 글자 위(CFM.bOver)일 때는 **40px 상자 그대로** 재서, 글자에서 완전히 벗어나야
+       풀리게 합니다(작은 원으로 재면 커졌다 작아졌다를 반복해 깜빡였습니다 — 실측 .22↔.38 진동). */
+    var k = CFM.bOver ? 1 : (CFM.sc || 1);
+    var w = sz.w * k, h = sz.h * k;
+    var x0 = CFM.x + (sz.w - w) / 2, y0 = CFM.y + (sz.h - h) / 2;
+    var pad = Math.max(3, Math.min(6, w * 0.18));
+    var pts = [[x0 + w / 2, y0 + h / 2],
+               [x0 + pad, y0 + pad], [x0 + w - pad, y0 + pad],
+               [x0 + pad, y0 + h - pad], [x0 + w - pad, y0 + h - pad]];
+    var best = null;
+    for (var i = 0; i < pts.length; i++) {
+      var hh = cfPointText(pts[i][0], pts[i][1]);
+      if (hh && (!best || hh.font > best.font)) best = hh;
+    }
+    return best;
+  }
   function cfTextBoxes() {
+    var hit = cfTextUnder();
+    if (hit !== undefined) return hit ? [hit] : [];
+    return cfBoxesLegacy();
+  }
+  function cfBoxesLegacy() {
     var out = [], W = window.innerWidth || 0, H = window.innerHeight || 0;
     cfCollectText(CF_TEXT_SEL, 1, out, W, H);
     cfCollectText(CF_BODY_SEL, 2, out, W, H);
@@ -2719,8 +2805,26 @@
   }
   /* 지금 제목(h1·h2) 위에 걸쳐 있나 — 걸친 동안은 거의 투명하게 두어 글자를 가리지 않습니다.
      켜짐/꺼짐 문턱을 다르게(면적 12% 이상 켜짐 · 0이면 꺼짐) 두어 경계에서 깜빡이지 않습니다. */
+  /* v3.174 — 새 판정. 글자 상자의 네모가 아니라 **글자 줄 상자**로 봅니다:
+     큰 글자(≥20px: 화면·패널 제목)면 is-title(.06) · 본문이면 is-text(0.45배 · .22) · 아니면 그대로. */
+  function cfCheckTextNew(now) {
+    var hit = (CFM.tx && CFM.tx[0]) || null;
+    var tOver = !!(hit && hit.font >= 20);
+    var bOver = !!(hit && hit.font < 20);
+    if (tOver !== CFM.tOver) {
+      CFM.tOver = tOver;
+      CF.classList.toggle('is-title', tOver);
+    }
+    if (bOver !== CFM.bOver) {
+      CFM.bOver = bOver;
+      CF.classList.toggle('is-text', bOver);
+    }
+    CFM.scT = bOver ? 0.45 : 1;
+    if (cfReduced()) CFM.sc = CFM.scT;
+  }
   function cfCheckText(now) {
     if (!CF) return;
+    if (!CFM.tx || !CFM.tx.length || !CFM.tx[0] || CFM.tx[0].font != null) { cfCheckTextNew(now || 0); return; }
     var sz = cfSize();
     var box = { left: CFM.x, top: CFM.y, right: CFM.x + sz.w, bottom: CFM.y + sz.h };
     var tx = CFM.tx || [], area = [0, 0, 0], hit = [null, null, null], hitA = [0, 0, 0];
@@ -2915,7 +3019,7 @@
     CFM.spin = (Math.random() < 0.5 ? -1 : 1) * (5 + Math.random() * 6);
     CFM.over = false; CFM.overT = 0; CFM.clearT = 0;
     CFM.sc = 1; CFM.scT = 1;
-    CF.classList.remove('is-over', 'is-text');
+    CF.classList.remove('is-over', 'is-text', 'is-title');
     cfRefreshText(0, true);
     cfApplyPos();
     cfCheckText();

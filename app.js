@@ -9774,12 +9774,49 @@
     paintCenterCard(inView);
     const hint = $('#liveDayHint');
     /* v3.134 — 화면은 낮에도 밤하늘 그대로지만, 「지금은 낮입니다」 안내는 해 고도로 계속 띄웁니다
-       (예전 조건 dayF>0.02 = 해 고도 −17.6° 이상과 같은 기준). */
+       (예전 조건 dayF>0.02 = 해 고도 −17.6° 이상과 같은 기준).
+       v3.174 — 그 기준(−17.6° = 천문박명 끝)은 「어두운 밤인가」의 기준이라 그대로 두되,
+       **해가 진 뒤(고도 −0.833° 아래)부터 천문박명 끝까지는 「낮」이 아니라 「아직 박명」**으로 적습니다.
+       12/16 서울은 17:15 일몰 · 18:49 천문박명 끝이라, 17:15~18:49 동안 「지금은 낮」은 사실과 달랐습니다. */
     const dayNow = sunAlt > -17.6;
+    const sunUp = sunAlt > -0.833;
+    const duskNow = dayNow && !sunUp;
+    let duskClock = '';
+    if (duskNow) {
+      try {
+        const nn = c.night || {};
+        const jdD = (nn.astro && nn.astro.dusk) || (nn.nautical && nn.nautical.dusk) || (nn.civil && nn.civil.dusk);
+        duskClock = jdD ? A.fmtClock(jdD) : '';
+      } catch (e) { duskClock = ''; }
+    }
+    /* 문구는 상태가 바뀔 때만 다시 씁니다(매 프레임 DOM 쓰기 방지). */
+    const dayKey = (dayNow ? (sunUp ? 'd' : 'k') : 'n') + '|' + duskClock;
+    if (hint && live.dayKey !== dayKey) {
+      if (dayNow) {
+        hint.innerHTML = sunUp
+          ? '지금은 낮입니다 — 화면은 밤하늘 기준이라 별이 보이지만, 실제 낮 하늘에서는 잘 보이지 않습니다. <b class="ldh-key">🕒 시각</b>에서 밤으로 바꿔 보세요.'
+          : '해는 졌지만 아직 박명입니다' + (duskClock ? ' — ' + duskClock + '에 천문박명이 끝나 하늘이 완전히 어두워집니다.' : ' — 하늘이 완전히 어두워질 때까지 별이 잘 보이지 않습니다.') +
+            ' <b class="ldh-key">🕒 시각</b>에서 밤으로 바꿔 보세요.';
+      }
+    }
     if (hint) hint.hidden = !dayNow;
-    /* v3.173 — 폰 라이브 하늘의 「☀️ 지금은 낮」 칩도 같은 기준(해 고도 −17.6°)으로 켜고 끕니다. */
+    /* v3.173 — 폰 라이브 하늘의 「☀️ 지금은 낮」 칩도 같은 기준(해 고도 −17.6°)으로 켜고 끕니다.
+       v3.174 — 해가 진 뒤에는 「🌆 아직 박명」으로 바꾸고, 설명(title·aria)에 천문박명 끝 시각을 적습니다. */
     const dayChip = $('#liveDayChip');
-    if (dayChip) dayChip.hidden = !dayNow;
+    if (dayChip) {
+      dayChip.hidden = !dayNow;
+      if (live.dayKey !== dayKey) {
+        const label = sunUp ? '☀️ 지금은 낮' : '🌆 아직 박명';
+        const tip = sunUp
+          ? '지금은 낮입니다 — 화면은 밤하늘 기준입니다. 눌러서 하늘 시각을 밤으로 바꾸세요'
+          : ('해는 졌지만 아직 박명입니다' + (duskClock ? ' (천문박명 끝 ' + duskClock + ')' : '') +
+             ' — 화면은 밤하늘 기준입니다. 눌러서 하늘 시각을 밤으로 바꾸세요');
+        if (dayChip.textContent !== label) dayChip.textContent = label;
+        if (dayChip.title !== tip) { dayChip.title = tip; dayChip.setAttribute('aria-label', tip); }
+        dayChip.classList.toggle('is-dusk', !sunUp);
+      }
+    }
+    live.dayKey = dayKey;
     const now = Date.now();
     if (now - live.lastIv > 350) {
       live.lastIv = now;
@@ -10260,7 +10297,10 @@
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '83';
+  /* v3.174 — 17시 야간 대규모 업데이트: 🍪 떠다니는 쿠키가 글자를 덮거나(불투명 40px) 사라지던 것
+     (12초 내내 .06) 을 **글자 줄 상자** 판정으로 고침 — 글자 위에서는 18px · .22, 빈 자리에서는 다시 보임.
+     🌆 라이브 하늘 「지금은 낮」: 해가 진 뒤 천문박명 끝(오늘 18:49)까지는 「🌆 아직 박명」으로. */
+  const APP_PATCH = '84';
   /* v3.170 — 21시 야간 대규모 업데이트: 「시간대별로 무엇을 볼까」가 한 천체에 몰리지 않게.
      12/15 밤 계획은 유성우 하나가 21~03시 일곱 칸을 채웠습니다(시간마다 따로 1등만 뽑았기 때문).
      ① 이 밤 전체 1순위 천체는 그 천체가 가장 좋은 시각 한 칸에만 ② 나머지 시각은 고도 20° 이상
@@ -13254,9 +13294,15 @@
     const r = liveBestPicks(c, jd);
     state.liveBest = r.picks;
     box.hidden = false;
-    if (r.sunAlt > -6) {                       // 해가 떠 있으면 별은 보이지 않습니다
+    if (r.sunAlt > -0.833) {                  // 해가 떠 있으면 별은 보이지 않습니다
       note.textContent = '낮';
       row.innerHTML = '<span class="lb-empty">지금은 낮이라 별이 보이지 않습니다 — <b>🕒 시각</b>에서 밤으로 바꾸면 여기에 볼 것이 나옵니다.</span>';
+      return;
+    }
+    /* v3.174 — 해는 졌지만 아직 환한 때(고도 −0.833° ~ −6°, 시민박명)도 「낮」이라 적지 않습니다. */
+    if (r.sunAlt > -6) {
+      note.textContent = '박명';
+      row.innerHTML = '<span class="lb-empty">해는 졌지만 아직 환합니다 — 밝은 별·행성만 보입니다. <b>🕒 시각</b>을 밤으로 옮기면 더 많이 나옵니다.</span>';
       return;
     }
     if (!r.picks.length) {
