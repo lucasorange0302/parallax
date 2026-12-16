@@ -206,12 +206,17 @@ def part_a():
     pages = {p: (ROOT / p).read_text(encoding='utf-8') for p in ('index.html', 'mobile.html', 'desktop.html')}
     nd = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
 
-    T.ok('A1 app.js — 판 표기 v3.177 (APP_PATCH 87)', "const APP_PATCH = '87';" in app and 'v3.177' in app,
-         re.search(r"const APP_PATCH = '(\d+)'", app).group(1))
-    T.ok('A2 네 판 모두 「PARALLAX v3.177」',
-         all('PARALLAX v3.177' in s for s in pages.values()) and 'PARALLAX v3.177' in single,
-         [p for p, s in pages.items() if 'PARALLAX v3.177' not in s])
-    T.ok('A3 sw.js 캐시 2026-12-17.1', "var VERSION = '2026-12-17.1';" in sw)
+    # v3.178 — 이 검사는 「이번 판이 v3.177 이상인가」만 봅니다(판이 오를 때마다 고치지 않게).
+    _patch = int(re.search(r"const APP_PATCH = '(\d+)'", app).group(1))
+    _rel = int(re.search(r"const APP_RELEASE = '(\d+)'", app).group(1))
+    T.ok('A1 app.js — 판 표기 v3.177 이상 (APP_PATCH ≥ 87)', (_rel > 39 or (_rel == 39 and _patch >= 87)) and 'v3.177' in app,
+         {'rel': _rel, 'patch': _patch})
+    _label = 'PARALLAX v%d.%d' % (_rel // 10, (_rel % 10) * 10 + _patch)
+    T.ok('A2 네 판 모두 「%s」' % _label,
+         all(_label in s for s in pages.values()) and _label in single,
+         [p for p, s in pages.items() if _label not in s])
+    T.ok('A3 sw.js 캐시 2026-12-17.1 이상', "var VERSION = '2026-12-17." in sw,
+         re.search(r"var VERSION = '([^']+)'", sw).group(1))
 
     rules = re.findall(r'body\.red svg \[(fill|stroke)="(rgba\(126,224,192[^"]*)"\] \{ \1: (rgba\(220,172,99,[^)]*\)); \}', css)
     T.ok('A4 styles.css — 민트 rgba(126,224,192,α) 24규칙 → 금빛(알파 유지)',

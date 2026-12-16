@@ -5494,6 +5494,20 @@
     return (ch - 0xac00) % 28 === 0 ? withoutJong : withJong;
   }
 
+  /* v3.178 — 「로/으로」: 받침이 없거나 ㄹ 받침이면 「로」, 그 밖의 받침이면 「으로」.
+     (서울로 · 하늘로 · 과학관으로) 끝이 괄호·빈칸이면 마지막 한글 글자로 판단합니다.
+     예전에는 관측지 이름 뒤에 늘 「로」를 붙여 「서산 류방택천문기상과학관로 관측지를 바꿨습니다」가 됐습니다. */
+  function roJosa(word) {
+    const s = String(word || '');
+    for (let i = s.length - 1; i >= 0; i--) {
+      const ch = s.charCodeAt(i);
+      if (ch < 0xac00 || ch > 0xd7a3) continue;
+      const jong = (ch - 0xac00) % 28;
+      return (jong === 0 || jong === 8) ? '로' : '으로';
+    }
+    return '로';
+  }
+
   function aimAt(kind, key) {
     inertCancel();            // 조준이 시선의 주인이 되면 관성은 즉시 멈춥니다
     const c = state.last || computeNight();
@@ -10335,7 +10349,14 @@
      10장의 민트 점·선·바탕과 지도의 독도 점을 금빛으로(파랑 계열과 구분 · 밝기 순서 유지).
      「가장 좋은 관측 시간」이 같은 점수 구간을 3시간에서 끊던 것을 정점 ±2점까지 이어서
      적도록(19~24시가 모두 75점인 밤에 「19시 – 21시」 → 「19시 – 00시」). */
-  const APP_PATCH = '87';
+  /* v3.178 — 02시 야간 대규모 업데이트: 폰에서 관측지 이름이 잘리던 것 —
+     시·도 + 「내 위치」를 한 줄, 「시·군·구」가 제 줄을 다 쓰게(layout-mobile.css) 해
+     34곳 명소 이름(최장 196px)과 시·군·구 이름이 상자 안에서 다 보입니다.
+     데스크톱 1280에서도 시·군·구 몫을 늘려(229 → 268px) 잘리던 3곳을 없앴습니다.
+     안내 문구도 짧게: 「서울 시·군·구 선택」 → 「시·군·구 선택」 · 「🏕️ 전국 관측 명소 (34곳)」
+     → 「🏕️ 관측 명소」 · 사진 찾기·학습관 검색 안내가 좁은 칸에서 잘리지 않게.
+     지도 범례 「정보 없음」 대비 3.37:1 → 5.3:1 · 이름 뒤 조사 「로/으로」 (관 → 으로). */
+  const APP_PATCH = '88';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -15010,7 +15031,9 @@
     let html = KR.provinces.map(function (p) {
       return '<option value="p:' + p.id + '">' + esc(p.name) + '</option>';
     }).join('');
-    html += '<option value="spots">🏕️ 전국 관측 명소 (' + D.sites.length + '곳)</option>';
+    /* v3.178 — 폰에서 시·도 칸이 「내 위치」와 한 줄을 나눠 쓰게 되며 「🏕️ 전국 관측 명소 (34곳)」
+       (174px)가 360 화면 글자 자리(113px)를 넘었습니다 → 이름만 남기고 곳수는 시·군·구 쪽에서 보여 줍니다. */
+    html += '<option value="spots">🏕️ 관측 명소</option>';
     sel.innerHTML = html;
   }
 
@@ -15026,7 +15049,7 @@
     if (provinceId === 'spots') {
       const groups = {};
       D.sites.forEach(function (s, i) { (groups[s.region] = groups[s.region] || []).push(i); });
-      html = custom || '<option value="">명소를 고르세요</option>';
+      html = custom || '<option value="">관측 명소 ' + D.sites.length + '곳에서 고르기</option>';
       Object.keys(groups).forEach(function (g) {
         html += '<optgroup label="' + esc(g) + '">' + groups[g].map(function (i) {
           return '<option value="site:' + i + '">' + esc(D.sites[i].name) + '</option>';
@@ -15038,7 +15061,8 @@
 
     const prov = provById(provinceId);
     if (!prov) { sel.innerHTML = '<option value="">시·도를 먼저 고르세요</option>'; return; }
-    html = custom || '<option value="">' + esc(prov.short) + ' 시·군·구 선택</option>';
+    /* v3.178 — 바로 위 시·도에 이미 고른 도가 보이므로 앞머리를 떼어 짧게(390 실측 92px). */
+    html = custom || '<option value="">시·군·구 선택</option>';
 
     const byKind = { 시: [], 군: [], 구: [] };
     prov.districts.forEach(function (d) { (byKind[d.kind] || byKind['시']).push(d); });
@@ -15299,7 +15323,7 @@
       if (v === 'custom' || v === '') return;
       if (v.indexOf('site:') === 0) {
         const s = D.sites[Number(v.slice(5))];
-        if (s) applySite(siteFromSpot(s), s.name + '로 관측지를 바꿨습니다.');
+        if (s) applySite(siteFromSpot(s), s.name + roJosa(s.name) + ' 관측지를 바꿨습니다.');
         return;
       }
       if (v.indexOf('d:') === 0) {

@@ -34,9 +34,12 @@ html[data-layout="desktop"] .control-row {
 }
 html[data-layout="desktop"] .control-row .field { width: 100%; }
 html[data-layout="desktop"] .control-row #btnGeo { order: 4; min-height: 42px; }
-/* 시·도 → 시·군·구 2단계 + 내 위치 + 날짜 + 시각 (5칸) */
+/* 시·도 → 시·군·구 2단계 + 내 위치 + 날짜 + 시각 (5칸)
+   v3.178 — 1280 실측: 시·군·구 칸이 229px(글자 자리 175px)로 줄어 34곳 명소 중 가장 긴
+   「서산 류방택천문기상과학관」(184px)이 잘렸습니다 → 시·군·구 몫을 늘리고 날짜·시각을 조금 줄입니다.
+   같은 줄 시·도 칸도 169px(글자 자리 115px)이라 가장 긴 「전남광주통합특별시」(135px)가 잘렸습니다. */
 html[data-layout="desktop"] .control-row-region {
-  grid-template-columns: minmax(150px, .95fr) minmax(180px, 1.1fr) auto minmax(150px, .85fr) minmax(140px, .8fr);
+  grid-template-columns: minmax(190px, 1.02fr) minmax(190px, 1.28fr) auto minmax(148px, .74fr) minmax(138px, .7fr);
 }
 html[data-layout="desktop"] .control-row-region #btnGeo { order: 0; }
 html[data-layout="desktop"] .control-row .field select,
@@ -318,17 +321,9 @@ html[data-layout="desktop"] .li-head h3 { font-size: 1.35rem; }
   /* 관측지 컨트롤: 5칸 → 3줄
      v3.168 — 예전 배치는 「시·도 | 시·군·구」 다음 줄에 **내 위치 | 날짜**, 그 다음 줄에 시각만
      놓여(시각이 두 칸을 다 씀) 날짜와 시각이 서로 다른 줄에 어긋났습니다.
-     이제 「시·도 | 시·군·구」 → 「날짜 | 시각」 → 「내 위치」 순서로 가지런히 놓습니다. */
-  html[data-layout="desktop"] .control-row-region {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "prov dist" "date time" "geo geo";
-    gap: 10px 12px;
-  }
-  html[data-layout="desktop"] .control-row-region > .field-prov { grid-area: prov; }
-  html[data-layout="desktop"] .control-row-region > .field-dist { grid-area: dist; max-width: none; }
-  html[data-layout="desktop"] .control-row-region > #btnGeo { grid-area: geo; width: auto; justify-self: start; }
-  html[data-layout="desktop"] .control-row-region > .field-date { grid-area: date; }
-  html[data-layout="desktop"] .control-row-region > .field-time { grid-area: time; max-width: none; }
+     이제 「시·도 | 시·군·구」 → 「날짜 | 시각」 → 「내 위치」 순서로 가지런히 놓습니다.
+     v3.178 — 1151~1279px 한 줄(5칸)에서도 시·도 글자 자리가 96px 뿐이라 가장 긴
+     「전남광주통합특별시」(135px)가 잘렸습니다. 3줄 배치는 1279px 까지 씁니다(아래 블록). */
 
   /* 라이브 하늘: 컨트롤 열을 아래로 내려 하늘 그림을 넓게 */
   html[data-layout="desktop"] .live-panel {
@@ -350,6 +345,21 @@ html[data-layout="desktop"] .li-head h3 { font-size: 1.35rem; }
   html[data-layout="desktop"] #today .panel[data-dash="hourly"],
   html[data-layout="desktop"] #today .panel[data-dash="best"] { grid-column: 1 / -1; }
   html[data-layout="desktop"] .grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* v3.178 — 1279px 까지: 관측지 컨트롤을 3줄로 (「시·도 | 시·군·구」 → 「날짜 | 시각」 → 「내 위치」)
+   한 줄 5칸에서는 1151~1279px 창에서 시·도·시·군·구 글자 자리가 96~110px 로 줄어 긴 이름이 잘렸습니다. */
+@media (max-width: 1279px) {
+  html[data-layout="desktop"] .control-row-region {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "prov dist" "date time" "geo geo";
+    gap: 10px 12px;
+  }
+  html[data-layout="desktop"] .control-row-region > .field-prov { grid-area: prov; }
+  html[data-layout="desktop"] .control-row-region > .field-dist { grid-area: dist; max-width: none; }
+  html[data-layout="desktop"] .control-row-region > #btnGeo { grid-area: geo; width: auto; justify-self: start; }
+  html[data-layout="desktop"] .control-row-region > .field-date { grid-area: date; }
+  html[data-layout="desktop"] .control-row-region > .field-time { grid-area: time; max-width: none; }
 }
 
 @media (max-width: 1000px) {
@@ -385,3 +395,7 @@ html[data-layout="desktop"] .li-head h3 { font-size: 1.35rem; }
   html[data-layout="desktop"] .more-menu > .more-group { border-top: 1px solid var(--border); }
   html[data-layout="desktop"] .more-menu.is-finding { grid-template-columns: 1fr; }
 }
+
+/* v3.178 — 「내 위치 · 자동」(켜졌을 때) 글자가 길어지면 시·도 칸이 185px(글자 자리 127px)로 줄어
+   가장 긴 「전남광주통합특별시」(135px)가 잘렸습니다. 버튼 여백·글자를 조금 줄여 자리를 돌려줍니다. */
+html[data-layout="desktop"] #btnGeo { padding: 0 11px; font-size: .8rem; gap: 4px; }

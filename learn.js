@@ -2335,7 +2335,7 @@
     root.innerHTML =
       '<div class="learn-tools">' +
       '<div class="lu-search"><label class="lu-search-label" for="luSearch">개념 검색</label>' +
-      '<input type="search" id="luSearch" autocomplete="off" placeholder="예: 연주시차, 적색편이, v = H₀d, 흑점" aria-label="학습관 개념 검색">' +
+      '<input type="search" id="luSearch" autocomplete="off" placeholder="예: 연주시차, v = H₀d, 흑점" aria-label="학습관 개념 검색">' +
       '<button type="button" class="mini-btn" id="luSearchClear" hidden>지우기</button></div>' +
       '<div class="lu-fonts" role="group" aria-label="글자 크기">' +
       '<span>글자</span><button type="button" data-luf="15" aria-pressed="false">작게</button>' +

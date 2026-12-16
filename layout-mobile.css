@@ -418,11 +418,21 @@ html[data-layout="mobile"] .control-row {
   grid-template-areas: "prov prov" "dist geo" "date time";
   align-items: end;
 }
-html[data-layout="mobile"] .control-row-region > .field-prov { grid-area: prov; }
-html[data-layout="mobile"] .control-row-region > .field-dist { grid-area: dist; }
-html[data-layout="mobile"] .control-row-region > #btnGeo {
-  grid-area: geo; justify-self: stretch; width: 100%; max-width: 100%;
+/* v3.178 — 폰에서 「시·군·구」가 「내 위치」와 반 칸씩 나눠 쓰느라 글자 자리가 95~110px 밖에
+   남지 않아, 34곳 관측 명소 이름(최장 「서산 류방택천문기상과학관」 196px)과 시·군·구 이름
+   (「동대문구 · Bortle 8」 128px)이 거의 다 잘렸습니다(360 실측 25~31개 잘림).
+   → 시·도·시·군·구가 각각 제 줄을 다 쓰고, 「내 위치」는 그 아래 한 줄짜리 보조 버튼으로.
+   (「내 위치 · 자동」 글자가 135px 이라 시·도와 나눠 쓰면 가장 긴 시·도 이름 144px 이 또 잘립니다.) */
+html[data-layout="mobile"] .control-row-region {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end;
 }
+html[data-layout="mobile"] .control-row-region > .field-prov { flex: 1 1 100%; order: 1; }
+html[data-layout="mobile"] .control-row-region > .field-dist { flex: 1 1 100%; order: 2; max-width: 100%; }
+html[data-layout="mobile"] .control-row-region > #btnGeo {
+  flex: 1 1 100%; order: 3; width: auto; max-width: none; justify-self: auto; justify-content: center;
+}
+html[data-layout="mobile"] .control-row-region > .field-date { flex: 1 1 110px; order: 4; }
+html[data-layout="mobile"] .control-row-region > .field-time { flex: 1 1 110px; max-width: 100%; order: 5; }
 html[data-layout="mobile"] .field-prov select,
 html[data-layout="mobile"] .field-dist select { min-width: 0; width: 100%; max-width: 100%; }
 html[data-layout="mobile"] .field-date { grid-area: date; }
