@@ -22,10 +22,10 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**. 공개 글 1(시드 「별너울」)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로.
 
 ### ⑤ ✅ 검증·배포
-- 새 검사 `tools/test_v3173.py` **32검사** — 판·소스 계약 12 · 사용 설명서 6 · 폰 라이브 낮 칩 12 · 전수 2.
-- 회귀(로컬): `test_v3172` **41/41** · `test_v3171` **40/40** · `test_v3170` **37/37** · `test_v3169` **40/40** · `test_v3168` **38/38** · `test_v3167` **30/30** · `test_v3166` **56/56** · `test_v3165` **22/22** · `test_v3150` **107/107** · `audit_v3152` 20화면 × 5기기 **문제 0** · `audit_flows_1213` **30/30**.
-- `sw.js` 캐시 **`2026-12-16.2`** · 앱 **`v3.173`**.
-- 스크린샷 `screenshots/v3173/` — `before_m390_live_day`(v3.172 · 낮 안내 0×0) ↔ `m390_live_day_chip`·`m360_live_day_chip` · `m390_live_day_chip_card`(누르면 하늘 시각) · `m390_live_night_no_chip`(22시) · `m390_live_day_chip_red` · `before_m390_manual_counts`(16·7 ↔ 배지 17·6) ↔ `m390_manual_counts`(19·7 ↔ 19·7).
+- 새 검사 `tools/test_v3173.py` **32검사** — 판·소스 계약 12 · 사용 설명서 6 · 폰 라이브 낮 칩 12 · 전수 2. **로컬 32/32 · Vercel 32/32 · GitHub Pages 32/32**.
+- 회귀(로컬·Vercel 모두): `test_v3172` **41/41** · `test_v3171` **40/40** · `test_v3170` **37/37** · `test_v3169` **40/40** · `test_v3168` **38/38** · `test_v3167` **30/30** · `test_v3166` **56/56** · `test_v3165` **22/22** · `test_v3150` **107/107** · `audit_v3152` 20화면 × 5기기 **문제 0** · `audit_flows_1213` **30/30**.
+- `sw.js` 캐시 **`2026-12-16.2`** · 앱 **`v3.173`** · 공지 재생성(**145개**) · 커밋 **`3180b0a`**(제품·검사·README·공지). Vercel·GitHub Pages 모두 **HTTP 200 + `v3.173` + `2026-12-16.2`** 실서버 확인.
+- 스크린샷 `screenshots/v3173/` — `before_m390_live_day`(v3.172 · 낮 안내 0×0) ↔ `m390_live_day_chip`·`m360_live_day_chip` · `m390_live_day_chip_card`(누르면 하늘 시각) · `m390_live_night_no_chip`(22시) · `m390_live_day_chip_red` · `before_m390_manual_counts`(16·7 ↔ 배지 17·6) ↔ `m390_manual_counts`(19·7 ↔ 19·7) · `screenshots/v3173_remote/`(실서버 6장).
 
 ### 남긴 판단
 - **칩을 HUD 칩 줄에 넣은 것**은 자리 때문입니다 — 폰 라이브 하늘은 `.live-foot` 를 숨겨 낮 안내가 ⚙ 조작 시트 안에만 있었고, 해가 떠 있을 때만 뜨는 칩이라 밤 화면을 가리지 않습니다.
