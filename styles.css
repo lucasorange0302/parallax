@@ -7823,3 +7823,38 @@ body.red svg [stroke="rgba(200,235,255,.45)"] { stroke: rgba(247,148,111,0.45); 
    바꿉니다(붉은 행성들의 점은 그대로 — 표에서 서로 구분되게). */
 body.red .data-table .dot-color[style*="9fe8e0"],
 body.red .data-table .dot-color[style*="9db8ff"] { background: #ff9a72 !important; }
+
+/* ---------------------------------------------------------------- v3.177 (2026-12-17 00시)
+   ④ 레드라이트에 남아 있던 초록(민트) — 학습관 그림 10장 · 지도의 독도 점
+   민트 #7ee0c0 은 정상 모드의 보조 강조색(--accent-2)입니다. 레드라이트에서 --accent-2 는
+   #ff8a5c 로 바뀌지만, 그림들은 그 색을 문자열로 박아 그려(변수를 쓰지 않아) 초록 점·선·바탕이
+   그대로 남았습니다 — v3.176 이 파랑에서 겪은 것과 같은 이유입니다.
+   한 그림에 파랑 계열과 민트 계열이 함께 나오므로 민트는 **금빛(#dcac63)** 으로 옮겨 두 계열을
+   구분하고, 휘도는 파랑과 같은 비율(0.74)로 낮춰 그림 안의 밝기 순서(민트 > 파랑)를 지킵니다.
+   · 민트 계열 rgba(126,224,192,α) — 알파는 그대로(옅은 바탕은 옅게, 진한 선은 진하게) */
+body.red svg [fill="rgba(126,224,192,.03)"] { fill: rgba(220,172,99,0.03); }
+body.red svg [fill="rgba(126,224,192,.04)"] { fill: rgba(220,172,99,0.04); }
+body.red svg [fill="rgba(126,224,192,.05)"] { fill: rgba(220,172,99,0.05); }
+body.red svg [fill="rgba(126,224,192,.14)"] { fill: rgba(220,172,99,0.14); }
+body.red svg [fill="rgba(126,224,192,.15)"] { fill: rgba(220,172,99,0.15); }
+body.red svg [fill="rgba(126,224,192,.18)"] { fill: rgba(220,172,99,0.18); }
+body.red svg [fill="rgba(126,224,192,.28)"] { fill: rgba(220,172,99,0.28); }
+body.red svg [fill="rgba(126,224,192,.5)"] { fill: rgba(220,172,99,0.5); }
+body.red svg [fill="rgba(126,224,192,.85)"] { fill: rgba(220,172,99,0.85); }
+body.red svg [fill="rgba(126,224,192,0.28)"] { fill: rgba(220,172,99,0.28); }
+body.red svg [fill="rgba(126,224,192,0.4)"] { fill: rgba(220,172,99,0.4); }
+body.red svg [fill="rgba(126,224,192,0.52)"] { fill: rgba(220,172,99,0.52); }
+body.red svg [stroke="rgba(126,224,192,.16)"] { stroke: rgba(220,172,99,0.16); }
+body.red svg [stroke="rgba(126,224,192,.20)"] { stroke: rgba(220,172,99,0.2); }
+body.red svg [stroke="rgba(126,224,192,.40)"] { stroke: rgba(220,172,99,0.4); }
+body.red svg [stroke="rgba(126,224,192,.45)"] { stroke: rgba(220,172,99,0.45); }
+body.red svg [stroke="rgba(126,224,192,.5)"] { stroke: rgba(220,172,99,0.5); }
+body.red svg [stroke="rgba(126,224,192,.50)"] { stroke: rgba(220,172,99,0.5); }
+body.red svg [stroke="rgba(126,224,192,.6)"] { stroke: rgba(220,172,99,0.6); }
+body.red svg [stroke="rgba(126,224,192,.7)"] { stroke: rgba(220,172,99,0.7); }
+body.red svg [stroke="rgba(126,224,192,.72)"] { stroke: rgba(220,172,99,0.72); }
+body.red svg [stroke="rgba(126,224,192,.75)"] { stroke: rgba(220,172,99,0.75); }
+body.red svg [stroke="rgba(126,224,192,.8)"] { stroke: rgba(220,172,99,0.8); }
+body.red svg [stroke="rgba(126,224,192,.85)"] { stroke: rgba(220,172,99,0.85); }
+/* 지도(전국 시·도·명소)의 독도 점 — 민트 점 하나가 레드라이트에서 초록으로 남았습니다 */
+body.red .kr-dokdo circle { fill: #dcac63; }

@@ -141,12 +141,17 @@ def part_a():
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
     pages = {p: (ROOT / p).read_text(encoding='utf-8') for p in ('index.html', 'mobile.html', 'desktop.html')}
 
-    T.ok('A1 app.js — 판 표기 v3.176 (APP_PATCH 86)', "const APP_PATCH = '86';" in app and 'v3.176' in app,
-         re.search(r"const APP_PATCH = '(\d+)'", app).group(1))
-    T.ok('A2 네 판 모두 「PARALLAX v3.176」',
-         all('PARALLAX v3.176' in s for s in pages.values()) and 'PARALLAX v3.176' in single,
-         [p for p, s in pages.items() if 'PARALLAX v3.176' not in s])
-    T.ok('A3 sw.js 캐시 2026-12-16.5', "var VERSION = '2026-12-16.5';" in sw)
+    T.ok('A1 app.js — 판 표기 v3.176 이상 (APP_PATCH 86 이상)',
+         int(re.search(r"const APP_PATCH = '(\d+)'", app).group(1)) >= 86, re.search(r"const APP_PATCH = '(\d+)'", app).group(1))
+    def _v(s):
+        m = re.search(r'data-app-version[^>]*>PARALLAX v3[.](\d+)<', s)
+        return int(m.group(1)) if m else -1
+    T.ok('A2 네 판 모두 「PARALLAX v3.176 이상」',
+         all(_v(s) >= 176 for s in list(pages.values()) + [single]),
+         [p for p, s in pages.items() if _v(s) < 176] + ['single=%d' % _v(single)])
+    T.ok('A3 sw.js 캐시 2026-12-16.5 이상',
+         re.search(r"var VERSION = '([0-9.-]+)';", sw).group(1) >= '2026-12-16.5',
+         re.search(r"var VERSION = '([0-9.-]+)';", sw).group(1))
     T.ok('A4 비 오는 시각 이름표 — body.red .cc-col.is-wet .cc-h 가 따뜻한 색',
          'body.red .cc-col.is-wet .cc-h { color: #ffb08a; }' in css
          and 'body.red .cc-col.is-wet .cc-h { color: #ffb08a; }' in single)

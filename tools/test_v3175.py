@@ -213,9 +213,10 @@ def part_b(br, base):
     T.ok('B10 시각별 관측 지수 띠 — 18:「–」 · 19~24=75 · 25=72 · 26~29=57 · 30:「–」',
          st == ['–'] + ['75'] * 6 + ['72'] + ['57'] * 4 + ['–'], st)
     best = [x['abs'] for x in h['strip'] if 'is-best' in x['cls']]
-    T.ok('B11 가장 좋은 구간 — 19~21시가 밝게 표시되고 추천 줄 「가장 좋은 관측 시간」 75점 · 양호',
-         best == ['19', '20', '21'] and '가장 좋은 관측 시간' in h['rec'] and '75점' in h['rec']
-         and '밤새 관측 지수가 비슷합니다' not in h['rec'], {'best': best, 'rec': h['rec']})
+    # v3.177 — 추천 구간이 정점 ±2점까지 이어집니다(19~24시가 모두 75점이라 6칸).
+    T.ok('B11 가장 좋은 구간 — 19~24시가 밝게 표시되고 추천 줄 「가장 좋은 관측 시간 19시 – 00시」 75점 · 양호',
+         best == ['19', '20', '21', '22', '23', '24'] and '가장 좋은 관측 시간' in h['rec'] and '75점' in h['rec']
+         and '19시 – 00시' in h['rec'] and '밤새 관측 지수가 비슷합니다' not in h['rec'], {'best': best, 'rec': h['rec']})
     T.ok('B12 23시 기준 표시 — 띠 머리에 「23시 기준」', '23시 기준' in pg.evaluate("(document.querySelector('.cc-score-note')||{}).textContent||''"))
 
     pg.evaluate("() => { const el=document.getElementById('heroSummary'); if(el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 70); }")

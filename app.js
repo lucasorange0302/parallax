@@ -276,7 +276,9 @@
     return list;
   }
 
-  /** 시간별 지수에서 가장 좋은 구간(연속 1~3시간) — 차트의 추천 한 줄이 씁니다. */
+  /** 시간별 지수에서 가장 좋은 구간 — 차트의 추천 한 줄이 씁니다.
+      v3.177 — 고른 구간(1~3시간) 양옆으로 **정점과 2점 안쪽**인 시간을 끝까지 붙입니다.
+      예전에는 3시간에서 끊어, 19~24시가 모두 75점인 밤에도 「19시 – 21시」로 잘렸습니다. */
   function bestScoreWindow(list) {
     const idx = [];
     (list || []).forEach(function (x, i) { if (x && x.score != null) idx.push(i); });
@@ -296,6 +298,19 @@
           best = { from: idx[k], to: idx[k + len - 1], mean: m, len: len };
         }
       }
+    }
+    /* v3.177 — 같은 점수 구간을 끝까지: 정점(mx)과 2점 안쪽인 옆 시간을 붙여 나갑니다.
+       지수는 0~100 의 어림값이라 1~2점 차이는 반올림 한두 칸입니다 — 그 정도로 1시간만
+       권하면 「19시에만 나가라」는 말이 됩니다. 3점부터는 실제로 더 나쁜 시간이라 끊습니다. */
+    const near = mx - 2;
+    let a = best.from, b = best.to;
+    while (a - 1 >= 0 && list[a - 1].score >= near) a--;
+    while (b + 1 < list.length && list[b + 1].score >= near) b++;
+    if (a !== best.from || b !== best.to) {
+      const part = [];
+      for (let i = a; i <= b; i++) if (list[i] && list[i].score != null) part.push(list[i].score);
+      best.from = a; best.to = b; best.len = part.length;
+      best.mean = part.reduce(function (x, y) { return x + y; }, 0) / part.length;
     }
     best.fromAbs = list[best.from].abs;
     best.toAbs = list[best.to].abs;
@@ -10316,7 +10331,11 @@
   /* v3.176 — 21시 야간 대규모 업데이트: 레드라이트 모드에 값으로 박혀 붉게 바뀌지 않던
      파란 빛 다섯 곳(비 오는 시각 이름표·빗줄기 빛 · 달력의 달 뜨고 짐 시각 · 달의 어두운
      원판 · 학습관 그림의 파란 점·선 · 파란 두 행성의 색 점)을 따뜻한 색으로. */
-  const APP_PATCH = '86';
+  /* v3.177 — 00시 야간 대규모 업데이트: 레드라이트에 남아 있던 초록(민트) 계열 — 학습관 그림
+     10장의 민트 점·선·바탕과 지도의 독도 점을 금빛으로(파랑 계열과 구분 · 밝기 순서 유지).
+     「가장 좋은 관측 시간」이 같은 점수 구간을 3시간에서 끊던 것을 정점 ±2점까지 이어서
+     적도록(19~24시가 모두 75점인 밤에 「19시 – 21시」 → 「19시 – 00시」). */
+  const APP_PATCH = '87';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
