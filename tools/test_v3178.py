@@ -214,6 +214,9 @@ def part_a():
          readme[:90])
     T.ok('A12 공지사항(data-notices) 맨 위가 v3.178', '"v": "3.178"' in nd.split('items', 1)[1][:800],
          nd.split('items', 1)[1][:160])
+    T.ok('A13 단일 파일판도 같은 규칙 — data-single 560px 이하에서 관측지 줄을 한 줄씩',
+         'html[data-single="1"] .control-row-region > .field { flex: 1 1 100%; max-width: 100%; }' in single
+         and '@media (max-width: 560px)' in single)
 
 
 # ────────────────────────────────────────────── B 선택 상자 글자
@@ -293,6 +296,29 @@ def part_b(br, base):
     except Exception:
         pass
     T.ok('B8 1280 과정 콘솔 오류 0', not errs, errs[:3])
+    ctx.close()
+
+    # 단일 파일판(패럴랙스지도.html) — 폰에서도 시·군·구가 제 줄을 다 쓰는가
+    ctx, pg, errs = T.open_page(br, base, '패럴랙스지도.html', '#today', viewport=(390, 844), mobile=True)
+    pg.wait_for_timeout(2000)
+    d = J(pg.evaluate("""() => {
+      const p = document.getElementById('controlPanel');
+      const s = document.getElementById('provinceSelect');
+      s.value = 'spots'; s.dispatchEvent(new Event('change'));
+      const sel = document.getElementById('districtSelect');
+      const cs = getComputedStyle(sel), r = sel.getBoundingClientRect();
+      const c = document.createElement('canvas').getContext('2d');
+      c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      const widest = Math.round(Math.max(...[...sel.options].map(o => c.measureText(o.textContent).width)));
+      return JSON.stringify({ single: document.documentElement.getAttribute('data-single'),
+        panel: Math.round(p.getBoundingClientRect().width), dist: Math.round(r.width),
+        avail: Math.round(r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 34),
+        widest: widest, over: Math.max(0, p.scrollWidth - p.clientWidth) });
+    }"""))
+    T.ok('B9 단일 파일판 390 — 시·군·구 폭 %dpx(자리 %d) ≥ 가장 긴 이름 %dpx · 넘침 0'
+         % (d['dist'], d['avail'], d['widest']),
+         d['single'] == '1' and d['widest'] <= d['avail'] and d['over'] == 0, d)
+    T.ok('B10 단일 파일판 과정 콘솔 오류 0', not errs, errs[:3])
     ctx.close()
 
 

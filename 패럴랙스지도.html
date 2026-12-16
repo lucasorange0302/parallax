@@ -7979,6 +7979,15 @@ body.red svg [stroke="rgba(126,224,192,.85)"] { stroke: rgba(220,172,99,0.85); }
 /* 지도(전국 시·도·명소)의 독도 점 — 민트 점 하나가 레드라이트에서 초록으로 남았습니다 */
 body.red .kr-dokdo circle { fill: #dcac63; }
 
+/* v3.178 — 단일 파일판(패럴랙스지도.html)은 data-layout 이 없어 폰에서도 관측지 줄이 한 줄로
+   눌립니다(390 실측 시·군·구 159px → 34곳 명소의 긴 이름이 잘림). 좁은 화면에서는 앱과 같은
+   순서로 한 줄씩 놓습니다. (mobile.html·desktop.html 은 layout-*.css 규칙이 이어받습니다.) */
+@media (max-width: 560px) {
+  html[data-single="1"] .control-row-region { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+  html[data-single="1"] .control-row-region > .field { flex: 1 1 100%; max-width: 100%; }
+  html[data-single="1"] .control-row-region > #btnGeo { flex: 1 1 100%; justify-content: center; }
+}
+
 </style>
 <!-- 홈 화면 설치(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
