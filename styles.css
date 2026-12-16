@@ -2293,6 +2293,21 @@ h1, h2, h3, h4, .section-sub, .hero-sub, .panel-head h2, .si-name, .obj-brief,
 }
 .live-day-hint[hidden] { display: none; }
 .live-day-hint .mini-btn { min-height: 30px; padding: 4px 10px; font-size: .72rem; }
+/* v3.173 — 폰 라이브 하늘 위 「☀️ 지금은 낮」 칩(누르면 하늘 시각 카드).
+   `.live-foot` 는 폰에서 숨겨져 있어(#live .live-foot display:none) 낮 안내가
+   ⚙ 조작 시트 안에만 있었습니다. HUD 칩 줄에 넣어 화면만 봐도 낮임을 알게 합니다.
+   컴퓨터는 「지금 볼 수 있는 것」 카드와 .live-day-hint 안내가 그대로 맡습니다. */
+.live-daychip { display: none; }
+html[data-layout="mobile"] #live .live-hud-top .live-daychip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: inherit; line-height: inherit;
+  pointer-events: auto; cursor: pointer;
+  color: #ffd479; background: rgba(255, 212, 121, .14);
+  border-color: rgba(255, 212, 121, .48);
+}
+html[data-layout="mobile"] #live .live-hud-top .live-daychip[hidden] { display: none; }
+html[data-layout="mobile"] #live .live-hud-top .live-daychip:active { transform: scale(.97); }
+body.red #live .live-hud-top .live-daychip { color: #ffd0bd; background: rgba(255, 106, 61, .16); border-color: rgba(255, 130, 95, .5); }
 @media (max-width: 560px) {
   .tm-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; width: 100%; align-items: center; }
   .tm-actions .btn { grid-column: 1 / -1; }

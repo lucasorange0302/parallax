@@ -9775,7 +9775,11 @@
     const hint = $('#liveDayHint');
     /* v3.134 — 화면은 낮에도 밤하늘 그대로지만, 「지금은 낮입니다」 안내는 해 고도로 계속 띄웁니다
        (예전 조건 dayF>0.02 = 해 고도 −17.6° 이상과 같은 기준). */
-    if (hint) hint.hidden = !(sunAlt > -17.6);
+    const dayNow = sunAlt > -17.6;
+    if (hint) hint.hidden = !dayNow;
+    /* v3.173 — 폰 라이브 하늘의 「☀️ 지금은 낮」 칩도 같은 기준(해 고도 −17.6°)으로 켜고 끕니다. */
+    const dayChip = $('#liveDayChip');
+    if (dayChip) dayChip.hidden = !dayNow;
     const now = Date.now();
     if (now - live.lastIv > 350) {
       live.lastIv = now;
@@ -10256,7 +10260,7 @@
   /* v3.162 — 18시 대규모 업데이트: 관측지·날짜 패널을 한 줄 요약으로 접기
      (접으면 「오늘 밤」 카드의 관측 지수·달·어두운 시간이 첫 화면에), 요약 카드 발치
      버튼 정리(플랜 복사·카드 저장 나란히, 인쇄는 글자 링크), 문구 간결화. */
-  const APP_PATCH = '82';
+  const APP_PATCH = '83';
   /* v3.170 — 21시 야간 대규모 업데이트: 「시간대별로 무엇을 볼까」가 한 천체에 몰리지 않게.
      12/15 밤 계획은 유성우 하나가 21~03시 일곱 칸을 채웠습니다(시간마다 따로 1등만 뽑았기 때문).
      ① 이 밤 전체 1순위 천체는 그 천체가 가장 좋은 시각 한 칸에만 ② 나머지 시각은 고도 20° 이상
@@ -12688,6 +12692,9 @@
     if (!card) return;
     const btn = $('#liveTimeBtn');
     if (btn) btn.addEventListener('click', function () { setLiveTimeCard(card.hidden); });
+    /* v3.173 — 폰 라이브 하늘 위 「☀️ 지금은 낮」 칩 → 하늘 시각 카드를 엽니다. */
+    const dayChip = $('#liveDayChip');
+    if (dayChip) dayChip.addEventListener('click', function () { setLiveTimeCard(true); });
     const close = $('#ltcClose');
     if (close) close.addEventListener('click', function () { setLiveTimeCard(false); });
     const range = $('#ltcRange');

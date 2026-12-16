@@ -309,7 +309,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.172</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.173</p>
         </div>
       </div>
     </div>
@@ -597,6 +597,8 @@ body.red #bwSplash .bws-veil{
         <div class="live-hud-top">
           <span class="live-chip" id="liveAzChip">방위 —</span>
           <span class="live-chip" id="liveAltChip">고도 —</span>
+          <!-- v3.173 — 폰 라이브 하늘에서도 「지금은 낮」 안내 (누르면 하늘 시각 카드) -->
+          <button class="live-chip live-daychip" id="liveDayChip" type="button" hidden aria-label="지금은 낮입니다 — 밤하늘 기준으로 보는 중, 눌러서 밤 시각으로 바꾸기" title="지금은 낮입니다 — 화면은 밤하늘 기준입니다. 눌러서 하늘 시각을 밤으로 바꾸세요">☀️ 지금은 낮</button>
           <span class="live-chip live-chip-sensor" id="liveSensorChip">센서 꺼짐</span>
         </div>
         <!-- v3.92 — 🧭 나침반 정확도가 낮을 때(2.5초 지속) 8자 흔들기 안내 — 하늘을 가리지 않는 상단 배너 -->
@@ -1923,7 +1925,7 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <div class="mn-block">
-      <h3 class="mn-h"><span class="mn-h-no" aria-hidden="true">4</span>버튼 &amp; 제스처 조작 사전 <small>라이브 16 · 지도 7 · 달력 2 · 공통 9</small></h3>
+      <h3 class="mn-h"><span class="mn-h-no" aria-hidden="true">4</span>버튼 &amp; 제스처 조작 사전 <small>라이브 19 · 지도 7 · 달력 2 · 공통 9</small></h3>
 
       <div class="op-legend" role="list" aria-label="제스처 한눈에">
         <span class="op-legend-item" role="listitem"><span class="op-g" aria-hidden="true">👆</span><b>한 손가락</b> 둘러보기 · 방위 보정</span>
@@ -1934,7 +1936,7 @@ body.red #bwSplash .bws-veil{
 
       <div class="op-cats">
         <div class="op-cat op-cat-live">
-          <p class="op-cat-head"><span aria-hidden="true">🔭</span>라이브 뷰 <span class="op-cat-n">17</span></p>
+          <p class="op-cat-head"><span aria-hidden="true">🔭</span>라이브 뷰 <span class="op-cat-n">19</span></p>
           <ul class="op-list">
             <li class="op-item">
               <span class="op-keys"><kbd>🧭 추적</kbd></span>
@@ -1951,6 +1953,10 @@ body.red #bwSplash .bws-veil{
             <li class="op-item">
               <span class="op-keys"><kbd>🕒 시각</kbd></span>
               <span class="op-txt"><b>시간 프리셋</b><span>지금 · 일몰 · 20시 · 22시 · 자정 · 새벽 2시로 한 번에 그 밤의 하늘로.</span></span>
+            </li>
+            <li class="op-item">
+              <span class="op-keys"><kbd>☀️ 지금은 낮</kbd></span>
+              <span class="op-txt"><b>낮에는 밤하늘 기준 안내</b><span>해가 떠 있을 때 폰 라이브 하늘 맨 위에 뜹니다. 누르면 「하늘 시각」이 열려 밤 시각으로 바로 옮길 수 있습니다.</span></span>
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>▶ 앞으로</kbd><kbd>◀ 뒤로</kbd></span>
@@ -2012,7 +2018,7 @@ body.red #bwSplash .bws-veil{
         </div>
 
         <div class="op-cat">
-          <p class="op-cat-head"><span aria-hidden="true">🗺️</span>전천 지도 <span class="op-cat-n">6</span></p>
+          <p class="op-cat-head"><span aria-hidden="true">🗺️</span>전천 지도 <span class="op-cat-n">7</span></p>
           <ul class="op-list">
             <li class="op-item">
               <span class="op-keys"><kbd>✌️ 핀치</kbd></span>
@@ -2072,11 +2078,11 @@ body.red #bwSplash .bws-veil{
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>🔴 레드</kbd><kbd>R</kbd></span>
-              <span class="op-txt"><b>야간 레드라이트</b><span>오른쪽 위 버튼(데스크톱은 R 키)으로 모든 화면을 붉게 — 암순응을 지킵니다.</span></span>
+              <span class="op-txt"><b>야간 레드라이트</b><span>컴퓨터는 오른쪽 위 버튼(또는 R 키), 폰은 ☰ 더보기 「화면」 줄의 「🔴 레드」로 모든 화면을 붉게 — 암순응을 지킵니다.</span></span>
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>🍪 쿠키</kbd></span>
-              <span class="op-txt"><b>우주 쿠키</b><span>화면을 떠다니는 쿠키를 누르면 오늘의 우주 상식. 라이브 하늘 화면에서는 숨겨지고, 거슬리면 더보기 → 빠른 실행에서 끕니다.</span></span>
+              <span class="op-txt"><b>우주 쿠키</b><span>화면을 떠다니는 쿠키를 누르면 오늘의 우주 상식. 라이브 하늘 화면에서는 숨겨지고, 거슬리면 ☰ 더보기 → 「설정 · 실행」의 「🍪 떠다니는 우주 쿠키」에서 끕니다.</span></span>
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>☰ 더보기</kbd></span>
@@ -2092,7 +2098,7 @@ body.red #bwSplash .bws-veil{
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>A−</kbd><kbd>A+</kbd></span>
-              <span class="op-txt"><b>글자 크기</b><span>헤더의 두 버튼으로 본문 글자를 키우거나 줄입니다.</span></span>
+              <span class="op-txt"><b>글자 크기</b><span>컴퓨터는 머리말의 두 버튼, 폰은 ☰ 더보기 「화면」 줄의 A− · A+로 본문 글자를 키우거나 줄입니다.</span></span>
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>/</kbd><kbd>?</kbd><kbd>Esc</kbd></span>
