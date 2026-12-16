@@ -7746,3 +7746,80 @@ body.red .krl-item.is-site {
   display: block; text-align: left; font-weight: 500; line-height: 1.5;
   margin-top: 1px; color: var(--text); font-size: .78rem;
 }
+
+/* ============================================================================
+   v3.176 (2026-12-16 21시) — 레드라이트 모드에 파란 빛이 남아 있던 다섯 곳
+   ----------------------------------------------------------------------------
+   레드라이트는 간상세포(로돕신)를 지키려고 파란 빛을 없애는 화면입니다. 그런데
+   색을 변수(--text·--muted·--accent-3 …)로 쓰지 않고 값으로 박아 둔 자리는
+   붉게 바뀌지 않아, 어두운 곳에서 혼자 파랗게 빛나고 있었습니다.
+   실측(390 · 1280 · 20화면, 파란 우세 계산값): 「오늘 밤」 56 + 「밤하늘 달력」 62 = 118곳
+   → **고친 뒤 0** (필터로 칠하는 밤의 띠 .tw-bar 는 화면 픽셀로 확인 —
+   (120,58,43)·(71,34,25)·(35,17,12) 로 붉은 계열).
+     ① 「오늘 밤」 시간별 구름·강수 — 비 오는 시각 이름표(#a8c8ff)와 빗줄기 푸른 빛
+     ② 밤하늘 달력 — 달 뜨고 짐 시각(#9fabc4)·달 SVG 의 어두운 원판(#151d30)
+     ③ 학습관 그림 — 지구 자전축 도해의 파란 점(rgba(138,182,255,.28))
+     ④ 행성 표 — 파란 두 행성(천왕성·해왕성)의 색 점
+   ============================================================================ */
+/* ① 비 오는 시각의 이름표는 구름 단계 색(붉은 계열)과 구분되는 밝은 살구색으로 */
+body.red .cc-col.is-wet .cc-h { color: #ffb08a; }
+/* 빗줄기 기둥은 붉게 바뀌어 있는데 그 둘레 푸른 빛만 남아 있었습니다 */
+body.red .cc-bar .cc-rain {
+  box-shadow: 0 0 6px rgba(255, 150, 110, .5);
+  border-top-color: rgba(255, 200, 170, .9);
+}
+/* ② 달의 어두운 원판 — 파란 기운을 뺀 따뜻한 어둠(밝기는 그대로 두어 위상이 읽힘) */
+body.red .moon-dark { fill: #2a1410; stroke: rgba(255, 160, 130, .22); }
+/* 달력 칸의 달 뜨고 짐 시각 — 앱의 다른 보조 글자(--muted)와 같은 붉은 회색 */
+body.red .skc-pct, body.red .skc-pct.is-none { color: var(--muted); }
+/* ③ 학습관 그림에 값으로 박힌 파란 점·선·바탕 — 색만 붉은 기운으로 옮깁니다(알파 유지).
+   값이 35장 그림의 마크업에 문자열로 박혀 있어 변수를 쓰려면 그림을 다시 그려야 하므로,
+   붙여 넣은 값 그대로 골라 칠합니다. 붉은 계열만으로는 밝은 파랑의 휘도를 그대로 낼 수
+   없어(최대 0.42) **밝기 순서**(O < B < A)를 지키는 비율로 옮겼습니다 — 검사 D2 가 확인.
+   · 파랑 계열 rgba(138,182,255,α) · 분광형 O·B(#9db4ff·#aecaff) · 보랏빛(#b79cff) · 회청색 */
+body.red svg [fill="#9db4ff"] { fill: #e48967; }
+body.red svg [fill="#9fc4ff"] { fill: #f3926d; }
+body.red svg [fill="#aecaff"] { fill: #f7946f; }
+body.red svg [fill="#b79cff"] { fill: #d68160; }
+body.red svg [fill="rgba(120,140,190,.20)"] { fill: rgba(175,105,79,0.2); }
+body.red svg [fill="rgba(138,182,255,.05)"] { fill: rgba(226,135,102,0.05); }
+body.red svg [fill="rgba(138,182,255,.07)"] { fill: rgba(226,135,102,0.07); }
+body.red svg [fill="rgba(138,182,255,.10)"] { fill: rgba(226,135,102,0.1); }
+body.red svg [fill="rgba(138,182,255,.12)"] { fill: rgba(226,135,102,0.12); }
+body.red svg [fill="rgba(138,182,255,.14)"] { fill: rgba(226,135,102,0.14); }
+body.red svg [fill="rgba(138,182,255,.16)"] { fill: rgba(226,135,102,0.16); }
+body.red svg [fill="rgba(138,182,255,.18)"] { fill: rgba(226,135,102,0.18); }
+body.red svg [fill="rgba(138,182,255,.20)"] { fill: rgba(226,135,102,0.2); }
+body.red svg [fill="rgba(138,182,255,.28)"] { fill: rgba(226,135,102,0.28); }
+body.red svg [fill="rgba(138,182,255,.30)"] { fill: rgba(226,135,102,0.3); }
+body.red svg [fill="rgba(138,182,255,.35)"] { fill: rgba(226,135,102,0.35); }
+body.red svg [fill="rgba(138,182,255,.5)"] { fill: rgba(226,135,102,0.5); }
+body.red svg [fill="rgba(138,182,255,.55)"] { fill: rgba(226,135,102,0.55); }
+body.red svg [fill="rgba(138,182,255,.85)"] { fill: rgba(226,135,102,0.85); }
+body.red svg [fill="rgba(138,182,255,0.05)"] { fill: rgba(226,135,102,0.05); }
+body.red svg [fill="rgba(138,182,255,0.1)"] { fill: rgba(226,135,102,0.1); }
+body.red svg [fill="rgba(138,182,255,0.15000000000000002)"] { fill: rgba(226,135,102,0.15); }
+body.red svg [fill="rgba(183,156,255,.14)"] { fill: rgba(214,129,96,0.14); }
+body.red svg [fill="rgba(200,235,255,.20)"] { fill: rgba(247,148,111,0.2); }
+body.red svg [stroke="#8ab6ff"] { stroke: #e28766; }
+body.red svg [stroke="#c9d6ef"] { stroke: #f7946f; }
+body.red svg [stroke="rgba(138,182,255,.22)"] { stroke: rgba(226,135,102,0.22); }
+body.red svg [stroke="rgba(138,182,255,.25)"] { stroke: rgba(226,135,102,0.25); }
+body.red svg [stroke="rgba(138,182,255,.3)"] { stroke: rgba(226,135,102,0.3); }
+body.red svg [stroke="rgba(138,182,255,.35)"] { stroke: rgba(226,135,102,0.35); }
+body.red svg [stroke="rgba(138,182,255,.45)"] { stroke: rgba(226,135,102,0.45); }
+body.red svg [stroke="rgba(138,182,255,.48)"] { stroke: rgba(226,135,102,0.48); }
+body.red svg [stroke="rgba(138,182,255,.5)"] { stroke: rgba(226,135,102,0.5); }
+body.red svg [stroke="rgba(138,182,255,.55)"] { stroke: rgba(226,135,102,0.55); }
+body.red svg [stroke="rgba(138,182,255,.6)"] { stroke: rgba(226,135,102,0.6); }
+body.red svg [stroke="rgba(138,182,255,.75)"] { stroke: rgba(226,135,102,0.75); }
+body.red svg [stroke="rgba(138,182,255,.8)"] { stroke: rgba(226,135,102,0.8); }
+body.red svg [stroke="rgba(150,170,210,.35)"] { stroke: rgba(212,127,95,0.35); }
+body.red svg [stroke="rgba(183,156,255,.48)"] { stroke: rgba(214,129,96,0.48); }
+body.red svg [stroke="rgba(200,235,255,.45)"] { stroke: rgba(247,148,111,0.45); }
+
+/* 행성 표의 색 점 — 행성 고유색을 그대로 보여 주는 자리라 값으로 박혀 있습니다.
+   그중 파란 두 행성(천왕성 #9fe8e0 · 해왕성 #9db8ff)만 레드라이트에서 따뜻한 색으로
+   바꿉니다(붉은 행성들의 점은 그대로 — 표에서 서로 구분되게). */
+body.red .data-table .dot-color[style*="9fe8e0"],
+body.red .data-table .dot-color[style*="9db8ff"] { background: #ff9a72 !important; }

@@ -141,12 +141,19 @@ def part_a():
     single = (ROOT / '패럴랙스지도.html').read_text(encoding='utf-8')
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
 
-    T.ok('A1 app.js — 판 표기 v3.175 (APP_PATCH 85)', "const APP_PATCH = '85';" in app and 'v3.175' in app,
-         re.search(r"const APP_PATCH = '(\d+)'", app).group(1))
+    # v3.176 — 뒷 회차에서도 회귀가 돌도록 「v3.175 이상」으로 고정 해제합니다.
+    _patch = int(re.search(r"const APP_PATCH = '(\d+)'", app).group(1))
+    T.ok('A1 app.js — 판 표기 v3.175 이상 (APP_PATCH ≥ 85)', _patch >= 85 and 'v3.175' in app, _patch)
     pages = {p: (ROOT / p).read_text(encoding='utf-8') for p in ('index.html', 'mobile.html', 'desktop.html')}
-    T.ok('A2 네 판 모두 「PARALLAX v3.175」', all('PARALLAX v3.175' in s for s in pages.values()) and
-         'PARALLAX v3.175' in single, [p for p, s in pages.items() if 'PARALLAX v3.175' not in s])
-    T.ok('A3 sw.js 캐시 2026-12-16.4', "var VERSION = '2026-12-16.4';" in sw)
+
+    def _ver_ok(s):
+        m = re.search(r'data-app-version[^>]*>PARALLAX v3[.](\d+)<', s)
+        return bool(m) and int(m.group(1)) >= 175
+
+    T.ok('A2 네 판 모두 「PARALLAX v3.175 이상」', all(_ver_ok(s) for s in pages.values()) and _ver_ok(single),
+         [p for p, s in pages.items() if not _ver_ok(s)])
+    _cache = re.search(r"var VERSION = '([0-9.-]+)';", sw).group(1)
+    T.ok('A3 sw.js 캐시 2026-12-16.4 이상', _cache >= '2026-12-16.4', _cache)
 
     T.ok('A4 시각별 지수 — 달 없는 비율을 밤 길이 눈금으로 환산해 observingScore 에 넘긴다',
          'const moonlessNightEq = darkIn > 0' in app
