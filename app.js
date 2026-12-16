@@ -234,7 +234,18 @@
       out.cloud = SkyWeather.cloudFor(wx, { hour: h });
       out.rain = SkyWeather.precipFor(wx, { hour: h });
     }
-    let score = A.observingScore(mi.illum, bortle, mi.darkH, out.cloud, out.rain, out.moonless);
+    /* v3.175 — 그 한 시간의 달 비율을 밤 길이 눈금으로 환산해 넘깁니다.
+       observingScore 는 「달 없는 시간 ÷ darkHours」로 달이 떠 있던 비율을 구하고, 같은 darkHours 로
+       밤 길이 항목(timeFactor)도 셉니다. 18~30시 13칸은 밤 길이 항목을 그대로 쓰려고 mi.darkH 를
+       넘기면서 달 없는 시간만 out.moonless(최대 1시간)를 넘겼는데, 그러면 1시간을 밤 전체(약 11시간)로
+       나눠 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점됐습니다.
+       실측 2026-12-31(달 42%, 01:41 월출 · 06:13 천문박명 끝, 서울 Bortle 8 · 구름 0%):
+         19~01시 달 없음 = 59점(달이 뜬 02~05시 57점과 2점 차) ↔ 밤 평균 70점
+         → 달이 없는 시간의 비율(out.moonless/darkIn)을 밤 길이(mi.darkH)에 맞춰 환산하면 75점 ↔ 57점. */
+    const moonlessNightEq = darkIn > 0
+      ? mi.darkH * Math.max(0, Math.min(1, out.moonless / darkIn))
+      : 0;
+    let score = A.observingScore(mi.illum, bortle, mi.darkH, out.cloud, out.rain, moonlessNightEq);
     /* 달력·D-Day·명소와 같은 눌림 — 비·눈이 오거나 구름이 60% 이상인 한 시간은 12점 */
     const mm = out.rain ? (Number(out.rain.mmMax) || 0) : 0;
     const prob = out.rain ? (Number(out.rain.prob) || 0) : 0;
@@ -10300,7 +10311,11 @@
   /* v3.174 — 17시 야간 대규모 업데이트: 🍪 떠다니는 쿠키가 글자를 덮거나(불투명 40px) 사라지던 것
      (12초 내내 .06) 을 **글자 줄 상자** 판정으로 고침 — 글자 위에서는 18px · .22, 빈 자리에서는 다시 보임.
      🌆 라이브 하늘 「지금은 낮」: 해가 진 뒤 천문박명 끝(오늘 18:49)까지는 「🌆 아직 박명」으로. */
-  const APP_PATCH = '84';
+  const APP_PATCH = '85';
+  /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
+     셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
+     허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
+     (placeholder·값)를 40px 원으로 덮던 것. */
   /* v3.170 — 21시 야간 대규모 업데이트: 「시간대별로 무엇을 볼까」가 한 천체에 몰리지 않게.
      12/15 밤 계획은 유성우 하나가 21~03시 일곱 칸을 채웠습니다(시간마다 따로 1등만 뽑았기 때문).
      ① 이 밤 전체 1순위 천체는 그 천체가 가장 좋은 시각 한 칸에만 ② 나머지 시각은 고도 20° 이상

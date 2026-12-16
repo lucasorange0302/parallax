@@ -2752,6 +2752,22 @@
       try { cs = getComputedStyle(e); } catch (err) { continue; }
       if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
       var fs = parseFloat(cs.fontSize) || 15;
+      /* v3.175 — 입력칸(placeholder·값)은 글자 노드가 아니라서 v3.174 글자 줄 판정 밖이었습니다.
+         그러면 쿠키가 입력칸 위를 지날 때 40px 원·.42 로 글자를 덮었습니다(실측 390 우주 자료관 검색칸
+         「성운 · 은하 · Webb · 로켓」 위). 입력칸 안에 읽을 글자(값 또는 placeholder)가 있으면
+         본문 글자와 같은 규칙(0.45배 · .22)으로 비키게 — 큰 글자 판정(is-title .06)에는 넣지 않습니다. */
+      var tagU = String(e.tagName || '').toUpperCase();
+      if (tagU === 'INPUT' || tagU === 'TEXTAREA' || tagU === 'SELECT') {
+        if (tagU === 'INPUT' && /^(hidden|checkbox|radio|range|color|file|button|submit|reset|image)$/i.test(String(e.type || ''))) continue;
+        var fieldTxt = String(tagU === 'SELECT' ? (e.selectedOptions && e.selectedOptions[0] ? e.selectedOptions[0].textContent : e.value) : (e.value != null ? e.value : ''));
+        if (!fieldTxt.replace(/\s+/g, '')) fieldTxt = String(e.getAttribute('placeholder') || '');
+        if (!fieldTxt.replace(/\s+/g, '')) continue;
+        var fr = e.getBoundingClientRect();
+        if (x >= fr.left - 1 && x <= fr.right + 1 && y >= fr.top - 1 && y <= fr.bottom + 1) {
+          return { left: fr.left, top: fr.top, right: fr.right, bottom: fr.bottom, font: Math.min(fs, 18) };
+        }
+        continue;
+      }
       for (var n = e.firstChild; n; n = n.nextSibling) {
         if (n.nodeType !== 3 || !n.nodeValue || !n.nodeValue.replace(/\s+/g, '')) continue;
         var lines = cfLineRects(n);
@@ -3128,6 +3144,8 @@
     setCookieFloatHidden: function (h) { cfSetHidden(!!h); },
     /* v3.127 — 검증용: 지금 화면의 글자 상자(쿠키가 비켜 지나갈 자리) */
     cookieTextBoxes: function () { return cfTextBoxes(); },
+    /* v3.175 — 검증용: 그 점 위에 읽을 글자(글자 줄 또는 입력칸 값·placeholder)가 있나. */
+    cookieTextAt: function (x, y) { return cfPointText(Number(x), Number(y)); },
     moveCookieFloat: function (x, y) { CFM.x = Number(x) || 0; CFM.y = Number(y) || 0; cfApplyPos(); cfCheckOver(); },
     /* v3.122 — 통합 도감 쪽에 넘기는 문 — 목록 데이터·상세 카드·사진 미리 받기. */
     catalogAllRows: function () { return C2.rows; },

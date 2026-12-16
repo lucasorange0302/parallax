@@ -171,12 +171,17 @@ def part_a():
     idx = (ROOT / 'index.html').read_text(encoding='utf-8')
     single = (ROOT / '패럴랙스지도.html').read_text(encoding='utf-8')
 
-    T.ok('A1 app.js — 판 표기 v3.174 (APP_PATCH 84)', "const APP_PATCH = '84';" in app and
-         'v3.174' in app, re.search(r"const APP_PATCH = '(\d+)'", app).group(1))
+    _patch = int(re.search(r"const APP_PATCH = '(\d+)'", app).group(1))
+    T.ok('A1 app.js — 판 표기 v3.174 이상 (APP_PATCH ≥ 84)', _patch >= 84 and
+         'v3.174' in app, _patch)
     pages = {p: (ROOT / p).read_text(encoding='utf-8') for p in ('index.html', 'mobile.html', 'desktop.html')}
-    T.ok('A2 네 판 모두 「PARALLAX v3.174」', all('PARALLAX v3.174' in s for s in pages.values()) and
-         'PARALLAX v3.174' in single, [p for p, s in pages.items() if 'PARALLAX v3.174' not in s])
-    T.ok('A3 sw.js 캐시 2026-12-16.3', "var VERSION = '2026-12-16.3';" in sw)
+    def _vnum(s):
+        vs = [(int(a), int(b)) for a, b in re.findall(r'PARALLAX v(\d+)\.(\d+)', s)]
+        return max(vs) if vs else (0, 0)
+    T.ok('A2 네 판 모두 「PARALLAX v3.174」 이상', all(_vnum(s) >= (3, 174) for s in pages.values()) and
+         _vnum(single) >= (3, 174), [p for p, s in pages.items() if _vnum(s) < (3, 174)])
+    _swver = re.search(r"var VERSION = '([^']+)';", sw).group(1)
+    T.ok('A3 sw.js 캐시 2026-12-16.3 이상', _swver >= '2026-12-16.3', _swver)
 
     T.ok('A4 space-ui.js — 글자 줄 판정(elementsFromPoint + Range.getClientRects)',
          'function cfTextUnder()' in sui and 'document.elementsFromPoint' in sui
