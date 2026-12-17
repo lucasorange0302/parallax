@@ -1511,8 +1511,10 @@
       return '<tr' + (why ? ' data-note="' + esc(why) + '"' : '') + '>' +
         '<td class="pname"><i class="dot-color" style="background:' + color + '"></i>' + esc(p.name) + '</td>' +
         '<td data-l="등급">' + (p.mag > 0 ? '+' : '') + nf(p.mag, 1) + '</td>' +
-        '<td data-l="고도">' + (hor.alt > 0 ? Math.round(hor.alt) + '°'
-          : '<span class="pm">지평선↓</span><span class="pd">—</span>') + '</td>' +
+        /* v3.183 — 넓은 화면 표에서도 지평선 아래는 「—」가 아니라 「지평선↓」로.
+           「—」는 「값이 없음」으로 읽혀, 고도가 −12° 처럼 값이 있는데도 없는 것처럼 보였습니다.
+           좁은 화면 카드와 같은 낱말로 맞춥니다(같은 상태에는 같은 말). */
+        '<td data-l="고도">' + (hor.alt > 0 ? Math.round(hor.alt) + '°' : '지평선↓') + '</td>' +
         '<td data-l="방위">' + (hor.alt > 0 ? dirName(hor.az) : '—') + '</td>' +
         '<td data-l="시지름">' + nf(p.diamArcsec, 1) + '″</td>' +
         '<td data-l="출">' + A.fmtClock(ni.riseJd) + '</td>' +
@@ -3169,7 +3171,9 @@
       '<div class="obj-meta">' + (o.group === 'meteor'
         ? '<span>ZHR <b>' + o.meteor.zhr + '</b></span><span>모천체 <b>' + esc(o.meteor.parent) + '</b></span>'
         : '<span>등급 <b>' + (pos.mag > 0 ? '+' : '') + nf(pos.mag, 1) + '</b></span><span>거리 <b>' + esc(o.dist) + '</b></span>') +
-      '<span><b>' + esc(o.con) + '</b></span></div>' +
+      /* v3.183 — 별자리가 없는 천체(태양·달)는 이름 없는 「—」 한 칸만 남았습니다.
+         「—」는 「빈칸」으로 읽히므로 그 칸 자체를 그리지 않습니다. */
+      (o.con && o.con !== '—' ? '<span><b>' + esc(o.con) + '</b></span>' : '') + '</div>' +
       '<div class="obj-card-foot">' + easeBadge(ucGrade({ src: 'rep', o: o })) +
       '<span class="geo-now">' + esc(geo) + '</span></div>' +
       '<div class="aim-row"><button class="aim-btn" data-aim="' + esc(o.id) + '" type="button" title="이 천체가 있는 방향으로 라이브 하늘을 돌려 화살표로 안내합니다">🎯 라이브뷰에서 찾기</button></div>' +
@@ -3451,7 +3455,8 @@
 
     $('#modalBody').innerHTML =
       '<div class="md-head"><h2 id="modalTitle">' + esc(o.name) + '</h2>' +
-      '<div class="md-sub">' + esc(o.sub) + ' · ' + esc(o.type) + ' · ' + esc(o.con) + '</div></div>' +
+      '<div class="md-sub">' + esc(o.sub) + ' · ' + esc(o.type) +
+        (o.con && o.con !== '—' ? ' · ' + esc(o.con) : '') + '</div></div>' +
       '<div class="md-stats">' +
       (o.group === 'meteor' ? (
         stat('ZHR', o.meteor.zhr + '개/시간', '완벽한 조건에서 시간당 유성 수(이론값). 실제는 훨씬 적습니다.') +
@@ -10370,7 +10375,12 @@
      학습관 탭 네 칸이 390 에서 [236·262·226·223] 로 제각각이던 것을 같은 폭(1열 · 2×2 · 4열),
      실험실 탭은 3+1 → 2×2, 용어사전은 한 줄에 두 번 찍히던 「＋」를 왼쪽 하나로(첫 줄 기준선),
      학습관 활성 탭에 허브 탭과 같은 깊이. 「은(는)·을(를)」 괄호 조사 네 곳도 한 글자로. */
-  const APP_PATCH = '92';
+  /* v3.183 — 23시 야간 대규모 업데이트: 「숫자는 한 자리에, 빈칸에는 이름을」 —
+     넓은 화면 행성 표의 숫자 6칸(등급·고도·방위·시지름·출·남중·몰)을 오른쪽 정렬,
+     지평선 아래 고도를 「—」 → 「지평선↓」(카드와 같은 낱말), 관측 배지 폭 54px 로 통일,
+     도감 카드·상세 창에서 별자리가 없는 천체(태양·달)의 이름 없는 「—」 삭제,
+     구름 구간 범례의 경계값 중복(0–25/25–50/50–85/85 이상) → 실제 판정과 같은 구간. */
+  const APP_PATCH = '93';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

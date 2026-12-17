@@ -1483,7 +1483,7 @@ window.SKY_DATA = (function () {
     { date: "2026-12-22", sort: 20261222, type: "계절", title: "동지 (05:50) — 밤이 가장 긴 날", visible: true,
       body: "서울 기준 약 14시간 20분 동안 해가 떠 있지 않아 관측 시간이 가장 깁니다.",
       moon: "약 95%", source: "KASI 2026년 12월 천문현상" },
-    { date: "2026-12-22", sort: 20261222, type: "유성우", title: "작은곰자리(움브리드) 유성우 극대 (ZHR 10)", visible: true,
+    { date: "2026-12-22", sort: 20261222, type: "유성우", title: "작은곰자리(우르시드) 유성우 극대 (ZHR 10)", visible: true,
       body: "23일 07:00 KST 극대. 규모는 작고 보름(12/24)이 이틀 앞이라 달빛 방해가 큽니다.",
       moon: "95%", source: "IMO 2026 달력 · AstroPixels" },
     { date: "2026-12-24", sort: 20261224, type: "달", title: "2026년 가장 큰 보름달 (10:28)", visible: true,

@@ -7647,7 +7647,7 @@ body.red .lic-toc { background: rgba(255, 106, 61, .06); }
    판정 근거(가장 좋은 시각 · 박명 · 낮에만 떠 있음)는 카드 아래 한 줄로 붙입니다.
    넓은 화면은 지금의 표를 그대로 씁니다.
    ========================================================================= */
-#planetTable .pm { display: none; }   /* 넓은 화면은 「—」 그대로 */
+#planetTable .pm, #planetTable .pd { display: none; }   /* v3.183 — 더는 쓰지 않는 옛 표기(지평선↓은 표·카드 모두 같은 낱말) */
 @media (max-width: 560px) {
   .planet-scroll { overflow: visible; margin: 0; padding: 0; }
   #planetTable { display: block; min-width: 0; font-size: .9rem; }
@@ -7695,7 +7695,7 @@ body.red .lic-toc { background: rgba(255, 106, 61, .06); }
   #planetTable td:nth-child(1)::before,
   #planetTable td:nth-child(9)::before,
   #planetTable td:nth-child(10)::before { content: none; }
-  /* 좁은 화면에서만 보이는 값 — 「지평선 아래」를 짧게 */
+  /* 좁은 화면에서만 보이는 값 — 「지평선 아래」를 짧게 (v3.183: 표도 같은 낱말을 써서 이 규칙은 남은 옛 표기용) */
   #planetTable td .pm { display: inline; }
   #planetTable td .pd { display: none; }
   #planetTable .badge { font-size: .72rem; padding: 3px 9px; }
@@ -7707,6 +7707,22 @@ body.red #planetTable tr {
   box-shadow: inset 0 1px 0 rgba(255, 150, 110, .08), 0 6px 16px rgba(20, 3, 1, .42);
 }
 body.red #planetTable tr::before { background: linear-gradient(90deg, transparent, rgba(255, 120, 80, .4), transparent); }
+
+/* =========================================================================
+   v3.183 — 「숫자는 한 자리에」: 오늘 밤 행성 **표**(넓은 화면)의 숫자 칸을 오른쪽으로 모읍니다.
+   실측(v3.182 1280): 모든 칸이 왼쪽 정렬이라 값의 오른쪽 끝이 등급 463/466 · 고도 528/529/535 ·
+   방위 603/617 · 시지름 691/698 처럼 자리마다 3~14px 씩 어긋났습니다(+0.2 와 -2.3 의 부호 폭이
+   달라 소수점이 줄을 서지 않음). 오른쪽 정렬하면 단위 자리가 한 줄로 서서 세로로 훑어 읽힙니다.
+   관측 배지는 폭이 54/42 로 달라 왼쪽만 맞았는데, 같은 폭으로 만들어 가운데에 놓습니다.
+   좁은 화면(≤560)은 카드로 펼쳐져 라벨·값이 붙어 있으므로 손대지 않습니다.
+   ========================================================================= */
+@media (min-width: 561px) {
+  #planetTable th:nth-child(n+2):nth-child(-n+8),
+  #planetTable td:nth-child(n+2):nth-child(-n+8) { text-align: right; }
+  #planetTable th:nth-child(9), #planetTable th:nth-child(10),
+  #planetTable td:nth-child(9), #planetTable td:nth-child(10) { text-align: center; }
+  #planetTable td:nth-child(9) .badge { min-width: 54px; text-align: center; }
+}
 
 /* =========================================================================
    v3.172 — 🔎 도감 검색 모드 · 🗺️ 관측 명소 목록 · 지도 카드의 운영·예약·요금
