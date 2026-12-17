@@ -7993,3 +7993,85 @@ h1, h2, .section-head h2 { text-wrap: pretty; }
 body.red .learn-tab.is-active {
   box-shadow: 0 10px 22px -16px rgba(255, 106, 61, .95), inset 0 1px 0 rgba(255, 150, 118, .08);
 }
+
+/* =========================================================================
+   v3.184 — 01시 야간 대규모 업데이트 (2026-12-18)
+   「가리키면 보이고, 누르면 답한다」
+
+   v3.182 에서 **높이만** 맞춘 조작들 가운데, 마우스를 올려도·손가락으로 눌러도
+   아무 반응이 없던 자리를 같은 결로 채웁니다. 실측(수정 전, 20화면 대표 조작):
+     · 데스크톱(1280) hover 무반응 56 / 244
+     · 폰(390) 누름(:active) 무반응 56 / 225
+   대상은 대부분 **눌러서 펼치거나 그 화면으로 넘어가는** 것들입니다 —
+   공지 카드(155) · 용어사전·원리 펼침 줄(89+8) · 밤하늘 달력 칸(31) · 지역 목록(17) ·
+   기록관 칩/카드 · 학습관 단원 줄 · D-Day 카드 · 시간별 천체 이름.
+
+   반응의 크기는 앱이 이미 쓰는 세 눈금 그대로입니다(새 눈금을 만들지 않습니다):
+     큰 카드 .995 · 행·칸 .97 · 작은 버튼 .96
+   색도 새로 만들지 않고 --border-hi 와 흰색 4~10% 만 씁니다(레드라이트에서는 붉은 톤).
+   이미 켜진 탭·칩(is-active)·끄는 손잡이(다이얼)는 일부러 두었습니다 — 켜짐이 흔들리면
+   지금 무엇이 선택됐는지 읽기 어려워집니다.
+   ========================================================================= */
+@media (hover: hover) and (pointer: fine) {
+  /* ① 가리키면 — 펼침 줄·목록 행·HUD 칩이 한 겹 밝아집니다 */
+  summary:hover,
+  .krl-item:hover,
+  .live-hud .mini-btn:hover,
+  .live-actions .mini-btn:hover,
+  .mini-btn.is-on:hover,
+  .lab-tab:hover,
+  .live-deep-chip:hover,
+  .font-ctrl button:hover,
+  .lu-fonts button:hover {
+    color: var(--text);
+    border-color: var(--border-hi);
+  }
+  .lo-switch:hover .lo-switch-track { box-shadow: inset 0 0 0 1px var(--border-hi); }
+  .lo-switch:hover .lo-switch-knob { background: #e8f0fd; }
+  summary:hover,
+  .krl-item:hover,
+  .font-ctrl button:hover,
+  .lu-fonts button:hover { background: rgba(255, 255, 255, .06); }
+  /* 최신 공지 카드 — .nt-card.is-latest 가 뒤에 있어 hover 테두리를 덮고 있었습니다.
+     금빛 테두리는 「최신」의 표시라 흰색으로 바꾸지 않고, 같은 금빛을 한 단계 밝힙니다. */
+  .nt-card.is-latest:hover { border-color: rgba(255, 212, 121, .62); }
+  .inline-link:hover { color: var(--accent); }
+  body.red summary:hover,
+  body.red .krl-item:hover,
+  body.red .font-ctrl button:hover { background: rgba(255, 106, 61, .12); }
+  body.red summary:hover,
+  body.red .krl-item:hover,
+  body.red .lab-tab:hover { color: #ffd0b8; border-color: rgba(255, 110, 80, .4); }
+  body.red .nt-card.is-latest:hover { border-color: rgba(255, 138, 92, .7); }
+}
+
+@media (hover: none), (pointer: coarse) {
+  /* ② 누르면 — 전이를 먼저 걸어 두고, 세 눈금으로만 답합니다 */
+  .nt-card, .dd-card, .rec-head, .target-item, .learn-unit-head, .mn-tab,
+  summary, .skc-day, .krl-item, .kr-top, .rec-chip, .nt-chip, .rec-lucky, .rec-btn,
+  .live-chip, .tm-play, .lf-photo-add, .hour-obj, .src-link, .inline-link,
+  .font-ctrl button, .lu-fonts button {
+    transition: transform var(--t-quick) var(--ease-out-soft),
+                opacity var(--t-quick) var(--ease-out-soft),
+                background-color var(--t-quick) var(--ease-flow),
+                border-color var(--t-quick) var(--ease-flow),
+                color var(--t-quick) var(--ease-flow);
+  }
+  /* 큰 카드 — 아주 조금만(카드 전체가 흔들리면 어지럽습니다) */
+  .nt-card:active, .dd-card:active, .rec-head:active, .target-item:active,
+  .learn-unit-head:active, .mn-tab:active {
+    transform: scale(.995); opacity: .94;
+  }
+  /* 행·칸·칩 */
+  summary:active, .skc-day:active, .krl-item:active, .kr-top:active,
+  .rec-chip:active, .nt-chip:active, .live-chip:active {
+    transform: scale(.97); opacity: .82;
+  }
+  /* 작은 버튼 */
+  .rec-lucky:active, .rec-btn:active, .tm-play:active, .lf-photo-add:active,
+  .hour-obj:active, .font-ctrl button:active, .lu-fonts button:active {
+    transform: scale(.96); opacity: .85;
+  }
+  /* 문장 속 글자 링크는 transform 이 먹지 않는 inline 이라 투명도로만 답합니다 */
+  .src-link:active, .inline-link:active { opacity: .7; }
+}
