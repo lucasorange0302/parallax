@@ -7881,3 +7881,22 @@ body.red .kr-dokdo circle { fill: #dcac63; }
   html[data-single="1"] .control-row-region > .field { flex: 1 1 100%; max-width: 100%; }
   html[data-single="1"] .control-row-region > #btnGeo { flex: 1 1 100%; justify-content: center; }
 }
+
+/* =========================================================================
+   v3.180 — 17시 야간 대규모 업데이트: 「한 번에 읽히는 첫 문단」
+   · 소개 문단(.section-sub·.hero-sub·.cat-panel-lead)을 짧게 다듬은 것에 맞춰,
+     줄이 마지막 한 낱말만 남기고 떨어지던 자리를 없앱니다.
+     · 문단은 text-wrap: balance — 두 줄이면 반씩, 세 줄이면 셋이 고르게.
+       (긴 문단도 6줄까지만 고르게 하고 그 뒤로는 브라우저 기본 줄바꿈)
+     · 제목(h1·h2)은 text-wrap: pretty — 줄 수는 그대로 두고 마지막 줄만 고릅니다.
+       (balance 를 제목에 쓰면 큰 글자에서 첫 줄이 어색하게 끊기는 자리가 있었습니다)
+     · 지원하지 않는 브라우저는 이 두 줄을 무시하고 예전처럼 줄을 바꿉니다.
+   · 지도 범례: 폰에서 다섯 칸이 4+1 로 떨어져 마지막 「정보 없음」만 둘째 줄에
+     홀로 남던 것을 3+2 로 — 같은 줄 수에서 좌우가 고르게.
+   ========================================================================= */
+.section-sub, .hero-sub, .cat-panel-lead, .fv-txt span { text-wrap: balance; }
+h1, h2, .section-head h2 { text-wrap: pretty; }
+
+@media (max-width: 430px) {
+  .krmap-legend { display: grid; grid-template-columns: repeat(3, max-content); gap: 3px 10px; }
+}

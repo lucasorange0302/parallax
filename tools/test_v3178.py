@@ -215,10 +215,11 @@ def part_a():
          and "s.name + roJosa(s.name) + ' 관측지를 바꿨습니다.'" in app
          and "s.name + '로 관측지를 바꿨습니다.'" not in app)
 
-    T.ok('A11 README 맨 위 절이 이번 회차(v3.178 · 2026-12-17 02시)',
-         readme.lstrip().startswith('## ') and 'v3.178' in readme[:4000] and '2026-12-17 02시' in readme[:4000],
+    # v3.180 — 판 고정 해제: README·공지에 v3.178 회차 기록이 남아 있으면 통과
+    T.ok('A11 README 에 v3.178 회차 기록이 있다',
+         readme.lstrip().startswith('## ') and '## 2026-12-17 02시 야간 대규모 업데이트' in readme and '「v3.178」' in readme,
          readme[:90])
-    T.ok('A12 공지사항(data-notices) 맨 위가 v3.178', '"v": "3.178"' in nd.split('items', 1)[1][:800],
+    T.ok('A12 공지사항(data-notices)에 v3.178 항목이 있다', '"v": "3.178"' in nd,
          nd.split('items', 1)[1][:160])
     T.ok('A13 단일 파일판도 같은 규칙 — data-single 560px 이하에서 관측지 줄을 한 줄씩',
          'html[data-single="1"] .control-row-region > .field { flex: 1 1 100%; max-width: 100%; }' in single

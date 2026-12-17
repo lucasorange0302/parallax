@@ -159,10 +159,11 @@ def part_a():
          and 'body.red .lc-close { background: rgba(255, 106, 61, .08); color: var(--muted); }' in single)
     T.ok('A10 일반 팔레트 그대로 — --faint #7c88a3 · --muted #9aa6c0 · 레드 --faint #c96b45',
          '--faint: #7c88a3;' in css and '--muted: #9aa6c0;' in css and '--faint: #c96b45;' in css)
-    T.ok('A11 README 맨 위 절이 이번 회차(v3.179 · 2026-12-17 12시)',
-         readme.lstrip().startswith('## ') and 'v3.179' in readme[:3000] and '2026-12-17 12시' in readme[:3000],
+    # v3.180 — 판 고정 해제: README·공지에 v3.179 회차 기록이 남아 있으면 통과
+    T.ok('A11 README 에 v3.179 회차 기록이 있다',
+         readme.lstrip().startswith('## ') and '## 2026-12-17 12시 낮 정기 점검' in readme and '「v3.179」' in readme,
          readme[:90])
-    T.ok('A12 공지사항(data-notices) 맨 위가 v3.179', '"v": "3.179"' in nd.split('items', 1)[1][:800],
+    T.ok('A12 공지사항(data-notices)에 v3.179 항목이 있다', '"v": "3.179"' in nd,
          nd.split('items', 1)[1][:160])
 
 
