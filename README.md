@@ -39,7 +39,7 @@
 ### ⑨ ✅ 검증·배포
 - 새 검사 `tools/test_v3187.py` — 판·소스 계약 18 · 390 실측 13 · 폭별 30 · 전수 1.
 - `sw.js` 캐시 **`2026-12-18.4`** · 앱 **`v3.187`** · 공지 재생성(**159개**).
-- 스크린샷 `screenshots/v3187/` — before(v3.186 실서버) ↔ after(v3.187): `before_card_390` ↔ `after_card_390` · `before_card_1280` ↔ `after_card_1280`(「12분」 고아 줄) · `before_score_tip_390` ↔ `after_score_tip_390` · `before_moon_tip_390` ↔ `after_moon_tip_390` · `after_hourly_foot_390`. `screenshots/v3187_remote/` — 배포 뒤 같은 자리.
+- 스크린샷 `screenshots/v3187/` — before(v3.186 실서버) ↔ after(v3.187): `before_card_390` ↔ `after_card_390` · `before_card_1280` ↔ `after_card_1280`(「12분」 고아 줄) · `before_score_tip_390` ↔ `after_score_tip_390` · `before_moon_tip_390` ↔ `after_moon_tip_390` · `before_hourly_panel_390` ↔ `after_hourly_panel_390`. `screenshots/v3187_remote/` — `r_card_390`·`r_card_1280`·`r_score_tip_390`·`r_moon_tip_390`·`r_hourly_panel_390`·`r_today_390/1280`·`r_390_calendar/sites/notices/glossary` 11장.
 
 ### 남긴 판단
 - 목록 이름은 **지우지 않고 붙였습니다** — 같은 화면의 다른 두 패널이 이미 머리글을 달고 있어, 카드만 이름이 없으면 「무엇을 고른 목록인가」를 매번 추측해야 합니다.
