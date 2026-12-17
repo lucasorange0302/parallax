@@ -3931,7 +3931,7 @@
     const saved = store.get('checklist', {});
     let html = '';
     D.checklist.forEach(function (group, gi) {
-      html += '<div class="check-group"><h4>' + esc(group.group) + '</h4>';
+      html += '<div class="check-group"><h3>' + esc(group.group) + '</h3>';
       group.items.forEach(function (item, ii) {
         const key = gi + '-' + ii;
         const checked = !!saved[key];
@@ -4871,7 +4871,7 @@
         '<div class="site-top"><div><h3>' + esc(s.name) + '</h3><div class="site-region-tag">' + esc(s.region) + '</div></div>' +
         '<span class="site-bortle">Bortle ' + nf(s.bortle, 1) + ' 추정</span></div>' +
         '<div class="site-stats">' + siteScoreBadge(s) + siteCloudBadge(s) +
-        '<span class="site-dist" title="지금 고른 관측지에서 직선거리">' + nf(dk, 0) + 'km</span>' +
+        '<span class="site-dist" title="지금 고른 관측지에서 직선거리">거리 ' + nf(dk, 0) + 'km</span>' +
         (s.elev ? '<span>해발 ' + s.elev + 'm</span>' : '') +
         '<span class="site-coord">' + nf(s.lat, 2) + '°N ' + nf(s.lon, 2) + '°E</span></div>' +
         '<div class="site-facts">' + facts.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>' +
@@ -10380,7 +10380,7 @@
      지평선 아래 고도를 「—」 → 「지평선↓」(카드와 같은 낱말), 관측 배지 폭 54px 로 통일,
      도감 카드·상세 창에서 별자리가 없는 천체(태양·달)의 이름 없는 「—」 삭제,
      구름 구간 범례의 경계값 중복(0–25/25–50/50–85/85 이상) → 실제 판정과 같은 구간. */
-  const APP_PATCH = '94';
+  const APP_PATCH = '95';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

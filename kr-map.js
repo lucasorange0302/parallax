@@ -535,12 +535,12 @@ window.KrMap = (function () {
       /* v3.172 — 예산: 390 실측에서 3열 칸(104px)에 「양평 중미...」처럼 **34곳 이름이
          모두 잘려** 있었습니다. 이름은 천체관측지에서 가장 먼저 읽는 정보이므로
          좁은 화면에서는 한 줄에 한 곳씩 — 이름 전체 + Bortle·해발·거리 — 로 적습니다. */
-      box.innerHTML = '<p class="krl-head">관측 명소 34곳 · ' + esc(nightLabel(nightDate())) + ' 높은 순 <small>거리는 지금 관측지에서 · 누르면 지도에서 보여 줍니다</small></p>' +
+      box.innerHTML = '<p class="krl-head">관측 명소 34곳 · ' + esc(nightLabel(nightDate())) + ' 관측 지수 높은 순 <small>거리는 지금 관측지에서 · 누르면 지도에서 보여 줍니다</small></p>' +
         '<div class="krl-grid is-site">' + rows.map(function (r) {
           var t = r.sc ? tierOf(r.sc.score) : null;
           var facts = [esc(r.s.region), 'Bortle ' + nf(r.s.bortle, 1).replace(/\.0$/, '')];
           if (r.s.elev) facts.push('해발 ' + r.s.elev + 'm');
-          if (here) facts.push(Math.round(distKm(here, r.s)) + 'km');
+          if (here) facts.push('거리 ' + Math.round(distKm(here, r.s)) + 'km');
           var label = r.s.name + (r.sc ? ' — 관측 지수 ' + r.sc.score + '점, 눌러 지도에서 보기' : ' — 눌러 지도에서 보기');
           return '<button type="button" class="krl-item is-site' + (S.sel === 's:' + r.i ? ' is-sel' : '') + '"' +
             ' data-krl="s:' + r.i + '" aria-label="' + esc(label) + '"' +
@@ -553,11 +553,11 @@ window.KrMap = (function () {
     } else {
       var rws = REGIONS.map(function (r, i) { return { r: r, sc: cur().regScores ? cur().regScores[i] : null }; })
         .sort(function (a, b) { return ((b.sc && b.sc.score) || -1) - ((a.sc && a.sc.score) || -1); });
-      box.innerHTML = '<p class="krl-head">시·도 17 — ' + esc(nightLabel(nightDate())) + ' 높은 순 <small>눌러도 지도에서 골라집니다</small></p>' +
+      box.innerHTML = '<p class="krl-head">시·도 17 — ' + esc(nightLabel(nightDate())) + ' 관측 지수 높은 순 <small>눌러도 지도에서 골라집니다</small></p>' +
         '<div class="krl-grid is-region">' + rws.map(function (x) {
           var t = x.sc ? tierOf(x.sc.score) : null;
           return '<button type="button" class="krl-item' + (S.sel === 'r:' + x.r.code ? ' is-sel' : '') + '" data-krl="r:' + x.r.code + '">' +
-            '<span class="krl-name">' + esc(x.r.name) + ' <em>' + esc(x.r.city) + '</em></span>' +
+            '<span class="krl-name">' + esc(x.r.name) + (x.r.city && x.r.city !== x.r.name ? ' <em>' + esc(x.r.city) + '</em>' : '') + '</span>' +
             '<span class="krl-score ' + (t ? 'kr-' + t.key : 'kr-t0') + '">' + (x.sc ? x.sc.score : '–') + '</span>' +
             '</button>';
         }).join('') + '</div>';

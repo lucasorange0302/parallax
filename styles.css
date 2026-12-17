@@ -1044,7 +1044,7 @@ body.red .site-link-official:hover{ background: rgba(255, 106, 61, .22); border-
 .progress-line { height: 6px; background: rgba(255, 255, 255, .08); border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
 .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width .4s ease; }
 .checklist { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-.check-group h4 { font-size: .78rem; color: var(--accent-2); margin: 8px 0 4px; letter-spacing: .04em; }
+.check-group h4, .check-group h3 { font-size: .78rem; color: var(--accent-2); margin: 8px 0 4px; letter-spacing: .04em; }
 .check-item { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; font-size: .85rem; cursor: pointer; }
 .check-item input { accent-color: var(--accent); width: 17px; height: 17px; margin-top: 3px; flex: 0 0 auto; }
 .check-item.checked span { color: var(--faint); text-decoration: line-through; }
