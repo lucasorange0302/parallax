@@ -32,12 +32,13 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**(posts·photos·comments). 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로입니다.
 
 ### ⑧ ✅ 검증·배포
-- 새 검사 `tools/test_v3183.py` **61검사** — 판·소스 계약 12 · 1280 표 실측 8 · 폭별(360·390·402·768·1024·1280) 18 · 카드·범례 6 · 전수 1 — **로컬 61/61 · Vercel 61/61 · GitHub Pages 61/61**.
+- 새 검사 `tools/test_v3183.py` **51검사** — 판·소스 계약 14 · 1280 표 실측 8 · 폭별(360·390·402·768·1024·1280) 21 · 카드·범례 7 · 전수 1 — **로컬 51/51 · Vercel 51/51 · GitHub Pages 51/51**.
 - 회귀(로컬): `test_v3182` 69/69 · `test_v3181` 55/55 · `test_v3180` 54/54 · `test_v3179` 33/33 · `test_v3178` 64/64 · `test_v3177` 40/40 · `test_v3176` 30/30 · `test_v3173` 32/32 · `test_v3171` 40/40 · `test_v3170` 37/37 · `test_v3150` 107/107 · `audit_v3152` 문제 0 · `audit_flows_1213` 30/30.
-- `test_v3171` 두 곳은 기대값을 이번 판에 맞게 옮겼습니다 — A7(카드용 `pm/pd` 마크업 → 표·카드 모두 「지평선↓」) · D2(1280 에서도 「지평선↓」).
-- `sw.js` 캐시 **`2026-12-17.7`** · 앱 **`v3.183`** · 공지 재생성(**155개**) · 커밋은 아래 배포 절에 적습니다.
-- 실서버: Vercel·GitHub Pages 모두 **HTTP 200 + `v3.183` + `2026-12-17.7`**(`/`·`/mobile.html`·`/desktop.html`·`/sw.js`·`/패럴랙스지도.html`·`/data-notices.js`·`/styles.css`) · 새 검사 실서버 통과 · 일곱 파일 해시 두 서버 동일.
-- 스크린샷 `screenshots/v3183/` — before ↔ after: `before_d1280_today` ↔ `after_planetstable1280`(숫자 정렬·배지·지평선↓) · `after_planetstable768` · `before_catalog390_card` ↔ `after_catalog390_sun`(빈 「—」 삭제) · `after_cloudlegend390`(범례) · `screenshots/v3183_remote/`(실서버 `r_*`).
+- 기대값을 이번 판에 맞게 옮긴 곳(동작이 아니라 **표기가 바뀐 자리**): `test_v3171` A7·B6·D2(카드용 `pm/pd` 두 겹 표기 → 표·카드 모두 「지평선↓」) · `test_v3182` A14·A15 와 `test_v3181` A11·A12(맨 위 회차가 새 판으로 바뀌어, 그 판의 기록이 문서·공지에 남아 있는지로 고정 해제).
+- `sw.js` 캐시 **`2026-12-17.7`** · 앱 **`v3.183`** · 공지 재생성(**155개**) · 코드 커밋 **`87de5f7`**.
+- 실서버: Vercel·GitHub Pages 모두 **HTTP 200 + `v3.183` + `2026-12-17.7`**(`/`·`/mobile.html`·`/desktop.html`·`/sw.js`·`/패럴랙스지도.html`·`/data-notices.js`·`/styles.css`) · 새 검사 실서버 51/51 쌍둥이 통과 · 여섯 파일 해시 두 서버 동일(`mobile 9a8150b9c1` · `desktop 3adad0ce40` · `sw 089b0f3522` · `단일 f13223d5e4` · `data-notices 41b0d5da1b` · `styles 933e1397ee`).
+- 스크린샷 `screenshots/v3183/` — before ↔ after: `before_planetstable1280` ↔ `after_planetstable1280`(숫자 오른쪽 정렬·배지 54·「지평선↓」) · `before_catalog390_sun` ↔ `after_catalog390_sun`(빈 「—」 삭제) · `before_cloudpanel390` ↔ `after_cloudpanel390`(범례 구간) · `after_planetstable768` · `screenshots/v3183_remote/`(`r_planetstable1280`·`r_catalog390_sun`·`r_cloudpanel390`·`r_d1280_today`).
+- ⚠️ 스크린샷의 구름 패널은 **예보를 받지 못한 상태**입니다 — 이 작업 환경에서 Open-Meteo 가 응답하지 않아(오늘 저녁까지는 되던 곳) 앱의 「기상 예보를 받지 못했어요 · 다시 시도」 화면이 찍혔습니다. 범례·구간 표기는 그 상태에서도 그대로 보여 before/after 비교에는 지장이 없습니다.
 
 ### 남긴 판단
 - 숫자·조건·값은 한 곳도 바꾸지 않았습니다 — 정렬·폭·빈칸 표시만 손댔고, 같은 밤의 수치는 그대로입니다.
