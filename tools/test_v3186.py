@@ -190,7 +190,10 @@ def part_b(br):
     a = int(hh[:2]) * 60 + int(hh[3:]); b = int(mm[:2]) * 60 + int(mm[3:])
     span = (b - a) % 1440
     T.ok('B10 어두운 시간 길이가 구간과 일치', ('약 %d시간 %d분' % (span // 60, span % 60)) in t['hours'], t['hours'])
-    T.ok('B11 관측 지수·구름 값 그대로', t['score'].isdigit() and '%' in t['cloud'] and t['tier'] in ('최상', '양호', '보통', '어려움'),
+    # 예보를 못 받는 환경(이 작업 환경은 Open-Meteo 가 막혀 있음)에서는 구름 칸이 실패 문구가 됩니다.
+    T.ok('B11 관측 지수·등급 값 그대로',
+         t['score'].isdigit() and t['tier'] in ('최상', '양호', '보통', '어려움') and
+         ('%' in t['cloud'] or '예보' in t['cloud']),
          (t['score'], t['cloud'], t['tier']))
     T.ok('B12 배지 설명도 낱말 경계', '39 이하 어려움' in t['tierTitle'] and '~39' not in t['tierTitle'], t['tierTitle'])
     T.ok('B13 390 콘솔 오류 0', not errs, errs[:2])

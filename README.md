@@ -35,12 +35,13 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**(posts·photos·comments). 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로입니다.
 
 ### ⑧ ✅ 검증·배포
-- 새 검사 `tools/test_v3186.py` **NN검사** — 판·소스 계약 · 실측(범례·시각 범위·달력 칸·달 표기·온도) · 폭별 · 전수 — **로컬 NN/NN · Vercel NN/NN · GitHub Pages NN/NN**.
+- 새 검사 `tools/test_v3186.py` **66검사** — 판·소스 계약 22 · 실측(범례·시각 범위·달력 칸·달 표기·온도) 20 · 폭별 20 · 전수 1 — **로컬 66/66 · Vercel 66/66 · GitHub Pages 66/66**.
 - 회귀(로컬): `test_v3185` 45/45 · `test_v3184` 52/52 · `test_v3183` 51/51 · `test_v3182` 69/69 · `test_v3181` 55/55 · `test_v3150` 107/107 · `audit_v3152` 문제 0 · `audit_flows_1213` 30/30.
 - 기대값을 옮긴 곳: `test_v3185` A9·A10·A11(맨 위 회차가 새 판으로 바뀌어, 그 판의 기록이 README·공지에 남아 있는지·공지 158개 이상으로 고정 해제).
-- `sw.js` 캐시 **`2026-12-18.3`** · 앱 **`v3.186`** · 공지 재생성(**158개**) · 코드 커밋 **``**.
-- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.186` + `2026-12-18.3`** · 파일 해시 두 서버 동일.
-- 스크린샷 `screenshots/v3186/` — before(v3.185 실서버) ↔ after(v3.186): `before_calendar_legend_390` ↔ `after_calendar_legend_390` · `before_map_legend_1280` ↔ `after_map_legend_1280` · `before_today_dark_390` ↔ `after_today_dark_390` · `before_today_sunfacts_390` ↔ `after_today_sunfacts_390` · `before_events_moon_390` ↔ `after_events_moon_390` · `before_records_temp_390` ↔ `after_records_temp_390` · 칸 확대 `zoom_cell_390`·`zoom_cell_360`. `screenshots/v3186_remote/`.
+- `sw.js` 캐시 **`2026-12-18.3`** · 앱 **`v3.186`** · 공지 재생성(**158개**) · 코드 커밋 **`ce9df20`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.186` + `2026-12-18.3`** · 열한 파일 해시 두 서버 동일(`mobile 47353d2c33` · `desktop 1dc2311d9c` · `sw 5165d8c69d` · `data-notices ca631ea0c8` · `styles b041717492` · `단일 a38e7477e8` · `index 33f4d6bdfb` · `kr-map dea84245f9` · `app ee9d7a1da9` · `records c810bb7c46` · `night-card 7a7ecd422e`).
+- 스크린샷 `screenshots/v3186/` — before(v3.185 실서버) ↔ after(v3.186): `before_calendar_legend_390` ↔ `after_calendar_legend_390` · `before_map_legend_1280` ↔ `after_map_legend_1280` · `before_today_dark_390` ↔ `after_today_dark_390` · `before_today_sunfacts_390` ↔ `after_today_sunfacts_390` · `before_events_moon_390` ↔ `after_events_moon_390` · `before_records_temp_390` ↔ `after_records_temp_390` · 칸 확대 `zoom_cell_390`·`zoom_cell_360`. `screenshots/v3186_remote/` — `r_390_calendar_panel`·`r_390_today_card`·`r_1280_calendar`·`r_1280_sites`·`r_1280_today_card`·`r_390_records`·`r_390_notices` 등 14장.
+- ⚠️ 스크린샷의 구름 칸은 **예보 수신 실패 상태**입니다 — 이 작업 환경에서 Open-Meteo 가 막혀 앱의 「예보 연결 실패 · 맑은 하늘 가정」이 찍혔습니다(앱 자체 처리·표기 검사에는 지장 없음, 실기기에서는 예보가 들어옵니다).
 
 ### 남긴 판단
 - `0~100`·`2~3등급` 같은 **눈금·등급 범위**는 그대로 두었습니다 — 경계를 나누는 자리(이하/이상)가 아니고 국문 관용 표기입니다.
