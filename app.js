@@ -641,8 +641,10 @@
     $('#heroMoonPct').textContent = '밝기 ' + nf(c.phase.illum * 100) + '% · ' + nf(c.phase.age, 1) + '일';
 
     const start = c.darkStart, end = c.darkEnd;
+    /* v3.186 — 같은 밤의 같은 구간이 화면 안에서 세 꼴(→ · ~ · ~)이었습니다.
+       시각 두 개로 된 구간은 앱 전체에서 「18:50–06:08」 한 꼴로 적습니다. */
     $('#heroDarkWindow').textContent = (start && end)
-      ? A.fmtClock(start) + ' → ' + A.fmtClock(end)
+      ? A.fmtClock(start) + '–' + A.fmtClock(end)
       : (n.astro.dusk ? '—' : '천문박명 없음');
     const noMoon = noMoonDarkHours(c);
     $('#heroDarkHours').textContent = (start && end)
@@ -669,7 +671,7 @@
       tierEl.textContent = tier.name;
       tierEl.className = 'score-tier ' + tier.key;
       tierEl.title = '점수 ' + score + '점 — ' + scoreLabel +
-        ' · 밤하늘 달력과 같은 네 단계(80+ 최상 · 60~79 양호 · 40~59 보통 · ~39 어려움)입니다.';
+        ' · 밤하늘 달력과 같은 네 단계(80 이상 최상 · 60–79 양호 · 40–59 보통 · 39 이하 어려움)입니다.';
     }
 
     /* v3.137 — 오늘 밤 화면의 **관측 지수 · 구름 칸 · 시간별 차트 발치**가 같은 기준·같은 숫자를
@@ -1361,7 +1363,7 @@
 
     const note = [];
     if (n.sunset) note.push('일몰 ' + A.fmtClock(n.sunset));
-    if (astroDusk) note.push('천문박명 ' + A.fmtClock(astroDusk) + '~' + A.fmtClock(astroDawn));
+    if (astroDusk) note.push('천문박명 ' + A.fmtClock(astroDusk) + '–' + A.fmtClock(astroDawn));
     $('#timelineNote').textContent = note.join(' · ');
   }
 
@@ -1385,9 +1387,9 @@
 
     const sunFacts = [
       ['일출 / 일몰', A.fmtClock(n.sunrise) + ' / ' + A.fmtClock(n.sunset)],
-      ['시민박명', A.fmtClock(n.civil.dusk) + ' ~ ' + A.fmtClock(n.civil.dawn)],
-      ['항해박명', A.fmtClock(n.nautical.dusk) + ' ~ ' + A.fmtClock(n.nautical.dawn)],
-      ['천문박명', A.fmtClock(n.astro.dusk) + ' ~ ' + A.fmtClock(n.astro.dawn)],
+      ['시민박명', A.fmtClock(n.civil.dusk) + '–' + A.fmtClock(n.civil.dawn)],
+      ['항해박명', A.fmtClock(n.nautical.dusk) + '–' + A.fmtClock(n.nautical.dawn)],
+      ['천문박명', A.fmtClock(n.astro.dusk) + '–' + A.fmtClock(n.astro.dawn)],
       ['태양 고도(선택 시각)', Math.round(c.sunHor.alt) + '°'],
       ['태양 적위', nf(c.sun.decD, 1) + '°']
     ];
@@ -4230,6 +4232,17 @@
     }
   }
 
+  /* v3.186 — 달 밝기 표기를 한 곳에서. 자료(D.events)의 moon 은 「9%」·「약 3%」처럼
+     숫자만인데 두 건만 「달 9%」로 들어와 목록에 「달 달 9%」로 찍혔고,
+     「다음 천문 이벤트」 줄은 반대로 이름 없이 「· 23%」로 찍혔습니다.
+     → 자료에 「달」이 붙어 있어도 떼고, 화면에는 늘 「달 9%」로 적습니다.
+     값이 없는 일정(「—」)에는 이름만 남기지 않고 통째로 빼서 「달 —」가 서지 않게 했습니다(v3.183 과 같은 규칙). */
+  function moonLabel(m) {
+    const s = String(m == null ? '' : m).replace(/^\s*달\s*/, '').trim();
+    if (!s || s === '—' || s === '-' || s === '–') return '';
+    return '달 ' + s;
+  }
+
   /* ------------------------------------------------------- 캘린더 */
   function renderEvents() {
     const types = ['전체', '유성우', '월식', '일식', '행성', '달', '계절'];
@@ -4263,7 +4276,8 @@
         const when = dd === 0 ? '오늘' : dd === 1 ? '내일' : dd + '일 뒤';
         neBox.innerHTML = '<span class="ne-ico" aria-hidden="true">' + (nx.type === '유성우' ? '☄️' : nx.type === '월식' ? '🌙' : nx.type === '일식' ? '🌞' : '✨') + '</span>' +
           '<div class="ne-txt"><small>다음 천문 이벤트 · ' + when + '</small><b>' + esc(nx.title) + '</b>' +
-          '<span>' + nx.date + ' (' + weekdayKR(nx.date) + ') · ' + esc(nx.moon) + '</span></div>' +
+          '<span>' + nx.date + ' (' + weekdayKR(nx.date) + ')' +
+          (moonLabel(nx.moon) ? ' · ' + esc(moonLabel(nx.moon)) : '') + '</span></div>' +
           '<button type="button" class="mini-btn" id="neJump">목록에서 보기</button>';
         const jb = $('#neJump');
         if (jb) jb.addEventListener('click', function () {
@@ -4286,7 +4300,7 @@
         '<div class="event-body"><strong>' + esc(e.title) + '</strong><p>' + esc(e.body) + '</p></div>' +
         '<div class="event-meta"><span class="event-type t-' + esc(e.type) + '">' + esc(e.type) + '</span>' +
         '<span class="badge ' + (e.visible ? 'badge-good' : 'badge-bad') + '">' + (e.visible ? '한국 관측 가능' : '한국에서 안 보임') + '</span>' +
-        '<span class="small">달 ' + esc(e.moon) + '</span></div>' +
+        (moonLabel(e.moon) ? '<span class="small">' + esc(moonLabel(e.moon)) + '</span>' : '') + '</div>' +
         '</div>';
     }).join('');
   }
@@ -4574,8 +4588,10 @@
 
       let status, sCls = '';
       if (moonUp) status = pct + '%';
-      else if (mi.setTxt) { status = '↓' + mi.setTxt; sCls = ' is-time'; }
-      else if (mi.riseTxt) { status = '↑' + mi.riseTxt; sCls = ' is-time'; }
+      /* v3.186 — 10px 칸에서 「↑00:36」이 「100:36」으로 읽혔습니다(화살표가 숫자 1처럼).
+         화살표와 시각 사이를 한 칸 띄워 숫자와 붙지 않게 합니다. */
+      else if (mi.setTxt) { status = '↓ ' + mi.setTxt; sCls = ' is-time'; }
+      else if (mi.riseTxt) { status = '↑ ' + mi.riseTxt; sCls = ' is-time'; }
       else { status = '없음'; sCls = ' is-none'; }
       const moonTxt = '달 ' + pct + '%' + (moonUp ? ''
         : (mi.setTxt ? ' · ' + (mi.setNext ? '다음 날 ' : '') + mi.setTxt + '에 짐'
@@ -10380,7 +10396,7 @@
      지평선 아래 고도를 「—」 → 「지평선↓」(카드와 같은 낱말), 관측 배지 폭 54px 로 통일,
      도감 카드·상세 창에서 별자리가 없는 천체(태양·달)의 이름 없는 「—」 삭제,
      구름 구간 범례의 경계값 중복(0–25/25–50/50–85/85 이상) → 실제 판정과 같은 구간. */
-  const APP_PATCH = '95';
+  const APP_PATCH = '96';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

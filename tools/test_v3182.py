@@ -102,9 +102,10 @@ def part_a():
     T.ok('A13 단일 파일판 인라인 CSS 에도 같은 규칙',
          'min-height: 30px' in single and '.aim-btn:active, .nc-tr:active, .nt-more:active { transform: scale(.97); }' in single
          and re.search(r'\.nc-tr \{[^}]*min-height: 32px', single, re.S) is not None)
-    T.ok('A14 README 첫 절이 v3.182',
-         readme.lstrip().startswith('## 2026-12-17 21시') and '「v3.182」' in readme[:600], readme[:48])
-    T.ok('A15 공지 1번이 3.182', '"v": "3.182"' in notices[:400])
+    # v3.183 — 맨 위 회차는 새 판이 차지하므로, 이 판의 기록이 문서 어딘가에 남아 있는지만 봅니다.
+    T.ok('A14 README 에 v3.182 회차 기록이 남아 있음',
+         '## 2026-12-17 21시' in readme and '「v3.182」' in readme, readme[:48])
+    T.ok('A15 공지에 3.182 가 실려 있음', '"v": "3.182"' in notices)
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A16 %s 표기 v3.182' % f,

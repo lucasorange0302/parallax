@@ -426,11 +426,11 @@
     /* 오른쪽 값 줄 — 화면의 10초 요약과 같은 숫자 */
     var xr = pad + 320;
     var rows = [
-      ['완전한 어둠', d.dark.from + ' → ' + d.dark.to + (d.dark.hours ? ' · ' + d.dark.hours : '')],
+      ['완전한 어둠', d.dark.from + '–' + d.dark.to + (d.dark.hours ? ' · ' + d.dark.hours : '')],
       ['가장 좋은 때', d.best
         ? (d.best.flat ? '밤새 비슷 (평균 ' + d.best.mean + '점)'
           : (d.best.single ? d.best.from + ' (평균 ' + d.best.mean + '점)'
-            : d.best.from + '~' + d.best.to + ' (평균 ' + d.best.mean + '점)'))
+            : d.best.from + '–' + d.best.to + ' (평균 ' + d.best.mean + '점)'))
         : '예보를 받지 못해 셈하지 못함'],
       ['구름', d.cloud == null ? '예보 없음' : d.cloud + '%' + (d.rain ? ' · 비 ' + d.rain : '') + ' (' + d.cloudBasis + ')']
     ];
@@ -446,7 +446,7 @@
     var geo = { x0: pad, x1: x1 };
     lines.push(txt(ctx, '밤의 띠 · 17시 → 07시', pad, 768, 25, P.sub, 700));
     var bestNote = d.best
-      ? (d.best.flat ? '밤새 비슷' : (d.best.single ? d.best.from + ' 무렵' : d.best.from + '~' + d.best.to))
+      ? (d.best.flat ? '밤새 비슷' : (d.best.single ? d.best.from + ' 무렵' : d.best.from + '–' + d.best.to))
       : '지수 없음';
     lines.push(txt(ctx, '가장 좋은 때 ' + bestNote, x1, 768, 24, P.accent2, 600, 'right'));
     var bandGeo = drawBand(ctx, d, P, red, geo);

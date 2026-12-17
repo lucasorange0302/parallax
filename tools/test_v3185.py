@@ -82,11 +82,13 @@ def part_a():
     T.ok('A7 체크리스트 묶음 제목 h3', "'<div class=\"check-group\"><h3>'" in app and '.check-group h4, .check-group h3' in css, '')
     T.ok('A8 단일 파일판에도 같은 세 곳',
          '거리 ' in single and '관측 지수 높은 순' in single and 'check-group\"><h3>' in single, '')
-    T.ok('A9 README 첫 절이 v3.185', readme.lstrip().startswith('## 2026-12-18 03시') and '「v3.185」' in readme[:1600],
+    # v3.186 — 맨 위 회차가 새 판으로 바뀌어, 「그 판의 기록이 문서·공지에 남아 있는지」로 고정 해제
+    T.ok('A9 README 에 v3.185 회차 기록이 남아 있음',
+         '## 2026-12-18 03시 야간 대규모 업데이트 (44.37)' in readme and '「v3.185」' in readme[readme.find('## 2026-12-18 03시'):][:2000],
          readme[:60])
-    T.ok('A10 공지 1번이 3.185', '"v": "3.185"' in notices[:500], notices[:120])
+    T.ok('A10 공지에 3.185 회차가 남아 있음', '"v": "3.185"' in notices, '')
     n = re.search(r'생성 2026-12-18 · (\d+)개', notices)
-    T.ok('A11 공지 개수 157개', bool(n) and int(n.group(1)) == 157, n.group(1) if n else None)
+    T.ok('A11 공지 개수 157개 이상', bool(n) and int(n.group(1)) >= 157, n.group(1) if n else None)
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A12 %s 표기 v3.185' % f,

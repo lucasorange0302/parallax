@@ -125,9 +125,10 @@ def part_a():
             left.append((f, line.strip()[:60]))
     T.ok('A9 「은(는)·을(를)」 괄호 조사가 사용자 문구에서 사라졌다', not left, left)
     T.ok('A10 app.js 가 josa 를 내보낸다', '    josa: josa,' in app)
-    T.ok('A11 README 첫 절이 v3.181',
-         readme.lstrip().startswith('## 2026-12-17 19시') and '「v3.181」' in readme[:600], readme[:60])
-    T.ok('A12 공지 1번이 3.181', '"v": "3.181"' in notices[:400])
+    # v3.183 — 맨 위 회차는 새 판이 차지하므로, 이 판의 기록이 문서 어딘가에 남아 있는지만 봅니다.
+    T.ok('A11 README 에 v3.181 회차 기록이 남아 있음',
+         '## 2026-12-17 19시' in readme and '「v3.181」' in readme, readme[:60])
+    T.ok('A12 공지에 3.181 이 실려 있음', '"v": "3.181"' in notices)
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A13 %s 표기 v3.181' % f,

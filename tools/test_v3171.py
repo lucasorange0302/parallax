@@ -120,9 +120,10 @@ def part_a():
          'function darkSlotName(jd)' in app and 'darkSlotName(w.bestJd)' in app
          and 'riseHour' not in app, '')
 
-    T.ok('A7 app.js — 카드용 data-l · data-note · 지평선아래(pm/pd)',
+    T.ok('A7 app.js — 카드용 data-l · data-note · 지평선 아래는 「지평선↓」',
          'data-l="등급"' in app and 'data-l="남중"' in app and "data-note=\"" in app
-         and '<span class="pm">지평선↓</span>' in app and '<span class="pd">—</span>' in app, '')
+         and "(hor.alt > 0 ? Math.round(hor.alt) + '°' : '지평선↓')" in app, '')
+    # v3.183 — 표·카드가 같은 낱말(「지평선↓」)을 쓰게 되어 pm/pd 두 겹 표기 검사를 새 표기로 옮겼습니다.
 
     T.ok('A8 index.html — 행성표에 planet-scroll(카드 전환용) 클래스',
          'class="table-scroll planet-scroll"' in idx, '')
@@ -165,10 +166,11 @@ def part_b(br, base):
 
     # 카드에서 시지름은 숨기고, 고도는 「지평선↓」로 보입니다
     below = [r for r in d['rows'] if r['cells'][2].startswith('지평선')]
-    T.ok('B6 390 — 지평선 아래 행은 「지평선↓」만 보이고 시지름은 숨김',
-         bool(below) and all(r['show']['pm'] != 'none' and r['show']['pd'] == 'none' for r in below)
+    # v3.183 — 표도 같은 낱말을 써서 pm/pd 두 겹 표기는 사라졌습니다(카드에서도 「지평선↓」 한 번).
+    T.ok('B6 390 — 지평선 아래 행은 「지평선↓」로 보이고 시지름은 숨김',
+         bool(below) and all('지평선↓' in r['cells'][2] for r in below)
          and all(r['show']['si'] == 'none' for r in d['rows']),
-         {'below': [r['name'] for r in below], 'show': below[0]['show'] if below else None})
+         {'below': [r['name'] for r in below], 'cell': below[0]['cells'][2] if below else None})
 
     # 🎯 를 누르면 라이브 하늘로 넘어가 그 행성을 가리킵니다
     pg.evaluate("() => { const b = document.querySelector('#planetTable [data-aim-planet=\"saturn\"]'); b.click(); }")
@@ -255,9 +257,9 @@ def part_d(br, base):
          d['thead'] == 'table-header-group' and d['trDisplay'] == 'table-row'
          and all(len(r['cells']) == 10 for r in d['rows']), {'thead': d['thead'], 'tr': d['trDisplay']})
     below = [r for r in d['rows'] if '지평선' in r['cells'][2]]
-    T.ok('D2 1280 — 지평선 아래는 「—」 하나만(카드용 「지평선↓」은 숨김)',
-         all(r['show']['pm'] == 'none' and r['show']['pd'] != 'none' for r in below),
-         [r['show'] for r in below][:2])
+    T.ok('D2 1280 — 지평선 아래도 「지평선↓」 하나(카드와 같은 낱말 · 「—」 아님)',
+         all(r['cells'][2].strip() == '지평선↓' for r in below),
+         [r['cells'][2] for r in below][:2])
     T.ok('D3 1280 — 관측·찾기 열이 화면 안',
          all(r['aim']['r'] <= 1280 and r['badgeBox']['r'] <= 1280 for r in d['rows']), '')
     T.ok('D4 1280 콘솔 오류 0', not errs, errs[:3])

@@ -130,9 +130,10 @@ def part_a():
     T.ok('A2 네 판 모두 「%s」' % _label,
          all(_label in s for s in pages.values()) and _label in single,
          [p for p, s in pages.items() if _label not in s])
+    # v3.184 — 뒤 회차가 날짜를 넘겨도 통과하도록 '연·월·일·번호' 로 비교합니다.
+    _m = re.search(r"var VERSION = '(\d{4})-(\d\d)-(\d\d)\.(\d+)'", sw)
     T.ok('A3 sw.js 캐시 2026-12-17.3 이상',
-         "var VERSION = '2026-12-17." in sw and
-         int(re.search(r"var VERSION = '2026-12-17\.(\d+)'", sw).group(1)) >= 3,
+         bool(_m) and tuple(int(x) for x in _m.groups()) >= (2026, 12, 17, 3),
          re.search(r"var VERSION = '([^']+)'", sw).group(1))
 
     T.ok('A4 ① 오늘 달 위상 칸 — .ms-cell.is-today .ms-date/.ms-pct → var(--accent)',

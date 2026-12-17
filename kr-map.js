@@ -8,7 +8,7 @@
      SVG 입니다. 그래서 레드라이트 모드·오프라인 PWA·단일 파일판에서도 똑같이 보입니다.
    · 두 층 — ① 시·도 17(대표 도시 좌표) ② 관측 명소 34곳(D.sites 좌표). 「함께 보기」도 있습니다.
    · 색은 앱의 다른 화면(밤하늘 달력·D-Day·명소 카드)과 **같은 네 단계**입니다
-       80+ 최상(청록) · 60~79 양호(하늘) · 40~59 보통(호박) · ~39 어려움(회청)
+       80 이상 최상(청록) · 60–79 양호(하늘) · 40–59 보통(호박) · 39 이하 어려움(회청)
      점수는 app.js 의 nightScoreAt() 하나에서 나옵니다(달·Bortle·어두운 시간·구름·강수).
    · 날씨는 Open-Meteo 를 **한 번에 묶어서**(위·경도 쉼표 목록) 받습니다 — 17곳 1회,
      34곳 1회. 이미 받아 둔 지점은 SkyWeather 캐시가 그대로 쓰므로 요청이 늘지 않습니다.
@@ -574,8 +574,12 @@ window.KrMap = (function () {
   function legend() {
     var box = $('#krMapLegend');
     if (!box) return;
-    box.innerHTML = TIERS.slice().reverse().map(function (t) {
-      var label = t.key === 't4' ? '80+ 최상' : t.key === 't3' ? '60~79 양호' : t.key === 't2' ? '40~59 보통' : '~39 어려움';
+    /* v3.186 — 달력 범례와 **같은 순서**(최상 → 어려움)로. 전에는 지도만 거꾸로여서
+       같은 네 단계가 화면마다 반대 순서로 읽혔습니다. */
+    box.innerHTML = TIERS.map(function (t) {
+      /* v3.186 — 경계를 낱말로. 「~39」는 작은 글자에서 「–39」(음수 39)로 읽혔고,
+         같은 앱의 구름 구간 범례는 v3.183부터 「25% 이하 · 26–50%」 꼴입니다. */
+      var label = t.key === 't4' ? '80 이상 최상' : t.key === 't3' ? '60–79 양호' : t.key === 't2' ? '40–59 보통' : '39 이하 어려움';
       return '<span class="krl-key kr-' + t.key + '"><i></i>' + label + '</span>';
     }).join('') + '<span class="krl-key is-none kr-t0"><i></i>정보 없음</span>';
   }

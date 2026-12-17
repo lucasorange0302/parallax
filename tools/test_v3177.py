@@ -215,7 +215,10 @@ def part_a():
     T.ok('A2 네 판 모두 「%s」' % _label,
          all(_label in s for s in pages.values()) and _label in single,
          [p for p, s in pages.items() if _label not in s])
-    T.ok('A3 sw.js 캐시 2026-12-17.1 이상', "var VERSION = '2026-12-17." in sw,
+    # v3.184 — 뒤 회차가 날짜를 넘겨도 통과하도록 '연·월·일' 비교로 바꿨습니다.
+    _m = re.search(r"var VERSION = '(\d{4})-(\d\d)-(\d\d)\.(\d+)'", sw)
+    T.ok('A3 sw.js 캐시 2026-12-17.1 이상',
+         bool(_m) and tuple(int(x) for x in _m.groups()) >= (2026, 12, 17, 1),
          re.search(r"var VERSION = '([^']+)'", sw).group(1))
 
     rules = re.findall(r'body\.red svg \[(fill|stroke)="(rgba\(126,224,192[^"]*)"\] \{ \1: (rgba\(220,172,99,[^)]*\)); \}', css)
