@@ -888,6 +888,8 @@ body.red .ease { color: #ffc9b6; background: rgba(255, 150, 110, .12); border-co
 }
 .ms-cell { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 0; border-radius: 8px; }
 .ms-cell.is-today { background: var(--accent-soft); }
+/* v3.179 — 「오늘」 칸의 날짜(#7c88a3)·달%(--muted)가 강조 배경 위에서 3.85:1·4.04:1(레드라이트) → 양쪽 모두 --accent(9.7:1·5.3:1) */
+.ms-cell.is-today .ms-date, .ms-cell.is-today .ms-pct { color: var(--accent); }
 .ms-moon { width: 30px; height: 30px; }
 .ms-moon svg { width: 100%; height: 100%; }
 .ms-date { font-size: .6rem; color: var(--faint); font-variant-numeric: tabular-nums; }
@@ -2231,7 +2233,8 @@ body.red .ac-peak { color: #ffd2c2; }
 /* 레드라이트 모드: 캔버스·배지 대비 보정 */
 body.red .live-stage { background: radial-gradient(120% 90% at 50% 110%, #1a0503 0%, #070101 60%, #000 100%); border-color: rgba(255, 110, 80, .3); }
 body.red .live-center-card, body.red .live-chip, body.red .live-zbtn { background: rgba(12, 2, 1, .78); }
-body.red .live-fov-val, body.red .live-help { color: #a94c37; }
+/* v3.179 — 레드라이트의 #a94c37 은 어두운 배경에서 3.68:1 (WCAG AA 4.5:1 미달) → 다른 보조 글자와 같은 --faint(#c96b45, 5.5:1) */
+body.red .live-fov-val, body.red .live-help { color: var(--faint); }
 body.red .fov-canvas-wrap { filter: hue-rotate(-30deg) saturate(1.5); }
 body.red .site-warn { color: #ff9a72; background: rgba(255, 90, 60, .12); }
 body.red .count-pill { color: #ff8a5c; background: rgba(255, 106, 61, .14); border-color: rgba(255, 106, 61, .35); }
@@ -3657,7 +3660,8 @@ body.red .tw-bar { filter: grayscale(1) sepia(1) saturate(3.2) hue-rotate(-35deg
 .lc-close:hover{ color: var(--text); border-color: var(--border-hi); }
 }
 
-body.red .lc-close { background: rgba(255, 106, 61, .08); color: #b05540; }
+/* v3.179 — 예전 레드라이트 --muted(#b05540)가 남아 3.67:1 이던 닫기 버튼 → 지금 --muted(#d0734c, 5.4:1) */
+body.red .lc-close { background: rgba(255, 106, 61, .08); color: var(--muted); }
 @media (hover: hover) and (pointer: fine) {
 body.red .lc-close:hover{ color: #ffb59a; }
 }
@@ -3983,6 +3987,8 @@ body.red .con-open-hint, body.red .con-card:hover .con-open-hint { color: #ffb59
 
 .learn-tab.is-active { background: var(--accent-soft); border-color: rgba(255, 212, 121, .45); color: var(--accent); }
 .learn-tab.is-active b { color: var(--accent); }
+/* v3.179 — 활성 탭의 배경(accent-soft) 위에서 작은 설명이 --faint(#7c88a3)로 4.34:1 이었습니다 → --muted 로 6.3:1 */
+.learn-tab.is-active small { color: var(--muted); }
 
 /* ------------------------------------------------------- 교육 단계 칩 */
 .learn-levels { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
@@ -6902,7 +6908,8 @@ body.red .mn-find-tip { border-left-color: #ff8a5c; background: rgba(255, 106, 6
 .skc-pct { font-size: .56rem; line-height: 1; color: #9fabc4; font-variant-numeric: tabular-nums; }
 /* v3.132 — 22:00에 달이 없으면 % 대신 지거나 뜨는 시각(↓21:54 · ↑00:38)을 적습니다. */
 .skc-pct.is-time { font-size: .5rem; letter-spacing: -.02em; }
-.skc-pct.is-none { font-size: .5rem; color: #9aa6bd; opacity: .9; }
+/* v3.179 — opacity .9 가 글자를 배경과 섞어 일반 t3 칸에서 4.88 → 4.27:1 로 내렸습니다 → 1 */
+.skc-pct.is-none { font-size: .5rem; color: #9aa6bd; opacity: 1; }
 .skc-day.no-moon .skc-moon { opacity: .42; }
 .skc-day.is-today { border-color: rgba(255, 212, 121, .55); box-shadow: inset 0 0 0 1px rgba(255, 212, 121, .16); }
 .skc-day.is-today .skc-d { color: var(--accent); }
@@ -6927,6 +6934,13 @@ body.red .skc-day.t4 { --skc-bg: rgba(255, 150, 105, .32); --skc-fg: #ffcbaa; bo
 body.red .skc-day.t3 { --skc-bg: rgba(255, 122, 82, .26); --skc-fg: #ffb794; border-color: rgba(255, 140, 105, .26); }
 body.red .skc-day.t2 { --skc-bg: rgba(214, 96, 64, .17); --skc-fg: #eda487; border-color: rgba(214, 110, 78, .20); }
 body.red .skc-day.t1 { --skc-bg: rgba(132, 88, 76, .09); --skc-fg: #b2918a; border-color: rgba(164, 131, 122, .14); }
+/* v3.179 — 달력 칸의 날짜(.skc-d)·달%(시각) 글자: 밝은 단계 칸(t4·t3) 위에서 대비가 4.5:1 아래로 내려갔습니다.
+   · 일반 t4(최상, 청록 배경): 날짜 3.90 · 달% 4.13 → 밝은 청록 #a8eadc (7.0:1)
+   · 레드라이트 t3(양호): 3.58 → 연한 살구 #f5b092 (6.6:1) · t4(최상): 2.90 → #ffd0b6 (6.9:1)
+   점수 숫자(--skc-fg)보다는 조금 낮춰 위계를 지킵니다. */
+.skc-day.t4 .skc-d, .skc-day.t4 .skc-pct, .skc-day.t4 .skc-pct.is-none { color: #a8eadc; }
+body.red .skc-day.t4 .skc-d, body.red .skc-day.t4 .skc-pct, body.red .skc-day.t4 .skc-pct.is-none { color: #ffd0b6; }
+body.red .skc-day.t3 .skc-d, body.red .skc-day.t3 .skc-pct, body.red .skc-day.t3 .skc-pct.is-none { color: #f5b092; }
 body.red .skc-day.is-today { border-color: rgba(255, 138, 92, .6); box-shadow: inset 0 0 0 1px rgba(255, 138, 92, .2); }
 body.red .skc-lg.lg-today { border-color: rgba(255, 138, 92, .6); }
 body.red .skc-ev { background: var(--accent-2); box-shadow: 0 0 6px rgba(255, 138, 92, .55); }

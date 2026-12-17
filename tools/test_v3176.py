@@ -227,7 +227,9 @@ def part_c(br, base):
     pg.evaluate("location.hash = '#calendar'")
     pg.wait_for_timeout(1600)
     d = J(pg.evaluate(SPOTS))
-    T.ok('C1 달력 — 달 뜨고 짐 시각이 --muted(붉은 회색)', d['pct'] is not None and d['pct'] == 'rgb(208, 115, 76)',
+    # v3.179 — 단계 배경(t3·t4) 칸은 대비를 위해 조금 더 밝은 살구색(각 #f5b092 · #ffd0b6), 나머지 칸은 --muted.
+    T.ok('C1 달력 — 달 뜨고 짐 시각이 붉은 계열 보조 색(--muted 또는 t3·t4 밝은 살구)',
+         d['pct'] in ('rgb(208, 115, 76)', 'rgb(245, 176, 146)', 'rgb(255, 208, 182)'),
          {'pct': d['pct'], 'muted': d['muted']})
     T.ok('C2 달의 어두운 원판 — #2a1410 (파란 기운 0)', d['moonFill'] is not None and d['moonFill'] == 'rgb(42, 20, 16)',
          d['moonFill'])

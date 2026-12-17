@@ -245,10 +245,11 @@ def part_a():
          'best.flat = (mx - mn) <= 3 && idx.length >= 4;' in app
          and '🌙 밤새 관측 지수가 비슷합니다' in app)
 
-    T.ok('A10 README 맨 위 절이 이번 회차(v3.177 · 2026-12-17 00시)',
-         readme.lstrip().startswith('## ') and 'v3.177' in readme[:4000] and '2026-12-17 00시' in readme[:4000],
+    # v3.178·v3.179 — 판이 오르면 최신 절이 위로 올라오므로 아래 절이 문서 어디에든 있으면 통과.
+    T.ok('A10 README 에 v3.177 · 2026-12-17 00시 절이 있다',
+         readme.lstrip().startswith('## ') and 'v3.177' in readme and '2026-12-17 00시' in readme,
          readme[:90])
-    T.ok('A11 공지사항(data-notices) 맨 위가 v3.177', '"v": "3.177"' in nd.split('items', 1)[1][:800],
+    T.ok('A11 공지사항(data-notices)에 v3.177 항목이 있다', '"v": "3.177"' in nd,
          nd.split('items', 1)[1][:160])
 
 
