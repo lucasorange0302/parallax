@@ -30,9 +30,10 @@
 
 ### ⑦ ✅ 검증·배포
 - 새 검사 `tools/test_v3182.py` **69검사** — 판·소스 계약 18 · 390 실측 17 · 폭별(360·390·402·768·1024·1280) 30 · 누름 피드백 3 · 전수 1 — **로컬 69/69 · Vercel 69/69 · GitHub Pages 69/69**.
-- 회귀: `test_v3181` 55/55 · `test_v3180` 54/54 · `test_v3179` 33/33 · `test_v3178` · `test_v3177` · `test_v3176` · `test_v3175` · `test_v3174` · `test_v3173` · `test_v3172` · `test_v3171` · `test_v3170` · `test_v3169` · `test_v3168` · `test_v3167` · `test_v3166` · `test_v3165` · `test_v3150` 107/107 · `audit_v3152` 0 · `audit_flows_1213` 30/30.
-- `sw.js` 캐시 **`2026-12-17.6`** · 앱 **`v3.182`** · 공지 재생성 · 커밋 **`COMMIT`**.
-- 실서버: Vercel·GitHub Pages 모두 **HTTP 200 + `v3.182` + `2026-12-17.6`**(`/`·`/mobile.html`·`/desktop.html`·`/sw.js`·`/패럴랙스지도.html`·`/data-notices.js`·`/styles.css`).
+- 회귀(로컬): `test_v3181` 55/55 · `test_v3180` 54/54 · `test_v3179` 33/33 · `test_v3178` 64/64 · `test_v3177` 40/40 · `test_v3176` 30/30 · `test_v3173` 32/32 · `test_v3171` 40/40 · `test_v3170` 37/37 · `test_v3150` 107/107 · `audit_v3152` 문제 묶음 0 · `audit_flows_1213` 30/30. 이번 판에서 바꾼 자리를 직접 재는 검사(v3170 시간대 칸 · v3171 행성표 · v3173 「지금은 낮」 칩 · v3176~v3178 라이브·관측지 줄)를 먼저 돌렸습니다.
+- `test_v3173` C3 한 곳은 기대값을 고쳤습니다 — 「HUD 칩 높이 25px 안팎」을 **30px** 으로(이번 판에서 HUD 칩을 30px 로 키웠으므로 「지금은 낮」 칩도 같은 `.live-chip`). 나머지 31검사는 그대로 통과입니다.
+- `sw.js` 캐시 **`2026-12-17.6`** · 앱 **`v3.182`** · 공지 재생성(154개) · 커밋 **`c1651e5`**(+문서 커밋).
+- 실서버: Vercel·GitHub Pages 모두 **HTTP 200 + `v3.182` + `2026-12-17.6`**(`/`·`/mobile.html`·`/desktop.html`·`/sw.js`·`/패럴랙스지도.html`·`/data-notices.js`·`/styles.css`) · **새 검사 실서버 69/69 쌍둥이 통과**(두 주소 모두) · 일곱 파일 해시 두 서버가 같습니다(`1a3de19675`·`58ca58846a`·`09476177eb`·`f904316b55`·`b3fc627245`·`9d83d34310`·`280eafe274`).
 - 스크린샷 `screenshots/v3182/` — before ↔ after: `before_live390` ↔ `after_live390`(HUD 칩 25→30 · 확대 버튼) · `before_catalog390_card` ↔ `after_catalog390_card`(찾기 28→32) · `before_notices390` ↔ `after_notices390`(자세히 31→34) · `before_records390` ↔ `after_records390` · `before_news390` ↔ `after_news390` · `before_plan390` ↔ `after_plan390` · `before_today390_hours` ↔ `after_today390_hours` · `after_notices390_press`(눌림) · `screenshots/v3182_remote/`(실서버 `r_*`).
 
 ### 남긴 판단
