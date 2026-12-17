@@ -32,8 +32,8 @@
 - 새 검사 `tools/test_v3181.py` **55검사** — 판·소스 계약 15(격자·기준선 규칙·단일 파일판·괄호 조사) · 390 실측 10(칸 폭·줄 배치·제목 줄 수·오른쪽 끝·용어사전 표시·두 줄 행) · 폭별 360·390·402·768·1024·1280 25 · 활성 탭 깊이 3 · 전수 1 — **로컬 55/55 · Vercel 55/55 · GitHub Pages 55/55**.
 - 회귀: `test_v3180` 54/54 · `test_v3179` 33/33 · `test_v3178` 64/64 · `test_v3177` 40/40 · `test_v3176` 30/30 · `test_v3175` 37/37 · `test_v3174` 36/36 · `test_v3173` 32/32 · `test_v3172` 41/41 · `test_v3171` 40/40 · `test_v3170` 37/37 · `test_v3169` 40/40 · `test_v3168` 38/38 · `test_v3167` 30/30 · `test_v3166` 56/56 · `test_v3165` 22/22 · `test_v3150` 107/107 · `audit_v3152` 문제 0 · `audit_flows_1213` 30/30.
 - ⚠️ `test_v3139` **73/74** — E9 만 실패(D-Day 「동지 05:50」 카드 29점 ↔ 그 밤 05시 달력 칸 56점). **이번 판과 무관한 기존 문제**(달 표시 기준 「지금」↔그 밤 22:00)로, 사용자 결정 대기라 그대로 두었습니다.
-- `sw.js` 캐시 **`2026-12-17.5`** · 앱 **`v3.181`** · 공지 재생성 · 커밋 **`COMMIT`**.
-- 실서버: Vercel·GitHub Pages 모두 **HTTP 200 + `v3.181` + `2026-12-17.5`** — `HASHES`.
+- `sw.js` 캐시 **`2026-12-17.5`** · 앱 **`v3.181`** · 공지 재생성(**153개**) · 커밋 **`7ad6188`**.
+- 실서버: Vercel·GitHub Pages 모두 **HTTP 200 + `v3.181` + `2026-12-17.5`**(`/`·`/mobile.html`·`/desktop.html`·`/sw.js`·`/패럴랙스지도.html`·`/data-notices.js`·`/styles.css`) · 해시 세 곳 동일(`mobile 6e9bc0df4d` · `desktop 1aa9b41b45` · `sw 28d626ee2f` · `단일 51600f5c87` · `data-notices a3ef2227a5` · `styles 4a6ab42339`).
 - 스크린샷 `screenshots/v3181/` — before ↔ after: `before_m390_learn` ↔ `m390_learn`(네 줄 제각각 → 같은 폭) · `before_d1280_learn` ↔ `d1280_learn`(3+1 → 한 줄 네 칸) · `before_m390_lab` ↔ `m390_lab`(3+1 → 2×2) · `before_m390_gloss_rows` ↔ `m390_gloss_rows`(＋ 두 개 → 하나) · `screenshots/v3181_remote/`(실서버 `r_*`).
 
 ### 남긴 판단
