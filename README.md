@@ -26,11 +26,13 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**(posts·photos·comments). 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로입니다.
 
 ### ⑥ ✅ 검증·배포
-- 새 검사 `tools/test_v3184.py` — 판·소스 계약 13 · **폰 누름 실측 9(공지·최신 공지·필터 칩·용어사전 줄·달력 칸·지역 줄·기록관 칩·학습관 단원·D-Day)** · 폰 전수 2 · **데스크톱 hover 실측 6** · 데스크톱 전수 1 · 폭별 5 · 전수 1.
-- 측정 방식: 좌표로 눌러 보는 방식은 스크롤·가림에 흔들려 오탐이 많아(240개 중 105개), **DevTools 프로토콜의 `CSS.forcePseudoState`** 로 `:hover`·`:active` 를 강제하고 전이를 끈 뒤 최종 상태를 비교합니다.
-- 회귀(로컬): `test_v3183` · `test_v3182` · `test_v3181` · `test_v3180` · `test_v3179` · `test_v3150` · `audit_v3152` · `audit_flows_1213`.
-- `sw.js` 캐시 **`2026-12-18.1`** · 앱 **`v3.184`** · 공지 재생성(**156개**).
-- 스크린샷 `screenshots/v3184/` · `screenshots/v3184_remote/` — before(v3.183 실서버) ↔ after(v3.184), 그리고 공지 카드·용어사전 줄·달력 칸을 **누른 순간**의 화면.
+- 새 검사 `tools/test_v3184.py` **52검사** — 판·소스 계약 15 · **폰 누름 실측 10**(공지·최신 공지·필터 칩·용어사전 줄·달력 칸·지역 줄·기록관 칩·학습관 단원·D-Day + 콘솔) · 폰 전수 2 · **데스크톱 hover 실측 7** + 전수 2 · 폭별 15 · 전수 1 — **로컬 52/52 · Vercel 52/52 · GitHub Pages 52/52**.
+- 측정 방식: 좌표로 눌러 보는 방식은 스크롤·가림에 흔들려 오탐이 많아(240개 중 105개), **DevTools 프로토콜의 `CSS.forcePseudoState`** 로 `:hover`·`:active` 를 강제하고 전이를 끈 뒤 최종 상태를 비교합니다. 폰에서는 `hover: none`·`pointer: coarse` 가 함께 켜진 문맥이라 v3.182 의 눌림 규칙이 실제로 적용되는 상태로 잽니다.
+- 회귀(로컬): `test_v3183` 51/51 · `test_v3182` 69/69 · `test_v3181` 55/55 · `test_v3180` 54/54 · `test_v3179` 33/33 · `test_v3178` 64/64 · `test_v3177` 40/40 · `test_v3176` 30/30 · `test_v3173` 32/32 · `test_v3171` 40/40 · `test_v3170` 37/37 · `test_v3150` 107/107 · `audit_v3152` 문제 0 · `audit_flows_1213` 30/30.
+- 기대값을 옮긴 곳: `test_v3179`·`test_v3178`·`test_v3177` A3(캐시 문자열이 `'2026-12-17.N'` 인지만 보던 것을 **연·월·일·번호 비교**로 — 날짜를 넘긴 회차도 통과) · `test_v3183` A10·A11(맨 위 회차가 새 판으로 바뀌어, 그 판의 기록이 README·공지에 남아 있는지로 고정 해제).
+- `sw.js` 캐시 **`2026-12-18.1`** · 앱 **`v3.184`** · 공지 재생성(**156개**) · 코드 커밋 **`2e64545`**(+문서 커밋).
+- 실서버: Vercel·GitHub Pages 모두 **HTTP 200 + `v3.184` + `2026-12-18.1`**(`/`·`/mobile.html`·`/desktop.html`·`/sw.js`·`/패럴랙스지도.html`·`/data-notices.js`·`/styles.css`) · 새 검사 실서버 52/52 쌍둥이 통과 · 여섯 파일 해시 두 서버 동일(`mobile 62b7f4b334` · `desktop fb36711e50` · `sw 5d717264d2` · `단일 7244952872` · `data-notices 95d4f2c42b` · `styles c588e99847`).
+- 스크린샷 `screenshots/v3184/` — before(v3.183 실서버) ↔ after(v3.184): `before_press_notice_card_on` ↔ `after_press_notice_card_on`(공지 카드 누른 순간) · `before_press_glossary_row_on` ↔ `after_press_glossary_row_on` · `before_press_calendar_cell_on` ↔ `after_press_calendar_cell_on` · `before_hover_latest_notice_on` ↔ `after_hover_latest_notice_on`(테두리 픽셀 **105,90,59 → 162,136,82** — before 는 켜짐/꺼짐이 같았습니다) · `before_hover_kr_item_on` ↔ `after_hover_kr_item_on` · 화면 전체 `after_m390_*`·`after_d1280_*`. `screenshots/v3184_remote/`(`r_m390_notices`·`r_m390_glossary`·`r_m390_calendar`·`r_m390_today`·`r_d1280_sites`·`r_d1280_notices`·`r_d1280_today`·`r_d1280_lab`).
 
 ### 남긴 판단
 - **높이·문구·수치는 그대로** — v3.182 가 맞춘 높이(찾기 32·번역 32·자세히 34·HUD 칩 30)도 건드리지 않았습니다.
