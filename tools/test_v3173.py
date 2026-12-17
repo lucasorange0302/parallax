@@ -241,8 +241,10 @@ def part_c(br, base):
          all(not _overlap(d['chip'], c) for c in d['chips'] if c['id'] != 'liveDayChip')
          and not _overlap(d['chip'], d['art']) and not _overlap(d['chip'], d['deep']),
          {'chip': d['chip'], 'chips': d['chips'], 'art': d['art'], 'deep': d['deep']})
-    T.ok('C3 390 — 칩 높이 25px 안팎(다른 HUD 칩과 같음) · 가로 넘침 0',
-         20 <= d['chip']['h'] <= 27 and d['over'] == 0,
+    # v3.182 — HUD 칩을 손끝 크기(30px)로 키운 판에 맞춰 기대값을 30 으로 옮겼습니다
+    #          (「지금은 낮/박명」 칩도 같은 .live-chip 이라 함께 30px).
+    T.ok('C3 390 — 칩 높이 30px(다른 HUD 칩과 같음) · 가로 넘침 0',
+         d['chip']['h'] == 30 and d['over'] == 0,
          {'h': d['chip']['h'], 'over': d['over']})
 
     # 누르면 하늘 시각 카드가 열립니다

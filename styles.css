@@ -677,7 +677,7 @@ body.red .culture-mini[aria-pressed="true"] {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 20px rgba(255, 212, 121, .1);
 }
 .hour-cell.is-now::before { background: linear-gradient(90deg, transparent, rgba(255, 212, 121, .7), transparent); }
-.hour-obj { display: flex; align-items: center; gap: 5px; text-wrap: balance; }
+.hour-obj { display: flex; align-items: center; gap: 5px; text-wrap: balance; min-height: 24px; }   /* v3.182 — 22 → 24 */
 .hour-again {
   font-size: .58rem; font-weight: 700; padding: 1px 5px; border-radius: 999px; flex: none;
   color: var(--faint); border: 1px solid var(--border); background: rgba(255, 255, 255, .04);
@@ -830,7 +830,8 @@ body.red .ease { color: #ffc9b6; background: rgba(255, 150, 110, .12); border-co
 .bar-track { height: 7px; background: rgba(255, 255, 255, .08); border-radius: 99px; overflow: hidden; margin: 6px 0; }
 .bar-fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width .5s ease; }
 .explain { background: rgba(255, 255, 255, .03); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
-.explain summary { cursor: pointer; font-size: .8rem; font-weight: 700; color: var(--accent-2); }
+.explain summary { cursor: pointer; font-size: .8rem; font-weight: 700; color: var(--accent-2);
+  min-height: 26px; padding: 3px 0; margin: -3px 0; }   /* v3.182 — 펼침 줄도 24px 이상 잡히게 */
 .explain p { font-size: .82rem; color: var(--muted); margin: 8px 0 0; }
 
 /* ---------------------------------------------------- 노출 미리보기 (v3.127)
@@ -1097,10 +1098,11 @@ body.red .site-link-official:hover{ background: rgba(255, 106, 61, .22); border-
 }
 .lf-scale input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 99px; }
 body.red .lf-scale input[type="range"] { filter: none; }
-.lf-scale-ticks { position: relative; height: 17px; margin: 0; overflow: hidden; }
+.lf-scale-ticks { position: relative; height: 24px; margin: 0; overflow: hidden; }   /* v3.182 — 17 → 24 */
 .lf-tick {
   position: absolute; top: 0; left: calc(10px + (100% - 20px) * var(--t, 0)); transform: translateX(-50%);
-  width: 24px; height: 17px; padding: 0; border: 0; background: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; padding: 0; border: 0; background: none;
   color: var(--faint); font-family: inherit; font-size: .68rem; font-weight: 700; line-height: 1;
   font-variant-numeric: tabular-nums; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
@@ -1725,6 +1727,8 @@ body.red .tm-dock .tm-slider { background: linear-gradient(90deg, #ff8a5c 0%, #f
   display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; pointer-events: none;
 }
 .live-chip {
+  /* v3.182 — 밤 야외에서 엄지로 누르는 상태 칩 — 높이를 30px 로 맞춰 손끝에 잡히게 */
+  display: inline-flex; align-items: center; min-height: 30px;
   font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px;
   background: rgba(4, 8, 16, .62); border: 1px solid var(--border-hi);
   color: var(--text); backdrop-filter: blur(6px); font-variant-numeric: tabular-nums;
@@ -1754,9 +1758,10 @@ body.red .tm-dock .tm-slider { background: linear-gradient(90deg, #ff8a5c 0%, #f
    카드 자체는 pointer-events:none 이라, 천체가 잡혔을 때만 이름 버튼이 클릭을 받습니다. */
 .live-center-card .lc-name {
   pointer-events: auto; cursor: pointer;
+  display: inline-flex; align-items: center; min-height: 24px;   /* v3.182 — 20 → 24 */
   font: inherit; font-weight: 800; color: var(--accent);
   background: rgba(255, 212, 121, .13); border: 1px solid rgba(255, 212, 121, .38);
-  border-radius: 8px; padding: 1px 7px; margin: 0 1px;
+  border-radius: 8px; padding: 2px 8px; margin: 0 1px;
   text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px;
   -webkit-tap-highlight-color: transparent;
 }
@@ -1779,7 +1784,7 @@ body.red .live-center-card .lc-name {
   position: absolute; right: 10px; bottom: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px;
 }
 .live-zbtn {
-  width: 36px; height: 36px; border-radius: 10px; cursor: pointer;
+  width: 40px; height: 40px; border-radius: 10px; cursor: pointer;   /* v3.182 — 36 → 40 (장갑 낀 손끝) */
   background: rgba(4, 8, 16, .7); border: 1px solid var(--border-hi); color: var(--text);
   font-size: 1rem; line-height: 1; display: grid; place-items: center; backdrop-filter: blur(6px);
 }
@@ -2170,9 +2175,10 @@ body.red .ac-peak { color: #ffd2c2; }
 .obj-card { position: relative; }
 .aim-btn {
   display: inline-flex; align-items: center; gap: 4px; font-size: .68rem; font-weight: 700;
-  padding: 4px 9px; border-radius: 99px; cursor: pointer; font-family: inherit;
+  padding: 5px 11px; border-radius: 99px; cursor: pointer; font-family: inherit;
   background: rgba(138, 182, 255, .12); color: var(--accent-3);
-  border: 1px solid rgba(138, 182, 255, .3); white-space: nowrap; min-height: 28px;
+  border: 1px solid rgba(138, 182, 255, .3); white-space: nowrap;
+  min-height: 32px;   /* v3.182 — 28 → 32 */
 }
 @media (hover: hover) and (pointer: fine) {
 .aim-btn:hover{ background: rgba(138, 182, 255, .22); }
@@ -2203,7 +2209,7 @@ body.red .ac-peak { color: #ffd2c2; }
   .live-pad .pad-btn { min-height: 40px; }
   .live-actions { flex-direction: row; }
   .live-actions .btn, .live-actions .mini-btn { flex: 1 1 46%; }
-  .live-chip { font-size: .66rem; padding: 3px 8px; }
+  .live-chip { font-size: .66rem; padding: 4px 9px; }   /* v3.182 — 높이는 30px 그대로 */
   .live-center-card { font-size: .72rem; bottom: 58px; }
   .live-zoom { bottom: 8px; }
   .summary-grid { grid-template-columns: 1fr; gap: 12px; }
@@ -4156,8 +4162,10 @@ html[data-redlight="1"] .lux-table thead th { background: rgba(255,120,80,.06); 
 /* 카드 아래 액션 줄 — 「🌐 번역」 / 「자세히 ›」 */
 .nc-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px 12px; margin-top: auto; }
 .nc-tr {
+  display: inline-flex; align-items: center; min-height: 32px;   /* v3.182 — 26 → 32 */
   font-size: .72rem; font-weight: 700; padding: 5px 11px; border-radius: 99px;
   border: 1px solid var(--border-hi); background: rgba(255, 255, 255, .05); color: var(--muted);
+  transition: color .15s ease, border-color .15s ease, transform .12s var(--ease-flow);   /* v3.182 — 누름 피드백 */
   cursor: pointer; touch-action: manipulation; text-decoration: none;
 }
 .nc-tr:hover, .nc-tr:focus-visible { color: var(--text); border-color: var(--accent-2); }
@@ -4378,6 +4386,7 @@ body.red .next-event { background: linear-gradient(120deg, rgba(255, 106, 61, .1
 .lu-fonts button {
   padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border);
   background: transparent; color: var(--muted); font-size: .78rem; cursor: pointer;
+  min-height: 30px;   /* v3.182 — 26 → 30 */
 }
 .lu-fonts button[aria-pressed="true"] { color: var(--accent); border-color: rgba(255,212,121,.5); background: var(--accent-soft); }
 .lu-search-note { flex: 1 1 100%; margin: 0; font-size: .78rem; color: var(--faint); min-height: 1em; }
@@ -4718,7 +4727,7 @@ body.red .quiz-kind { color: var(--accent-2); background: var(--accent-soft); }
 .rec-filters { display: flex; gap: 6px; flex-wrap: wrap; }
 .rec-chip {
   display: inline-flex; align-items: center; gap: 5px;
-  min-height: 38px; padding: 7px 14px;
+  min-height: 40px; padding: 7px 14px;   /* v3.182 — 다른 화면 칩과 같은 40px */
   border-radius: 999px; border: 1px solid var(--border); background: var(--panel);
   color: var(--muted); font: inherit; font-size: .86rem; font-weight: 700;
   cursor: pointer; transition: border-color .15s, color .15s, background .15s;
@@ -4729,7 +4738,8 @@ body.red .quiz-kind { color: var(--accent-2); background: var(--accent-soft); }
 
 .rec-chip.is-active { background: var(--accent-soft); color: var(--accent); border-color: rgba(255, 212, 121, .45); }
 .rec-lucky {
-  min-height: 38px; padding: 7px 15px; border-radius: 999px;
+  display: inline-flex; align-items: center;
+  min-height: 40px; padding: 7px 15px; border-radius: 999px;   /* v3.182 — 38 → 40 */
   border: 1px solid rgba(126, 224, 192, .4); background: var(--accent-2-soft);
   color: var(--accent-2); font: inherit; font-size: .86rem; font-weight: 800; cursor: pointer;
 }
@@ -4798,7 +4808,8 @@ body.red .quiz-kind { color: var(--accent-2); background: var(--accent-soft); }
 .rec-qa { margin: 0 0 12px; }
 .rec-qa details { border: 1px solid var(--border); border-radius: 12px; background: rgba(255, 255, 255, .03); padding: 10px 12px; margin-bottom: 8px; }
 .rec-qa details[open] { border-color: var(--border-hi); }
-.rec-qa summary { cursor: pointer; font-size: .9rem; font-weight: 800; color: var(--text); }
+.rec-qa summary { cursor: pointer; font-size: .9rem; font-weight: 800; color: var(--text);
+  min-height: 28px; padding: 3px 0; margin: -3px 0; }   /* v3.182 — 23 → 29 (목록 표시(▶)는 그대로) */
 .rec-qa summary::marker { color: var(--accent); }
 .rec-qa p { margin: 8px 0 0; color: var(--muted); font-size: .89rem; line-height: 1.68; }
 
@@ -4901,8 +4912,8 @@ body.red .rec-fig { background: rgba(20, 3, 2, .5); }
    상태바 블러·노치 안으로 올라가지 않고, 방위·고도·센서 칩과도 겹치지 않습니다. */
 .live-deep-chip {
   position: absolute; top: calc(var(--live-hud-b, 44px) + 8px); right: 12px; z-index: 6;
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 5px 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 5px; min-height: 30px;   /* v3.182 — 손끝 크기 */
+  padding: 5px 11px; border-radius: 999px;
   font: 700 .68rem/1.2 system-ui, sans-serif;
   color: #cfe6dc; background: rgba(9, 16, 24, .62);
   border: 1px solid rgba(126, 224, 192, .38); backdrop-filter: blur(6px);
@@ -6767,7 +6778,7 @@ body.red .nt-card.is-latest { border-color: rgba(255, 138, 92, .45); background:
   .nt-card { padding: 12px 13px; }
   .nt-title { font-size: .87rem; }
   .nt-pts li { font-size: .77rem; }
-  .nt-chip { padding: 7px 12px; min-height: 38px; font-size: .74rem; }
+  .nt-chip { padding: 7px 12px; min-height: 40px; font-size: .74rem; }   /* v3.182 — 38 → 40 */
 }
 
 /* =========================================================================
@@ -6837,13 +6848,17 @@ body.red .mf-tag { color: #ffb08a; background: rgba(255, 106, 61, .16); }
 .nt-ver { letter-spacing: .03em; }
 .nt-title { letter-spacing: -.01em; }
 .nt-more {
-  justify-self: start; margin-top: 3px; padding: 5px 11px;
+  justify-self: start; margin-top: 3px; padding: 5px 11px; min-height: 34px;   /* v3.182 — 31 → 34 */
+  display: inline-flex; align-items: center;
   border: 1px solid var(--border); border-radius: 999px; background: rgba(255, 255, 255, .04);
   color: var(--accent-2); font: inherit; font-size: .74rem; font-weight: 700; cursor: pointer;
   transition: border-color .15s ease, background .15s ease;
 }
 .nt-more:hover { text-decoration: none; border-color: var(--border-hi); background: rgba(255, 255, 255, .07); }
 .nt-more:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+/* v3.182 — 카드·칩과 같은 누름 깊이(scale .97) — 전에는 「자세히」류 작은 알약에만 눌림 반응이 없었습니다 */
+.aim-btn, .nc-tr, .nt-more { transition: color .15s ease, border-color .15s ease, background .15s ease, transform .12s var(--ease-flow); }
+.aim-btn:active, .nc-tr:active, .nt-more:active { transform: scale(.97); }
 
 /* 사용 설명서 — 기능 찾기 안내 한 줄 (v3.130) */
 .mn-find-tip {
@@ -7153,7 +7168,7 @@ body.red .krc-warn { color: #ffb794; }
 .krl-score.kr-t0 { color: #7f8899; }   /* v3.178 — 레드라이트 아님: 같은 이유로 대비 4.5:1 위로 */
 .krmap-foot { margin: 10px 0 0; font-size: .7rem; line-height: 1.55; color: var(--faint); }
 .krmap-jump {
-  display: inline-flex; align-items: center; gap: 5px; min-height: 34px;
+  display: inline-flex; align-items: center; gap: 5px; min-height: 40px;   /* v3.182 — 34 → 40 (나란한 「위경도 직접 입력」과 같은 높이) */
   padding: 5px 10px; text-decoration: none; color: var(--accent-2);
   border-color: rgba(126, 224, 192, .4); background: rgba(126, 224, 192, .08);
 }
@@ -7518,6 +7533,9 @@ body.red .bd-like.is-liked { background: rgba(255, 106, 61, .16); border-color: 
   font: inherit; color: var(--accent-3); background: none; border: 0; padding: 0;
   text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px;
   cursor: pointer; line-height: inherit;
+  /* v3.182 — 문장 속 글자 링크라 줄 높이는 그대로 두고, 눌림 영역만 위아래로 넓힙니다
+     (11~19px 높이던 「출처·라이선스」가 손끝에 잡히도록 · 음수 여백으로 자리는 그대로) */
+  padding: 5px 3px; margin: -5px -3px;
 }
 .src-link:hover { color: var(--accent); }
 body.red .src-link { color: var(--accent); }
@@ -7681,7 +7699,7 @@ body.red .lic-toc { background: rgba(255, 106, 61, .06); }
   #planetTable td .pm { display: inline; }
   #planetTable td .pd { display: none; }
   #planetTable .badge { font-size: .72rem; padding: 3px 9px; }
-  #planetTable .aim-btn { min-height: 30px; padding: 4px 10px; }
+  #planetTable .aim-btn { min-height: 32px; padding: 5px 10px; }   /* v3.182 — 다른 화면 aim-btn 과 같은 32px */
   #planetTable .aim-btn::after { content: ' 찾기'; font-size: .72rem; }
 }
 body.red #planetTable tr {
