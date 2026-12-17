@@ -134,9 +134,11 @@ def part_a():
          and '<b>Bortle은 추정값</b>입니다.' in idx
          and '시각은 한국 표준시(KST)' in idx
          and '올리기는 이메일 로그인 후.' in idx)
-    T.ok('A10 README 첫 절이 v3.180', readme.lstrip().startswith('## 2026-12-17 17시') and '「v3.180」' in readme[:600],
+    # v3.181 — 이 회차가 지나 README·공지의 맨 위는 다음 판이 됩니다. 고정을 풀고 「기록에 남아 있다」로.
+    T.ok('A10 README 에 v3.180 회차가 남아 있다',
+         re.search(r'## 2026-12-17 17시 야간 대규모 업데이트 \(44\.32\)', readme) and '「v3.180」' in readme,
          readme[:60])
-    T.ok('A11 공지 1번이 3.180', '"v": "3.180"' in notices[:400])
+    T.ok('A11 공지에 3.180 이 남아 있다', '"v": "3.180"' in notices)
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A12 %s 표기 v3.180' % f,

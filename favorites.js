@@ -126,7 +126,9 @@ window.SkyFav = (function () {
     paint(cur);
     emit();
     save(cur).then(function () {
-      toast(adding ? '⭐ ' + entry.name + ' 을(를) 즐겨찾기에 담았습니다.' : '☆ ' + entry.name + ' 을(를) 즐겨찾기에서 뺐습니다.');
+      /* v3.181 — 「을(를)」 괄호 대신 받침에 맞는 조사 하나로 (플레이아데스는 · 플레이아데스를) */
+      var josaI = (window.OneulBam && window.OneulBam.josa) ? window.OneulBam.josa(entry.name, '을', '를') : '을(를)';
+      toast(adding ? '⭐ ' + entry.name + josaI + ' 즐겨찾기에 담았습니다.' : '☆ ' + entry.name + josaI + ' 즐겨찾기에서 뺐습니다.');
       if (window.SkyMypage && window.SkyMypage.onFavorites) window.SkyMypage.onFavorites();
     }).catch(function (e) {
       paint(list());

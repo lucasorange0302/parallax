@@ -150,7 +150,9 @@ window.SkyLiveFav = (function () {
     else if (B.savedAim) ok = !!B.savedAim(e);
     else if (B.aimRaDec && e.ra != null && e.dec != null) ok = !!B.aimRaDec(Number(e.ra), Number(e.dec), e.name);
     if (!ok) {
-      toast(e.name + ' 은(는) 저장된 좌표가 없어 라이브뷰에서 찾을 수 없습니다.');
+      /* v3.181 — 「은(는)」 괄호 대신 받침에 맞는 조사 하나로 */
+      var josaN = (window.OneulBam && window.OneulBam.josa) ? window.OneulBam.josa(e.name, '은', '는') : '은(는)';
+      toast(e.name + josaN + ' 저장된 좌표가 없어 라이브뷰에서 찾을 수 없습니다.');
       return;
     }
     close(false);

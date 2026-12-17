@@ -706,7 +706,8 @@ window.ParallaxDev = (function () {
     if (!isAdminNow()) { toast('개발자 계정이 아닙니다.'); return; }
     var key = kind + ':' + id;
     if (S.pending.busy[key]) return;
-    if (action === 'delete' && !window.confirm('이 ' + (kind === 'post' ? '글' : kind === 'comment' ? '댓글' : '사진') + '을(를) 지울까요? 되돌릴 수 없습니다.')) return;
+    /* v3.181 — 「을(를)」 괄호 대신 정확한 조사 하나로 (글·댓글·사진은 모두 「을」) */
+    if (action === 'delete' && !window.confirm('이 ' + (kind === 'post' ? '글' : kind === 'comment' ? '댓글' : '사진') + '을 지울까요? 되돌릴 수 없습니다.')) return;
     S.pending.busy[key] = true;
     if (btn) { btn.disabled = true; }
     var job;
