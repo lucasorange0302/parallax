@@ -115,7 +115,8 @@ def part_a():
     # v3.184 — 맨 위 회차가 새 판으로 바뀌어, 이 판의 기록이 README 위쪽에 남아 있는지로 고정합니다.
     T.ok('A10 README 에 v3.183 회차 기록이 남아 있음',
          '## 2026-12-17 23시' in readme[:20000] and '「v3.183」' in readme[:20000], readme[:60])
-    T.ok('A11 공지 기록에 3.183 이 남아 있음', '"v": "3.183"' in notices[:2000], notices[:120])
+    # v3.187 — 회차가 쌓여 창(2000자)을 넘어선 기록도 남아 있는지로 확인합니다.
+    T.ok('A11 공지 기록에 3.183 이 남아 있음', '"v": "3.183"' in notices, notices[:120])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A12 %s 표기 v3.183' % f,

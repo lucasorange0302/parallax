@@ -647,10 +647,14 @@
       ? A.fmtClock(start) + '–' + A.fmtClock(end)
       : (n.astro.dusk ? '—' : '천문박명 없음');
     const noMoon = noMoonDarkHours(c);
-    $('#heroDarkHours').textContent = (start && end)
-      ? '약 ' + hoursToHM(c.darkHours) + ' · ' + (noMoon < 0.34
+    /* v3.187 — 1280 넓은 카드의 좁은 칸(182px)에서 「… 4시간」 다음 줄에 「12분」만
+       떨어졌습니다(실측: 마지막 줄 24px). 값(「4시간 12분」)만 끊기지 않는 칸으로 묶어
+       통째로 다음 줄로 가게 합니다 — 칸 너비(182px)와 글자는 그대로입니다. */
+    const hm = function (h) { return '<span class="nw">' + hoursToHM(h) + '</span>'; };
+    $('#heroDarkHours').innerHTML = (start && end)
+      ? '<span class="nw">약 ' + hoursToHM(c.darkHours) + '</span> · ' + (noMoon < 0.34
           ? (c.night.moonUpAllNight ? '달이 밤새 떠 있습니다' : '달 없는 시간 거의 없음')
-          : '달 없는 시간 ' + hoursToHM(noMoon))
+          : '달 없는 시간 ' + hm(noMoon))
       : '박명 조건을 확인하세요';
 
     const score = c.score;
@@ -753,17 +757,26 @@
     // TOP 3 (맨눈)
     const recs = recommend(c, 1, 3);
     const top = $('#heroTop3');
+    /* v3.187 — 카드의 추천 목록에 이름과 눈금을 붙입니다. 수정 전에는 「1 목성 · 남서 59° ·
+       막대 23:46–07:41」만 있어, 무엇이 높은 순인지 · 숫자 둘이 방위와 고도인지 · 막대가 무엇인지
+       알 길이 title(폰에서는 보이지 않음)에만 있었습니다. 뜻은 「오늘 밤 추천 천체」 패널이 쓰는
+       말(「막대는 오늘 밤 고도 20° 이상 시간」)과 같은 말로 적습니다. */
+    const topHead = '<div class="top3-head"><span class="sum-label">오늘 밤 맨눈 추천</span>' +
+      '<span class="top3-order">지금 보기 좋은 순</span></div>';
+    const topNote = '<p class="top3-note">남서 59°는 방위·고도 · 막대는 그 천체가 고도 20° 이상으로 ' +
+      '보이는 시간(못 미치면 「지평선 위」) · 흰 줄은 지금</p>';
     if (!recs.length) {
-      top.innerHTML = '<div class="top3-item">지금 이 시간대에 맨눈으로 볼 만한 대상이 없습니다. 시각을 22시로 바꿔 보세요.</div>';
+      top.innerHTML = topHead +
+        '<div class="top3-item">지금 이 시간대에 맨눈으로 볼 만한 대상이 없습니다. 시각을 22시로 바꿔 보세요.</div>';
     } else {
-      top.innerHTML = recs.map(function (r, i) {
+      top.innerHTML = topHead + recs.map(function (r, i) {
         const band = nightBandHtml(c, r.obj, false);
         return '<div class="top3-item" data-obj="' + esc(r.obj.id) + '">' +
           '<span class="top3-rank">' + (i + 1) + '</span>' +
           '<strong>' + esc(r.obj.name) + '</strong>' +
           '<span class="top3-why">' + esc(r.why) + '</span>' +
           (band ? '<span class="top3-band">' + band + '</span>' : '') + '</div>';
-      }).join('');
+      }).join('') + topNote;
       $$('.top3-item[data-obj]').forEach(function (el) {
         el.style.cursor = 'pointer';
         el.addEventListener('click', function () { openObject(el.getAttribute('data-obj')); });
@@ -10396,7 +10409,7 @@
      지평선 아래 고도를 「—」 → 「지평선↓」(카드와 같은 낱말), 관측 배지 폭 54px 로 통일,
      도감 카드·상세 창에서 별자리가 없는 천체(태양·달)의 이름 없는 「—」 삭제,
      구름 구간 범례의 경계값 중복(0–25/25–50/50–85/85 이상) → 실제 판정과 같은 구간. */
-  const APP_PATCH = '96';
+  const APP_PATCH = '97';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

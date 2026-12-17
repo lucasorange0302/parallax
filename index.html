@@ -309,7 +309,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.186</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.187</p>
         </div>
       </div>
     </div>
@@ -446,17 +446,17 @@ body.red #bwSplash .bws-veil{
               </svg>
               <span id="heroScoreNum">—</span>
             </div>
-            <div class="sum-label term" data-tip="달 밝기·관측지 광공해·어두운 시간·시간별 구름양·강수를 종합한 '깊은하늘 관측' 지수입니다. 구름이 많을수록 점수가 크게 떨어집니다. 달과 행성은 이 점수와 별개로 언제든 볼 수 있습니다.">오늘 밤 관측 지수 <span class="score-tier" id="heroScoreTier" hidden></span></div>
+            <div class="sum-label term" data-tip="달 밝기·관측지 광공해·어두운 시간·시간별 구름양·강수를 종합한 '깊은하늘 관측' 지수입니다. 구름이 많을수록 점수가 크게 떨어집니다. 달과 행성은 이 점수와 별개로 언제든 볼 수 있습니다. 0~100점을 네 단계로 나눕니다 — 80 이상 최상 · 60–79 양호 · 40–59 보통 · 39 이하 어려움.">오늘 밤 관측 지수 <span class="score-tier" id="heroScoreTier" hidden></span></div>
             <div class="score-basis" id="heroScoreBasis" aria-live="polite">—</div>
           </div>
         </div>
-        <div class="sum-top3" id="heroTop3"></div>
+        <div class="sum-top3" id="heroTop3" role="group" aria-label="오늘 밤 맨눈 추천"></div>
       </div>
       <div class="summary-side">
         <div class="sum-side-row"><span>일몰</span><strong id="heroSunset">—</strong></div>
         <div class="sum-side-row"><span>천문박명 끝</span><strong id="heroDusk">—</strong></div>
         <div class="sum-side-row"><span>새벽 박명 시작</span><strong id="heroDawn">—</strong></div>
-        <div class="sum-side-row"><span>달 출/몰</span><strong id="heroMoonRS">—</strong></div>
+        <div class="sum-side-row"><span class="term" data-tip="왼쪽이 달이 뜨는 시각(출), 오른쪽이 지는 시각(몰)입니다. 그 밤에 달이 없으면 다음 월출 시각을 적습니다.">달 출/몰</span><strong id="heroMoonRS">—</strong></div>
         <div class="sum-side-row"><span class="term" id="heroCloudLbl" data-tip="관측 지수와 같은 기준의 구름·강수입니다 — 시각을 고르지 않았을 때는 그 밤(어두운 시간) 평균, 시각을 고르면 그 시각 한 시간입니다. (Open-Meteo)">구름(밤 평균)</span><strong id="heroCloud">—</strong></div>
         <div class="sum-side-row"><span class="term" data-tip="내 위치 기준 하늘의 '현재 시각'. 적경 0h가 남중하는 때를 0시로 셉니다. 별이 지금 어디 있는지 계산하는 기준입니다.">지방항성시</span><strong id="heroLst">—</strong></div>
         <!-- v3.145 — 두 버튼을 한 줄에: ① 글로 복사 ② 그림 카드로 저장(1080×1350) -->
@@ -555,7 +555,7 @@ body.red #bwSplash .bws-veil{
         <span class="panel-note">정시마다 그 시각 가장 잘 보이는 천체</span>
       </div>
       <div class="hourly-plan" id="hourlyPlan"></div>
-      <p class="panel-foot">정시 기준 · 고도 20° 이상 우선 · 같은 천체가 이어지면 「이어서」로 표시합니다.</p>
+      <p class="panel-foot">정시 기준 · 고도 20° 이상 우선 · 같은 천체가 이어지면 「이어서」로 표시합니다 · 카드의 「북동 84°」는 방위·고도, 「+3.4등」은 겉보기 등급(작을수록 밝음)입니다.</p>
     </div>
 
     <!-- 앞으로 30일 별 보기 좋은 날 -->

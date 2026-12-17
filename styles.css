@@ -422,6 +422,13 @@ body.red #btnNow[aria-pressed="true"] { background: rgba(255, 106, 61, .18); col
 }
 #scoreArc { transition: stroke-dashoffset .9s cubic-bezier(.2, .8, .2, 1); }
 .sum-top3 { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+/* v3.187 — 추천 목록에 이름표(왼쪽)와 순서(오른쪽), 그리고 눈금 한 줄.
+   목록이 무엇인지 · 숫자 둘(방위·고도)과 막대가 무엇인지 화면에서 읽히게 합니다. */
+.top3-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px; }
+.top3-head .sum-label { letter-spacing: .02em; }
+.top3-order { font-size: .68rem; color: var(--muted); white-space: nowrap; }
+.top3-note { margin: 0 2px; font-size: .68rem; line-height: 1.5; color: var(--faint); word-break: keep-all; }
+.nw { white-space: nowrap; }
 .top3-item {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 10px;
   background: rgba(255, 255, 255, .045); border: 1px solid var(--border);
