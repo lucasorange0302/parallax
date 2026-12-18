@@ -27,15 +27,16 @@
 
 ### ⑥ 🔍 전수 점검
 - 수정 전 v3.188 실서버 20화면 × 5기기 **문제 묶음 0** → 수정 뒤 로컬 `audit_v3152` **0** · `audit_flows_1213` **30/30**.
-- 관측 명소 34곳 URL(오늘 실측): 정상 28 · 404 2(영양 반딧불이천문대 · 영천 보현산천문과학관) · 응답 없음/연결 차단 4(김해천문대 · 부산시민천문대 · 무주반디별천문대 · 신안 증도) — 주소가 바뀌었다는 근거가 없어 그대로.
+- 관측 명소 34곳 URL(오늘 실측): 정상 **28** · 이 환경 방화벽이 404/차단으로 돌려준 곳 **3**(영양 반딧불이천문대 · 영천 보현산천문과학관 · 제주별빛누리공원) · 응답 없음 **3**(강화 마니산 · 김해천문대 · 부산시민천문대) — 주소가 바뀌었다는 근거가 없어 그대로.
 - Supabase `pending_moderation_count()` 0 / 0 / 0. 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로.
 
 ### ⑦ ✅ 검증·배포
 - 새 검사 `tools/test_v3189.py` — 판·소스 계약 15 · 인쇄 실측 6 · 레드라이트 1 · 글자 크기 4 · 눈금 4 · 폭별 5 = **35검사**, 로컬 35/35.
 - 회귀(로컬): `test_v3188` 38/38 · `test_v3187` 64/64 · `test_v3186` 66/66 · `test_v3185` 45/45 · `test_v3184` 52/52 · `audit_v3152` 0 · `audit_flows_1213` 30/30.
 - 기대값을 옮긴 곳: `test_v3188` A1·A2(판 v3.189·캐시 2026-12-18.6) · `test_v3187` A13·A14·A15·A16·A17·B12(눈금이 「남서 59°」 고정 → 그날 값, README 첫 절·공지 1번·공지 161개).
-- `sw.js` 캐시 **`2026-12-18.6`** · 앱 **`v3.189`** · 공지 재생성(**161개**).
-- 스크린샷 `/workspace/screenshots/v3189/` — before(v3.188 실서버) ↔ after: `before_print_today.pdf` ↔ `after_print_today.pdf`(6쪽) · `before_red_card_390` ↔ `after_red_card_390` · `before_red_cross_390` ↔ `after_red_cross_390` · `before_fs21_sitecard_360` ↔ `after_fs21_sitecard_360` · `before_today_note_390` ↔ `after_today_note_390`, 화면 전수 `before_*_390/1280`.
+- `sw.js` 캐시 **`2026-12-18.6`** · 앱 **`v3.189`** · 공지 재생성(**161개**) · 코드 커밋 **`b342e68`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.189` + `2026-12-18.6`** · 여덟 파일 해시 세 곳 동일(`64a9006570`·`5e42899804`·`cd274df2e4`·`70ab55ca6e`·`92c85b0ef6`·`f99d0cdac0`·`8d554f8d00`·`8731bc7fc0`) · 새 검사 **로컬 35/35 · Vercel 35/35 · GitHub Pages 35/35** · 실서버 `audit_v3152` **0** · `audit_flows_1213` **30/30**.
+- 스크린샷 `/workspace/screenshots/v3189/` — before(v3.188 실서버) ↔ after(v3.189): `before_print_today.pdf` ↔ `after_print_today.pdf`(둘 다 6쪽) · `before_red_card_390` ↔ `after_red_card_390`(봉우리 끝 민트 점 → 붉은 색) · `before_red_cross_390` ↔ `after_red_cross_390` · `before_fs21_sitecard_360` ↔ `after_fs21_sitecard_360`(카드가 화면 안으로) · `before_today_note_390` ↔ `after_today_note_390`(「남서 59°」 → 「동 60°」), 화면 전수 `before_*_390/1280` 16장. `/workspace/screenshots/v3189_remote/` — `r_today_390`·`r_calendar_390`·`r_sites_390`·`r_records_390`·`r_notices_390`·`r_manual_390`·`r_plan_390`·`r_today_1280`·`r_calendar_1280`·`r_print_today.pdf`·`r_print_today_1.png` 11장.
 
 ### 남긴 판단
 - **인쇄만 바꿨습니다** — 화면 색·배치·값은 한 곳도 건드리지 않았습니다. 인쇄는 앱 안의 「플랜 인쇄 · PDF」와 브라우저 인쇄(Ctrl+P)가 같은 규칙을 씁니다.
