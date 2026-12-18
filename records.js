@@ -824,7 +824,9 @@
         '</div>' +
         '<button type="button" class="rec-lucky" id="recLucky">🎲 오늘의 기록 뽑기</button>' +
       '</div>' +
-      '<p class="rec-guide">카드를 누르면 펼쳐져요. <b>🎯 라이브뷰에서 찾기</b>를 누르면 라이브 하늘 화면이 그 방향으로 돌아가요. <span class="rec-count" id="recCount" aria-live="polite"></span></p>' +
+      /* v3.195 — 화면 소개(section-sub)가 이미 「카드를 누르면 펼쳐지고」를 말하므로 안내 줄에서는
+         같은 말을 빼고, 버튼 이름과 동작만 남깁니다. */
+      '<p class="rec-guide"><b>🎯 라이브뷰에서 찾기</b>를 누르면 라이브 하늘 화면이 그 방향으로 돌아가요. <span class="rec-count" id="recCount" aria-live="polite"></span></p>' +
       '<div class="rec-list" id="recList"></div>' +
       '<p class="rec-foot">수치는 공개 논문·NASA·ESA 자료에서 확인한 값이고, 측정이 갈리는 값은 <b>확실히 알아 두세요</b>에 함께 적었습니다.</p>';
     renderList();

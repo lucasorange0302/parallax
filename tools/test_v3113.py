@@ -151,7 +151,7 @@ def run(base):
             mc = pg.evaluate(MAGCHECK)
             def num(x):
                 try:
-                    return round(float(str(x).replace('+', '').replace('등', '').strip()), 1)
+                    return round(float(str(x).replace('+', '').replace('\u2212', '-').replace('등', '').strip()), 1)
                 except Exception:
                     return None
             same = {k: (mc['rows'].get(k), mc['cards'].get(k)) for k in ('금성', '목성', '수성')

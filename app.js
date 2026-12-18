@@ -16,7 +16,11 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
-  const nf = function (v, d) { return Number(v).toFixed(d == null ? 0 : d); };
+  /* v3.195 — 화면에 적는 음수 부호는 한 꼴(U+2212 −)로. toFixed 가 돌려주는 ASCII 하이픈(-)을
+     그대로 두면 같은 화면에서 「−2.6등」(일정 문장)과 「-0.8」(행성 등급)이 섞입니다.
+     자료·계산값은 그대로 두고 화면에 그릴 때만 바꿉니다. */
+  const minus = function (s) { return String(s).replace(/^-(?=\d)/, '\u2212'); };
+  const nf = function (v, d) { return minus(Number(v).toFixed(d == null ? 0 : d)); };
 
   /* v3.188 — 화면에 적는 날짜는 한 꼴(2026.12.18)로.
      자료는 ISO('2026-12-18') 그대로 두고 **그릴 때만** 바꿉니다. 전에는 같은 앱에서
@@ -1438,7 +1442,7 @@
       ['시민박명', A.fmtClock(n.civil.dusk) + '–' + A.fmtClock(n.civil.dawn)],
       ['항해박명', A.fmtClock(n.nautical.dusk) + '–' + A.fmtClock(n.nautical.dawn)],
       ['천문박명', A.fmtClock(n.astro.dusk) + '–' + A.fmtClock(n.astro.dawn)],
-      ['태양 고도(선택 시각)', Math.round(c.sunHor.alt) + '°'],
+      ['태양 고도(선택 시각)', minus(Math.round(c.sunHor.alt)) + '°'],
       ['태양 적위', nf(c.sun.decD, 1) + '°']
     ];
     $('#sunFacts').innerHTML = sunFacts.map(function (f) {
@@ -2180,7 +2184,7 @@
       s += '<circle cx="' + sp.x.toFixed(1) + '" cy="' + sp.y.toFixed(1) + '" r="6.5" fill="' +
         (red ? '#ffb08a' : '#ffe9a8') + '"/>';
       reserveDot(sp.x, sp.y, 12);
-      putPlanetLabel('태양 ' + Math.round(sunAlt) + '°', sp.x, sp.y, 10, red ? '#ffc0a4' : '#fff3cd', 12);
+      putPlanetLabel('태양 ' + minus(Math.round(sunAlt)) + '°', sp.x, sp.y, 10, red ? '#ffc0a4' : '#fff3cd', 12);
     }
 
     // 방위 글자·고도 눈금이 차지한 자리는 이름표가 비켜 갑니다.
@@ -4758,7 +4762,7 @@
     const raw = $('#decCheck').value;
     if (raw === '') { el.innerHTML = '<p class="muted small">적위를 입력하면 최고 고도와 관측 가능 여부를 계산합니다.</p>'; return; }
     const dec = Number(raw);
-    if (!isFinite(dec) || Math.abs(dec) > 90) { el.innerHTML = '<p class="muted small">적위는 -90°~+90° 사이로 입력하세요.</p>'; return; }
+    if (!isFinite(dec) || Math.abs(dec) > 90) { el.innerHTML = '<p class="muted small">적위는 −90°~+90° 사이로 입력하세요.</p>'; return; }
     const lat = state.site.lat;
     const maxAlt = 90 - Math.abs(lat - dec);
     const circumpolar = dec > 90 - lat;
@@ -5313,7 +5317,7 @@
     const legend = '짙은 띠 = 완전한 어둠';
     if (cv.neverUp) {
       return { peak: '이 밤엔 지평선 아래',
-        line: '가장 높아도 ' + Math.round(cv.maxAlt) + '° (' + A.fmtClock(cv.maxJd) + ') · ' + legend };
+        line: '가장 높아도 ' + minus(Math.round(cv.maxAlt)) + '° (' + A.fmtClock(cv.maxJd) + ') · ' + legend };
     }
     if (cv.goodFrom != null) {
       const mins = Math.round((cv.goodTo - cv.goodFrom) * 1440);
@@ -5431,7 +5435,7 @@
     ctx.font = '600 10px system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = C.txt;
-    const peakLabel = A.fmtClock(cv.maxJd) + ' · ' + Math.round(cv.maxAlt) + '°';
+    const peakLabel = A.fmtClock(cv.maxJd) + ' · ' + minus(Math.round(cv.maxAlt)) + '°';
     const lx = clamp(px, x0 + 30, x1 - 30);
     ctx.fillText(peakLabel, lx, Math.max(11, py - 8));
     /* ⑥ 지금 — 세로 점선 + 곡선 위 점 */
@@ -6705,7 +6709,7 @@
       syncCache[key] = txt;
     };
     set('#liveAzVal', azR + '°', 'azV');
-    set('#liveAltVal', altR + '°', 'altV');
+    set('#liveAltVal', minus(altR) + '°', 'altV');
     const fovTxt = fmtFov(live.fov);
     set('#liveFovVal', fovTxt, 'fovV');
     set('#liveFovVal2', fovTxt, 'fovV2');
@@ -6713,7 +6717,7 @@
        수직 1° 안에서는 방위 대신 「천정」·「천저」라고 적어 숫자 점프를 없앱니다. */
     const poleTxt = Math.abs(live.alt) >= 89 ? (live.alt > 0 ? '천정' : '천저') : '';
     set('#liveAzChip', poleTxt ? '방위 — · ' + poleTxt : '방위 ' + azR + '° ' + dirName(azR), 'azC');
-    set('#liveAltChip', '고도 ' + altR + '°', 'altC');
+    set('#liveAltChip', '고도 ' + minus(altR) + '°', 'altC');
   }
 
   /* v3.134 — 낮 하늘·땅빛을 섞던 색 도구(mixHex·rgbA·rgbParts·mixRGB·scaleRgb·mixRGBA)는
@@ -8643,7 +8647,7 @@
         rings.forEach(function (alt) {
           const p = project(alt, live.az);
           if (!inBox(p, 8)) return;
-          drawLabel(alt + '°', p.x + 7, p.y - 5, pal.gridMain, '700 10px system-ui, sans-serif');
+          drawLabel(minus(alt) + '°', p.x + 7, p.y - 5, pal.gridMain, '700 10px system-ui, sans-serif');
         });
         ctx.restore();
       }
@@ -8668,7 +8672,7 @@
       ctx.arc(p.x, p.y, 4.2, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
-      drawLabel(zz[0] + ' ' + zz[1] + '°', p.x + 11, p.y + 4, pal.gridMain, '700 10px system-ui, sans-serif');
+      drawLabel(zz[0] + ' ' + minus(zz[1]) + '°', p.x + 11, p.y + 4, pal.gridMain, '700 10px system-ui, sans-serif');
     });
 
     /* 방위 글자 — 격자와 상관없이 늘 또렷하게(방위 각도 함께) */
@@ -10508,7 +10512,13 @@
      네 묶음 13줄 + 맨 위 「📘 패럴랙스 사용 설명서」 리드 줄 = 14줄 그대로, 한 줄씩 같은 이름 · 같은 설명으로
      (views.js · styles.css 와 함께). 폰에서 눌러도 반응이 없던 조작 32개 — 지도 SVG 지역·명소 마커 17(가리키기 포함),
      관측 로그 1~5 눈금 10, 설명서 「열기」 버튼 줄 5 → v3.184 의 세 눈금으로 답하게. */
-  const APP_PATCH = '104';
+  /* v3.195 — 22시 대규모 업데이트: 「음수 부호는 한 꼴로, 시각별 관측 지수 13칸은 손끝 크기로」 —
+     화면에 적는 음수의 부호가 같은 화면에서 U+2212(−)와 ASCII 하이픈(-)으로 섞이던 것
+     (오늘 밤 태양 고도·행성 등급·시간대별 등급, 도감 등급, 가이드 적위, 원리 문장 등) → 화면에 그릴 때 한 꼴(−)로 (nf · minus 헬퍼).
+     시각별 관측 지수 13칸(.cc-sc) 높이 21px(폰 18px) → 28px, 글자 .66rem — 24px 미만 버튼 13 → 0.
+     스카이맵 방향 칩(.tm-chip.tm-dir) 폭 23 → 27px · 설명서 금빛 리드 줄의 「→」 대비 4.35 → AA 이상(--muted).
+     우주 기록관 안내 줄이 소개 문장과 「카드를 누르면 펼쳐져요」를 두 번 말하던 것을 한 번으로. */
+  const APP_PATCH = '105';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -11636,7 +11646,7 @@
 
   function fmtDecl(d) {
     if (!isFinite(d)) return '—';
-    return (d > 0 ? '+' : '') + d.toFixed(1) + '°';
+    return (d > 0 ? '+' : '') + minus(d.toFixed(1)) + '°';
   }
 
   function paintMagDecl() {
@@ -13527,9 +13537,9 @@
     row.innerHTML = r.picks.map(function (p) {
       const when = p.group === 'meteor'
         ? (p.days === 0 ? '오늘 극대' : (p.days > 0 ? '극대 D-' + p.days : '극대 지남'))
-        : dirName(p.az) + ' ' + Math.round(p.alt) + '°';
+        : dirName(p.az) + ' ' + minus(Math.round(p.alt)) + '°';
       const tip = p.group === 'meteor'
-        ? '유성우 복사점이 ' + dirName(p.az) + ' ' + Math.round(p.alt) + '°입니다 — 복사점만 보지 말고 하늘 전체를 넓게 보세요.'
+        ? '유성우 복사점이 ' + dirName(p.az) + ' ' + minus(Math.round(p.alt)) + '°입니다 — 복사점만 보지 말고 하늘 전체를 넓게 보세요.'
         : p.name + ' 방향으로 라이브 하늘을 돌립니다';
       return '<button class="lb-chip' + (cur === p.id ? ' is-on' : '') + '" type="button" data-lb="' + esc(p.id) +
         '" title="' + esc(tip) + '"><span class="lb-ico" aria-hidden="true">' + liveBestIcon(p) + '</span>' +
@@ -13542,7 +13552,7 @@
         aimObject(id);
         /* 유성우는 복사점을 보는 것이 아니라 하늘 전체를 보는 관측입니다 — 누른 뒤에 한 줄 더. */
         if (pick && pick.group === 'meteor') {
-          toast('복사점이 ' + dirName(pick.az) + ' ' + Math.round(pick.alt) + '°입니다 — 유성은 복사점만 보지 말고 하늘 전체를 넓게 보세요.');
+          toast('복사점이 ' + dirName(pick.az) + ' ' + minus(Math.round(pick.alt)) + '°입니다 — 유성은 복사점만 보지 말고 하늘 전체를 넓게 보세요.');
         }
         $$('#liveBestRow .lb-chip').forEach(function (x) { x.classList.toggle('is-on', x === b); });
         /* 폰에서는 조작 시트가 하늘을 반쯤 덮고 있어, 고른 뒤에는 접어 하늘이 보이게 합니다. */
@@ -15539,7 +15549,7 @@
     $('#btnApplyCoords').addEventListener('click', function () {
       const lat = Number($('#latInput').value), lon = Number($('#lonInput').value);
       if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
-        toast('위도(-90~90)와 경도(-180~180)를 확인하세요.');
+        toast('위도(−90~90)와 경도(−180~180)를 확인하세요.');
         return;
       }
       const prevDecl = siteDeclination();     // v3.92 — 관측지 변경 전 편각

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.193 → v3.194 — 「설명서의 더보기 목록이 실제 ☰ 더보기와 한 줄씩 같게 · 손끝에 남은 세 곳도 답하게」
+"""🚀 PARALLAX v3.193 → v3.195 — 「설명서의 더보기 목록이 실제 ☰ 더보기와 한 줄씩 같게 · 손끝에 남은 세 곳도 답하게」
 
   20시 회차. 수정 전 v3.193 실서버 점검이 깨끗해(20화면 × 5기기 문제 묶음 0 ·
   audit_flows 30/30 · audit_v3152 0) 남현님 요청 ① 카드/버튼 마감과 ② 안내·정보 위계를
@@ -72,9 +72,9 @@ def part_source():
     views = (ROOT / 'views.js').read_text(encoding='utf-8')
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.194', "const APP_PATCH = '104'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.195', "const APP_PATCH = '105'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-18.11', "var VERSION = '2026-12-18.11'" in sw)
+    ok('A2 캐시 2026-12-18.12', "var VERSION = '2026-12-18.12'" in sw)
 
     s3 = section3(idx)
     # 메뉴 묶음 머리글과 설명서 묶음 머리글 비교 (index.html 안에서)
@@ -118,7 +118,7 @@ def part_source():
     ok('A9 views.js — 설명서 [data-open] 가 feedback 을 그 자리에서 연다',
        "if (k === 'feedback')" in views and 'window.Feedback.open();' in views
        and views.count('window.Feedback.open') >= 1, '')
-    ok('A10 styles.css — v3.194 눌림·hover 규칙 (kr-pt:active · lf-tick:active · mn-row:active · kr-pt:hover)',
+    ok('A10 styles.css — v3.195 눌림·hover 규칙 (kr-pt:active · lf-tick:active · mn-row:active · kr-pt:hover)',
        '.kr-pt:active { opacity: .72; }' in css
        and '.lf-tick:active { transform: translateX(-50%) scale(.88); opacity: .8; }' in css
        and '.mn-row:active { transform: scale(.955); opacity: .78; }' in css
@@ -126,13 +126,13 @@ def part_source():
     ok('A11 단일 파일판에도 같은 내용', 'class="mn-row mn-row-lead" href="#manual"' in single
        and '<b>딥스카이 확장</b>' in single and '<b>사용자 피드백</b>' in single
        and ".lf-tick:active { transform: translateX(-50%) scale(.88); opacity: .8; }" in single
-       and "APP_PATCH = '104'" in single, '')
-    ok('A12 README 첫 절이 v3.194', readme.lstrip().startswith('## 2026-12-18 20시') and '「v3.194」' in readme[:2500],
+       and "APP_PATCH = '105'" in single, '')
+    ok('A12 README 첫 절이 v3.195', readme.lstrip().startswith('## 2026-12-18 22시') and '「v3.195」' in readme[:2500],
        readme[:50])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A13 %s 표기 v3.194' % f, '>PARALLAX v3.194</p>' in html)
-    ok('A14 단일 파일판 표기 v3.194', '>PARALLAX v3.194</p>' in single)
+        ok('A13 %s 표기 v3.195' % f, '>PARALLAX v3.195</p>' in html)
+    ok('A14 단일 파일판 표기 v3.195', '>PARALLAX v3.195</p>' in single)
 
 
 # ---------------------------------------------------------------- Force (CDP)

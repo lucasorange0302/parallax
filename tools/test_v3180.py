@@ -106,7 +106,7 @@ def part_a():
     label = 'PARALLAX v%d.%d' % (n // 10, (n % 10) * 10 + p)
     T.ok('A1 app.js 판 상수 → v3.180 이상', (n // 10, (n % 10) * 10 + p) >= (3, 180), label)
     T.ok('A2 sw.js 캐시 2026-12-17.4 이상',
-         bool(re.search(r"var VERSION = '(2026-12-17\.(?:[4-9]|1\d)|2026-12-1[89]\.\d|202[7-9]-\d\d-\d\d\.\d)';", sw)),
+         bool(re.search(r"var VERSION = '(2026-12-17\.(?:[4-9]|1\d)|2026-12-1[89]\.\d+|202[7-9]-\d\d-\d\d\.\d)';", sw)),
          re.search(r"var VERSION = '([^']+)'", sw).group(1))
     T.ok('A3 문단 balance 규칙', '.section-sub, .hero-sub, .cat-panel-lead, .fv-txt span { text-wrap: balance; }' in css)
     T.ok('A4 제목 pretty 규칙', 'h1, h2, .section-head h2 { text-wrap: pretty; }' in css)

@@ -90,7 +90,7 @@ def part_a():
     label = 'PARALLAX v%d.%d' % (rel // 10, (rel % 10) * 10 + pat)
     T.ok('A1 app.js 판 상수 → v3.183 이상', (rel // 10, (rel % 10) * 10 + pat) >= (3, 183), label)
     T.ok('A2 sw.js 캐시 2026-12-17.7 이상',
-         bool(re.search(r"var VERSION = '(2026-12-17\.(?:[7-9]|1\d)|2026-12-1[89]\.\d|202[7-9]-\d\d-\d\d\.\d)';", sw)),
+         bool(re.search(r"var VERSION = '(2026-12-17\.(?:[7-9]|1\d)|2026-12-1[89]\.\d+|202[7-9]-\d\d-\d\d\.\d)';", sw)),
          re.search(r"var VERSION = '([^']+)'", sw).group(1))
     T.ok('A3 표 숫자 칸 오른쪽 정렬 규칙(2~8열 · ≥561px)',
          re.search(r'@media \(min-width: 561px\) \{\s*#planetTable th:nth-child\(n\+2\):nth-child\(-n\+8\),\s*'

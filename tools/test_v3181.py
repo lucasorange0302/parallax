@@ -94,7 +94,7 @@ def part_a():
     label = 'PARALLAX v%d.%d' % (n // 10, (n % 10) * 10 + p)
     T.ok('A1 app.js 판 상수 → v3.181 이상', (n // 10, (n % 10) * 10 + p) >= (3, 181), label)
     T.ok('A2 sw.js 캐시 2026-12-17.5 이상',
-         bool(re.search(r"var VERSION = '(2026-12-17\.(?:[5-9]|1\d)|2026-12-1[89]\.\d|202[7-9]-\d\d-\d\d\.\d)';", sw)),
+         bool(re.search(r"var VERSION = '(2026-12-17\.(?:[5-9]|1\d)|2026-12-1[89]\.\d+|202[7-9]-\d\d-\d\d\.\d)';", sw)),
          re.search(r"var VERSION = '([^']+)'", sw).group(1))
     T.ok('A3 학습관 탭 4열 격자 규칙',
          bool(re.search(r'\.learn-tabs \{\s*display: grid;\s*grid-template-columns: repeat\(4, minmax\(0, 1fr\)\);', css)))

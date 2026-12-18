@@ -73,7 +73,7 @@ def part_a():
     label = 'PARALLAX v%d.%d' % (rel // 10, (rel % 10) * 10 + pat)
     T.ok('A1 app.js 판 상수 → v3.182 이상', (rel // 10, (rel % 10) * 10 + pat) >= (3, 182), label)
     T.ok('A2 sw.js 캐시 2026-12-17.6 이상',
-         bool(re.search(r"var VERSION = '(2026-12-17\.(?:[6-9]|1\d)|2026-12-1[89]\.\d|202[7-9]-\d\d-\d\d\.\d)';", sw)),
+         bool(re.search(r"var VERSION = '(2026-12-17\.(?:[6-9]|1\d)|2026-12-1[89]\.\d+|202[7-9]-\d\d-\d\d\.\d)';", sw)),
          re.search(r"var VERSION = '([^']+)'", sw).group(1))
     T.ok('A3 라이브 HUD 칩 min-height 30', 'align-items: center; min-height: 30px;' in css
          and re.search(r'\.live-chip \{[^}]*min-height: 30px', css, re.S) is not None)
