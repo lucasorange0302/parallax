@@ -2888,6 +2888,12 @@ body.red .more-item:hover{ background: rgba(255, 106, 61, .12); }
 .cat-panel-lead { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
 .con-block .panel { margin-top: 0; }
 body.red .cat-tab.is-active { color: #1a0402; }
+/* v3.191 — 레드라이트에서 10px 안쪽 작은 글자 두 곳이 WCAG AA(4.5:1) 아래였습니다.
+   · .flag 「낮」(흰 0.07 위 --muted #d0734c) 4.39:1
+   · 활성 아닌 .cat-tab-num (흰 0.14 위 --muted) 4.04:1
+   색 계열은 그대로 두고 --muted 보다 한 단계 밝은 붉은빛으로 올려 5.3:1 · 4.9:1 로 맞춥니다. */
+body.red .flag:not(.flag-warn) { color: #e08258; }
+body.red .cat-tab:not(.is-active) .cat-tab-num { color: #e08258; }
 
 /* -------------------------------------------------------- 관측 지수 근거 */
 /* v3.135 — 오늘 밤 카드의 네 단계 이름(달력 칸과 같은 색·기준). */

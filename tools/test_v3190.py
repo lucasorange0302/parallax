@@ -50,9 +50,9 @@ def part_source():
     single = (ROOT / '패럴랙스지도.html').read_text(encoding='utf-8')
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.190', "const APP_PATCH = '100'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.191', "const APP_PATCH = '101'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-18.7', "var VERSION = '2026-12-18.7'" in sw)
+    ok('A2 캐시 2026-12-18.8', "var VERSION = '2026-12-18.8'" in sw)
     # ① 달력 칸 「달 없음」
     ok('A3 달력 칸이 「달 없음」으로 적음', "status = '달 없음'; sCls = ' is-none';" in app
        and "status = '없음'" not in app)
@@ -73,12 +73,12 @@ def part_source():
     ok('A9 단일 파일판에도 같은 내용', "status = '달 없음'; sCls = ' is-none';" in single
        and 'class="panel-foot">출 = 뜨는 시각' in single
        and '예보 범위(앞 16일) 안의 날은 구름·강수까지 반영합니다' in single
-       and "APP_PATCH = '100'" in single)
-    ok('A10 README 첫 절이 v3.190', readme.lstrip().startswith('## 2026-12-18 12시') and '「v3.190」' in readme[:2500],
+       and "APP_PATCH = '101'" in single)
+    ok('A10 README 첫 절이 v3.191', readme.lstrip().startswith('## 2026-12-18 14시') and '「v3.191」' in readme[:2500],
        readme[:60])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.190' % f, '>PARALLAX v3.190</p>' in html)
+        ok('A11 %s 표기 v3.191' % f, '>PARALLAX v3.191</p>' in html)
 
 
 # ---------------------------------------------------------------- B. 달력 실측(390·360)

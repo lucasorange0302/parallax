@@ -121,16 +121,30 @@ window.DDay = (function () {
     return t.replace(/,\s*한국에서 안 보임/g, '').replace(/\s*\(\s*한국에서 안 보임\s*\)/g, '').trim();
   }
 
+  /* v3.191 — D-Day 카드의 달 표기도 「오늘 밤」·일정 목록과 한 곳(moonLabel)에서 나옵니다.
+     예전에는 `' · 달 ' + e.moon` 으로 그대로 이어 붙여
+     · 설명형 위상에 「달」이 두 번(「달 가는 새벽달」)
+     · 값이 없는 일정(「—」)에 「달 —」
+     · 「약 95%」처럼 「약」이 붙은 두 꼴
+     이 카드에만 남아 있었습니다. 값이 없으면 달 칸을 통째로 뺐습니다(v3.186 과 같은 규칙). */
+  function moonText(m) {
+    if (window.OneulBam && typeof window.OneulBam.moonLabel === 'function') return window.OneulBam.moonLabel(m);
+    var s = String(m == null ? '' : m).replace(/^\s*달\s*/, '').trim();
+    if (!s || s === '—' || s === '-' || s === '–') return '';
+    return '달 ' + s;
+  }
+
   function cardHtml(e, i) {
     var n = daysUntil(e.date);
     var p = e.date.split('-');
+    var moon = moonText(e.moon);
     return '<button class="dd-card' + (n === 0 ? ' is-today' : '') + '" type="button" data-dd="' + i + '" ' +
       'aria-label="' + ariaFor(e) + '">' +
       '<span class="dd-top"><span class="dd-badge" data-days="' + n + '">' + ddayLabel(n) + '</span>' +
       '<span class="dd-kind">' + icon(e.type) + ' ' + esc(e.type) + '</span>' +
       (e.visible ? '' : '<span class="dd-hide">한국에서 안 보임</span>') + '</span>' +
       '<strong class="dd-title">' + esc(window.pxDottedText ? window.pxDottedText(titleText(e)) : titleText(e)) + '</strong>' +
-      '<span class="dd-meta">' + p[0] + '.' + p[1] + '.' + p[2] + ' (' + weekday(e.date) + ') · 달 ' + esc(e.moon) + '</span>' +
+      '<span class="dd-meta">' + p[0] + '.' + p[1] + '.' + p[2] + ' (' + weekday(e.date) + ')' + (moon ? ' · ' + esc(moon) : '') + '</span>' +
       scoreHtml(e) +
       '<span class="dd-go">그날 ' + eventTime(e) + ' 하늘로 →</span>' +
       '</button>';
@@ -229,6 +243,9 @@ window.DDay = (function () {
   return {
     render: render,
     repaint: repaint,
+    /* v3.191 — 일정 목록(app.js)도 「한국에서 안 보임」 괄호를 같은 규칙으로 덜어 내게 내보냅니다. */
+    titleText: titleText,
+    moonText: moonText,
     jump: function (i) { jump(i); },
     list: function () {
       return LIST.map(function (e) {

@@ -210,7 +210,11 @@ def part_b(br):
     T.ok('B15 「달 —」 0', e['dashMoon'] == 0, e['dashMoon'])
     T.ok('B16 다음 천문 이벤트에 「달」 이름', '· 달 ' in e['next'], e['next'][:90])
     mos = pg.evaluate("() => [...document.querySelectorAll('#eventList .event-meta .small')].map(e => e.textContent)")
-    T.ok('B17 일정 목록의 달 표기가 모두 「달 …」', bool(mos) and all(x.startswith('달 ') for x in mos), mos[:4])
+    # v3.191 — 설명형 달 위상(「가는 새벽달」·「밝은 달 …」·「하현 무렵」·「보름달 …」)은 앞에 「달」을
+    # 붙이지 않기로 했습니다(「달 밝은 달」 두 번 → 0). 숫자 밝기와 「달 없음」은 「달 …」 그대로.
+    T.ok('B17 일정 목록의 달 표기 — 숫자는 「달 …」, 설명형은 그대로', bool(mos) and all(
+         x.startswith('달 ') or x in ('가는 새벽달', '하현 무렵') or x.startswith('밝은 달') or x.startswith('보름달')
+         for x in mos), mos[:4])
     ctx.close()
 
     ctx, pg, errs = T.open_page(br, BASE or '', 'mobile.html', '#records', viewport=(390, 844), mobile=True)

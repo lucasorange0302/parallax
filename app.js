@@ -4277,14 +4277,31 @@
      숫자만인데 두 건만 「달 9%」로 들어와 목록에 「달 달 9%」로 찍혔고,
      「다음 천문 이벤트」 줄은 반대로 이름 없이 「· 23%」로 찍혔습니다.
      → 자료에 「달」이 붙어 있어도 떼고, 화면에는 늘 「달 9%」로 적습니다.
-     값이 없는 일정(「—」)에는 이름만 남기지 않고 통째로 빼서 「달 —」가 서지 않게 했습니다(v3.183 과 같은 규칙). */
+     값이 없는 일정(「—」)에는 이름만 남기지 않고 통째로 빼서 「달 —」가 서지 않게 했습니다(v3.183 과 같은 규칙).
+     v3.191 — 그 규칙이 숫자 밝기만이 아니라 **설명형 달 위상**에도 「달 」을 붙여
+     「달 밝은 달 (보름 3일 뒤)」·「달 보름달 (조건 최악)」·「달 가는 새벽달」·「달 하현 무렵」처럼
+     「달」이 두 번 찍혔습니다. 숫자 밝기와 「없음…」(「달 없음 · 삭」)에만 이름을 붙이고,
+     이미 달을 말하는 설명(「가는 새벽달」·「밝은 달 …」·「하현 무렵」·「보름달 …」)은 그대로 씁니다.
+     또 같은 밤 12/22 두 카드가 「달 약 95%」·「달 95%」로 갈라 적던 것 → 자료의 「약 」을 떼고
+     화면에는 「달 95%」 한 꼴로 적습니다(값은 그대로). */
   function moonLabel(m) {
-    const s = String(m == null ? '' : m).replace(/^\s*달\s*/, '').trim();
+    let s = String(m == null ? '' : m).replace(/^\s*달\s*/, '').trim();
     if (!s || s === '—' || s === '-' || s === '–') return '';
-    return '달 ' + s;
+    s = s.replace(/^약\s+/, '');
+    if (/^\d/.test(s)) return '달 ' + s;
+    if (/^없음/.test(s)) return '달 ' + s;
+    return s;
   }
 
   /* ------------------------------------------------------- 캘린더 */
+  /* v3.191 — 일정 목록의 제목. 「한국에서 안 보임」 배지가 바로 아래 붙는 줄에 제목까지
+     같은 말을 적어 「금환일식 (한국에서 안 보임)」 + 배지 「한국에서 안 보임」 이 두 번 찍혔습니다
+     (4줄). D-Day 카드가 쓰는 같은 규칙(events.js 의 titleText)으로 괄호만 덜어 내되,
+     「(스페인·이집트)」처럼 지역이 들어 있으면 그 지역은 남깁니다. 자료(data.js)는 그대로. */
+  function eventListTitle(e) {
+    if (e && e.visible === false && window.DDay && typeof window.DDay.titleText === 'function') return window.DDay.titleText(e);
+    return e ? e.title : '';
+  }
   function renderEvents() {
     const types = ['전체', '유성우', '월식', '일식', '행성', '달', '계절'];
     $('#eventFilters').innerHTML = types.map(function (t) {
@@ -4338,7 +4355,7 @@
       const p = e.date.split('-');
       return '<div class="event-item' + (e.sort < todayNum ? ' is-past' : '') + (i === nextIdx ? ' is-next' : '') + '">' +
         '<div class="event-date">' + p[0] + '.' + p[1] + '.' + p[2] + '<small>' + weekdayKR(e.date) + '요일</small></div>' +
-        '<div class="event-body"><strong>' + esc(dottedText(e.title)) + '</strong><p>' + esc(dottedText(e.body)) + '</p></div>' +
+        '<div class="event-body"><strong>' + esc(dottedText(eventListTitle(e))) + '</strong><p>' + esc(dottedText(e.body)) + '</p></div>' +
         '<div class="event-meta"><span class="event-type t-' + esc(e.type) + '">' + esc(e.type) + '</span>' +
         '<span class="badge ' + (e.visible ? 'badge-good' : 'badge-bad') + '">' + (e.visible ? '한국 관측 가능' : '한국에서 안 보임') + '</span>' +
         (moonLabel(e.moon) ? '<span class="small">' + esc(moonLabel(e.moon)) + '</span>' : '') + '</div>' +
@@ -10455,7 +10472,12 @@
      달력 칸 「없음」 → 「달 없음」(+ 안내문에 뜻) · 점수 제목을 배지와 같은 네 단계 경계(80·60·40)로
      (40~44 「아쉬운 밤」·60~64 「볼 만한 밤」 두 이름 → 0) · 「오늘 밤 행성」의 「출·남중·몰」과
      관측 배지에 뜻(표 머리글은 점선 낱말, 아래 발치 설명) · 달력 안내문 「앞 16일」을 예보 범위로 밝힘. */
-  const APP_PATCH = '100';
+  /* v3.191 — 14시 대규모 업데이트: 「같은 말은 한 번만, 한 밤은 한 꼴로」 —
+     달력 일정 목록의 제목+배지 「한국에서 안 보임」 두 번 → 0 (D-Day 카드 규칙 공유) ·
+     설명형 달 위상 앞의 「달」 두 번(「달 밝은 달」·「달 보름달」·「달 가는 새벽달」·「달 하현 무렵」) → 0 ·
+     같은 밤 두 카드의 「달 약 95%」·「달 95%」 → 「달 95%」 한 꼴 · D-Day 카드에도 같은 달 표기(「달 —」 잠재) ·
+     지도 발치에 「60점 이상 관측 좋음」 기준 · 레드라이트 작은 글자 2종(flag 4.39 · cat-tab-num 4.04) AA 이상으로. */
+  const APP_PATCH = '101';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -16837,6 +16859,9 @@
     /* v3.181 — 다른 모듈(즐겨찾기·라이브 즐겨찾기)이 「은(는)」 괄호 대신
        받침에 맞는 조사를 쓰도록 같은 함수를 내보냅니다. */
     josa: josa,
+    /* v3.191 — D-Day 카드(events.js)도 「오늘 밤」·일정 목록과 같은 달 표기를 쓰도록
+       moonLabel 하나를 내보냅니다(설명형 위상의 「달 달」·「달 —」·「약 」 제거). */
+    moonLabel: moonLabel,
     openObject: openObject,
     openConstellation: openConstellation,
     computeNight: computeNight,
