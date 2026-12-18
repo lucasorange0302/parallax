@@ -17,10 +17,14 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* v3.193 — data-screen 은 **화면(view) 이름 11가지**입니다(today·live·skymap·catalog·plan·
+     board·learn·news·lab·manual·mypage). 예전 표는 허브 안 서브탭 이름(spacearchive·calendar·
+     sites·guide·science)을 적어 두고 정작 board·manual·mypage 가 없어, 그 화면에서는
+     「첫 화면 화면」으로 채워졌습니다. 이제 화면 이름 하나하나를 앱의 이름 그대로 적습니다. */
   var SCREEN_KO = {
     today: '오늘 밤', live: '라이브 하늘', skymap: '전천 지도', catalog: '도감',
-    spacearchive: '관측 자료관', calendar: '관측 일정', sites: '관측 명소', lab: '계산기',
-    guide: '가이드', science: '원리', learn: '천문 학습관', news: '우주·천문 뉴스', plan: '체크리스트'
+    plan: '관측 계획', board: '커뮤니티', learn: '천문 학습관', news: '우주 소식 · 자료',
+    lab: '촬영 · 광학 계산기', manual: '사용 설명서', mypage: '마이페이지'
   };
   var CATS = [['bug', '🐞 버그 제보'], ['idea', '💡 기능 제안'], ['praise', '👏 칭찬·기타']];
 

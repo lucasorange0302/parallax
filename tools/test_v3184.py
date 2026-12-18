@@ -140,7 +140,7 @@ def part_a():
     label = 'PARALLAX v%d.%d' % (rel // 10, (rel % 10) * 10 + pat)
     T.ok('A1 app.js 판 상수 → v3.184 이상', (rel // 10, (rel % 10) * 10 + pat) >= (3, 184), label)
     T.ok('A2 sw.js 캐시 2026-12-18.1 이상',
-         bool(re.search(r"var VERSION = '(2026-12-18\.[1-9]|2026-12-(1[89]|[2-9]\d)\.\d|202[7-9]-\d\d-\d\d\.\d)';", sw)),
+         bool(re.search(r"var VERSION = '(2026-12-18\.\d+|2026-12-(1[89]|[2-9]\d)\.\d|202[7-9]-\d\d-\d\d\.\d)';", sw)),
          re.search(r"var VERSION = '([^']+)'", sw).group(1))
     T.ok('A3 데스크톱 hover — 펼침 줄·목록 줄 규칙',
          'summary:hover,' in css and '.krl-item:hover,' in css

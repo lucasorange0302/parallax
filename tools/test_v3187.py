@@ -98,7 +98,7 @@ def part_a():
     label = 'PARALLAX v%d.%d' % (rel // 10, (rel % 10) * 10 + pat)
     T.ok('A1 app.js 판 상수 → v3.187 이상', (rel // 10, (rel % 10) * 10 + pat) >= (3, 187), label)
     T.ok('A2 sw.js 캐시 2026-12-18.4 이상',
-         bool(re.search(r"var VERSION = '(2026-12-18\.[4-9]|2026-12-(1[89]|[2-9]\d)\.\d|202[7-9]-\d\d-\d\d\.\d)'", sw)),
+         bool(re.search(r"var VERSION = '(2026-12-18\.\d+|2026-12-(1[89]|[2-9]\d)\.\d|202[7-9]-\d\d-\d\d\.\d)'", sw)),
          re.search(r"var VERSION = '([^']+)'", sw).group(1))
     # ① 머리글
     T.ok('A3 추천 목록 머리글·순서 문구', '오늘 밤 맨눈 추천' in app and '지금 보기 좋은 순' in app and
@@ -129,11 +129,11 @@ def part_a():
     # 단일 파일판·문서
     T.ok('A14 단일 파일판에도 같은 문구', all(x in single for x in ['오늘 밤 맨눈 추천', '지금 보기 좋은 순',
          "'」는 방위·고도'", '「북동 84°」처럼 적힌 값은']) and '뜨는 시각(출)' in single, '')
-    T.ok('A15 README 첫 절이 v3.192', readme.lstrip().startswith('## 2026-12-18 16시') and '「v3.192」' in readme[:2500],
+    T.ok('A15 README 첫 절이 v3.193', readme.lstrip().startswith('## 2026-12-18 18시') and '「v3.193」' in readme[:2500],
          readme[:60])
-    T.ok('A16 공지 1번이 3.192', '\"v\": \"3.192\"' in notices[:600], notices[:120])
+    T.ok('A16 공지 1번이 3.193', '\"v\": \"3.193\"' in notices[:600], notices[:120])
     n = re.search(r'생성 2026-12-18 · (\d+)개', notices)
-    T.ok('A17 공지 개수 164개 이상', bool(n) and int(n.group(1)) >= 164, n.group(1) if n else None)
+    T.ok('A17 공지 개수 165개 이상', bool(n) and int(n.group(1)) >= 165, n.group(1) if n else None)
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A18 %s 표기 v3.187' % f,

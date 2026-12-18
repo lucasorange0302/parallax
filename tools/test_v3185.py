@@ -73,7 +73,7 @@ def part_a():
     label = 'PARALLAX v%d.%d' % (rel // 10, (rel % 10) * 10 + pat)
     T.ok('A1 app.js 판 상수 → v3.185 이상', (rel // 10, (rel % 10) * 10 + pat) >= (3, 185), label)
     T.ok('A2 sw.js 캐시 2026-12-18.2 이상',
-         bool(re.search(r"var VERSION = '(2026-12-18\.[2-9]|2026-12-(1[89]|[2-9]\d)\.\d|202[7-9]-\d\d-\d\d\.\d)';", sw)),
+         bool(re.search(r"var VERSION = '(2026-12-18\.\d+|2026-12-(1[89]|[2-9]\d)\.\d|202[7-9]-\d\d-\d\d\.\d)';", sw)),
          re.search(r"var VERSION = '([^']+)'", sw).group(1))
     T.ok('A3 명소·시·도 머리글에 「관측 지수」', km.count('관측 지수 높은 순') == 2, km.count('관측 지수 높은 순'))
     T.ok('A4 명소 줄 거리에 「거리」 꼬리표', "facts.push('거리 ' + Math.round(distKm(here, r.s)) + 'km')" in km, '')

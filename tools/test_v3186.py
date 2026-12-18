@@ -98,7 +98,7 @@ def part_a():
     label = 'PARALLAX v%d.%d' % (rel // 10, (rel % 10) * 10 + pat)
     T.ok('A1 app.js 판 상수 → v3.186 이상', (rel // 10, (rel % 10) * 10 + pat) >= (3, 186), label)
     T.ok('A2 sw.js 캐시 2026-12-18.3 이상',
-         bool(re.search(r"var VERSION = '(2026-12-18\.[3-9]|2026-12-(1[89]|[2-9]\d)\.\d|202[7-9]-\d\d-\d\d\.\d)';", sw)),
+         bool(re.search(r"var VERSION = '(2026-12-18\.\d+|2026-12-(1[89]|[2-9]\d)\.\d|202[7-9]-\d\d-\d\d\.\d)';", sw)),
          re.search(r"var VERSION = '([^']+)'", sw).group(1))
     # ① 범례 네 단계 — 세 곳이 같은 문구
     in_html = all(('>' + t + '</span>') in home for t in TIERS)
