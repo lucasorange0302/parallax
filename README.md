@@ -30,12 +30,13 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**. 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로.
 
 ### ⑦ ✅ 검증·배포
-- 새 검사 `tools/test_v3193.py` **NCHECK검사** — 판·소스 계약 15 · 390 실측 11 · 폭별 5 — **로컬 N/N · Vercel N/N · GitHub Pages N/N**.
-- 회귀(로컬): (FILL)
-- 기대값을 옮긴 곳: (FILL)
-- `sw.js` **`2026-12-18.10`** · 앱 **`v3.193`** · 공지 **165개** · 코드 커밋 **`COMMIT`**.
-- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.193` + `2026-12-18.10`** · 해시·검사 결과 (FILL).
-- 스크린샷 (FILL).
+- 새 검사 `tools/test_v3193.py` **30검사** — 판·소스 계약 14 · 390 실측 11 · 폭별 5 — **로컬 30/30 · Vercel 30/30 · GitHub Pages 30/30**.
+- 회귀(로컬): `test_v3192` 50/50 · `test_v3191` 43/44 · `test_v3190` 35/35 · `test_v3189` 35/35 · `test_v3188` 38/38 · `test_v3187` 64/64 · `test_v3186` 66/66 · `test_v3185` 45/45 · `test_v3184` 52/52 · `test_v3150` 107/107 · `audit_v3152` 0 · `audit_flows_1213` 30/30.
+- ⚠️ `test_v3191` **E1** 은 이 시각(해 진 뒤 18:30 이후) 「낮」 깃발(`.flag`)이 「오늘 밤」 화면에 없어 낙제했습니다 — **이번 판과 무관한 시각 의존 검사**(변경 전 v3.192 실서버에서도 `.flag` 는 「달빛 주의」 셋뿐임을 확인 · 낮에 돌면 통과 · 이번 변경 전후로 관련 코드 손대지 않음).
+- 기대값을 옮긴 곳: `test_v3192` A1·A2·A16·A18·A19(판 v3.193·캐시 2026-12-18.10·README 첫 절·표기) · `test_v3191` A1·A2·A10·A12·A13 · `test_v3190` A1·A2·A9·A10·A11 · `test_v3189` A1·A2 · `test_v3188` A1·A2 · `test_v3187` A2(캐시 정규식이 두 자리 수를 받게)·A15·A16·A17(공지 165개 이상) · `test_v3186` A2 · `test_v3185` A2 · `test_v3184` A2.
+- `sw.js` **`2026-12-18.10`** · 앱 **`v3.193`** · 공지 **165개** · 코드 커밋 **`353b4e2`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.193` + `2026-12-18.10`** · 열세 파일 해시 세 곳 동일(`18f9dc2986`·`1530760062`·`3c94da577d`·`3343f6e4d8`·`0c63bcc51b`·`999b5a4f3f`·`d335e90b45`·`48c8cc9426`·`349b4c2b98`·`abe241662f`·`e8e292d329`·`5bc4c5d2d7`·`a9aa2e0da5`).
+- 스크린샷 `/workspace/screenshots/v3193/` — before(v3.192) ↔ after(v3.193): `before_feedback_mypage_390` ↔ `after_feedback_mypage_390`(「첫 화면 화면」 → 「마이페이지 화면」) · `before_feedback_lab_390` ↔ `after_feedback_lab_390`(「계산기 화면」 → 「촬영 · 광학 계산기 화면」) · `before_guide_step1_390` ↔ `after_guide_step1_390` · `before_guide_step3_390` ↔ `after_guide_step3_390` · `before_plan_check_390` ↔ `after_plan_check_390` · `before_mypage_obs_390` ↔ `after_mypage_obs_390` · `before_manual_op_head_390` ↔ `after_manual_op_head_390` · `before_manual_op_cal_390` ↔ `after_manual_op_cal_390`, 화면 전수(before·after 각 20화면 × 390·1280) 80장 — 합 96장. `/workspace/screenshots/v3193_remote/` — `vercel_*` 19장(390: today·calendar·sites·plan·guide·mypage·manual + guide_step1·plan_check·mypage_obs·feedback_mypage·feedback_lab·manual_op_head·manual_op_cal, 1280: today·calendar·guide·manual·mypage) · `pages_*` 4장(today·guide·mypage·manual 390) — 합 23장.
 
 ### 남긴 판단
 - **화면 이름은 화면(view) 단위로** — `data-screen` 은 11개 화면(view) 이름만 가리키므로 피드백 라벨도 view 11가지로. 서브탭은 `data-screen` 에 없어 view 이름을 씁니다(예: 「관측 일정」 탭에서도 「관측 계획 화면」).
