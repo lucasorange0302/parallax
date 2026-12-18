@@ -3835,9 +3835,9 @@
 
     $('#exNpf').textContent = nf(npf, 1) + '초';
     $('#exRule500').textContent = nf(rule500, 1) + '초';
-    $('#exPitch').textContent = nf(pitch, 2) + ' µm';
+    $('#exPitch').textContent = nf(pitch, 2) + 'µm';
     $('#exScale').textContent = nf(scale, 1) + '″';
-    $('#exTrail').textContent = nf(trailPx, 1) + ' px';
+    $('#exTrail').textContent = nf(trailPx, 1) + 'px';
     $('#exTrailBar').style.width = clamp(trailPx / 8 * 100, 2, 100) + '%';
     $('#exTrailBar').style.background = trailPx > 2 ? 'linear-gradient(90deg,#ffd479,#ff7a6e)' : 'linear-gradient(90deg,#7ee0c0,#ffd479)';
 
@@ -4558,7 +4558,7 @@
   /* 관측 지수 네 단계 — 칸 색과 범례가 같은 기준을 씁니다.
      「오늘 밤」 카드의 점수 제목(80+ 최고의 밤 · 60+ 아주 좋은 밤 · 40+ 볼 만한 밤 · 그 아래 아쉬운 밤)과
      같은 **절대 0~100 눈금**입니다(v3.190 에서 네 단계 경계로 맞춤).
-     다만 도시 관측지(서울 Bortle 8)는 맑은 삭밤이 75점이 한계라 「최상」이 좀처럼 나오지 않습니다.
+     다만 도시 관측지(서울 Bortle 8)는 달 없는 맑은 밤이 75점이 한계라 「최상」이 좀처럼 나오지 않습니다.
      그래서 힌트에 "지금 관측지에서 낼 수 있는 최고 점수"를 함께 적고, 요약은 「관측 좋은 날」을
      양호 경계(60점 이상)로 셉니다 — 어느 관측지에서도 0일로 비어 보이지 않게. */
   const SKC_TIERS = [
@@ -4722,7 +4722,7 @@
     const ceil = $('#skcCeil');
     if (ceil) {
       ceil.textContent = '지금 관측지 ' + state.site.name + '(Bortle ' + (state.site.bortle || '?') +
-        ')에서 맑은 삭밤이 ' + skcSiteCeil() + '점이 최고입니다.';
+        ')에서 달 없는 맑은 밤이 ' + skcSiteCeil() + '점이 최고입니다.';
     }
 
     const prev = $('#skcPrev'), next = $('#skcNext');
@@ -4989,7 +4989,7 @@
     const sc = siteScore(s);
     if (!sc) return '';
     return '<span class="site-score score-tier ' + sc.tier + '" title="' +
-      esc(scoreBasisLong(sc, siteNightLabel() + ' · ' + s.name)) + '">관측 ' + sc.score + ' · ' + sc.tierName + '</span>';
+      esc(scoreBasisLong(sc, siteNightLabel() + ' · ' + s.name)) + '">관측 ' + sc.score + '점 · ' + sc.tierName + '</span>';
   }
 
   /** 카드의 구름 배지 — 예보가 없으면 아무것도 그리지 않습니다(광공해만 보입니다). */
@@ -5025,14 +5025,14 @@
     if (!rows.length) { el.hidden = true; return; }
     const clear = rows.filter(function (r) { return Math.round(r.v) <= 25; }).length;
     const best = rows.slice().sort(function (a, b) { return a.v - b.v; })[0];
-    /* v3.137 — 구름만 보던 한 줄에 「관측 좋은 곳」을 더합니다. 구름이 적어도 Bortle 7 도심은
+    /* v3.137 — 구름만 보던 한 줄에 「관측 좋음」을 더합니다. 구름이 적어도 Bortle 7 도심은
        Bortle 3 산간보다 점수가 낮으므로, 둘을 함께 센 곳 수가 실제로 떠날 곳을 가릅니다. */
     const good = rows.filter(function (r) { const sc = siteScore(r.s); return sc && sc.score >= 60; }).length;
     el.hidden = false;
     el.className = 'site-wx-note';
-    el.title = '관측 지수는 그 명소의 Bortle(광공해)·달·어두운 시간·구름을 함께 세는 0~100 점입니다(60점 이상을 「관측 좋은 곳」으로 셉니다).';
+    el.title = '관측 지수는 그 명소의 Bortle(광공해)·달·어두운 시간·구름을 함께 세는 0~100점입니다(60점 이상을 「관측 좋음」으로 셉니다).';
     el.innerHTML = '<b>☁️ ' + esc(siteNightLabel()) + ' ' + esc(siteWinText()) + ' 구름</b> — ' + rows.length +
-      '곳 중 <b>' + clear + '곳이 맑음</b>(25%↓) · 관측 좋은 곳 <b>' + good + '곳</b> · 가장 맑은 곳 <b>' +
+      '곳 중 <b>' + clear + '곳이 맑음</b>(25% 이하) · 관측 좋음 <b>' + good + '곳</b> · 가장 맑은 곳 <b>' +
       esc(best.s.name) + ' ' + Math.round(best.v) + '%</b>';
   }
 
@@ -10530,7 +10530,7 @@
      자료의 「새벽 4:50 월출」·「천문박명 6:13」 → 두 자리 시각(04:50·06:13).
      D-Day·일정 목록 카드 제목(.dd-title · .event-body strong)에 text-wrap: balance — 「날」·「80)」·「기회」만 남던 외톨이 줄.
      「앞으로 30일」 안내의 「달 밝기·어두운 시간·(예보 구간 구름·강수)으로 계산」 → 「…·예보가 있는 날의 구름·강수로 계산」. */
-  const APP_PATCH = '107';
+  const APP_PATCH = '108';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

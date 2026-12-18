@@ -76,9 +76,9 @@ def part_source():
     figs = (ROOT / 'learn-figs.js').read_text(encoding='utf-8')
     notices = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.197', "const APP_PATCH = '107'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '108'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.2', "var VERSION = '2026-12-19.2'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-19.3'" in sw)
     ok('A3 인용 부호 「」 — data.js 문장 속 "…" → 「…」 (반짝이는 다이아몬드 · 한국에서 볼 만한 월식 · 시상 좋은 밤 · 도심 탈출 · 별바다)',
        '「반짝이는 다이아몬드」' in data and '\\"반짝이는 다이아몬드\\"' not in data
        and '「한국에서 볼 만한 월식」' in data and '\\"한국에서 볼 만한 월식\\"' not in data
@@ -118,12 +118,12 @@ def part_source():
        and '>월출 / 월몰</span>' in single
        and '예보가 있는 날의 구름·강수로 계산' in single
        and '13% (새벽 04:50 월출)' in single, '')
-    ok('A12 README 첫 절이 v3.197', '## 2026-12-19 04시' in readme[:600] and '「v3.197」' in readme[:2600],
+    ok('A12 README 첫 절이 v3.198', '## 2026-12-19 06시' in readme[:600] and '「v3.198」' in readme[:2600],
        readme[:48])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A13 %s 표기 v3.197' % f, '>PARALLAX v3.197</p>' in html)
-    ok('A14 단일 파일판 표기 v3.197', '>PARALLAX v3.197</p>' in single)
+        ok('A13 %s 표기 v3.198' % f, '>PARALLAX v3.198</p>' in html)
+    ok('A14 단일 파일판 표기 v3.198', '>PARALLAX v3.198</p>' in single)
     ok('A15 data-notices.js 에 v3.196 공지', '"v": "3.196"' in notices, '')
 
 

@@ -8242,3 +8242,12 @@ body.red .mn-row-lead .mn-row-ico { background: rgba(255, 106, 61, .16); }
   .lf-tick:active { transform: translateX(-50%) scale(.88); opacity: .8; }
   .mn-row:active { transform: scale(.955); opacity: .78; }
 }
+
+/* =========================================================================
+   v3.198 — 06시 대규모 업데이트: 「카드 제목의 외톨이 줄」 남은 세 곳
+   · 글 목록 카드 제목(.bd-ttl) — 「…이렇게 쓰면 / 좋아요」 마지막 줄 한 낱말(47px vs 283px)
+   · 관측 원리 펼침 줄(.principle summary) — 「…효과가 / 있는가」 등 두 줄 3곳
+   · 초보자 가이드 「원리 자세히 보기」(.explain summary) — 「…겹치면 / 깨끗해지나」
+   v3.180 의 제목 규칙(h1·h2 = pretty)과 같은 결로, 줄 수는 그대로 두고 줄을 고르게 합니다.
+   ========================================================================= */
+.bd-ttl, .principle summary, .explain summary { text-wrap: balance; }

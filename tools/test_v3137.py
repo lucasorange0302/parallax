@@ -313,8 +313,8 @@ def sites(br):
 
     note = pg.evaluate("() => ({t: document.getElementById('siteWxNote').textContent, tip: document.getElementById('siteWxNote').title})")
     good60 = sum(1 for c in cards if c['score'] >= 60)
-    ok('C9 목록 위 한 줄 — 맑은 곳 수·관측 좋은 곳 %d곳' % good60,
-       '곳이 맑음' in note['t'] and ('관측 좋은 곳 %d곳' % good60) in note['t']
+    ok('C9 목록 위 한 줄 — 맑은 곳 수·관측 좋음 %d곳' % good60,
+       '곳이 맑음' in note['t'] and ('관측 좋음 %d곳' % good60) in note['t']
        and '관측 지수는' in note['tip'], note)
 
     pg.evaluate("() => { const b = [...document.querySelectorAll('#siteRegions .chip')].find(x => x.textContent.trim() === '강원'); b.click(); }")
