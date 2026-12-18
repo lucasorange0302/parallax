@@ -37,7 +37,7 @@ DEVICES = [(360, 800, True), (390, 844, True), (768, 1024, False), (1024, 768, F
 
 HEAD = '오늘 밤 맨눈 추천'
 ORDER = '지금 보기 좋은 순'
-NOTE_PIECES = ['남서 59°는 방위·고도', '고도 20° 이상', '못 미치면 「지평선 위」', '흰 줄은 지금']
+NOTE_PIECES = ['는 방위·고도', '고도 20° 이상', '못 미치면 「지평선 위」', '흰 줄은 지금']
 TIERS = ['80 이상 최상', '60–79 양호', '40–59 보통', '39 이하 어려움']
 
 JS_CARD = r"""() => {
@@ -124,16 +124,16 @@ def part_a():
     # ⑤ 달 출/몰 탭 설명
     T.ok('A12 「달 출/몰」에 탭 설명', '달 출/몰</span>' in home and '뜨는 시각(출)' in home, '')
     # ⑥ 시간대별 발치 설명
-    T.ok('A13 시간대별 카드의 방위·고도·등급 설명', '「북동 84°」는 방위·고도' in home and
+    T.ok('A13 시간대별 카드의 방위·고도·등급 설명', '「북동 84°」처럼 적힌 값은 방위·고도' in home and
          '겉보기 등급(작을수록 밝음)' in home, '')
     # 단일 파일판·문서
     T.ok('A14 단일 파일판에도 같은 문구', all(x in single for x in ['오늘 밤 맨눈 추천', '지금 보기 좋은 순',
-         '남서 59°는 방위·고도', '「북동 84°」는 방위·고도']) and '뜨는 시각(출)' in single, '')
-    T.ok('A15 README 첫 절이 v3.187', readme.lstrip().startswith('## 2026-12-18 06시') and '「v3.187」' in readme[:1800],
+         "'」는 방위·고도'", '「북동 84°」처럼 적힌 값은']) and '뜨는 시각(출)' in single, '')
+    T.ok('A15 README 첫 절이 v3.189', readme.lstrip().startswith('## 2026-12-18 10시') and '「v3.189」' in readme[:1800],
          readme[:60])
-    T.ok('A16 공지 1번이 3.187', '\"v\": \"3.187\"' in notices[:600], notices[:120])
+    T.ok('A16 공지 1번이 3.189', '\"v\": \"3.189\"' in notices[:600], notices[:120])
     n = re.search(r'생성 2026-12-18 · (\d+)개', notices)
-    T.ok('A17 공지 개수 159개', bool(n) and int(n.group(1)) == 159, n.group(1) if n else None)
+    T.ok('A17 공지 개수 161개', bool(n) and int(n.group(1)) == 161, n.group(1) if n else None)
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A18 %s 표기 v3.187' % f,
@@ -173,7 +173,7 @@ def part_b(br):
          tip2['text'][-90:])
     # 시간대별 발치
     foot = pg.evaluate("() => (document.querySelector('#hourlyPlan') ? document.querySelector('#hourlyPlan').closest('.panel').querySelector('.panel-foot').innerText : '')")
-    T.ok('B12 시간대별 발치에 방위·고도·겉보기 등급 설명', '「북동 84°」는 방위·고도' in foot and '겉보기 등급' in foot, foot[:90])
+    T.ok('B12 시간대별 발치에 방위·고도·겉보기 등급 설명', '「북동 84°」처럼 적힌 값은 방위·고도' in foot and '겉보기 등급' in foot, foot[:90])
     T.ok('B13 390 콘솔 오류 0 (탭 설명)', not errs, errs[:2])
     ctx.close()
 

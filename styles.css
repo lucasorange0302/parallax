@@ -453,6 +453,10 @@ body.red #btnNow[aria-pressed="true"] { background: rgba(255, 106, 61, .18); col
 .vb-now { position: absolute; top: -2px; bottom: -2px; width: 1px; background: rgba(255, 255, 255, .62); }
 .vb-txt { font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vb.is-low .vb-fill { background: rgba(255, 212, 121, .38); }
+/* v3.189 — 레드라이트에 남아 있던 민트 두 곳: 보이는 시간 띠(.vb-fill)의 오른쪽 끝
+   #7fe6cf 와 라이브 하늘 조준 십자선 rgba(126,224,192). 붉은 계열로 맞춥니다(암순응 보호). */
+body.red .vb-fill { background: linear-gradient(90deg, #ffd479 0%, #ff9f6a 100%); }
+body.red .live-cross-h, body.red .live-cross-v { background: rgba(255, 170, 120, .6); }
 .vb.is-none .vb-txt { color: var(--faint); }
 .vb-big { display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
 .vb-big .vb-head { font-size: .78rem; font-weight: 700; color: var(--text); }
@@ -946,7 +950,10 @@ body.red .ease { color: #ffc9b6; background: rgba(255, 150, 110, .12); border-co
 .bortle-item .b-targets { font-size: .72rem; color: var(--accent-2); margin-top: 4px; display: block; }
 
 .site-regions { margin: 16px 0 12px; }
-.site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+/* v3.189 — 글자 크기를 키우면 카드 안쪽 가장 긴 줄(좌표·링크)이 칸의 최소 폭을 밀어내
+   카드가 화면 밖으로 나갔습니다(360px 화면에서 362px). 칸이 줄어들 수 있게 합니다. */
+.site-grid > .site-card { min-width: 0; }
 .site-card {
   background: linear-gradient(165deg, rgba(24, 33, 56, .7), rgba(10, 15, 26, .9));
   border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;
@@ -2163,7 +2170,9 @@ body.red .ac-peak { color: #ffd2c2; }
 
 /* ------------------------------------------------------------- 명소 카드 */
 .site-facts { grid-template-columns: 1fr; gap: 3px; }
-.site-facts > div { display: grid; grid-template-columns: 62px 1fr; gap: 6px; align-items: baseline; }
+/* v3.189 — 이름 칸을 62px 로 고정해 두어, 글자 크기를 키우면 「추천 시기」(67px)가 잘렸습니다.
+   같은 62px 이되 글자 크기를 따라가는 값(3.9rem = 16px 에서 62.4px)으로 바꿉니다. */
+.site-facts > div { display: grid; grid-template-columns: 3.9rem 1fr; gap: 6px; align-items: baseline; }
 .site-facts b { margin: 0; white-space: nowrap; }
 .site-warn { font-size: .76rem; color: var(--danger); background: rgba(255, 122, 110, .1); border: 1px solid rgba(255, 122, 110, .22); border-radius: 10px; padding: 8px 10px; margin-top: 2px; }
 .site-book-yes { color: var(--accent); font-weight: 700; }
@@ -8084,4 +8093,99 @@ body.red .learn-tab.is-active {
   }
   /* 문장 속 글자 링크는 transform 이 먹지 않는 inline 이라 투명도로만 답합니다 */
   .src-link:active, .inline-link:active { opacity: .7; }
+}
+
+/* =========================================================================
+   v3.189 — 인쇄(「플랜 인쇄 · PDF」·Ctrl+P): 종이에서는 흰 바탕에 검은 글자
+   v3.188 실측(390 · print 미디어): 10화면에서 흰 바탕 위에 밝은 글자(휘도 > 0.45)
+   **901곳**(「오늘 밤」 소개·요약 카드 값·안내문), 어두운 덩어리 **98개**(카드 그라디언트·
+   달력 칸), 고정 탭바가 **10/10 화면 모두** 쪽 위에 찍혀 본문을 덮고 「오늘 밤」은 6쪽.
+   → 인쇄에서만 색을 뒤집고(바탕 흰색·글자 검정), 화면 전용 조작 요소를 빼고,
+     카드가 쪽 경계에서 끊기지 않게 했습니다. 화면 색·배치는 그대로입니다.
+   ========================================================================= */
+@media print {
+  @page { margin: 12mm 10mm; }
+  html { font-size: 10.5pt; }
+  /* color-scheme: dark 가 남아 있으면 Chromium 이 쪽 바탕을 검게 칠합니다 */
+  :root, html, body { background: #fff !important; color-scheme: light !important; }
+  body {
+    --bg: #fff; --text: #111; --muted: #3f4756; --faint: #5a6272;
+    --border: #d7dbe2; --border-hi: #b9c0cb;
+    --accent: #8a4b0f; --accent-2: #0b6153;
+    --card-grad: none; --card-grad-hi: none; --ring: none;
+  }
+  /* ① 화면에서만 쓰는 것 — 머리글 내비·아래 탭·떠 있는 쿠키·단추·입력·캔버스·안내 한 줄 */
+  .site-header, .tabbar, .cookie-float, .toast, .modal, .sd-panel, .more-menu,
+  #bootNote, #firstVisit, .splash, .splash-wrap, .skip-link, .side-hint,
+  .btn, .mini-btn, .link-btn, .icon-btn, .qa-btn, .chip, .rec-chip, .cat-tab,
+  .seg-row, .search-box, .font-ctrl, .lu-fonts, .catalog-tools, .hub-tabs,
+  .live-panel, .sky-inspector, .timemachine, .quick-actions, .weekend-switch,
+  .krmap-tools, .bd-tools, .sa-tools, .rec-tools, .panel-head .term,
+  input, select, textarea, canvas, video, iframe { display: none !important; }
+
+  /* ② 바탕 — 카드·표·목록은 흰색, 테두리는 얇은 회색(그라디언트·그림자 없이) */
+  body, .section, .panel, .card, .summary-card, .summary-side, .hub-panel, .site-card,
+  .dd-card, .ev-card, .top3-item, article, .md-when, .rec-head, .nt-card, .learn-unit,
+  .mc-card, .sa-card, .bd-post, .hub-tab, .field, .krmap, .skc, .hour-cell,
+  .news-card, .obj-card, .event-item, .principle, .mn-step, .mn-cat, .op-cat,
+  .sa-thumb, .ms-thumb, .site-footer, .next-event, .day-note, li,
+  .lux-table th, .lux-table td, .data-table th, .data-table td, .sum-side-row,
+  .krmap-foot, .panel-note, .panel-foot, .top3-note, .vb-track, .skc-day.is-out {
+    background: #fff !important; background-image: none !important;
+    box-shadow: none !important; border-color: #dfe3ea !important;
+  }
+  .event-item, .news-card, .obj-card, .principle, .mn-step, .mn-cat, .op-cat,
+  .dd-card, .sa-card, .site-card, .sa-thumb, .ms-thumb, .bd-post { border: 1px solid #dfe3ea !important; }
+
+  /* ③ 글자 — 본문은 검정(그라디언트 글자 포함), 보조 문장은 짙은 회색(종이에서 AA 이상) */
+  body * { color: #111 !important; -webkit-text-fill-color: #111 !important; text-shadow: none !important; }
+  body .panel-note, body .panel-foot, body .muted, body .sum-label, body .eyebrow,
+  body .top3-note, body .vb-txt, body .night-legend, body .sec-intro, body .sub,
+  body .sum-side-row span, body .site-meta, body .sa-meta, body .bd-meta,
+  body small, body figcaption, body .foot, body .note, body .hero-sub { color: #3f4756 !important; }
+
+  /* ④ 달력 칸 — 어두운 단계 색을 종이용 연한 색으로(숫자는 짙게) */
+  .skc-day { --skc-bg: #f7f8fa !important; --skc-fg: #4a5262 !important; }
+  .skc-day.t4 { --skc-bg: #dff3ea !important; --skc-fg: #0b6153 !important; }
+  .skc-day.t3 { --skc-bg: #e2ecfb !important; --skc-fg: #1c4a86 !important; }
+  .skc-day.t2 { --skc-bg: #fbf1d6 !important; --skc-fg: #6f4b00 !important; }
+  .skc-day.t1 { --skc-bg: #f2f3f6 !important; --skc-fg: #4a5262 !important; }
+  .skc-day { background: var(--skc-bg) !important; }
+
+  /* ⑤ 밤 타임라인 — 어두운 띠는 연한 회색 단계로(잉크를 먹지 않게), 구간 이름은 검정 */
+  .night-seg { color: #111 !important; }
+  .seg-day { background: #e9eef7 !important; }
+  .seg-civil { background: #dfe6f0 !important; }
+  .seg-naut { background: #d5dce7 !important; }
+  .seg-astro { background: #cbd3e0 !important; }
+  .seg-dark { background: #c0c8d6 !important; }
+  .moon-overlay { background: rgba(255, 214, 128, .32) !important; }
+  .night-marker { background: #8a4b0f !important; box-shadow: none !important; }
+  .night-marker::after { color: #fff !important; background: #8a4b0f !important; }
+
+  /* ⑥ 줄바꿈 — 옆으로 밀리는 줄은 종이에서 접어서 다 보이게(넘친 카드가 잘리지 않게) */
+  .panel, .card, .hub-panel, section, .dday-panel, .table-scroll, .sa-grid, .site-list {
+    overflow: visible !important;
+  }
+  .dday-rail, .dd-rail, .rec-rail, .chip-row, .news-tags, .skc-dow {
+    display: grid !important; grid-auto-flow: row !important; overflow: visible !important;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) !important;
+  }
+  .aim-btn, .aim-row { display: none !important; }
+  /* 지금 고른 장비 단계 탭은 종이에서도 이름표로 남깁니다(어두운 알약 → 흰 바탕·테두리) */
+  .tier-tab, .tier-tab.is-active, .chip.is-active {
+    background: #fff !important; background-image: none !important; color: #111 !important;
+    border: 1px solid #b9c0cb !important; box-shadow: none !important;
+  }
+  /* 「찾기」 단추가 빠지면 빈 칸째로 뺍니다 */
+  #planetTable th:last-child, #planetTable td:last-child { display: none !important; }
+  /* 그림·표는 쪽 경계에서 끊기지 않게(패널 자체는 길어서 끊길 수 있습니다) */
+  .wc-chart, .hour-grid, .skc-grid, .vb, .night-bar, .moon-week, figure, .learn-fig,
+  tr, .top3-item, .hour-cell { break-inside: avoid; }
+
+  /* ⑦ 쪽 나눔 — 작은 카드는 쪽 경계에서 끊기지 않고, 제목은 본문과 함께 */
+  .dd-card, .ev-card, .top3-item, .sa-card, .site-card, .bd-post, .learn-unit, .mc-card,
+  .news-card, .principle, .event-item, .obj-card { break-inside: avoid; }
+  h1, h2, h3, h4, .panel-head { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
 }

@@ -55,9 +55,10 @@ def part_source():
     km = (ROOT / 'kr-map.js').read_text(encoding='utf-8')
     bd = (ROOT / 'board.js').read_text(encoding='utf-8')
     css = (ROOT / 'styles.css').read_text(encoding='utf-8')
-    ok('A1 앱 판 v3.188', "const APP_PATCH = '98'" in app and "const APP_RELEASE = '39'" in app,
+    # v3.189 회차: 판이 올라가 이 두 검사는 「지금 판」을 봅니다(2026-12-18 10시)
+    ok('A1 앱 판 v3.189', "const APP_PATCH = '99'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-18.5', "var VERSION = '2026-12-18.5'" in sw)
+    ok('A2 캐시 2026-12-18.6', "var VERSION = '2026-12-18.6'" in sw)
     ok('A3 날짜 도우미 둘', "window.pxDotted = dotted" in app and "window.pxDottedText = dottedText" in app)
     ok('A4 우주 자료관 카드·큰 사진에 같은 꼴',
        sp.count("window.pxDotted ? window.pxDotted(e[5]) : e[5]") == 1
