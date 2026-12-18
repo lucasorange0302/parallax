@@ -333,7 +333,7 @@ window.KrMap = (function () {
       (sl.failed ? '' : ' · 최고 <b>' + esc(nameOfBest(sl, best)) + ' ' + best.score + '점</b>');
     note.title = sl.failed
       ? '구름 예보를 받지 못했습니다 — 달과 Bortle(광공해)만으로 셈한 값입니다.'
-      : '관측 지수는 달·Bortle·어두운 시간·구름·강수를 함께 세는 0~100 점입니다(60점 이상 「관측 좋음」).';
+      : '관측 지수는 달·Bortle·어두운 시간·구름·강수를 함께 세는 0~100점입니다(60점 이상 「관측 좋음」).';
   }
   function nameOfBest(sl, sc) {
     var i = (sl.regScores || []).indexOf(sc);

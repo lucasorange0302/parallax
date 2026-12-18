@@ -2534,6 +2534,9 @@ body.red .sd-panel { background: linear-gradient(175deg, #1c0503, #0c0100 60%); 
 .sa-body { display: grid; gap: 5px; padding: 12px 13px 14px; }
 .sa-tag { font-size: 11px; letter-spacing: .04em; color: var(--accent-2); text-transform: uppercase; }
 .sa-body strong { font-size: 14.5px; line-height: 1.4; }
+/* v3.188 — 제목이 긴 영어 낱말(KENNEDY…)일 때 카드 밖으로 4px 넘쳐 잘리던 것(390 실측) */
+.sa-body strong, .sa-meta { overflow-wrap: anywhere; }
+
 .sa-meta { font-size: 11.5px; color: var(--faint); }
 .sa-note { margin-top: 14px; font-size: 12px; color: var(--faint); line-height: 1.6; }
 /* v3.83 — 자료관 1만 장: 검색·새로 섞기 도구와 지연 로딩 sentinel */

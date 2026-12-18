@@ -18,6 +18,22 @@
   };
   const nf = function (v, d) { return Number(v).toFixed(d == null ? 0 : d); };
 
+  /* v3.188 — 화면에 적는 날짜는 한 꼴(2026.12.18)로.
+     자료는 ISO('2026-12-18') 그대로 두고 **그릴 때만** 바꿉니다. 전에는 같은 앱에서
+     「2026.12.18」(공지·게시판·달력 칸)과 「2026-12-18」(우주 자료관·내 사진첩·안내문·
+     일정 문장)이 섞여 있었고, 뉴스는 「2026.12.18. 07:42」로 마침표가 하나 더 붙었습니다. */
+  const dotted = function (s) {
+    return String(s == null ? '' : s).replace(/^(\d{4})-(\d{1,2})-(\d{1,2})/,
+      function (m, y, mo, d) { return y + '.' + (mo.length < 2 ? '0' + mo : mo) + '.' + (d.length < 2 ? '0' + d : d); });
+  };
+  /* 문장 속에 섞인 날짜까지(「극대 2026-12-14 23:00」 처럼) 같은 꼴로 바꿉니다. */
+  const dottedText = function (s) {
+    return String(s == null ? '' : s).replace(/(^|[^\d-])(\d{4})-(\d{2})-(\d{2})(?![\d-])/g,
+      function (m, pre, y, mo, d) { return pre + y + '.' + mo + '.' + d; });
+  };
+  window.pxDotted = dotted;
+  window.pxDottedText = dottedText;
+
   /* ------------------------------------------------------------- 저장소 */
   const store = {
     // 저장 값이 깨졌거나(JSON 아님·null) 예전 버전과 모양이 다르면 기본값으로 되돌립니다.
@@ -3506,8 +3522,8 @@
         id: 'cat:' + o.id, name: o.name, sub: (o.sub || '') + (o.type ? ' · ' + o.type : ''),
         kind: 'cat', ra: pos.raH * 15, dec: pos.decD
       }) + '<span class="md-fav-note">로그인하면 계정에 저장되어 다른 기기에서도 보입니다</span></div>' : '') +
-      (o.find ? '<div class="md-section md-find"><h3>찾는 방법 (별자리 길잡이)</h3><p>' + esc(o.find) + '</p></div>' : '') +
-      '<div class="md-section"><h3>관측 포인트</h3><p>' + esc(o.detail) + '</p></div>' +
+      (o.find ? '<div class="md-section md-find"><h3>찾는 방법 (별자리 길잡이)</h3><p>' + esc(dottedText(o.find)) + '</p></div>' : '') +
+      '<div class="md-section"><h3>관측 포인트</h3><p>' + esc(dottedText(o.detail)) + '</p></div>' +
       (o.views ? '<div class="md-section"><h3>장비별로 실제 어떻게 보이나</h3>' + viewsTable(o) + '</div>' : '') +
       '<div class="md-section"><h3>과학적 배경</h3><p>' + esc(o.science) + '</p></div>' +
       (o.photo ? '<div class="md-section"><h3>촬영 팁</h3><p>' + esc(o.photo) + '</p></div>' : '') +
@@ -4288,8 +4304,8 @@
         const dd = Math.max(0, Math.round((Date.UTC(np[0], np[1] - 1, np[2]) - Date.UTC(tp[0], tp[1] - 1, tp[2])) / 86400000));
         const when = dd === 0 ? '오늘' : dd === 1 ? '내일' : dd + '일 뒤';
         neBox.innerHTML = '<span class="ne-ico" aria-hidden="true">' + (nx.type === '유성우' ? '☄️' : nx.type === '월식' ? '🌙' : nx.type === '일식' ? '🌞' : '✨') + '</span>' +
-          '<div class="ne-txt"><small>다음 천문 이벤트 · ' + when + '</small><b>' + esc(nx.title) + '</b>' +
-          '<span>' + nx.date + ' (' + weekdayKR(nx.date) + ')' +
+          '<div class="ne-txt"><small>다음 천문 이벤트 · ' + when + '</small><b>' + esc(dottedText(nx.title)) + '</b>' +
+          '<span>' + dotted(nx.date) + ' (' + weekdayKR(nx.date) + ')' +
           (moonLabel(nx.moon) ? ' · ' + esc(moonLabel(nx.moon)) : '') + '</span></div>' +
           '<button type="button" class="mini-btn" id="neJump">목록에서 보기</button>';
         const jb = $('#neJump');
@@ -4310,7 +4326,7 @@
       const p = e.date.split('-');
       return '<div class="event-item' + (e.sort < todayNum ? ' is-past' : '') + (i === nextIdx ? ' is-next' : '') + '">' +
         '<div class="event-date">' + p[0] + '.' + p[1] + '.' + p[2] + '<small>' + weekdayKR(e.date) + '요일</small></div>' +
-        '<div class="event-body"><strong>' + esc(e.title) + '</strong><p>' + esc(e.body) + '</p></div>' +
+        '<div class="event-body"><strong>' + esc(dottedText(e.title)) + '</strong><p>' + esc(dottedText(e.body)) + '</p></div>' +
         '<div class="event-meta"><span class="event-type t-' + esc(e.type) + '">' + esc(e.type) + '</span>' +
         '<span class="badge ' + (e.visible ? 'badge-good' : 'badge-bad') + '">' + (e.visible ? '한국 관측 가능' : '한국에서 안 보임') + '</span>' +
         (moonLabel(e.moon) ? '<span class="small">' + esc(moonLabel(e.moon)) + '</span>' : '') + '</div>' +
@@ -10409,7 +10425,12 @@
      지평선 아래 고도를 「—」 → 「지평선↓」(카드와 같은 낱말), 관측 배지 폭 54px 로 통일,
      도감 카드·상세 창에서 별자리가 없는 천체(태양·달)의 이름 없는 「—」 삭제,
      구름 구간 범례의 경계값 중복(0–25/25–50/50–85/85 이상) → 실제 판정과 같은 구간. */
-  const APP_PATCH = '97';
+  /* v3.188 — 08시 야간 대규모 업데이트: 「한 날짜는 한 꼴로, 글자는 카드 안에서 끝까지」 —
+     화면에 적는 날짜를 2026.12.18 한 꼴로(우주 자료관 200장·내 사진첩·뉴스·일정 안내문·
+     자료 문장 속 날짜), 뉴스의 「2026.12.18. 07:42」 마침표 하나 · 한 자리 달 0 채움,
+     지도 발치 「0~100 점」 → 「0~100점」, 게시판 목록 「1개」 → 「글 1개」,
+     우주 자료관 카드 긴 영어 낱말이 4px 넘쳐 잘리던 것. */
+  const APP_PATCH = '98';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

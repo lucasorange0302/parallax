@@ -28,7 +28,9 @@
     var kst = new Date(d.getTime() + 9 * 3600 * 1000);
     var y = kst.getUTCFullYear(), m = kst.getUTCMonth() + 1, day = kst.getUTCDate();
     var hh = kst.getUTCHours(), mm = String(kst.getUTCMinutes()).padStart(2, '0');
-    var label = y + '.' + m + '.' + day + '. ' + String(hh).padStart(2, '0') + ':' + mm;
+    /* v3.188 — 한 자리 달·날을 0으로 채우고, 시각 앞 마침표를 걷어 다른 화면(게시판·공지
+       「2026.12.18」)과 같은 꼴로. 전에는 「2026.1.5. 07:42」·「2026.12.18. 07:42」였습니다. */
+    var label = y + '.' + String(m).padStart(2, '0') + '.' + String(day).padStart(2, '0') + ' ' + String(hh).padStart(2, '0') + ':' + mm;
     if (diff < 3600) return Math.max(1, Math.round(diff / 60)) + '분 전 · ' + label;
     if (diff < 86400 * 2) return Math.round(diff / 3600) + '시간 전 · ' + label;
     return label;

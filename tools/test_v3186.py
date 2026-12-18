@@ -136,8 +136,10 @@ def part_a():
     T.ok('A18 단일 파일판에도 같은 네 문구·시각 꼴',
          all(t in single for t in TIERS) and "A.fmtClock(start) + '–' + A.fmtClock(end)" in single and "status = '↑ ' + mi.riseTxt" in single, '')
     # v3.187 — 맨 위 회차가 새 판으로 바뀌어, 이 판의 기록이 README·공지에 남아 있는지로 확인합니다.
+    # v3.188 — 맨 위 회차가 하나 더 쌓여 첫 6,000자 밖으로 밀렸습니다. 절이 문서 어딘가에
+    # 남아 있는지로 봅니다(맨 위 회차 검사는 그 판의 검사가 합니다).
     T.ok('A19 README 에 v3.186 절이 남아 있음',
-         '## 2026-12-18 04시 야간 대규모 업데이트 (44.38)' in readme and '「v3.186」' in readme[:6000], readme[:60])
+         '## 2026-12-18 04시 야간 대규모 업데이트 (44.38)' in readme and '「v3.186」' in readme, readme[:60])
     T.ok('A20 공지에 3.186 이 남아 있음', '"v": "3.186"' in notices, '')
     n = re.search(r'생성 2026-12-18 · (\d+)개', notices)
     T.ok('A21 공지 개수 158개 이상', bool(n) and int(n.group(1)) >= 158, n.group(1) if n else None)

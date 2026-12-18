@@ -806,7 +806,7 @@
       '<span class="sa-thumb"><img src="' + esc(thumb) + '" alt="' + esc(title) + '" loading="lazy" decoding="async"></span>' +
       '<span class="sa-body"><span class="sa-tag is-inst">' + esc(inst) + '</span>' +
       '<strong>' + esc(title) + '</strong>' +
-      '<span class="sa-meta">' + esc(e[4] || '') + (e[5] ? ' · ' + esc(e[5]) : '') + (loaded ? '' : ' · 불러오는 중') + '</span></span></button>';
+      '<span class="sa-meta">' + esc(e[4] || '') + (e[5] ? ' · ' + esc(window.pxDotted ? window.pxDotted(e[5]) : e[5]) : '') + (loaded ? '' : ' · 불러오는 중') + '</span></span></button>';
   }
 
   function saRender(more) {
@@ -992,7 +992,7 @@
     $('#smKind').textContent = INST_LABEL[inst] || 'NASA';
     $('#smKind').className = 'sm-kind' + (isSp ? ' spx' : '');
     $('#smTitle').textContent = g.title || ((g.obj || '우주') + ' · ' + (g.mission || 'NASA'));
-    var rows = [['기관·미션', g.mission], ['촬영·공개일', g.date], ['대상', g.obj], ['거리', g.dist]];
+    var rows = [['기관·미션', g.mission], ['촬영·공개일', window.pxDotted ? window.pxDotted(g.date) : g.date], ['대상', g.obj], ['거리', g.dist]];
     if (g.en) rows.push(['원제', g.en]);
     $('#smFacts').innerHTML = rows.map(function (r) {
       return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1] || '—') + '</dd></div>';

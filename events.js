@@ -107,7 +107,7 @@ window.DDay = (function () {
   }
   function ariaFor(e) {
     var sc = scoreOf(e);
-    return esc(titleText(e)) + ' — ' + esc(e.date) + ' 밤 하늘로 이동' +
+    return esc(titleText(e)) + ' — ' + esc(window.pxDotted ? window.pxDotted(e.date) : e.date) + ' 밤 하늘로 이동' +
       (sc ? ', 그 밤 관측 지수 ' + sc.score + '점(' + sc.tierName + ')' : '');
   }
 
@@ -129,7 +129,7 @@ window.DDay = (function () {
       '<span class="dd-top"><span class="dd-badge" data-days="' + n + '">' + ddayLabel(n) + '</span>' +
       '<span class="dd-kind">' + icon(e.type) + ' ' + esc(e.type) + '</span>' +
       (e.visible ? '' : '<span class="dd-hide">한국에서 안 보임</span>') + '</span>' +
-      '<strong class="dd-title">' + esc(titleText(e)) + '</strong>' +
+      '<strong class="dd-title">' + esc(window.pxDottedText ? window.pxDottedText(titleText(e)) : titleText(e)) + '</strong>' +
       '<span class="dd-meta">' + p[0] + '.' + p[1] + '.' + p[2] + ' (' + weekday(e.date) + ') · 달 ' + esc(e.moon) + '</span>' +
       scoreHtml(e) +
       '<span class="dd-go">그날 ' + eventTime(e) + ' 하늘로 →</span>' +
@@ -155,7 +155,7 @@ window.DDay = (function () {
     var nx = LIST[0];
     if (!nx) { box.textContent = ''; return; }
     var n = daysUntil(nx.date);
-    box.innerHTML = '가장 가까운 일정 <b>' + esc(nx.title) + '</b> · ' + ddayLabel(n) + ' (' + esc(nx.date) + ')';
+    box.innerHTML = '가장 가까운 일정 <b>' + esc(window.pxDottedText ? window.pxDottedText(nx.title) : nx.title) + '</b> · ' + ddayLabel(n) + ' (' + (window.pxDotted ? window.pxDotted(nx.date) : nx.date) + ')';
   }
 
   /* v3.137 — 예보가 도착하거나 관측지를 바꾸면 카드의 관측 지수만 다시 칠합니다.

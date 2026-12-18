@@ -307,7 +307,7 @@ window.SkyBoard = (function () {
       '<span class="ms-body">' +
       '  <span class="ms-target">' + esc(p.target || '관측 대상 미기록') + (isMine(p) ? ' · 내 사진' : '') + '</span>' +
       '  <strong>' + esc(p.title) + '</strong>' +
-      '  <span class="ms-meta">' + esc(p.date || '') + (p.time ? ' ' + esc(p.time) : '') +
+      '  <span class="ms-meta">' + esc(window.pxDotted ? window.pxDotted(p.date || '') : (p.date || '')) + (p.time ? ' ' + esc(p.time) : '') +
       (p.place ? ' · ' + esc(p.place) : '') + '</span>' +
       '  <span class="ms-nick">' + esc(p.nick || '익명') + '</span>' +
       '</span></button>';
@@ -343,7 +343,7 @@ window.SkyBoard = (function () {
     B.openId = id;
     var rows = [
       ['관측 대상', p.target],
-      ['관측 날짜·시각', (p.date || '') + (p.time ? ' ' + p.time : '')],
+      ['관측 날짜·시각', (window.pxDotted ? window.pxDotted(p.date || '') : (p.date || '')) + (p.time ? ' ' + p.time : '')],
       ['촬영지', p.place],
       ['장비 · 촬영 설정', p.gear],
       ['작성자', p.nick],

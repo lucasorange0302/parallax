@@ -171,7 +171,8 @@ window.ShareBoard = (function () {
         '</article>';
     }).join('');
     var c = $('#bdCount');
-    if (c) c.textContent = shown.length + '개' + (B.cat ? ' · ' + B.cat : '') + (B.q ? ' · “' + B.q + '”' : '');
+    /* v3.188 — 목록 위 「1개」는 무엇을 센 수인지 이름이 없었습니다 → 「글 1개」. */
+    if (c) c.textContent = '글 ' + shown.length + '개' + (B.cat ? ' · ' + B.cat : '') + (B.q ? ' · “' + B.q + '”' : '');
   }
   function catKey(c) {
     return c === '관측후기' ? 'obs' : c === '질문' ? 'q' : c === '장비·팁' ? 'gear' : 'free';
