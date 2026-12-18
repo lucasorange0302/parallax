@@ -41,10 +41,13 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**. 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로.
 
 ### ⑨ ✅ 검증·배포
-- 새 검사 `tools/test_v3198.py` **62검사** — 판·소스 계약 14 · 390 실측 17 · 레드라이트 6 · 폭별 25 — **로컬 __LOCAL__ · Vercel __VERCEL__ · GitHub Pages __PAGES__**.
-- 회귀(로컬): (채울 예정)
-- `sw.js` **`2026-12-19.3`** · 앱 **`v3.198`** · 공지 **170개** · 코드 커밋 **`(채울 예정)`**.
-- 실서버: (채울 예정)
+- 새 검사 `tools/test_v3198.py` **68검사** — 판·소스 계약 15 · 390 실측 17 · 레드라이트 6 · 폭별 30 — **로컬 68/68 · Vercel 68/68 · GitHub Pages 68/68**. (Open-Meteo 시간당 한도 429 중에도 명소 점수·구름 줄을 같은 조건으로 재려고 검사에 고정 예보를 넣었습니다.)
+- 회귀(로컬): `test_v3197` 48/48 · `test_v3196` 43/43 · `test_v3195` 38/38 · `test_v3194` 38/38 · `test_v3193` 30/30 · `test_v3192` 49/50 · `test_v3191` 43/44 · `test_v3190` 35/35 · `test_v3189` 35/35 · `test_v3188` 38/38 · `test_v3187` 64/64 · `test_v3186` 66/66 · `test_v3185` 45/45 · `test_v3184` 52/52 · `test_v3182` 69/69 · `test_v3150` 107/107 · `audit_v3152` 0 · `audit_flows_1213` 30/30 · `test_v3139` 72/74 · `test_v3113` 19/21.
+- ⚠️ 미통과 5건은 모두 이번 판과 무관한 환경·시각 의존입니다. `test_v3192` **B5** 는 이 순간 Open-Meteo 시간당 한도(429)로 예보가 없어 달력 요약이 「예보 없음 — 맑은 하늘 가정」으로 나와 실패(v3.195~v3.197 회차와 같은 사유). `test_v3191` **E1** 은 06시대라 깃발이 「박명 중」으로 떠 「낮」 깃발(`.flag`)이 없어 실패(시각 의존 · 대비 자체는 5.28). `test_v3139` **D1** 은 「밤 전체로」 카드 복귀(hero 36 vs night 34) · **E9** 는 D-Day 동지(05:50) 카드 05시 칸 56 vs hero 29 (예보·시각 변동 — v3.197 회차와 같은 72/74). `test_v3113` **B1·B2** 는 목성이 지금 지평선 위(44.7°)여서 「지평선 아래」 기대와 다름(시각 의존). `test_v3137` 은 날씨 의존 검사가 많아 이번 429 동안 점수 줄이 비어 미통과(제품 변경과 무관 · 기대값 C9「관측 좋음 N곳」은 이번 문구에 맞춰 고침).
+- 기대값을 옮긴 곳: `test_v3137` C9(「관측 좋음 N곳」) · `test_v3187` A15·A16·A17(공지 170개 · 1번 3.198) · `test_v3188`~`test_v3197` A1·A2 · `test_v3190` A10·A11 · `test_v3191` A12·A13 · `test_v3192` A18·A19 · `test_v3193` A10·A11 · `test_v3194` A12·A13·A14 · `test_v3195` A10·A11·A12 · `test_v3196` A12·A13·A14 · `test_v3197` A11·A12·A13·A14.
+- `sw.js` **`2026-12-19.3`** · 앱 **`v3.198`** (APP_PATCH 108) · 공지 **170개** · 코드 커밋 **`b446244`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.198` + `2026-12-19.3`** · 핵심 열한 파일 해시 세 곳 동일(`b4b204b780`·`b3a1d17339`·`da7907a473`·`a6111f963c`·`b3364389cf`·`444fbb4830`·`71dbac6c24`·`61e560211e`·`1bd3cb078f`·`934f8db864`·`8a970b32bc`) · 실서버 `test_v3198` **68/68** · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소 모두).
+- 스크린샷 `/workspace/screenshots/v3198/` — before(v3.197 실서버) ↔ after(v3.198 로컬): `before_calendar_ceil_390` ↔ `after_calendar_ceil_390`(맑은 삭밤 → 달 없는 맑은 밤) · `before_sites_card_390` ↔ `after_sites_card_390`(관측 37 · 어려움 → 관측 37점 · 어려움) · `before_sites_cloud_view_390` ↔ `after_sites_cloud_view_390`(25%↓ · 관측 좋은 곳 → 25% 이하 · 관측 좋음) · `before_sites_cloud_360` ↔ `after_sites_cloud_360`(360 에서도 두 줄) · `before_lab_units_390` ↔ `after_lab_units_390`(4.2 px · 2.40 µm → 4.2px · 2.40µm) · `before_learn_jwst_390` ↔ `after_learn_jwst_390`(−237 °C → −237°C) · `before_board_title_390` ↔ `after_board_title_390`([283, 47] → [179, 151]) · `before_science_s1/s2/s3_390` ↔ `after_science_s1/s2/s3_390`(끝줄 115 · 48 · 99 → 202 · 186 · 202) · `before_guide_explain_390` ↔ `after_guide_explain_390`([225, 64] → [127, 163]) + `sites_cloud_390`, 화면 전수(before·after 각 20화면 × 390·1280) 80장 — 합 104장. `/workspace/screenshots/v3198_remote/` — `vercel_*` 10장(calendar_ceil 390·1280 · sites_card 390·1280 · sites_cloud 390 · lab_units 390 · learn_jwst 390 · board_title 390 · science_summary 390 · guide_explain 390) · `pages_*` 10장(같은 10장) — 합 20장.
 
 ### 남긴 판단
 - **자료·값은 그대로, 보이는 글자만** — 문장 뜻·숫자·좌표·계산은 손대지 않고 낱말·단위 꼴·줄 나눔만 바꿉니다(v3.192·v3.195·v3.196·v3.197 과 같은 방식).
