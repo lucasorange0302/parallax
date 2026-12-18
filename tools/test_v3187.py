@@ -129,11 +129,11 @@ def part_a():
     # 단일 파일판·문서
     T.ok('A14 단일 파일판에도 같은 문구', all(x in single for x in ['오늘 밤 맨눈 추천', '지금 보기 좋은 순',
          "'」는 방위·고도'", '「북동 84°」처럼 적힌 값은']) and '뜨는 시각(출)' in single, '')
-    T.ok('A15 README 첫 절이 v3.191', readme.lstrip().startswith('## 2026-12-18 14시') and '「v3.191」' in readme[:2500],
+    T.ok('A15 README 첫 절이 v3.192', readme.lstrip().startswith('## 2026-12-18 16시') and '「v3.192」' in readme[:2500],
          readme[:60])
-    T.ok('A16 공지 1번이 3.191', '\"v\": \"3.191\"' in notices[:600], notices[:120])
+    T.ok('A16 공지 1번이 3.192', '\"v\": \"3.192\"' in notices[:600], notices[:120])
     n = re.search(r'생성 2026-12-18 · (\d+)개', notices)
-    T.ok('A17 공지 개수 163개 이상', bool(n) and int(n.group(1)) >= 163, n.group(1) if n else None)
+    T.ok('A17 공지 개수 164개 이상', bool(n) and int(n.group(1)) >= 164, n.group(1) if n else None)
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A18 %s 표기 v3.187' % f,

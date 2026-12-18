@@ -33,6 +33,13 @@
   };
   window.pxDotted = dotted;
   window.pxDottedText = dottedText;
+  /* v3.192 — 시간 범위는 앱 전체에서 줄표(–) 한 꼴(「18:50–06:08」).
+     관측 명소 자료의 운영시간 「18:10~01:30」을 **그릴 때만** 「18:10–01:30」으로 바꿉니다.
+     「화~일」·「10~3월」처럼 시각이 아닌 범위의 「~」는 그대로 둡니다. */
+  const dashClock = function (s) {
+    return String(s == null ? '' : s).replace(/(\d{1,2}:\d{2})~(\d{1,2}:\d{2})/g, '$1–$2');
+  };
+  window.pxDashClock = dashClock;
 
   /* ------------------------------------------------------------- 저장소 */
   const store = {
@@ -4016,7 +4023,7 @@
       const i = logs.length - 1 - idx;
       const res = l.result || '성공';
       const cls = res === '성공' ? 'badge-good' : res === '실패' ? 'badge-bad' : 'badge-mid';
-      return '<div class="log-entry"><div class="log-entry-top"><span>' + esc(l.date) + ' · ' + esc(l.place || '—') + '</span>' +
+      return '<div class="log-entry"><div class="log-entry-top"><span>' + esc(dotted(l.date)) + ' · ' + esc(l.place || '—') + '</span>' +
         '<span><span class="badge ' + cls + '">' + esc(res) + '</span> ' +
         '<button class="edit" data-i="' + i + '" aria-label="이 기록 수정">✎</button> ' +
         '<button class="del" data-i="' + i + '" aria-label="이 기록 삭제">×</button></span></div>' +
@@ -4230,7 +4237,7 @@
   }
   function logPhotoCaption(l, n, total) {
     if (!l) return '';
-    const head = [l.date, l.place, l.target].filter(Boolean).join(' · ');
+    const head = [dotted(l.date), l.place, l.target].filter(Boolean).join(' · ');
     return head + (total > 1 ? ' · 사진 ' + n + '/' + total : '');
   }
   function logEntryPhotos(l, i) {
@@ -4692,13 +4699,16 @@
     const note = $('#skcNote');
     if (note) {
       const md = function (s) { return Number(s.slice(5, 7)) + '/' + Number(s.slice(8, 10)); };
+      /* v3.192 — 「천문 일정 7개 — 쌍둥이자리 유성우 극대」 뒤에 「· 구름·강수 예보 반영 14일」이 붙어
+         일정 예시를 잇는 목록처럼 읽혔습니다. 예보 문장을 앞으로 옮겨 「— 예시」가 줄 끝에 오게 합니다. */
       const parts = [];
       parts.push('관측 좋은 날(60점 이상) <b>' + goodCount + '일</b>');
       parts.push('최고 지수 <b>' + (top ? md(top.date) + ' ' + top.score + '점' : '—') + '</b>');
+      parts.push('<span class="skc-wxn">' +
+        (wxCount ? '구름·강수 예보 반영 ' + wxCount + '일' : '예보 없음 — 맑은 하늘 가정') + '</span>');
       if (evCount) parts.push('천문 일정 <b>' + evCount + '개</b>' + (topEvent ? ' — ' + esc(skcShortTitle(topEvent.title)) : ''));
       else parts.push(!evDates.length ? '2026~2027 일정만 정리했습니다.' : '이 달에는 등록된 천문 일정이 없습니다.');
-      note.innerHTML = parts.join(' · ') + ' · <span class="skc-wxn">' +
-        (wxCount ? '구름·강수 예보 반영 ' + wxCount + '일' : '예보 없음 — 맑은 하늘 가정') + '</span>';
+      note.innerHTML = parts.join(' · ');
     }
     const ceil = $('#skcCeil');
     if (ceil) {
@@ -4938,10 +4948,10 @@
     }
     $('#siteGrid').innerHTML = list.length ? list.map(function (s, i) {
       const dk = distanceKm(s);
-      const facts = [['교통', esc(s.access)]];
-      if (s.hours) facts.push(['운영', esc(s.hours)]);
-      if (s.booking) facts.push(['예약', /불필요|없/.test(s.booking) ? '<span class="site-book-no">' + esc(s.booking) + '</span>' : '<span class="site-book-yes">' + esc(s.booking) + '</span>']);
-      if (s.fare) facts.push(['요금', esc(s.fare)]);
+      const facts = [['교통', esc(dashClock(s.access))]];
+      if (s.hours) facts.push(['운영', esc(dashClock(s.hours))]);
+      if (s.booking) facts.push(['예약', /불필요|없/.test(s.booking) ? '<span class="site-book-no">' + esc(dashClock(s.booking)) + '</span>' : '<span class="site-book-yes">' + esc(dashClock(s.booking)) + '</span>']);
+      if (s.fare) facts.push(['요금', esc(dashClock(s.fare))]);
       facts.push(['시설', esc(s.facility)]);
       facts.push(['추천 시기', esc(s.season)]);
       return '<article class="site-card">' +
@@ -4952,7 +4962,7 @@
         (s.elev ? '<span>해발 ' + s.elev + 'm</span>' : '') +
         '<span class="site-coord">' + nf(s.lat, 2) + '°N ' + nf(s.lon, 2) + '°E</span></div>' +
         '<div class="site-facts">' + facts.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>' +
-        (s.warn ? '<div class="site-warn">' + esc(s.warn) + '</div>' : '') +
+        (s.warn ? '<div class="site-warn">' + esc(dashClock(s.warn)) + '</div>' : '') +
         '<div class="site-tip">' + esc(s.tip) + '</div>' +
         '<div class="site-tags">' + s.tags.map(function (t) { return '<span class="site-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
         '<div class="site-links">' +
@@ -10477,7 +10487,16 @@
      설명형 달 위상 앞의 「달」 두 번(「달 밝은 달」·「달 보름달」·「달 가는 새벽달」·「달 하현 무렵」) → 0 ·
      같은 밤 두 카드의 「달 약 95%」·「달 95%」 → 「달 95%」 한 꼴 · D-Day 카드에도 같은 달 표기(「달 —」 잠재) ·
      지도 발치에 「60점 이상 관측 좋음」 기준 · 레드라이트 작은 글자 2종(flag 4.39 · cat-tab-num 4.04) AA 이상으로. */
-  const APP_PATCH = '101';
+  /* v3.192 — 16시 대규모 업데이트: 「이름은 한 꼴로, 날짜·범위는 끝까지 한 꼴로」 —
+     한 화면을 가리키는 이름이 자리마다 다르던 것: 계산기/촬영·광학 계산기/촬영 · 계산 랩 → 촬영 · 광학 계산기 ·
+     우주 최고 기록관/천체 기록관 → 우주 기록관 · NASA 자료관/우주 자료관 → 우주 자료관 ·
+     우주 뉴스/우주 · 천문 뉴스 → 천문 뉴스 · 준비와 기록 → 준비 · 기록 ·
+     날짜 한 꼴이 못 미친 곳: 도감·라이브 사진 출처 (2017-12-08) → (2017.12.08) · 관측 로그·기록 사진 캡션 ·
+     D-Day 이동 안내 · 달력 월식 안내 상자의 2/21 → 2027.02.21 ·
+     마이페이지 「위 「내 사진」」 → 아래 「📸 내 사진」 ·
+     명소 운영시간의 시각 범위 18:10~01:30 → 18:10–01:30 (29곳 → 0) ·
+     달력 요약의 「— 예시」 뒤에 붙어 한 목록처럼 읽히던 예보 문장을 앞으로. */
+  const APP_PATCH = '102';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

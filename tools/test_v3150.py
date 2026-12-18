@@ -174,7 +174,7 @@ def part_d(br, base):
     pg.screenshot(path=str(SHOT / 'm390_more_menu.png'))
 
     # D6 — 메뉴의 각 줄이 여는 곳
-    want = {'관측 계획': ('plan', 'calendar'), '촬영·광학 계산기': ('lab', None),
+    want = {'관측 계획': ('plan', 'calendar'), '촬영 · 광학 계산기': ('lab', None),
             '커뮤니티': ('board', 'board'), '천문 학습관': ('learn', 'learn'),
             '우주 소식 · 자료': ('news', 'news')}
     for label, (view, tab) in want.items():

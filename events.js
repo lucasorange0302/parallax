@@ -216,7 +216,7 @@ window.DDay = (function () {
       }
       if (window.__views) window.__views.go('live');
       if (!hit && window.OneulBam && window.OneulBam.toast) {
-        window.OneulBam.toast('하늘 시각을 ' + e.date + ' ' + time + '(KST)로 옮겼습니다.');
+        window.OneulBam.toast('하늘 시각을 ' + (window.pxDotted ? window.pxDotted(e.date) : e.date) + ' ' + time + '(KST)로 옮겼습니다.');
       }
     } catch (err) {
       if (window.OneulBam && window.OneulBam.toast) window.OneulBam.toast('시간 이동에 실패했습니다: ' + (err && err.message));

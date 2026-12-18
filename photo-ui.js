@@ -256,7 +256,7 @@
     function withEntry(e) {
       img.src = 'assets/space/' + e.file;
       titleEl.textContent = e.title;
-      creditEl.textContent = '사진: ' + e.mission + ' · ' + e.credit + (e.date && e.date !== '—' ? ' (' + e.date + ')' : '');
+      creditEl.textContent = '사진: ' + e.mission + ' · ' + e.credit + (e.date && e.date !== '—' ? ' (' + (window.pxDotted ? window.pxDotted(e.date) : e.date) + ')' : '');
       if (e.nasa) {
         linkEl.hidden = false;
         linkEl.href = 'https://images.nasa.gov/details/' + encodeURIComponent(e.nasa);

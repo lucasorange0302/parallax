@@ -478,10 +478,12 @@ window.KrMap = (function () {
         /* v3.172 — 지도에서 명소를 눌렀을 때, 카드 목록까지 내려가지 않고도
            「오늘 문을 하나 · 예약이 필요한가 · 얼마인가 · 어떻게 가는가」를 여기서 답합니다. */
         var s = e.site || {};
-        if (s.hours) rowWide('운영', esc(s.hours), '운영 시간·휴무 — 공식 안내를 확인하세요');
-        if (s.booking) rowWide('예약', esc(s.booking), '예약 방식');
-        if (s.fare) rowWide('요금', esc(s.fare), '요금');
-        if (s.access) rowWide('교통', esc(s.access), '찾아가는 길');
+        /* v3.192 — 운영시간의 시각 범위를 앱 전체 한 꼴(–)로: 「18:10~01:30」 → 「18:10–01:30」 */
+        var dck = window.pxDashClock || function (x) { return x; };
+        if (s.hours) rowWide('운영', esc(dck(s.hours)), '운영 시간·휴무 — 공식 안내를 확인하세요');
+        if (s.booking) rowWide('예약', esc(dck(s.booking)), '예약 방식');
+        if (s.fare) rowWide('요금', esc(dck(s.fare)), '요금');
+        if (s.access) rowWide('교통', esc(dck(s.access)), '찾아가는 길');
       }
       if (wxa !== 'ok') {
         rows.push('<p class="krc-warn">☁️ 이 지역 구름 예보를 받지 못해 <b>맑은 하늘로 셈한 값</b>입니다(달·Bortle 기준).</p>');

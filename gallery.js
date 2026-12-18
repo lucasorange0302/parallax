@@ -25,6 +25,8 @@
 
   var SETS = window.PHOTO_SETS || {};
   var CAT = window.CATALOG_PHOTOS || [];
+  /* v3.192 — 사진 출처의 날짜도 화면의 다른 날짜와 같은 꼴(2017.12.08)로. 자료는 ISO 그대로. */
+  function pdot(s) { return window.pxDotted ? window.pxDotted(s) : s; }
   var MEM = {};                       // 천체별 결과 캐시 (30분)
   var MEM_TTL = 30 * 60 * 1000;
   var TARGET = 8;                     // 최대 몇 장까지 보여 줄지 (최소 5~6장은 보장)
@@ -476,7 +478,7 @@
           src: big, thumb: thumb,
           title: md.title || q,
           credit: 'NASA Image Library' + (md.center ? ' · ' + md.center : '') +
-            (md.date_created ? ' · ' + String(md.date_created).slice(0, 10) : ''),
+            (md.date_created ? ' · ' + pdot(String(md.date_created).slice(0, 10)) : ''),
           link: md.nasa_id ? 'https://images.nasa.gov/details/' + encodeURIComponent(md.nasa_id) : '',
           nasa: md.nasa_id || '', rank: 100,
           score: (TELESCOPE.test(body) ? 2 : 0) + (idx < 3 ? 1 : 0)
@@ -510,7 +512,7 @@
       set.forEach(function (p) {
         out.push({
           src: p.src, thumb: p.src, title: p.title || d.label,
-          credit: '사진: ' + (p.credit || 'NASA') + (p.date ? ' (' + p.date + ')' : ''),
+          credit: '사진: ' + (p.credit || 'NASA') + (p.date ? ' (' + pdot(p.date) + ')' : ''),
           link: p.link || '', rank: 0
         });
       });
@@ -521,7 +523,7 @@
         src: 'assets/space/' + e.file, thumb: 'assets/space/' + e.file,
         title: e.title || d.label,
         credit: '사진: ' + (e.mission || 'NASA') + ' · ' + (e.credit || '') +
-          (e.date && e.date !== '—' ? ' (' + e.date + ')' : ''),
+          (e.date && e.date !== '—' ? ' (' + pdot(e.date) + ')' : ''),
         link: e.nasa ? 'https://images.nasa.gov/details/' + encodeURIComponent(e.nasa) : '',
         /* v3.121 — 로컬 사진도 DSS(단색)면 컬러 DSS2(rank 150)보다 뒤로 — 첫 사진이 컬러가 되게 */
         rank: e.survey ? 180 : 1
