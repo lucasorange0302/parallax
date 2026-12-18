@@ -36,11 +36,11 @@
 
 ### ⑧ ✅ 검증·배포
 - 새 검사 `tools/test_v3191.py` **44검사** — 판·소스 계약 15 · 달력 실측 8 · 1280 실측 3 · 달 표기 함수 4 · 레드라이트 대비 4 · 명소 발치 5 · 폭별 5 — **로컬 44/44 · Vercel 44/44 · GitHub Pages 44/44**.
-- 회귀(로컬): (아래 채움).
-- 기대값을 옮긴 곳: (아래 채움).
-- `sw.js` **`2026-12-18.8`** · 앱 **`v3.191`** · 공지 **163개** · 코드 커밋 **`(코드 커밋)`**.
-- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.191` + `2026-12-18.8`** · (해시 아래 채움).
-- 스크린샷 `/workspace/screenshots/v3191/` — before(v3.190 실서버) ↔ after(v3.191): `before_event_invis_390` ↔ `after_event_invis_390` · `before_event_list2_390` ↔ `after_event_list2_390` · `before_today_390` ↔ `after_today_390` · `before_sites_390` ↔ `after_sites_390` · `before_red_flag_390` ↔ `after_red_flag_390` · `before_red_cattab_1280` ↔ `after_red_cattab_1280`, 화면 전수(before·after 각 20화면 × 390·1280) 80장. `/workspace/screenshots/v3191_remote/` — `r_*` 11장.
+- 회귀(로컬): `test_v3190` 35/35 · `test_v3189` 35/35 · `test_v3188` 38/38 · `test_v3187` 64/64 · `test_v3186` 66/66 · `test_v3185` 45/45 · `test_v3184` 52/52 · `test_v3150` 107/107 · `audit_v3152` 0 · `audit_flows_1213` 30/30.
+- 기대값을 옮긴 곳: `test_v3190` A1·A2·A9·A10·A11(판 v3.191·캐시 2026-12-18.8·README 첫 절·표기) · `test_v3189` A1·A2 · `test_v3188` A1·A2 · `test_v3187` A15·A16·A17(README 첫 절·공지 1번·공지 163개 이상) · `test_v3186` B17(설명형 달 위상은 앞에 「달」 없이) · `test_v3184` A11(공지 4,000자 창 → 문서 전체).
+- `sw.js` **`2026-12-18.8`** · 앱 **`v3.191`** · 공지 **163개** · 코드 커밋 **`9c68c15`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.191` + `2026-12-18.8`** · 아홉 파일 해시 세 곳 동일(`f23d774043`·`e03eef7742`·`26cefe093a`·`946b59cd05`·`474d630eb7`·`87d4883456`·`3343f6e4d8`·`c8d515a479`·`d239f09e07`) · 새 검사 **로컬 44/44 · Vercel 44/44 · GitHub Pages 44/44** · 실서버 `audit_v3152` **0** · `audit_flows_1213` **30/30**(Vercel·GitHub Pages 둘 다).
+- 스크린샷 `/workspace/screenshots/v3191/` — before(v3.190 실서버) ↔ after(v3.191): `before_event_invis_390` ↔ `after_event_invis_390`(「금환일식 (한국에서 안 보임)」 → 「금환일식」) · `before_event_list2_390` ↔ `after_event_list2_390`(「달 약 95%」·「달 약 9…」 → 「달 95%」) · `before_dday_cal_390` ↔ `after_dday_cal_390` · `before_dday_today_390` ↔ `after_dday_today_390` · `before_next_event_390` ↔ `after_next_event_390` · `before_sites_foot_390` ↔ `after_sites_foot_390`(60점 기준 한 문장) · `before_red_flag_390` ↔ `after_red_flag_390` · `before_red_cattab_1280` ↔ `after_red_cattab_1280`, 화면 전수(before·after 각 20화면 × 390·1280) 80장 — 합 96장. `/workspace/screenshots/v3191_remote/` — `r_today_390`·`r_calendar_390`·`r_sites_390`·`r_records_390`·`r_notices_390`·`r_manual_390`·`r_plan_390`·`r_event_invis_390`·`r_event_list2_390`·`r_dday_cal_390`·`r_sites_foot_390`·`r_today_1280`·`r_calendar_1280`·`r_red_cattab_1280`·`r_red_flag_390` 15장.
 
 ### 남긴 판단
 - **자료는 그대로, 보이는 글자만** — 「약 95%」·「(한국에서 안 보임)」은 `data.js` 값 그대로 두고 화면에서 그릴 때만 정리했습니다(v3.186·v3.156과 같은 방식).
