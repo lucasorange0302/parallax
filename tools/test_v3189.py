@@ -50,9 +50,9 @@ def part_source():
     idx = (ROOT / 'index.html').read_text(encoding='utf-8')
     single = (ROOT / '패럴랙스지도.html').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.189', "const APP_PATCH = '99'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.190', "const APP_PATCH = '100'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-18.6', "var VERSION = '2026-12-18.6'" in sw)
+    ok('A2 캐시 2026-12-18.7', "var VERSION = '2026-12-18.7'" in sw)
     # 인쇄 — 색 뒤집기·쪽 바탕(색 구성표)·쪽 나눔·화면 전용 숨김
     ok('A3 인쇄에서 색 구성표를 밝게', 'color-scheme: light !important' in css)
     ok('A4 인쇄에서 글자 검정(그라디언트 글자 포함)',

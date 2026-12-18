@@ -129,15 +129,15 @@ def part_a():
     # 단일 파일판·문서
     T.ok('A14 단일 파일판에도 같은 문구', all(x in single for x in ['오늘 밤 맨눈 추천', '지금 보기 좋은 순',
          "'」는 방위·고도'", '「북동 84°」처럼 적힌 값은']) and '뜨는 시각(출)' in single, '')
-    T.ok('A15 README 첫 절이 v3.189', readme.lstrip().startswith('## 2026-12-18 10시') and '「v3.189」' in readme[:1800],
+    T.ok('A15 README 첫 절이 v3.190', readme.lstrip().startswith('## 2026-12-18 12시') and '「v3.190」' in readme[:2500],
          readme[:60])
-    T.ok('A16 공지 1번이 3.189', '\"v\": \"3.189\"' in notices[:600], notices[:120])
+    T.ok('A16 공지 1번이 3.190', '\"v\": \"3.190\"' in notices[:600], notices[:120])
     n = re.search(r'생성 2026-12-18 · (\d+)개', notices)
-    T.ok('A17 공지 개수 161개', bool(n) and int(n.group(1)) == 161, n.group(1) if n else None)
+    T.ok('A17 공지 개수 162개 이상', bool(n) and int(n.group(1)) >= 162, n.group(1) if n else None)
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A18 %s 표기 v3.187' % f,
-             bool(re.search(r'<p class="more-ver" id="appVer"[^>]*>PARALLAX v(3\.187|3\.18[89]|[4-9]\.\d+)</p>', html)))
+             bool(re.search(r'<p class="more-ver" id="appVer"[^>]*>PARALLAX v(3\.187|3\.18[89]|3\.19\d|[4-9]\.\d+)</p>', html)))
 
 
 # ------------------------------------------------------------------ B 실측 390

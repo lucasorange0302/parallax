@@ -132,7 +132,7 @@ def part_a():
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A13 %s 표기 v3.181' % f,
-             bool(re.search(r'<p class="more-ver" id="appVer"[^>]*>PARALLAX v(3\.181|3\.18[2-9]|[4-9]\.\d+)</p>', html)))
+             bool(re.search(r'<p class="more-ver" id="appVer"[^>]*>PARALLAX v(3\.181|3\.18[2-9]|3\.19\d|[4-9]\.\d+)</p>', html)))
 
 
 # ------------------------------------------------------------------ B 390 실측

@@ -126,9 +126,9 @@ def run(base):
            near(c11.get('status', '')[1:], '18:52')
            and (c11.get('today') != c12.get('today')) and c12.get('wx'), {'11': c11, '12': c12})
 
-        none_days = [d for d in ('07', '08') if cell(d).get('status') == '없음']
+        none_days = [d for d in ('07', '08') if cell(d).get('status') == '달 없음']  # v3.190 — 「없음」 → 「달 없음」
         dawn = [cell(d).get('status') for d in ('05', '06')]
-        ok('B7 12/7~8 — 밤새 달이 없어 「없음」 2칸 · 12/5~6은 새벽에 뜸(%s)' % dawn,
+        ok('B7 12/7~8 — 밤새 달이 없어 「달 없음」 2칸 · 12/5~6은 새벽에 뜸(%s)' % dawn,
            len(none_days) == 2 and all(x.startswith('↑') for x in dawn), dawn)
 
         c01 = cell('01')

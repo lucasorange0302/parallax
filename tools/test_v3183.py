@@ -113,14 +113,15 @@ def part_a():
          '#planetTable td:nth-child(n+2):nth-child(-n+8) { text-align: right; }' in single
          and '#planetTable td:nth-child(9) .badge { min-width: 54px; text-align: center; }' in single, '')
     # v3.184 — 맨 위 회차가 새 판으로 바뀌어, 이 판의 기록이 README 위쪽에 남아 있는지로 고정합니다.
+    # v3.190 — 회차가 쌓여 README 위쪽 창(20,000자)을 넘어선 기록도 남아 있는지로 확인합니다.
     T.ok('A10 README 에 v3.183 회차 기록이 남아 있음',
-         '## 2026-12-17 23시' in readme[:20000] and '「v3.183」' in readme[:20000], readme[:60])
+         '## 2026-12-17 23시' in readme and '「v3.183」' in readme, readme[:60])
     # v3.187 — 회차가 쌓여 창(2000자)을 넘어선 기록도 남아 있는지로 확인합니다.
     T.ok('A11 공지 기록에 3.183 이 남아 있음', '"v": "3.183"' in notices, notices[:120])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A12 %s 표기 v3.183' % f,
-             bool(re.search(r'<p class="more-ver" id="appVer"[^>]*>PARALLAX v(3\.183|3\.18[4-9]|[4-9]\.\d+)</p>', html)))
+             bool(re.search(r'<p class="more-ver" id="appVer"[^>]*>PARALLAX v(3\.183|3\.18[4-9]|3\.19\d|[4-9]\.\d+)</p>', html)))
 
 
 # ------------------------------------------------------------------ B 1280 표 실측

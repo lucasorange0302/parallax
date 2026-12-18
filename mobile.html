@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.189</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.190</p>
         </div>
       </div>
     </div>
@@ -522,11 +522,12 @@ body.red #bwSplash .bws-veil{
       <div class="table-scroll planet-scroll">
         <table class="data-table" id="planetTable">
           <thead><tr>
-            <th>행성</th><th>등급</th><th>고도</th><th>방위</th><th>시지름</th><th>출</th><th>남중</th><th>몰</th><th>관측</th><th>찾기</th>
+            <th>행성</th><th>등급</th><th>고도</th><th>방위</th><th>시지름</th><th><span class="term" data-tip="그 행성이 지평선 위로 뜨는 시각입니다.">출</span></th><th><span class="term" data-tip="그 행성이 남쪽 하늘에서 가장 높이 오르는 시각입니다.">남중</span></th><th><span class="term" data-tip="그 행성이 지평선 아래로 지는 시각입니다.">몰</span></th><th>관측</th><th>찾기</th>
           </tr></thead>
           <tbody></tbody>
         </table>
       </div>
+      <p class="panel-foot">출 = 뜨는 시각 · 남중 = 남쪽 하늘에서 가장 높이 오는 시각 · 몰 = 지는 시각. 관측 칸의 「좋음·낮음」은 지금 고도, 「낮」은 지금 해가 떠 있을 때, 「초저녁·밤중·새벽」은 오늘 밤 어두운 시간 중 가장 보기 좋은 때, 「박명·어려움」은 오늘 밤 어두워진 뒤 지평선 위로 오지 않는다는 뜻입니다.</p>
     </div>
 
     <!-- 시간대별 계획 -->
@@ -1039,7 +1040,7 @@ body.red #bwSplash .bws-veil{
       <div class="skc-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
       <div class="skc-grid" id="skcGrid" aria-label="관측 지수와 천문 일정 달력"></div>
       <p class="skc-legend"><span><i class="skc-lg lg-t4" aria-hidden="true"></i>80 이상 최상</span><span><i class="skc-lg lg-t3" aria-hidden="true"></i>60–79 양호</span><span><i class="skc-lg lg-t2" aria-hidden="true"></i>40–59 보통</span><span><i class="skc-lg lg-t1" aria-hidden="true"></i>39 이하 어려움</span><span><i class="skc-lg lg-ev" aria-hidden="true"></i>천문 일정</span><span><i class="skc-lg lg-today" aria-hidden="true"></i>오늘</span></p>
-      <p class="skc-hint">칸 색과 오른쪽 위 숫자는 그날 밤의 관측 지수(0~100)입니다. 달 밝기·<b>달이 떠 있던 시간</b>·관측지 Bortle·어두운 시간으로 계산하고, 앞 16일은 구름·강수 예보까지 반영합니다. <span id="skcCeil"></span> 밤 10시에 달이 지평선 아래면 밝기 % 대신 <b>뜨는(↑)·지는(↓) 시각</b>을 적습니다. 날짜를 누르면 「오늘 밤」이 그 밤으로 열립니다.</p>
+      <p class="skc-hint">칸 색과 오른쪽 위 숫자는 그날 밤의 관측 지수(0~100)입니다. 달 밝기·<b>달이 떠 있던 시간</b>·관측지 Bortle·어두운 시간으로 계산하고, 예보 범위(앞 16일) 안의 날은 구름·강수까지 반영합니다. <span id="skcCeil"></span> 밤 10시에 달이 지평선 아래면 밝기 % 대신 <b>뜨는(↑)·지는(↓) 시각</b>을, 그 밤 내내 달이 없으면 <b>달 없음</b>을 적습니다. 날짜를 누르면 「오늘 밤」이 그 밤으로 열립니다.</p>
     </div>
 
     <div class="panel dday-panel">
