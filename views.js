@@ -377,6 +377,13 @@
     var act = e.target.closest('#manual [data-open]');
     if (!act) return;
     var k = act.getAttribute('data-open');
+    /* v3.194 — 설명서 「더보기 주요 기능」의 「사용자 피드백」 줄도 그 자리에서 의견함을 엽니다. */
+    if (k === 'feedback') {
+      if (!window.Feedback) return;
+      e.preventDefault();
+      window.Feedback.open();
+      return;
+    }
     if (!window.SpaceUI) return;
     e.preventDefault();
     if (k === 'cookie') window.SpaceUI.openCookie();

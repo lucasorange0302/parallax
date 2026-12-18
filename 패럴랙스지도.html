@@ -8316,6 +8316,48 @@ body.red .learn-tab.is-active {
   p, li { orphans: 3; widows: 3; }
 }
 
+/* =========================================================================
+   v3.194 — 20시 대규모 업데이트 (2026-12-18)
+   「설명서의 더보기 목록을 실제 ☰ 더보기와 한 줄씩 같게 · 손끝에 남은 세 곳도 답하게」
+   -------------------------------------------------------------------------
+   ① 사용 설명서 「더보기 주요 기능」 맨 위 리드 줄 — ☰ 더보기 맨 위의
+      「📘 패럴랙스 사용 설명서」 줄과 같은 금빛 테두리·바탕으로.
+   ② v3.184 뒤에도 폰에서 눌러도 반응이 없던 조작 32개(20화면 1,204개 중):
+      · 지도 지역·명소 마커(SVG g.kr-pt) — 누르면 흐려지고, 데스크톱은 가리키면 둘레가 밝아짐
+      · 관측 로그 1~5 눈금(button.lf-tick) — 누르면 .88
+      · 설명서 「열기」 버튼 줄(button.mn-row) — 앵커 줄과 같은 .955/.78
+      새 눈금·새 색은 만들지 않고 v3.184 의 눈금과 흰색/붉은 반투명만 씁니다.
+   ========================================================================= */
+.mn-row-lead {
+  margin: 0 0 12px; padding: 12px 14px; border-radius: var(--radius);
+  border: 1px solid rgba(255, 212, 121, .34); background: var(--accent-soft);
+}
+.mn-row-lead .mn-row-ico { background: rgba(255, 212, 121, .16); }
+.mn-row-lead .mn-row-txt b { color: var(--accent); }
+body.red .mn-row-lead { border-color: var(--border-hi); background: rgba(255, 106, 61, .12); }
+body.red .mn-row-lead .mn-row-ico { background: rgba(255, 106, 61, .16); }
+@media (max-width: 720px) { .mn-row-lead { margin-bottom: 10px; } }
+
+.kr-halo { transition: fill .15s ease, stroke .15s ease; }
+@media (hover: hover) and (pointer: fine) {
+  /* 지도 마커 — 가리키면 동그라미 둘레가 한 겹 밝아집니다(고른 마커 is-sel 은 그대로) */
+  .kr-pt:not(.is-sel):hover .kr-halo { fill: rgba(255, 255, 255, .10); stroke: rgba(255, 255, 255, .42); stroke-width: 1; }
+  body.red .kr-pt:not(.is-sel):hover .kr-halo { fill: rgba(255, 106, 61, .16); stroke: rgba(255, 110, 80, .5); }
+}
+@media (hover: none), (pointer: coarse) {
+  .kr-pt, .lf-tick, .mn-row {
+    transition: transform var(--t-quick) var(--ease-out-soft),
+                opacity var(--t-quick) var(--ease-out-soft),
+                background-color var(--t-quick) var(--ease-flow),
+                border-color var(--t-quick) var(--ease-flow),
+                color var(--t-quick) var(--ease-flow);
+  }
+  .kr-pt:active { opacity: .72; }
+  /* .lf-tick 은 가운데 정렬용 translateX(-50%) 를 함께 유지합니다 */
+  .lf-tick:active { transform: translateX(-50%) scale(.88); opacity: .8; }
+  .mn-row:active { transform: scale(.955); opacity: .78; }
+}
+
 </style>
 <!-- 홈 화면 설치(PWA) -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -8827,7 +8869,7 @@ body.red .learn-tab.is-active {
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.193</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.194</p>
         </div>
       </div>
     </div>
@@ -10366,7 +10408,12 @@ body.red .learn-tab.is-active {
     <div class="mn-block">
       <h3 class="mn-h"><span class="mn-h-no" aria-hidden="true">3</span>더보기 주요 기능 <small>4묶음 · 14줄</small></h3>
       <p class="mn-find-tip"><span aria-hidden="true">🧩</span><span>비슷한 화면끼리 묶었습니다 — 「관측 계획」·「커뮤니티」·「천문 학습관」·「우주 소식 · 자료」는 한 화면 위쪽 탭으로 갈아 끼웁니다. 예전 주소(#calendar·#guide·#notices …)로 들어와도 그 탭이 바로 열립니다.</span></p>
-      <p class="mn-find-tip"><span aria-hidden="true">🔎</span><span>어디 있는지 모르겠으면 <b>☰ 더보기 맨 위 「기능 찾기」</b>에 낱말을 넣으세요 — 예: 구름 · 유성우 · 퀴즈.</span></p>
+      <p class="mn-find-tip"><span aria-hidden="true">🔎</span><span>어디 있는지 모르겠으면 <b>☰ 더보기 맨 위 「기능 찾기」</b>에 낱말을 넣으세요 — 예: 구름 · 유성우 · 퀴즈. 맨 위 <b>「📘 패럴랙스 사용 설명서」</b>와 맨 아래 <b>「📲 앱으로 설치」</b>(설치할 수 있을 때만)를 빼면 아래 네 묶음이 ☰ 더보기와 한 줄씩 같습니다.</span></p>
+      <a class="mn-row mn-row-lead" href="#manual">
+        <span class="mn-row-ico" aria-hidden="true">📘</span>
+        <span class="mn-row-txt"><b>패럴랙스 사용 설명서</b><small>한눈에 보는 기능 안내 · 30초 시작 — 지금 보고 있는 이 화면</small></span>
+        <span class="mn-row-go" aria-hidden="true">→</span>
+      </a>
       <div class="mn-cats">
         <div class="mn-cat">
           <p class="mn-cat-head"><span aria-hidden="true">🔭</span> 관측 · 커뮤니티</p>
@@ -10401,34 +10448,29 @@ body.red .learn-tab.is-active {
         </div>
         <div class="mn-cat">
           <p class="mn-cat-head"><span aria-hidden="true">⚙️</span> 설정 · 실행</p>
-          <button class="mn-row" type="button" data-open="cookie">
+          <button class="mn-row" type="button" data-manual-more>
+            <span class="mn-row-ico" aria-hidden="true">🌌</span>
+            <span class="mn-row-txt"><b>딥스카이 확장</b><small>확장 성도 11.6만 + 12~15등 2,156만 + Gaia 실시간</small></span>
+            <span class="mn-row-go" aria-hidden="true">열기</span>
+          </button>
+          <button class="mn-row" type="button" data-manual-more>
+            <span class="mn-row-ico" aria-hidden="true">🌏</span>
+            <span class="mn-row-txt"><b>별자리 문화</b><small>서양 IAU 88별자리 ↔ 동양 천상열차분야지도 312성좌</small></span>
+            <span class="mn-row-go" aria-hidden="true">열기</span>
+          </button>
+          <button class="mn-row" type="button" data-manual-more>
             <span class="mn-row-ico" aria-hidden="true">🍪</span>
-            <span class="mn-row-txt"><b>우주 쿠키</b><small>하루 한 조각 우주 상식</small></span>
+            <span class="mn-row-txt"><b>떠다니는 우주 쿠키</b><small>화면을 떠다니는 쿠키를 보이거나 숨깁니다 · 하늘 화면에서는 숨김</small></span>
             <span class="mn-row-go" aria-hidden="true">열기</span>
           </button>
           <button class="mn-row" type="button" data-open="ai">
             <span class="mn-row-ico" aria-hidden="true">🤖</span>
-            <span class="mn-row-txt"><b>AI 도우미</b><small>이 사이트의 하늘 정보로 답합니다</small></span>
-            <span class="mn-row-go" aria-hidden="true">열기</span>
-          </button>
-          <button class="mn-row" type="button" data-manual-more>
-            <span class="mn-row-ico" aria-hidden="true">🌌</span>
-            <span class="mn-row-txt"><b>딥스카이 · 별자리 문화 · 떠다니는 쿠키</b><small>켜고 끄는 스위치는 ☰ 더보기 안에 있습니다</small></span>
+            <span class="mn-row-txt"><b>AI 천문 도우미</b><small>이 사이트의 하늘 정보로 답합니다</small></span>
             <span class="mn-row-go" aria-hidden="true">열기</span>
           </button>
         </div>
         <div class="mn-cat">
           <p class="mn-cat-head"><span aria-hidden="true">👤</span> 도움 · 내 계정</p>
-          <a class="mn-row" href="#manual">
-            <span class="mn-row-ico" aria-hidden="true">📘</span>
-            <span class="mn-row-txt"><b>사용 설명서</b><small>지금 보고 있는 이 화면</small></span>
-            <span class="mn-row-go" aria-hidden="true">→</span>
-          </a>
-          <a class="mn-row" href="#mypage">
-            <span class="mn-row-ico" aria-hidden="true">👤</span>
-            <span class="mn-row-txt"><b>로그인 · 마이페이지</b><small>글쓰기 로그인 · 비밀번호 찾기 · 즐겨찾기</small></span>
-            <span class="mn-row-go" aria-hidden="true">→</span>
-          </a>
           <button class="mn-row" type="button" data-share-open>
             <span class="mn-row-ico" aria-hidden="true">🔗</span>
             <span class="mn-row-txt"><b>패럴랙스 공유하기</b><small>QR 코드 · 링크 복사 · 공유 시트</small></span>
@@ -10439,6 +10481,16 @@ body.red .learn-tab.is-active {
             <span class="mn-row-txt"><b>자료 출처 및 라이선스</b><small>비상업적 학습·포트폴리오 · 외부 자료 전부</small></span>
             <span class="mn-row-go" aria-hidden="true">열기</span>
           </button>
+          <button class="mn-row" type="button" data-open="feedback">
+            <span class="mn-row-ico" aria-hidden="true">💬</span>
+            <span class="mn-row-txt"><b>사용자 피드백</b><small>버그 제보 · 기능 제안 · 칭찬</small></span>
+            <span class="mn-row-go" aria-hidden="true">열기</span>
+          </button>
+          <a class="mn-row" href="#mypage">
+            <span class="mn-row-ico" aria-hidden="true">👤</span>
+            <span class="mn-row-txt"><b>마이페이지</b><small>로그인 / 내 정보 관리</small></span>
+            <span class="mn-row-go" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </div>
@@ -30106,7 +30158,13 @@ window.SkyHist = (function () {
      초보자 가이드·관측 체크리스트에 남은 「대시보드」 → 「오늘 밤」 ·
      마이페이지 관측지 안내 「☰ 더보기 · 오늘 밤에서」 → 「오늘 밤」에서 ·
      사용 설명서 조작 사전 머리글 「라이브 뷰」 → 「라이브 하늘」 · 「천문 캘린더」 → 「관측 일정」. */
-  const APP_PATCH = '103';
+  /* v3.194 — 20시 대규모 업데이트: 「설명서의 더보기 목록이 실제 더보기 메뉴와 한 줄씩 같게, 손끝에 남은 세 곳도 답하게」 —
+     사용 설명서 「더보기 주요 기능」의 설정 · 실행이 메뉴에 없는 「우주 쿠키」를 싣고 실제 스위치 셋(딥스카이 확장 ·
+     별자리 문화 · 떠다니는 우주 쿠키)을 한 줄로 뭉쳐 두고, 빠진 「사용자 피드백」도 없었습니다 → 실제 ☰ 더보기
+     네 묶음 13줄 + 맨 위 「📘 패럴랙스 사용 설명서」 리드 줄 = 14줄 그대로, 한 줄씩 같은 이름 · 같은 설명으로
+     (views.js · styles.css 와 함께). 폰에서 눌러도 반응이 없던 조작 32개 — 지도 SVG 지역·명소 마커 17(가리키기 포함),
+     관측 로그 1~5 눈금 10, 설명서 「열기」 버튼 줄 5 → v3.184 의 세 눈금으로 답하게. */
+  const APP_PATCH = '104';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -60769,6 +60827,13 @@ window.SkyFind = (function () {
     var act = e.target.closest('#manual [data-open]');
     if (!act) return;
     var k = act.getAttribute('data-open');
+    /* v3.194 — 설명서 「더보기 주요 기능」의 「사용자 피드백」 줄도 그 자리에서 의견함을 엽니다. */
+    if (k === 'feedback') {
+      if (!window.Feedback) return;
+      e.preventDefault();
+      window.Feedback.open();
+      return;
+    }
     if (!window.SpaceUI) return;
     e.preventDefault();
     if (k === 'cookie') window.SpaceUI.openCookie();
