@@ -18,16 +18,17 @@
 
 ### ④ 🔍 전수 점검
 - 수정 전 v3.193 실서버 20화면 × 5기기 **문제 묶음 0**(가로 넘침·콘솔 오류·깨진 그림·잘린 글자) → 수정 뒤 로컬 `audit_v3152` **0** · `audit_flows_1213` **30/30** · 배포 뒤 실서버(Vercel·GitHub Pages) `audit_v3152` **0** · `audit_flows_1213` **30/30**.
-- 관측 명소 34곳 URL(오늘 실측): (실측 후 기입) — 주소를 바꿀 근거 없어 그대로.
-- Supabase `pending_moderation_count()` (실측 후 기입). 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로.
+- 관측 명소 34곳 URL(오늘 실측): 정상 **28** · 방화벽 차단 **2**(강화 마니산 · 제주별빛누리공원) · 404 **2**(영양 반딧불이천문대 · 영천 보현산천문과학관) · 응답 없음 **2**(김해천문대 · 부산시민천문대) — 주소를 바꿀 근거 없어 그대로.
+- Supabase `pending_moderation_count()` **0 / 0 / 0**. 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로.
 
 ### ⑤ ✅ 검증·배포
-- 새 검사 `tools/test_v3194.py` **N검사** — (실측 후 기입).
-- 회귀(로컬): (실측 후 기입).
-- 기대값을 옮긴 곳: (실측 후 기입).
-- `sw.js` **`2026-12-18.11`** · 앱 **`v3.194`** · 공지 **166개** · 코드 커밋 **`(기입)`**.
-- 실서버: (배포 후 기입).
-- 스크린샷 `/workspace/screenshots/v3194/` — before(v3.193) ↔ after(v3.194): `before_manual_more_setting_390` ↔ `after_manual_more_setting_390` · `before_manual_more_help_390` ↔ `after_manual_more_help_390` · `before_manual_more_top_1280` ↔ `after_manual_more_top_1280` · `before_plan_lf_active_390` ↔ `after_plan_lf_active_390` · `before_sites_map_active_390` ↔ `after_sites_map_active_390`, 화면 전수(before·after 각 20화면 × 390·1280) 80장 — 합 95장. `/workspace/screenshots/v3194_remote/` — (배포 후 기입).
+- 새 검사 `tools/test_v3194.py` **38검사** — 판·소스 계약 16 · 390 실측 14 · 폰 누름 전수 1 · 데스크톱 hover 2 · 폭별 5 — **로컬 38/38 · Vercel 38/38 · GitHub Pages 38/38**.
+- 회귀(로컬): `test_v3193` 30/30 · `test_v3192` 50/50 · `test_v3191` 43/44 · `test_v3190` 35/35 · `test_v3189` 35/35 · `test_v3188` 38/38 · `test_v3187` 64/64 · `test_v3186` 66/66 · `test_v3185` 45/45 · `test_v3184` 52/52 · `test_v3150` 107/107 · `audit_v3152` 0 · `audit_flows_1213` 30/30.
+- ⚠️ `test_v3191` **E1** 은 이 시각(해 진 뒤 저녁) 「낮」 깃발(`.flag`)이 없어 낙제 — **이번 판과 무관한 시각 의존 검사**(v3.193 회차와 같은 사유 · 낮에 돌면 통과). `test_v3192` **B5** 는 한 번 실패(그 순간 Open-Meteo 예보를 못 받아 요약이 「예보 없음 — 맑은 하늘 가정」)했고, 예보가 돌아온 뒤 다시 돌려 50/50 통과 — 이번 판과 무관.
+- 기대값을 옮긴 곳: `test_v3193` A1·A2·A9·A10·A11(판 v3.194·캐시 2026-12-18.11·README 첫 절·표기) · `test_v3192` A1·A2·A18·A19 · `test_v3191` A1·A2·A12·A13 · `test_v3190` A1·A2·A10·A11 · `test_v3189` A1·A2 · `test_v3188` A1·A2 · `test_v3187` A15·A16·A17(공지 166개 이상).
+- `sw.js` **`2026-12-18.11`** · 앱 **`v3.194`** · 공지 **166개** · 코드 커밋 **`d0f2348`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.194` + `2026-12-18.11`** · 열세 파일 해시 세 곳 동일(`60d223cc61`·`2023c11ba9`·`190e717090`·`4a1e148521`·`ae1ad16572`·`2e8b0bf911`·`bf9dd530e1`·`0471a53a13`·`1cff2bf38f`·`349b4c2b98`·`0c63bcc51b`·`999b5a4f3f`·`89ec3c7e09`) · 실서버 `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소 모두).
+- 스크린샷 `/workspace/screenshots/v3194/` — before(v3.193 실서버) ↔ after(v3.194): `before_manual_more_top_390` ↔ `after_manual_more_top_390` · `before_manual_more_setting_390` ↔ `after_manual_more_setting_390`(「우주 쿠키」·뭉친 스위치 줄 → 딥스카이 확장 · 별자리 문화 · 떠다니는 우주 쿠키 · AI 천문 도우미) · `before_manual_more_help_390` ↔ `after_manual_more_help_390`(+사용자 피드백 · 마이페이지) · `before_manual_more_setting_360`·`_1280` ↔ `after_...` · `before_manual_feedback_open_390` ↔ `after_manual_feedback_open_390` · `before_manual_more_open_390` ↔ `after_manual_more_open_390` · `before_plan_lf_active_390` ↔ `after_plan_lf_active_390` · `before_sites_map_active_390` ↔ `after_sites_map_active_390`, 화면 전수(before·after 각 20화면 × 390·1280) 80장 — 합 110장. `/workspace/screenshots/v3194_remote/` — `vercel_*` 12장(today·calendar·sites·plan·manual·mypage 390 + manual_more_top·setting·help·feedback·more_open 390 + manual_more_1280) · `pages_*` 4장(today·sites·manual·manual_more_setting 390) — 합 16장.
 
 ### 남긴 판단
 - **설명서의 더보기 목록은 메뉴 그대로** — 묶음 머리글 · 줄 이름 · 순서를 ☰ 더보기와 같게. 「우주 쿠키」(떠다니는 쿠키를 눌러 여는 상식)는 더보기 메뉴에 없어 이 목록에서 빼고, 조작 사전에 그대로 둡니다.
