@@ -36,12 +36,13 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**. 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로.
 
 ### ⑧ ✅ 검증·배포
-- 새 검사 `tools/test_v3197.py` **48검사** — 판·소스 계약 15 · 390 실측 19 · 레드라이트 대비 3 · 폭별 11 — **로컬 48/48 · Vercel (작성 예정) · GitHub Pages (작성 예정)**.
-- 회귀(로컬): (작성 예정)
-- 기대값을 옮길 곳: (작성 예정)
-- `sw.js` **`2026-12-19.2`** · 앱 **`v3.197`** · 공지 **169개** · 코드 커밋 **`(작성 예정)`**.
-- 실서버: (작성 예정)
-- 스크린샷 `/workspace/screenshots/v3197/` — (작성 예정)
+- 새 검사 `tools/test_v3197.py` **48검사** — 판·소스 계약 16 · 390 실측 19 · 레드라이트 대비 3 · 폭별 10 — **로컬 48/48 · Vercel 48/48 · GitHub Pages 48/48**.
+- 회귀(로컬): `test_v3196` 43/43 · `test_v3195` 38/38 · `test_v3194` 38/38 · `test_v3193` 30/30 · `test_v3192` 49/50 · `test_v3191` 43/44 · `test_v3190` 35/35 · `test_v3189` 35/35 · `test_v3188` 38/38 · `test_v3187` 64/64 · `test_v3186` 66/66 · `test_v3185` 45/45 · `test_v3184` 52/52 · `test_v3182` 69/69 · `test_v3150` 107/107 · `audit_v3152` 0 · `audit_flows_1213` 30/30 · `test_v3139` 72/74 · `test_v3113` 19/21.
+- ⚠️ 미통과 5건은 모두 이번 판과 무관한 환경·시각 의존입니다. `test_v3192` **B5** 는 이 순간 Open-Meteo 예보가 없어 달력 요약이 「예보 없음 — 맑은 하늘 가정」으로 나와 실패(v3.195·v3.196 회차와 같은 사유). `test_v3191` **E1** 은 한밤 시각 「낮」 깃발(`.flag`)이 없어 실패(시각 의존). `test_v3139` **D1** 은 「밤 전체로」 카드가 그 밤 지수로 돌아오지 않는 검사(hero 36 vs night 34 · v3.195 실서버에서도 같은 값) · **E9** 는 D-Day 동지(05:50) 카드를 누른 뒤 05시 칸(56)과 카드(29)가 다르다는 검사(예보·시각 변동 — v3.196 회차 73/74 → 이번 72/74, 제품 변경과 무관). `test_v3113` **B1·B2** 는 목성이 지금 지평선 위(64.0°)여서 「지평선 아래」 기대와 다름(시각 의존).
+- 기대값을 옮긴 곳: `test_v3196` A1·A2·A12·A13·A14 · `test_v3195` A1·A2·A9·A10·A11·A12 · `test_v3194` A1·A2·A12·A13·A14 · `test_v3193` A1·A2·A10·A11 · `test_v3192` A1·A2·A18·A19 · `test_v3191` A1·A2·A12·A13 · `test_v3190` A1·A2·A10·A11 · `test_v3189` A1·A2 · `test_v3188` A1·A2 · `test_v3187` A15·A16·A17(공지 169개 이상).
+- `sw.js` **`2026-12-19.2`** · 앱 **`v3.197`** · 공지 **169개** · 코드 커밋 **`c258f9e`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.197` + `2026-12-19.2`** · 핵심 열한 파일 해시 세 곳 동일(`81e85bc3c5`·`d8d7962f43`·`55d87bb7af`·`077e4d49a5`·`77422950ee`·`2e7fb72a82`·`4a39e4c2e3`·`934f8db864`·`d6ce5fc47d`·`8bfc5945c8`·`8a247e5a83`) · 실서버 `test_v3197` **48/48** · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소 모두).
+- 스크린샷 `/workspace/screenshots/v3197/` — before(v3.196 실서버) ↔ after(v3.197 로컬): `before_modal_mercury_science_390` ↔ `after_modal_mercury_science_390`(430℃ · -180℃ → 430°C · −180°C) · `before_modal_moon_science_390` ↔ `after_modal_moon_science_390`(120℃ · -170℃ → 120°C · −170°C) · `before_modal_venus_390` ↔ `after_modal_venus_390`(H -3.89등 → H −3.89등) · `before_modal_jupiter_390` ↔ `after_modal_jupiter_390`(H -5.88등 → H −5.88등) · `before_modal_betelgeuse_390` ↔ `after_modal_betelgeuse_390`(-5.97등 → −5.97등) · `before_sites_coord_390` ↔ `after_sites_coord_390`(좌표 흐림 → 5.07:1) · `before_sites_temp_390` ↔ `after_sites_temp_390`(10℃ → 10°C) · `before_catalog_sort_390` ↔ `after_catalog_sort_390`(정렬 표기 2.78 → 5.66:1) · `before_today_chips_390` ↔ `after_today_chips_390`(「12/22 작은곰자리」 → 「12/22 작은곰자리 유성우」) · `before_lab_units_390` ↔ `after_lab_units_390`(화소 수 → 픽셀 수) · `before_lab_note_390` ↔ `after_lab_note_390`(5.1화소 → 5.1픽셀), 화면 전수(before·after 각 20화면 × 390·1280) 80장 — 합 106장. `/workspace/screenshots/v3197_remote/` — `vercel_*` 14장 · `pages_*` 14장 — 합 28장.
 
 ### 남긴 판단
 - **자료·값은 그대로, 보이는 글자만** — 문장 뜻·숫자·좌표는 손대지 않고 부호·단위 꼴·이름만 바꿉니다(v3.192·v3.195·v3.196 과 같은 방식).
