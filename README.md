@@ -29,15 +29,17 @@
 - 관측 지수·어두운 시간·달력 31칸 점수·일정 32줄·명소 34곳 값, 20화면 배치·색, 자료(`data.js`·ISO 날짜) 모두 그대로.
 
 ### ⑦ 🔍 전수 점검
-- 수정 전 v3.191 실서버 20화면 × 5기기 **문제 묶음 0** → 수정 뒤 로컬 `audit_v3152` **0** · `audit_flows_1213` **30/30**.
+- 수정 전 v3.191 실서버 20화면 × 5기기 **문제 묶음 0**(가로 넘침·콘솔 오류·깨진 그림·잘린 글자) → 수정 뒤 로컬 `audit_v3152` **0** · `audit_flows_1213` **30/30** · 배포 뒤 실서버(Vercel·GitHub Pages) `audit_v3152` **0** · `audit_flows_1213` **30/30**.
 - 관측 명소 34곳 URL(오늘 실측): 정상 **30** · 404 **2**(영양 반딧불이 · 영천 보현산) · 응답 없음 **2**(김해천문대 · 부산시민천문대) — 주소를 바꿀 근거 없어 그대로.
 - Supabase `pending_moderation_count()` **0 / 0 / 0**. 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로.
 
 ### ⑧ ✅ 검증·배포
-- 새 검사 `tools/test_v3192.py` — 로컬 (수치 채움 예정) · `sw.js` **`2026-12-18.9`** · 앱 **`v3.192`** · 공지 **164개**.
-- 회귀(로컬): (채움 예정)
-- 기대값을 옮긴 곳: (채움 예정)
-- 스크린샷 `/workspace/screenshots/v3192/` · `/workspace/screenshots/v3192_remote/`.
+- 새 검사 `tools/test_v3192.py` **50검사** — 판·소스 계약 21 · 390 실측 10 · 화면 이름·더보기·기능 찾기 13 · 라이브 정보 시트 사진 출처 1 · 폭별 5 — **로컬 50/50 · Vercel 50/50 · GitHub Pages 50/50**.
+- 회귀(로컬): `test_v3191` 44/44 · `test_v3190` 35/35 · `test_v3189` 35/35 · `test_v3188` 38/38 · `test_v3187` 64/64 · `test_v3186` 66/66 · `test_v3185` 45/45 · `test_v3184` 52/52 · `test_v3150` 107/107 · `audit_v3152` 0 · `audit_flows_1213` 30/30.
+- 기대값을 옮긴 곳: `test_v3191` A1·A2·A10·A12·A13(판 v3.192·캐시 2026-12-18.9·README 첫 절·표기) · `test_v3190` A1·A2·A9·A10·A11 · `test_v3189` A1·A2 · `test_v3188` A1·A2 · `test_v3187` A15·A16·A17(README 첫 절·공지 1번·공지 164개 이상) · `test_v3150` D6(더보기 라벨 「촬영 · 광학 계산기」).
+- `sw.js` **`2026-12-18.9`** · 앱 **`v3.192`** · 공지 **164개** · 코드 커밋 **`31c322c`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.192` + `2026-12-18.9`** · 열세 파일 해시 세 곳 동일(`dd72188a53`·`bcb6968319`·`89d1c1870c`·`109ddf3c17`·`dd22a9eab3`·`f62d2e5fa8`·`f511484f47`·`c69eb07fba`·`3b615e9364`·`eb01fe0807`·`a7f8281f1d`·`dcd09b233d`·`f5b305df9e`).
+- 스크린샷 `/workspace/screenshots/v3192/` — before(v3.191 실서버) ↔ after(v3.192): `before_lunar_390` ↔ `after_lunar_390` · `before_skcnote_390` ↔ `after_skcnote_390` · `before_sitecard_390` ↔ `after_sitecard_390` · `before_mpactivity_390` ↔ `after_mpactivity_390` · `before_modal_credit_390` ↔ `after_modal_credit_390` · `before_liveinfo_credit_390` ↔ `after_liveinfo_credit_390` · `before_toast_390` ↔ `after_toast_390` · `before_more_390` ↔ `after_more_390` · `before_manual_rows_390` ↔ `after_manual_rows_390` · `before_lab_head_390` ↔ `after_lab_head_390` · `before_records_head_390` ↔ `after_records_head_390` · `before_news_head_390` ↔ `after_news_head_390` · `before_sidebar_1280` ↔ `after_sidebar_1280`, 화면 전수(before·after 각 20화면 × 390·1280) 80장 — 합 106장. `/workspace/screenshots/v3192_remote/` `r_*` 22장.
 
 ### 남긴 판단
 - **자료는 그대로, 보이는 글자만** — 「18:10~01:30」·「2017-12-08」·「2/21」은 `data.js`·`catalog-photos.js`·ISO 그대로 두고 화면에서 그릴 때만 정리했습니다(v3.186·v3.188·v3.191과 같은 방식).
