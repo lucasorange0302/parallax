@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.196</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.197</p>
         </div>
       </div>
     </div>
@@ -1574,7 +1574,7 @@ body.red #bwSplash .bws-veil{
               <option value="6.4,4.8">스마트폰 1/2.3″ (6.4×4.8mm)</option>
             </select>
           </label>
-          <label class="field"><span class="field-label">화소 수 (MP)</span><input type="number" id="exMp" value="12" min="1" step="1"></label>
+          <label class="field"><span class="field-label">픽셀 수 (MP)</span><input type="number" id="exMp" value="12" min="1" step="1"></label>
           <label class="field"><span class="field-label">대상 적위 (°)</span><input type="number" id="exDec" value="0" min="-90" max="90" step="1">
             <span class="field-hint">천구적도 0° · 오리온 성운 −5° · 북두칠성 +55°</span></label>
         </div>
@@ -1591,9 +1591,9 @@ body.red #bwSplash .bws-veil{
               <span class="result-note">35mm 환산 기준 · 크롭 계수 반영</span>
             </div>
             <div class="result-card">
-              <span class="result-label term" data-tip="센서 한 화소의 물리적 크기(µm). 작을수록 같은 시간에 더 많이 번집니다.">픽셀 피치</span>
+              <span class="result-label term" data-tip="센서 한 픽셀의 물리적 크기(µm). 작을수록 같은 시간에 더 많이 번집니다.">픽셀 피치</span>
               <strong id="exPitch">—</strong>
-              <span class="result-note">센서·화소에서 계산</span>
+              <span class="result-note">센서·픽셀에서 계산</span>
             </div>
             <div class="result-card">
               <span class="result-label">픽셀당 화각</span>
@@ -1626,7 +1626,7 @@ body.red #bwSplash .bws-veil{
           <p class="calc-explain" id="exExplain"></p>
           <details class="explain">
             <summary>원리 자세히 보기 — 왜 500/NPF가 성립하나</summary>
-            <p>별은 지구 자전으로 적위 δ에서 15″×cos δ /초 만큼 움직입니다. 화소 환산 각도는 (206265×픽셀피치µm)/초점거리mm [″]이므로, 허용 이동 픽셀 수로 나누면 최대 노출이 나옵니다. NPF식 t=(35N+30p)/(f·cosδ)는 이 관계를 근사한 경험식입니다. 자세한 유도는 <a href="#science">원리</a> 섹션에 있습니다.</p>
+            <p>별은 지구 자전으로 적위 δ에서 15″×cos δ /초 만큼 움직입니다. 픽셀 환산 각도는 (206265×픽셀피치µm)/초점거리mm [″]이므로, 허용 이동 픽셀 수로 나누면 최대 노출이 나옵니다. NPF식 t=(35N+30p)/(f·cosδ)는 이 관계를 근사한 경험식입니다. 자세한 유도는 <a href="#science">원리</a> 섹션에 있습니다.</p>
           </details>
         </div>
       </div>

@@ -2487,7 +2487,7 @@
       var dAU = Number(au[1]);
       if (!(dAU > 0)) return '—';
       var H = mag - 5 * Math.log10(dAU);
-      return 'H ' + (H > 0 ? '+' : '') + H.toFixed(2) + '등 (1 AU 기준)';
+      return 'H ' + (H > 0 ? '+' : '') + nf(H, 2) + '등 (1 AU 기준)';   /* v3.197 — 음수 H 도 U+2212(−) */
     }
     /* 항성·은하 — 거리 지수 M = m − 5(log10 d[pc] − 1) */
     var m = s.match(/([\d.]+)\s*(만\s*)?광년/);
@@ -2499,7 +2499,7 @@
     }
     if (!(ly > 0)) return '—';
     var M = mag - 5 * (Math.log10(ly / 3.26156) - 1);
-    return (M > 0 ? '+' : '') + M.toFixed(2) + '등';
+    return (M > 0 ? '+' : '') + nf(M, 2) + '등';   /* v3.197 — 음수 M 도 U+2212(−) */
   }
 
   function fmtRA(raH) {
@@ -2882,7 +2882,7 @@
     if (it.x) return String(it.x).split(/(?<=\.)\s/)[0];
     const bits = [];
     if (it.c) bits.push(conNameOf(it.c) + ' 방향');
-    if (it.m != null && it.m < 90) bits.push('겉보기 등급 ' + (it.m > 0 ? '+' : '') + Number(it.m).toFixed(2) + '등');
+    if (it.m != null && it.m < 90) bits.push('겉보기 등급 ' + (it.m > 0 ? '+' : '') + nf(it.m, 2) + '등');   /* v3.197 — 음수 등급도 U+2212(−) */
     return bits.length ? bits.join(', ') + '입니다.' : (typeNameOf(it.t) || '천체') + '입니다.';
   }
   function ucDistTxt(d) {
@@ -3700,10 +3700,10 @@
   }
 
   /* ------------------------------------------------- 노출 미리보기 (v3.127)
-     같은 식(15″×cosδ /초 ÷ 화소당 화소각)으로 구한 이동량을 그대로 그립니다.
-     화면은 1화소 = 3px로 그린 확대 크롭입니다(별 하나가 화면에서 몇 px로 늘어나는지 보이도록).
+     같은 식(15″×cosδ /초 ÷ 픽셀당 픽셀각)으로 구한 이동량을 그대로 그립니다.
+     화면은 1픽셀 = 3px로 그린 확대 크롭입니다(별 하나가 화면에서 몇 px로 늘어나는지 보이도록).
      별자리는 적경 방향(모두 같은 방향)으로 흐릅니다 — 한 장 노출에서 실제로 그렇습니다. */
-  const EX_K = 3;                 // 1 화소 = 3 canvas px
+  const EX_K = 3;                 // 1 픽셀 = 3 canvas px
   const EX_STARS = (function () {
     /* 씨앗 고정 — 새로 그려도 별자리가 바뀌지 않게(같은 하늘을 보는 느낌) */
     let seed = 20261210;
@@ -3780,7 +3780,7 @@
       ctx.restore();
     }
 
-    /* 눈금 — 화소 자(1화소 = 3px). 어두운 판 위에 그려 별빛과 섞이지 않게 합니다. */
+    /* 눈금 — 픽셀 자(1픽셀 = 3px). 어두운 판 위에 그려 별빛과 섞이지 않게 합니다. */
     ctx.save();
     const barX = 14, barY = H - 13, barW = EX_K * 20;
     ctx.fillStyle = red ? 'rgba(30,4,2,.78)' : 'rgba(4,8,18,.78)';
@@ -3796,11 +3796,11 @@
     }
     ctx.font = '700 ' + Math.round(16 * S) + 'px system-ui,sans-serif';
     ctx.textBaseline = 'middle';
-    ctx.fillText('20화소', barX + barW + 10, barY - 4);
+    ctx.fillText('20픽셀', barX + barW + 10, barY - 4);
     ctx.restore();
 
     /* 읽기 문구 */
-    const px = secs * pxPerSec;                   // 센서 화소 단위로 늘어난 길이
+    const px = secs * pxPerSec;                   // 센서 픽셀 단위로 늘어난 길이
     const verdict = px <= 2 ? '점으로 찍혀요 — 별이 동그랗게 남습니다'
       : px <= 6 ? '조금 늘어나요 — 확대하면 타원입니다'
         : '줄기가 보여요 — 별이 짧은 선으로 번집니다';
@@ -3808,7 +3808,7 @@
     if (out) out.textContent = (Math.round(secs * 10) / 10).toFixed(1) + '초';
     const note = $('#exPreviewNote');
     if (note) {
-      note.innerHTML = '<b>' + nf(px, 1) + '화소</b>(' + nf(trailCanvas, 0) + 'px) 늘어남 — ' + verdict +
+      note.innerHTML = '<b>' + nf(px, 1) + '픽셀</b>(' + nf(trailCanvas, 0) + 'px) 늘어남 — ' + verdict +
         '<br>NPF 권장 <b>' + nf(npf, 1) + '초</b> · 500 법칙 <b>' + nf(rule500, 1) + '초</b>' +
         (rule500 < npf - 0.05 ? ' — 더 짧은 쪽을 쓰세요' : '');
     }
@@ -3823,7 +3823,7 @@
     const mp = inputNum($('#exMp'), 12);
     const dec = clamp(Number($('#exDec').value) || 0, -90, 90);
 
-    const hPix = Math.sqrt(mp * 1e6 * (w / h));   // 가로 화소 수
+    const hPix = Math.sqrt(mp * 1e6 * (w / h));   // 가로 픽셀 수
     const pitch = (w / hPix) * 1000;              // µm
     const diag = Math.sqrt(w * w + h * h);
     const crop = 43.27 / diag;
@@ -3854,7 +3854,7 @@
     $('#exExplain').innerHTML =
       '<strong>왜 이 값인가</strong> — 초점거리 ' + nf(f, 0) + 'mm·픽셀 ' + nf(pitch, 2) + 'µm이면 한 픽셀이 하늘의 ' +
       nf(scale, 1) + '″를 덮습니다. 적위 ' + nf(dec, 0) + '°의 별은 지구 자전으로 초당 ' + nf(drift, 1) +
-      '″(화소 기준 ' + nf(pxPerSec, 2) + 'px) 움직입니다. 그래서 NPF ' + nf(npf, 1) + '초면 약 ' + nf(npfPx, 1) +
+      '″(픽셀 기준 ' + nf(pxPerSec, 2) + 'px) 움직입니다. 그래서 NPF ' + nf(npf, 1) + '초면 약 ' + nf(npfPx, 1) +
       '픽셀 번지고, 500 법칙 ' + nf(rule500, 1) + '초면 약 ' + nf(trailPx, 1) + '픽셀 번집니다.' +
       '<br><strong>실패하는 조건</strong> — 삼각대가 바람에 흔들리거나, 셔터를 손으로 누르거나, 극축이 어긋나면 계산값보다 짧게 찍어도 줄이 생깁니다. 렌즈 주변부의 코마·비네팅도 별을 늘립니다. ' +
       '반대로 적위가 높은 대상(북두칠성·카시오페이아)은 같은 시간에 덜 움직여 더 길게 찍을 수 있습니다. ' +
@@ -10530,7 +10530,7 @@
      자료의 「새벽 4:50 월출」·「천문박명 6:13」 → 두 자리 시각(04:50·06:13).
      D-Day·일정 목록 카드 제목(.dd-title · .event-body strong)에 text-wrap: balance — 「날」·「80)」·「기회」만 남던 외톨이 줄.
      「앞으로 30일」 안내의 「달 밝기·어두운 시간·(예보 구간 구름·강수)으로 계산」 → 「…·예보가 있는 날의 구름·강수로 계산」. */
-  const APP_PATCH = '106';
+  const APP_PATCH = '107';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -14618,12 +14618,16 @@
     return { date: e.date, time: time };
   }
 
-  /** 칩에 들어갈 짧은 이름 — 「12/22 작은곰자리」 */
+  /** 칩에 들어갈 짧은 이름 — 「12/22 작은곰자리 유성우」 (v3.197 — 유성우 칩에도 무슨 현상인지 남김) */
   function qaChipLabel(e) {
     let name = String(e.title || '').replace(/\s*\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
-    name = name.replace(/\s*—.*$/, '').replace(/\s*유성우\s*극대$/, '').replace(/\s*\d+(\.\d+)?\s*°/g, '').trim();
+    name = name.replace(/\s*—.*$/, '');
+    if (e.type === '유성우') name = name.replace(/\s*극대\s*$/, '');
+    else name = name.replace(/\s*유성우\s*극대$/, '');
+    name = name.replace(/\s*\d+(\.\d+)?\s*°/g, '').trim();
     if (e.type === '달') name = /삭/.test(e.title) ? '삭' : (/보름/.test(e.title) ? '보름달' : '달');
-    if (name.length > 12) name = name.slice(0, 11).trim() + '…';
+    const lim = e.type === '유성우' ? 14 : 12;
+    if (name.length > lim) name = name.slice(0, lim - 1).trim() + '…';
     return {
       md: Number(e.date.slice(5, 7)) + '/' + Number(e.date.slice(8, 10)),
       name: name, icon: QA_ICON[e.type] || '✨'
