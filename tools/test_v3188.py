@@ -251,7 +251,7 @@ def main():
     part_source()
     with sync_playwright() as p:
         br = p.chromium.launch(args=['--no-sandbox'])
-        srv = base = None
+        srv, base = None, (BASE or None)
         if not REMOTE:
             srv, base = T.local_server()
         try:
