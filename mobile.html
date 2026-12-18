@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.195</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.196</p>
         </div>
       </div>
     </div>
@@ -437,7 +437,7 @@ body.red #bwSplash .bws-veil{
         <div class="sum-side-row"><span>일몰</span><strong id="heroSunset">—</strong></div>
         <div class="sum-side-row"><span>천문박명 끝</span><strong id="heroDusk">—</strong></div>
         <div class="sum-side-row"><span>새벽 박명 시작</span><strong id="heroDawn">—</strong></div>
-        <div class="sum-side-row"><span class="term" data-tip="왼쪽이 달이 뜨는 시각(출), 오른쪽이 지는 시각(몰)입니다. 그 밤에 달이 없으면 다음 월출 시각을 적습니다.">달 출/몰</span><strong id="heroMoonRS">—</strong></div>
+        <div class="sum-side-row"><span class="term" data-tip="왼쪽이 달이 뜨는 시각(월출), 오른쪽이 지는 시각(월몰)입니다. 그 밤에 달이 없으면 다음 월출 시각을 적습니다.">월출 / 월몰</span><strong id="heroMoonRS">—</strong></div>
         <div class="sum-side-row"><span class="term" id="heroCloudLbl" data-tip="관측 지수와 같은 기준의 구름·강수입니다 — 시각을 고르지 않았을 때는 그 밤(어두운 시간) 평균, 시각을 고르면 그 시각 한 시간입니다. (Open-Meteo)">구름(밤 평균)</span><strong id="heroCloud">—</strong></div>
         <div class="sum-side-row"><span class="term" data-tip="내 위치 기준 하늘의 '현재 시각'. 적경 0h가 남중하는 때를 0시로 셉니다. 별이 지금 어디 있는지 계산하는 기준입니다.">지방항성시</span><strong id="heroLst">—</strong></div>
         <!-- v3.145 — 두 버튼을 한 줄에: ① 글로 복사 ② 그림 카드로 저장(1080×1350) -->
@@ -544,7 +544,7 @@ body.red #bwSplash .bws-veil{
     <div class="panel" data-dash="best">
       <div class="panel-head">
         <h2>앞으로 30일, 별 보기 좋은 날</h2>
-        <span class="panel-note">오늘부터 30일 · 같은 관측지 기준 · 달 밝기·어두운 시간·(예보 구간 구름·강수)으로 계산</span>
+        <span class="panel-note">오늘부터 30일 · 같은 관측지 기준 · 달 밝기·어두운 시간·예보가 있는 날의 구름·강수로 계산</span>
       </div>
       <div class="best-nights" id="bestNights"></div>
     </div>
@@ -1341,11 +1341,11 @@ body.red #bwSplash .bws-veil{
       <article class="step">
         <span class="step-num">2</span>
         <h3>달부터 보세요</h3>
-        <p>달은 가장 밝고 찾기 쉬운 천체입니다. 휴대폰 손전등을 끄고 달의 크레이터와 바다를 5분만 봐도 "별 보기"가 무엇인지 감이 옵니다.</p>
+        <p>달은 가장 밝고 찾기 쉬운 천체입니다. 휴대폰 손전등을 끄고 달의 크레이터와 바다를 5분만 봐도 「별 보기」가 무엇인지 감이 옵니다.</p>
       </article>
       <article class="step">
         <span class="step-num">3</span>
-        <h3>"반짝이지 않는 점"을 찾으세요</h3>
+        <h3>「반짝이지 않는 점」을 찾으세요</h3>
         <p>행성은 원반이라 별처럼 반짝이지 않습니다. 금성·목성·토성·화성은 도심에서도 보입니다. <a href="#today">「오늘 밤」</a>의 행성 표에서 방위와 고도를 확인하세요.</p>
       </article>
       <article class="step">
@@ -1381,9 +1381,9 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <div class="panel" id="twilightPanel">
-      <div class="panel-head"><h2>어둠의 세 단계 — 천문박명을 알아야 합니다</h2><span class="panel-note">"해가 졌는데 왜 안 보이지"의 답</span></div>
+      <div class="panel-head"><h2>어둠의 세 단계 — 천문박명을 알아야 합니다</h2><span class="panel-note">「해가 졌는데 왜 안 보이지」의 답</span></div>
       <div class="twilight-row" id="twilightList"></div>
-      <p class="panel-foot">계절에 따라 해 진 뒤 완전히 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량 걸립니다(서울 기준 · 위도에 따라 다름). 출발 시각은 "일몰 + 1시간 30분(여름엔 2시간)"을 기준으로 잡으면 헛걸음이 없습니다.</p>
+      <p class="panel-foot">계절에 따라 해 진 뒤 완전히 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량 걸립니다(서울 기준 · 위도에 따라 다름). 출발 시각은 「일몰 + 1시간 30분(여름엔 2시간)」을 기준으로 잡으면 헛걸음이 없습니다.</p>
     </div>
 
     <div class="panel">
@@ -1729,7 +1729,7 @@ body.red #bwSplash .bws-veil{
       <div class="calc-layout">
         <div class="calc-inputs">
           <h3>등급과 거리</h3>
-          <p class="calc-help">세 값 중 두 개를 입력하고 "계산"을 누르면 나머지를 구합니다. 거리 지수 공식 m − M = 5 log₁₀(d) − 5 (d는 파섹).</p>
+          <p class="calc-help">세 값 중 두 개를 입력하고 「계산」을 누르면 나머지를 구합니다. 거리 지수 공식 m − M = 5 log₁₀(d) − 5 (d는 파섹).</p>
           <label class="field"><span class="field-label">겉보기 등급 (m)</span><input type="number" id="mgApparent" step="0.01" placeholder="예: 4.0"></label>
           <label class="field"><span class="field-label">절대 등급 (M)</span><input type="number" id="mgAbsolute" step="0.01" placeholder="예: -20.5"></label>
           <div class="field field-inline">

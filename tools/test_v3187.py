@@ -122,18 +122,18 @@ def part_a():
     T.ok('A11 어두운 시간 줄이 값 단위로 끊김', "hm(noMoon)" in app and
          "'<span class=\"nw\">' + hoursToHM(h)" in app, '')
     # ⑤ 달 출/몰 탭 설명
-    T.ok('A12 「달 출/몰」에 탭 설명', '달 출/몰</span>' in home and '뜨는 시각(출)' in home, '')
+    T.ok('A12 「월출 / 월몰」에 탭 설명', '월출 / 월몰</span>' in home and '뜨는 시각(월출)' in home, '')
     # ⑥ 시간대별 발치 설명
     T.ok('A13 시간대별 카드의 방위·고도·등급 설명', '「북동 84°」처럼 적힌 값은 방위·고도' in home and
          '겉보기 등급(작을수록 밝음)' in home, '')
     # 단일 파일판·문서
     T.ok('A14 단일 파일판에도 같은 문구', all(x in single for x in ['오늘 밤 맨눈 추천', '지금 보기 좋은 순',
-         "'」는 방위·고도'", '「북동 84°」처럼 적힌 값은']) and '뜨는 시각(출)' in single, '')
-    T.ok('A15 README 첫 절이 v3.195', readme.lstrip().startswith('## 2026-12-18 22시') and '「v3.195」' in readme[:2500],
+         "'」는 방위·고도'", '「북동 84°」처럼 적힌 값은']) and '뜨는 시각(월출)' in single, '')
+    T.ok('A15 README 첫 절이 v3.196', readme.lstrip().startswith('## 2026-12-19 00시') and '「v3.196」' in readme[:2500],
          readme[:60])
-    T.ok('A16 공지 1번이 3.195', '\"v\": \"3.195\"' in notices[:600], notices[:120])
-    n = re.search(r'생성 2026-12-18 · (\d+)개', notices)
-    T.ok('A17 공지 개수 167개 이상', bool(n) and int(n.group(1)) >= 167, n.group(1) if n else None)
+    T.ok('A16 공지 1번이 3.196', '\"v\": \"3.196\"' in notices[:600], notices[:120])
+    n = re.search(r'생성 2026-12-19 · (\d+)개', notices)
+    T.ok('A17 공지 개수 168개 이상', bool(n) and int(n.group(1)) >= 168, n.group(1) if n else None)
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A18 %s 표기 v3.187' % f,
@@ -166,7 +166,7 @@ def part_b(br):
     pg.evaluate("try { document.getElementById('firstVisit').hidden = true; } catch (e) {}")
     pg.wait_for_timeout(2200)
     tip = json.loads(pg.evaluate(JS_TIP, '#heroSummary .sum-side-row .term'))
-    T.ok('B10 「달 출/몰」을 누르면 뜨는/지는 시각 설명', '뜨는 시각(출)' in tip['text'] and '지는 시각(몰)' in tip['text'],
+    T.ok('B10 「월출 / 월몰」을 누르면 뜨는/지는 시각 설명', '뜨는 시각(월출)' in tip['text'] and '지는 시각(월몰)' in tip['text'],
          tip['text'][:80])
     tip2 = json.loads(pg.evaluate(JS_TIP, '#heroSummary .sum-score .sum-label.term'))
     T.ok('B11 「오늘 밤 관측 지수」를 누르면 네 단계 눈금', all(t in tip2['text'] for t in TIERS) and '0~100점' in tip2['text'],

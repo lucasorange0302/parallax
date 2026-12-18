@@ -166,7 +166,7 @@ def part_a():
     # v3.185 — 맨 위 공지가 새 판이 되어, 그 판의 공지가 목록 안에 남아 있는지로 고정 해제
     # v3.191 — 회차가 쌓여 4,000자 창 밖으로 밀려 문서 전체에서 확인
     T.ok('A11 공지 목록에 3.184 가 남아 있음', '"v": "3.184"' in notices, notices[:120])
-    n = re.search(r'생성 2026-12-18 · (\d+)개', notices)
+    n = re.search(r'생성 2026-12-19 · (\d+)개', notices)
     # v3.185 — 공지가 한 개 늘어 157개. 「156개 이상」으로 고정 해제
     T.ok('A12 공지 개수 156개 이상', bool(n) and int(n.group(1)) >= 156, n.group(1) if n else None)
     for f in ('index.html', 'mobile.html', 'desktop.html'):

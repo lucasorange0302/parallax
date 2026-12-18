@@ -54,9 +54,9 @@ def part_source():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.195', "const APP_PATCH = '105'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.196', "const APP_PATCH = '106'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-18.12', "var VERSION = '2026-12-18.12'" in sw)
+    ok('A2 캐시 2026-12-19.1', "var VERSION = '2026-12-19.1'" in sw)
     ok('A3 moonLabel — 숫자·「없음」에만 「달 」, 설명형은 그대로, 「약 」은 뗌',
        "s = s.replace(/^약\\s+/, '');" in app and "if (/^\\d/.test(s)) return '달 ' + s;" in app
        and "if (/^없음/.test(s)) return '달 ' + s;" in app and 'return s;\n  }' in app, '')
@@ -77,16 +77,16 @@ def part_source():
        'function moonText(m)' in single and 'function eventListTitle(e)' in single
        and '<b>60점 이상</b>을 「관측 좋음」으로 셉니다.' in single
        and 'body.red .flag:not(.flag-warn) { color: #e08258; }' in single
-       and "APP_PATCH = '105'" in single, '')
+       and "APP_PATCH = '106'" in single, '')
     ok('A11 자료(data.js)는 그대로 — 「약 95%」·「—」·「한국에서 안 보임」 제목 원문 존재',
        'moon: "약 95%"' in data and 'moon: "—"' in data
        and 'title: "금환일식 (한국에서 안 보임)"' in data
        and 'title: "개기일식 (스페인·이집트, 한국에서 안 보임)"' in data, '')
-    ok('A12 README 첫 절이 v3.195', readme.lstrip().startswith('## 2026-12-18 22시') and '「v3.195」' in readme[:2500],
+    ok('A12 README 첫 절이 v3.196', readme.lstrip().startswith('## 2026-12-19 00시') and '「v3.196」' in readme[:2500],
        readme[:60])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A13 %s 표기 v3.195' % f, '>PARALLAX v3.195</p>' in html)
+        ok('A13 %s 표기 v3.196' % f, '>PARALLAX v3.196</p>' in html)
 
 
 # ---------------------------------------------------------------- B. 달력 실측(390)
@@ -131,7 +131,7 @@ def part_cal(br, base):
             '보름달 (조건 최악)', '달 없음 · 삭', '달 없음(삭 직후)'}
     ok('B4 설명형 달 위상 일곱이 그대로 (앞의 「달」 없이)', need.issubset(desc), sorted(desc & need))
     ok('B5 「달 약」 0 · 숫자 밝기는 「달 95%」 한 꼴 (12/22 두 줄)',
-       len(d['yak']) == 0 and d['listMoon'].count('달 95%') >= 2 and '달 13% (새벽 4:50 월출)' in desc
+       len(d['yak']) == 0 and d['listMoon'].count('달 95%') >= 2 and '달 13% (새벽 04:50 월출)' in desc
        and '달 100%' in desc, [d['listMoon'].count('달 95%'), [x for x in d['listMoon'] if '약' in x][:2]])
     ok('B6 「다음 천문 이벤트」에 「· 달 95%」 (약 없음)', '· 달 95%' in d['next'] and '달 약' not in d['next'], d['next'][-60:])
     ok('B7 D-Day 카드 달 표기 — 「· 달 95%」·「· 가는 새벽달」', any('· 달 95%' in t for t in d['railMoon'])
@@ -160,7 +160,7 @@ MOON_JS = r"""() => {
   const dm = window.DDay && window.DDay.moonText;
   if (!m) return JSON.stringify({err: 'no moonLabel'});
   const vals = ['9%', '약 95%', '약 20%', '달 9%', '—', '', '가는 새벽달', '밝은 달 (보름 3일 뒤)',
-                '하현 무렵', '보름달 (조건 최악)', '없음 · 삭', '없음(삭 직후)', '13% (새벽 4:50 월출)'];
+                '하현 무렵', '보름달 (조건 최악)', '없음 · 삭', '없음(삭 직후)', '13% (새벽 04:50 월출)'];
   const out = {}; vals.forEach(v => { out[v] = m(v); });
   return JSON.stringify({out, dd: dm ? ['—', '약 95%', '가는 새벽달'].map(dm) : null});
 }"""
@@ -179,7 +179,7 @@ def part_moon(br, base):
        o.get('가는 새벽달') == '가는 새벽달' and o.get('밝은 달 (보름 3일 뒤)') == '밝은 달 (보름 3일 뒤)'
        and o.get('하현 무렵') == '하현 무렵' and o.get('보름달 (조건 최악)') == '보름달 (조건 최악)'
        and o.get('없음 · 삭') == '달 없음 · 삭' and o.get('없음(삭 직후)') == '달 없음(삭 직후)'
-       and o.get('—') == '' and o.get('') == '' and o.get('13% (새벽 4:50 월출)') == '달 13% (새벽 4:50 월출)', o)
+       and o.get('—') == '' and o.get('') == '' and o.get('13% (새벽 04:50 월출)') == '달 13% (새벽 04:50 월출)', o)
     ok('D3 DDay.moonText — 「—」 빈칸 · 「약 95%」→「달 95%」 · 설명형 그대로',
        d.get('dd') == ['', '달 95%', '가는 새벽달'], d.get('dd'))
     ok('D4 자료의 「—」 10개 일정도 D-Day 카드에서 「달 —」가 되지 않음 (자료 개수 확인)',
