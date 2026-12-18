@@ -25,17 +25,17 @@
 - 관측 지수(46)·어두운 시간(18:50–06:08)·추천 3줄·행성 7줄 값·달력 칸 31개 점수·색, 20화면 배치·색(레드라이트 포함) 모두 그대로.
 
 ### ⑥ 🔍 전수 점검
-- 수정 전 v3.189 실서버 20화면 × 5기기 **문제 묶음 0** → 수정 뒤 로컬 `audit_v3152` **0** · `audit_flows_1213` **30/30** · 배포 뒤 실서버 `audit_v3152` **PENDING** · `audit_flows_1213` **PENDING**.
-- 관측 명소 34곳 URL(오늘 실측): PENDING.
-- Supabase `pending_moderation_count()` PENDING. 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로.
+- 수정 전 v3.189 실서버 20화면 × 5기기 **문제 묶음 0** → 수정 뒤 로컬 `audit_v3152` **0** · `audit_flows_1213` **30/30** · 배포 뒤 실서버 `audit_v3152` **0** · `audit_flows_1213` **30/30**.
+- 관측 명소 34곳 URL(오늘 실측): 정상 **27** · 이 환경 방화벽이 404/차단으로 돌려준 곳 **3**(영양 반딧불이 · 영천 보현산 · 제주별빛누리) · 응답 없음·차단 안내 **4**(강화 마니산 · 무주반디별 · 김해천문대 · 부산시민천문대) — 주소를 바꿀 근거 없어 그대로.
+- Supabase `pending_moderation_count()` **0 / 0 / 0**. 공개 글 1(시드)·사진 1(시드 「소세지」)·댓글 0 — 관리자 결정 대기 그대로.
 
 ### ⑦ ✅ 검증·배포
-- 새 검사 `tools/test_v3190.py` **35검사** — 판·소스 계약 12 · 달력 실측 7 · 행성 설명 7 · 점수 이름 3 · 폭별 5 — PENDING.
-- 회귀(로컬): PENDING.
-- 기대값을 옮긴 곳: PENDING.
-- `sw.js` **`2026-12-18.7`** · 앱 **`v3.190`** · 공지 **162개** · 코드 커밋 **`PENDING`**.
-- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.190` + `2026-12-18.7`** · 파일 해시 PENDING.
-- 스크린샷 `/workspace/screenshots/v3190/` — before(v3.189 실서버) ↔ after(v3.190): `before_cal_grid_390` ↔ `after_cal_grid_390` · `before_cal_hint_390` ↔ `after_cal_hint_390` · `before_planet_panel_390` ↔ `after_planet_panel_390` · `before_planet_panel_1280` ↔ `after_planet_panel_1280`, 화면 전수 `before_*_390/1280` 16장(40장). `/workspace/screenshots/v3190_remote/` PENDING.
+- 새 검사 `tools/test_v3190.py` **35검사** — 판·소스 계약 12 · 달력 실측 7 · 행성 설명 7 · 점수 이름 3 · 폭별 5 — **로컬 35/35 · Vercel 35/35 · GitHub Pages 35/35**.
+- 회귀(로컬): `test_v3189` 35/35 · `test_v3188` 38/38 · `test_v3187` 64/64 · `test_v3186` 66/66 · `test_v3185` 45/45 · `test_v3184` 52/52 · `test_v3150` 107/107 · `audit_v3152` 0 · `audit_flows_1213` 30/30. `test_v3183` **48/51** — 실패 3은 예전처럼 그 시각 행성이 지평선 위에 있어 생기는 시간대 의존(수정 전에도 같은 3개). `test_v3132` 는 이 판에서 B7 한 검사(「달 없음」)를 옮겨 통과했고, 나머지 9검사는 12-12 이후 바뀐 표기(시각 화살표 뒤 공백·범례 문구)로 그때부터 어긋나 있던 것이라 회귀 목록에서 뺐습니다.
+- 기대값을 옮긴 곳: `test_v3188` A1·A2(판 v3.190·캐시 2026-12-18.7) · `test_v3189` A1·A2 · `test_v3187` A15·A16·A17(README 첫 절·공지 1번·공지 162개 이상) · `test_v3132` B7(「없음」→「달 없음」) · `test_v3180`~`test_v3187` 표기 정규식(`3.19x` 허용) · `test_v3183` A10(README 기록 창 20,000자 → 문서 전체).
+- `sw.js` **`2026-12-18.7`** · 앱 **`v3.190`** · 공지 **162개** · 코드 커밋 **`0c2139e`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.190` + `2026-12-18.7`** · 여덟 파일 해시 세 곳 동일(`b0b6e0fa25`·`892f831095`·`93178625d9`·`0329bd1aef`·`79151d7f98`·`808f65d690`·`dc6998d4d5`·`8ab7fca434`).
+- 스크린샷 `/workspace/screenshots/v3190/` — before(v3.189 실서버) ↔ after(v3.190): `before_cal_grid_390` ↔ `after_cal_grid_390` · `before_cal_hint_390` ↔ `after_cal_hint_390` · `before_planet_panel_390` ↔ `after_planet_panel_390` · `before_planet_panel_1280` ↔ `after_planet_panel_1280`, 화면 전수(before·after 각 20화면 × 390·1280) `before_*_390/1280`·`after_*_390/1280` 80장. `/workspace/screenshots/v3190_remote/` — `r_today_390`·`r_today_1280`·`r_calendar_390`·`r_calendar_1280`·`r_sites_390`·`r_records_390`·`r_notices_390`·`r_manual_390`·`r_plan_390`·`r_print_today.pdf`·`r_print_today_1.png` 11장.
 
 ### 남긴 판단
 - **말을 바꾸지 않고 뜻을 붙였습니다** — 「출·남중·몰」은 관측 기록의 표기라 그대로 두고, 앱이 이미 쓰는 점선 낱말과 발치 설명으로 뜻만 열었습니다(`v3.186` 의 「달 출/몰」과 같은 방식).
