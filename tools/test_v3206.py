@@ -115,9 +115,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.206 (APP_PATCH 116 · RELEASE 39)',
-       "const APP_PATCH = '116'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '117'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-20.1'" in sw)
+    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-20.2'" in sw)
     ok('A3 kr-map.js — PICK_PX 40 · nearestMarker · onPick: 점·숫자·이름표 직접 → 그 마커, 그 밖은 가장 가까운 마커',
        'var PICK_PX = 40;' in km and 'function nearestMarker(x, y) {' in km
        and "t.closest('.kr-dot, .kr-num, .kr-name')" in km
@@ -131,7 +131,7 @@ def part_a():
        '.section-head h2 { text-wrap: balance; }' in css
        and 'h1, h2, .section-head h2 { text-wrap: pretty; }' in css
        and css.index('h1, h2, .section-head h2 { text-wrap: pretty; }') < css.index('.section-head h2 { text-wrap: balance; }')
-       and css.rstrip().endswith('.section-head h2 { text-wrap: balance; }'), '')
+       and 'v3.207' in css[css.index('.section-head h2 { text-wrap: balance; }'):], '')
     ok('A6 records.js — M87* 「2019년」 / 「4월 10일 첫 사진」 · 토성 「274개」 / 「확인 (2025년 3월)」',
        "value: '2019년', unit: '4월 10일 첫 사진'," in rec
        and "value: '274개', unit: '확인 (2025년 3월)'," in rec
@@ -139,20 +139,20 @@ def part_a():
     ok('A7 index.html — 학습관 허브 탭 묶음 aria-label 이 화면 탭 이름과 같음',
        'aria-label="천문 학습관 — 학습관 · 초보자 가이드 · 용어사전 · 관측 원리 · 우주 기록관"' in idx
        and 'aria-label="천문 학습관 — 실험실 · 가이드 · 용어 · 원리 · 기록관"' not in idx, '')
-    ok('A8 data-notices.js — v3.206 · 공지 178개 · 2026-12-20 생성',
+    ok('A8 data-notices.js — v3.206 · 공지 179개 · 2026-12-20 생성',
        ntc.count('"v": "3.206"') == 1 and ntc.count('"v": "3.205"') == 1
-       and re.search(r'생성 2026-12-20 · 178개', ntc) is not None and ntc.count('"i": ') == 178,
+       and re.search(r'생성 2026-12-20 · 179개', ntc) is not None and ntc.count('"i": ') == 179,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.206' % f, '>PARALLAX v3.206</p>' in html)
+        ok('A9 %s 표기 v3.206' % f, '>PARALLAX v3.207</p>' in html)
     ok('A10 단일 파일판 — PICK_PX 40 · balance 규칙 · 274개 · 판 v3.206',
        'var PICK_PX = 40;' in single and 'function nearestMarker(x, y) {' in single
        and '.section-head h2 { text-wrap: balance; }' in single
        and "value: '274개', unit: '확인 (2025년 3월)'," in single
-       and '>PARALLAX v3.206</p>' in single, '')
+       and '>PARALLAX v3.207</p>' in single, '')
     ok('A11 README 첫 절이 04시 v3.206',
-       readme.lstrip().startswith('## 2026-12-20 04시') and '「v3.206」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-20 06시') and '「v3.207」' in readme[:3000], readme[:60])
     ok('A12 일정·정보 최종 확인일 2026.12.20 그대로',
        '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx, '')
     ok('A13 관측 명소 34곳 URL 그대로 · 개인 위치(세마동) 없음',

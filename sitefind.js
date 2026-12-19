@@ -191,6 +191,10 @@ window.SkyFind = (function () {
     } else {
       location.hash = h;
     }
+    /* v3.207 — 메뉴가 닫히며 초점이 body 로 떨어지지 않게 새 화면 제목으로 옮깁니다. */
+    if (window.__views && window.__views.focusHead) {
+      setTimeout(function () { try { window.__views.focusHead(); } catch (e0) { } }, 80);
+    }
     reset();
   }
 

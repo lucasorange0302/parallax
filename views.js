@@ -291,9 +291,22 @@
   function go(id) {
     show(id, true);
   }
+  /* v3.207 — ☰ 더보기 메뉴나 기능 찾기에서 키보드로 화면을 고르면, 닫힌 메뉴 항목에 초점이 남아
+     body 로 떨어지던 것을 새 화면의 제목으로 옮깁니다(화면 낭독기가 새 화면 이름을 바로 읽음). */
+  function focusHead() {
+    var sec = current ? sectionFor(current) : null;
+    if (!sec) return false;
+    var h = sec.querySelector('.hub-panel.is-active .section-head h2') ||
+            sec.querySelector('.section-head h2, .section-head h1, .hero-head h1') || sec;
+    if (!h) return false;
+    if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+    try { h.focus({ preventScroll: true }); } catch (e1) { try { h.focus(); } catch (e2) { return false; } }
+    return true;
+  }
   window.__views = {
     go: go,
     show: function (name) { show(name, false); },
+    focusHead: focusHead,
     current: function () { return current; },
     tab: function () { return currentKey; },
     hubs: HUBS,
@@ -340,14 +353,19 @@
     e.preventDefault();
     e.stopPropagation();
     if (known) {
+      /* v3.207 — 메뉴 안 항목을 키보드(Enter)로 골랐으면 새 화면 제목으로 초점을 옮깁니다. */
+      var fromMenuKb = (e.detail === 0) && document.activeElement && document.activeElement.closest &&
+        !!document.activeElement.closest('#moreMenu');
       go(target);
       // 메뉴 닫기
       var menu = document.getElementById('moreMenu');
       if (menu && !menu.hidden) {
         menu.hidden = true;
+        menu.classList.remove('is-closing');
         var btn = document.getElementById('btnMore');
         if (btn) btn.setAttribute('aria-expanded', 'false');
       }
+      if (fromMenuKb) focusHead();
     } else if (el) {
       var view = el.closest('section[data-view]');
       if (view) {
@@ -408,11 +426,13 @@
         });
       });
       nav.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
         var items = Array.prototype.slice.call(nav.querySelectorAll('.hub-tab'));
         var i = items.indexOf(document.activeElement);
         if (i < 0) return;
         e.preventDefault();
+        if (e.key === 'Home') { items[0].focus(); return; }
+        if (e.key === 'End') { items[items.length - 1].focus(); return; }
         items[(i + (e.key === 'ArrowRight' ? 1 : items.length - 1)) % items.length].focus();
       });
     });

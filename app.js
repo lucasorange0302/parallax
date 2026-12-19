@@ -1112,9 +1112,9 @@
         : '강수 정보 없음';
       // 손가락 화면에는 마우스 호버가 없으니 안내 문구를 화면에 맞춥니다.
       const hintTxt = document.documentElement.getAttribute('data-layout') === 'mobile'
-        ? (showScore ? '막대 위 숫자 = 그 시각 구름양(%), 아래 숫자 띠 = 관측 지수, 파란 기둥 = 강수량. 칸을 누르면 그 시각으로 바뀝니다.'
-          : '막대 위 숫자가 그 시각 구름양(%)이고, 파란 기둥이 강수량입니다.')
-        : '막대·띠 칸을 누르면 그 시각 기준으로 바뀝니다. 막대에 마우스를 올리면 그 시각 구름·강수·관측 지수가 보입니다. 파란 기둥은 강수량입니다.';
+        ? (showScore ? '위 숫자 = 그 시각 구름양(%), 아래 띠 = 관측 지수, 파란 기둥 = 강수량. 칸을 누르면 그 시각으로 바뀝니다.'
+          : '위 숫자가 그 시각 구름양(%), 파란 기둥이 강수량입니다.')
+        : '칸을 누르면 그 시각 기준으로 바뀝니다. 막대에 마우스를 올리면 구름·강수·관측 지수가 보입니다. 파란 기둥은 강수량입니다.';
       /* v3.138 — 한 줄에 다 넣다 보니 넓은 화면에서 안내와 버튼이 겹쳤습니다(1024·1280 감사).
          값 한 줄 · 안내+버튼 한 줄로 나눕니다. */
       foot.innerHTML =
@@ -4424,7 +4424,7 @@
      · 날짜를 누르면 setViewDate(그날 22:00) → 「오늘 밤」 화면. 화면 이동은
        D-Day 카드와 같은 공용 함수(setViewDate)를 씁니다.
      ====================================================================== */
-  const SKC = { month: null };          // 'YYYY-MM' — 지금 보고 있는 달
+  const SKC = { month: null, rover: null, focusAfter: null };   // 'YYYY-MM' — 지금 보고 있는 달 · v3.207 달력 격자 초점 날짜(roving tabindex)
   const SKC_DOW = ['일', '월', '화', '수', '목', '금', '토'];
   const SKC_MOON = {};                  // 날짜|위도|경도 → 그 밤 달 정보 (한 번 계산해 두고 다시 씁니다)
 
@@ -4648,11 +4648,21 @@
     return String(t || '').replace(/\s*\([^)]*\)\s*/g, ' ').trim();
   }
 
+  /* v3.207 — 밤하늘 달력 격자 키보드 이동에 쓰는 달 범위(일정이 있는 첫 달 ~ 마지막 달). */
+  function skcRange() {
+    const evDates = (D.events || []).map(function (e) { return e.date; }).sort();
+    const today = todayKST();
+    return { min: evDates.length ? evDates[0].slice(0, 7) : today.slice(0, 7),
+      max: evDates.length ? evDates[evDates.length - 1].slice(0, 7) : today.slice(0, 7), today: today };
+  }
+
   /** 그 달의 달력 칸·요약을 그립니다. month 를 넘기지 않으면 지금 보고 있는 달. */
   function renderSkyCal(month) {
     const grid = $('#skcGrid');
     if (!grid) return;
     const today = todayKST();
+    const hadFocus = (document.activeElement && document.activeElement.getAttribute && grid.contains(document.activeElement))
+      ? document.activeElement.getAttribute('data-skc') : null;
     if (month) SKC.month = month;
     if (!SKC.month) SKC.month = today.slice(0, 7);
 
@@ -4666,6 +4676,10 @@
     const startDow = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
     const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
     const evMap = skcEventsByDate();
+    /* v3.207 — 한 달에 Tab 정지점은 날짜 하나뿐(roving tabindex). 나머지 날짜는 화살표 키로.
+       보고 있는 달에 초점 날짜(SKC.rover)가 없으면 오늘(이 달이면) 또는 1일. */
+    const roverDay = (SKC.rover && SKC.rover.slice(0, 7) === SKC.month) ? SKC.rover
+      : (today.slice(0, 7) === SKC.month ? today : SKC.month + '-01');
 
     const cells = [];
     for (let i = 0; i < startDow; i++) cells.push('<span class="skc-day is-out" aria-hidden="true"></span>');
@@ -4723,6 +4737,7 @@
       const tip = dstr + ' (' + wd + ') · ' + scoreTxt + ' · ' + moonTxt + moonlessTxt +
         (evs.length ? ' · ' + evs.map(function (e) { return e.title; }).join(' / ') : '');
       cells.push('<button type="button" class="' + cls.join(' ') + '" data-skc="' + dstr + '"' +
+        ' tabindex="' + (dstr === roverDay ? '0' : '-1') + '"' +
         ' aria-label="' + esc(label) + '" title="' + esc(tip) + '">' +
         '<span class="skc-top"><span class="skc-d">' + d + '</span>' +
         '<span class="skc-sc">' + sc.score + '</span></span>' +
@@ -4732,6 +4747,13 @@
         '</button>');
     }
     grid.innerHTML = cells.join('');
+    /* v3.207 — 달을 옮겼거나 다시 그릴 때(날씨 예보 도착 등) 초점이 있던/가려던 날짜로 초점을 돌려 줍니다. */
+    const wantFocus = SKC.focusAfter || hadFocus;
+    SKC.focusAfter = null;
+    if (wantFocus) {
+      const fb = grid.querySelector('button[data-skc="' + wantFocus + '"]');
+      if (fb) { try { fb.focus({ preventScroll: false }); } catch (e0) { try { fb.focus(); } catch (e1) { } } }
+    }
 
     const lbl = $('#skcLabel');
     if (lbl) lbl.textContent = y + '년 ' + m + '월';
@@ -4781,7 +4803,66 @@
     grid.addEventListener('click', function (e) {
       const b = e.target.closest('[data-skc]');
       if (!b) return;
+      SKC.rover = b.getAttribute('data-skc');
       skcGo(b.getAttribute('data-skc'));
+    });
+    /* v3.207 — 달력 격자 키보드 이동: ←/→ 하루 · ↑/↓ 7일 · Home/End 그 주의 처음/끝 ·
+       PageUp/PageDown 이전/다음 달(같은 날짜, 그 달에 없으면 말일). 달을 넘나들 수 있는 범위는
+       일정이 있는 첫 달~마지막 달 안. Enter/Space 는 버튼 그대로라 그 날짜 밤으로 갑니다. */
+    const skcMoveFocus = function (dstr) {
+      SKC.rover = dstr;
+      if (dstr.slice(0, 7) === SKC.month) {
+        const btns = grid.querySelectorAll('button[data-skc]');
+        Array.prototype.forEach.call(btns, function (x) {
+          x.setAttribute('tabindex', x.getAttribute('data-skc') === dstr ? '0' : '-1');
+        });
+        const tb = grid.querySelector('button[data-skc="' + dstr + '"]');
+        if (tb) { try { tb.focus(); } catch (e0) { } }
+      } else {
+        SKC.focusAfter = dstr;
+        renderSkyCal(dstr.slice(0, 7));
+      }
+    };
+    grid.addEventListener('focusin', function (e) {
+      const b = e.target.closest ? e.target.closest('button[data-skc]') : null;
+      if (!b) return;
+      SKC.rover = b.getAttribute('data-skc');
+      const btns = grid.querySelectorAll('button[data-skc]');
+      Array.prototype.forEach.call(btns, function (x) {
+        x.setAttribute('tabindex', x.getAttribute('data-skc') === SKC.rover ? '0' : '-1');
+      });
+    });
+    grid.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      const b = e.target.closest ? e.target.closest('button[data-skc]') : null;
+      if (!b) return;
+      const cur = b.getAttribute('data-skc');
+      const y = Number(cur.slice(0, 4)), m = Number(cur.slice(5, 7)), d = Number(cur.slice(8, 10));
+      const dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      const startDow = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+      const col = (startDow + d - 1) % 7;
+      const rng = skcRange();
+      const mk = function (yy, mm, dd) { return yy + '-' + skcPad2(mm) + '-' + skcPad2(dd); };
+      let target = null;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        const delta = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' ? -7 : 7;
+        const dt = new Date(Date.UTC(y, m - 1, d + delta));
+        const t = mk(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+        if (t.slice(0, 7) >= rng.min && t.slice(0, 7) <= rng.max) target = t;
+      } else if (e.key === 'Home') {
+        target = mk(y, m, Math.max(1, d - col));
+      } else if (e.key === 'End') {
+        target = mk(y, m, Math.min(dim, d - col + 6));
+      } else if (e.key === 'PageUp' || e.key === 'PageDown') {
+        const dt = new Date(Date.UTC(y, m - 1 + (e.key === 'PageUp' ? -1 : 1), 1));
+        const ny = dt.getUTCFullYear(), nm = dt.getUTCMonth() + 1;
+        if (mk(ny, nm, 1).slice(0, 7) >= rng.min && mk(ny, nm, 1).slice(0, 7) <= rng.max) {
+          const ndim = new Date(Date.UTC(ny, nm, 0)).getUTCDate();
+          target = mk(ny, nm, Math.min(d, ndim));
+        }
+      } else return;
+      e.preventDefault();
+      if (target) skcMoveFocus(target);
     });
     $('#skcPrev').addEventListener('click', function () { skcStep(-1); });
     $('#skcNext').addEventListener('click', function () { skcStep(1); });
@@ -10590,7 +10671,7 @@
      → 누른 자리에서 가장 가까운 마커(손끝 반경 20px)를 고르고, 점·숫자·이름표를 직접 누르면 그 마커.
      21px 화면 제목(.section-head h2)이 두 줄일 때 마지막 줄에 한 낱말만 남던 것 → text-wrap: balance.
      우주 기록관 카드 「2019 년 4월 10일」·「274 개 확인」 → 「2019년 4월 10일」·「274개 확인」. */
-  const APP_PATCH = '116';
+  const APP_PATCH = '117';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -10757,7 +10838,7 @@
       });
     document.body.classList.toggle('deep-off', !on);
     const note = $('#deepMenuNote');
-    if (note) note.textContent = on ? '확장 성도 12~15등 1,993만 + Gaia 실시간' : '꺼짐 · 기본 별만 (데이터 절약)';
+    if (note) note.textContent = on ? '확장 성도 12~15등 1,993만 · Gaia 실시간' : '꺼짐 · 기본 별만 (데이터 절약)';
     const st = $('#deepStatus');
     if (st) st.textContent = deepStatusText();
     liveDirty = true; kickLive();
@@ -16730,6 +16811,30 @@
          · prefers-reduced-motion 이면 곧바로 닫습니다.
          · 여는 중에는 남은 닫기 예약을 취소해, 빠르게 여닫아도 사라지지 않습니다. */
       let closeTimer = 0;
+      /* v3.207 — ☰ 더보기 메뉴의 키보드 조작.
+         · 메뉴가 열려 있는 동안 Tab/Shift+Tab 은 메뉴 안의 보이는 조작(기능 찾기 검색창·항목·하단 버튼)을 돕니다.
+         · ArrowDown/ArrowUp/Home/End 로 항목을 옮겨 다닙니다(검색창에서 Home/End 는 글자 커서 그대로).
+         · 키보드(Enter·Space·ArrowDown·ArrowUp)로 열면 메뉴 안 첫 조작(검색창)으로 초점이 들어갑니다.
+         · Escape 로 닫으면 지금 보이는 연 버튼으로 초점이 돌아갑니다 — 폰에서는 하단 탭 「더보기」,
+           데스크톱에서는 머리말 「더보기」 (예전에는 폰에서 숨은 btnMore 로 가 초점이 body 로 떨어졌습니다).
+         · 다시 열 때는 늘 맨 위(기능 찾기·사용 설명서)부터 보이게 scrollTop 을 0 으로. */
+      const tabBtn = $('#tabMore');
+      let lastOpener = null;
+      const menuFocusables = function () {
+        return Array.prototype.slice.call(menu.querySelectorAll('a[href],button,input,select,textarea,[tabindex]'))
+          .filter(function (el) {
+            if (el.disabled || el.tabIndex < 0) return false;
+            if (el.closest('[hidden]') || !el.getClientRects().length) return false;
+            try { if (getComputedStyle(el).visibility === 'hidden') return false; } catch (e0) { }
+            return true;
+          });
+      };
+      const openerEl = function () {
+        if (lastOpener && lastOpener.getClientRects && lastOpener.getClientRects().length) return lastOpener;
+        if (btn.getClientRects().length) return btn;
+        if (tabBtn && tabBtn.getClientRects().length) return tabBtn;
+        return btn;
+      };
       const hideMenuNow = function () {
         if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
         menu.classList.remove('is-closing');
@@ -16738,7 +16843,7 @@
       const closeMenu = function (focus, fromHistory) {
         if (menu.hidden || menu.classList.contains('is-closing')) return;
         btn.setAttribute('aria-expanded', 'false');
-        if (focus === true) btn.focus();
+        if (focus === true) { try { openerEl().focus(); } catch (e0) { } }
         /* v3.88 — ✕·바깥 누름·Escape 로 닫으면 기록 칸도 정리(버로 가기 한 번에 닫힘) */
         if (fromHistory !== true && window.SkyHist) SkyHist.dismiss('moreMenu');
         let reduce = false;
@@ -16751,13 +16856,69 @@
         if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
         menu.classList.remove('is-closing');
         menu.hidden = false;
+        menu.scrollTop = 0;                     // v3.207 — 다시 열면 맨 위부터 (보인 뒤에 되돌려야 먹습니다)
+        if (window.requestAnimationFrame) requestAnimationFrame(function () { try { if (!menu.hidden) menu.scrollTop = 0; } catch (e0) { } });
         btn.setAttribute('aria-expanded', 'true');
         if (window.SkyHist) SkyHist.open('moreMenu', closeMenu);
       };
       btn.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        if (menu.hidden) openMenu(); else closeMenu();
+        const ae = document.activeElement;
+        const kbOpen = (e.detail === 0) && (ae === btn || (tabBtn && ae === tabBtn));
+        if (menu.hidden) {
+          lastOpener = (ae === btn || (tabBtn && ae === tabBtn)) ? ae
+            : (btn.getClientRects().length ? btn : (tabBtn || btn));
+          openMenu();
+          if (kbOpen) {
+            const f = menuFocusables();
+            if (f.length) { try { f[0].focus(); } catch (e0) { } }
+          }
+        } else closeMenu(true);
+      });
+      [btn, tabBtn].forEach(function (b) {
+        if (!b) return;
+        b.addEventListener('keydown', function (e) {
+          if (!menu.hidden || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+          e.preventDefault();
+          lastOpener = b;
+          openMenu();
+          const f = menuFocusables();
+          if (f.length) { try { f[e.key === 'ArrowUp' ? f.length - 1 : 0].focus(); } catch (e0) { } }
+        });
+      });
+      menu.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const f = menuFocusables();
+        if (!f.length) return;
+        const a = document.activeElement;
+        const i = f.indexOf(a);
+        const field = !!(a && a.matches && a.matches('input, textarea, select'));
+        if (e.key === 'Tab') {
+          if (e.shiftKey) {
+            if (i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+          } else if (i === f.length - 1 || i < 0) {
+            e.preventDefault(); f[0].focus();
+          }
+          return;
+        }
+        if (e.key === 'Home' || e.key === 'End') {
+          if (field) return;                    // 검색 칸에서는 글자 커서를 옮깁니다
+          e.preventDefault();
+          (e.key === 'Home' ? f[0] : f[f.length - 1]).focus();
+          return;
+        }
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          /* 기능 찾기: 검색어를 넣어 결과가 떠 있을 때는 SiteFind 가 결과 사이를 옮깁니다. */
+          if (a && a.id === 'siteFind' && a.value.trim()) {
+            const list = $('#siteFindList');
+            if (list && !list.hidden && list.querySelector('.mf-item')) return;
+          }
+          e.preventDefault();
+          const next = i < 0 ? (e.key === 'ArrowDown' ? 0 : f.length - 1)
+            : (i + (e.key === 'ArrowDown' ? 1 : -1) + f.length) % f.length;
+          f[next].focus();
+        }
       });
       document.addEventListener('click', function (e) {
         if (menu.hidden || !e.target.closest) return;

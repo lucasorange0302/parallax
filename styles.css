@@ -7419,7 +7419,7 @@ body.red .more-menu .more-title::before { background: #ff6a3d; }
 /* 한 줄짜리 묶음(판 고르기 · 화면/공유) */
 .mv-row, .mq-row { display: flex; gap: 6px; padding: 0 4px 2px; }
 .mv-chip, .mq-btn {
-  flex: 1 1 0; min-width: 0; min-height: 40px;
+  flex: 1 1 0; min-width: 0; min-height: 44px;   /* v3.207 — 40 → 44px(손끝 기준) */
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 8px 6px; border-radius: 11px;
   border: 1px solid var(--border); background: rgba(255, 255, 255, .04);
@@ -7432,7 +7432,7 @@ body.red .more-menu .more-title::before { background: #ff6a3d; }
 }
 .mv-chip.is-now { border-color: rgba(255, 212, 121, .45); background: var(--accent-soft); color: var(--accent); }
 .mv-chip .ver-now {
-  font-size: .6rem; font-weight: 800; letter-spacing: .02em;
+  font-size: .64rem; font-weight: 800; letter-spacing: .02em;   /* v3.207 — 9.6 → 10.24px(글자 바닥) */
   color: #180502; background: var(--accent); border-radius: 999px; padding: 1px 6px;
 }
 .mq-btn.is-on { border-color: rgba(255, 106, 61, .5); background: rgba(255, 106, 61, .16); color: #ffb59a; }
@@ -8365,3 +8365,10 @@ a.lic-n::after, a.lic-tag-l::after, a.sg-link::after, a.cp-link::after {
    · 27.5px 큰 첫 제목(.hero-head h1)은 v3.180 대로 pretty 를 두고, 21px 화면 제목만 balance.
    ========================================================================== */
 .section-head h2 { text-wrap: balance; }
+
+/* =========================================================================
+   v3.207 — 초점을 받은 화면 제목(스크립트가 tabindex -1 로 옮길 때)은 테두리를 그리지 않습니다.
+   제목은 누르는 조작이 아니라 이름을 읽어 주는 자리라서, 초점 표시는 링크·버튼에만 둡니다.
+   ========================================================================= */
+.section-head h1:focus[tabindex="-1"], .section-head h2:focus[tabindex="-1"],
+.hero-head h1:focus[tabindex="-1"] { outline: none; }
