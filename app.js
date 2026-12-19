@@ -422,7 +422,12 @@
     const sunHor = A.equatorialToHorizontal(sun.raH, sun.decD, lat, lon, jd);
     const moonP = A.moonPos(jd);
     const moonH = A.equatorialToHorizontal(moonP.raH, moonP.decD, lat, lon, jd);
-    const phase = A.moonPhase(jd);
+    /* v3.201 — 남현님 결정(①): 「오늘 밤」 요약 카드도 달력처럼 그 밤 22:00 달 기준으로 통일.
+       오늘이고 시각을 고르지 않았을 때(「지금」)만 밤 22:00 의 달 위상으로 셉니다 — 밝기·월령·지수가
+       달력 칸·D-Day 카드와 같은 값이 되어, 새벽 시간대 hero vs night 1~3점 차이가 사라집니다. */
+    const phaseJd = (state.simJd == null && !state.timeStr)
+      ? A.jdFromDate(A.localToDate(state.dateStr, '22:00')) : jd;
+    const phase = A.moonPhase(phaseJd);
 
     const planets = A.allPlanets(jd).map(function (p) {
       const hor = A.equatorialToHorizontal(p.raH, p.decD, lat, lon, jd);
@@ -459,16 +464,18 @@
         lat, lon, state.site.bortle, state.dateStr)
       : null;
     const useHour = !!(hcPick && hcPick.score != null);
-    let score = useHour ? hcPick.score
-      : A.observingScore(phase.illum, state.site.bortle, darkHours, cloud, rain, moonlessH);
+    /* v3.201 — 시각을 고르지 않았으면(밤 기준) 달력·D-Day 와 같은 nightCore 한 곳에서 지수를 냅니다.
+       (달 위상을 22:00 로 맞춘 phase.illum 과 같은 값이라, 새벽에도 달력 칸과 같은 점수) */
+    const nightRef = useHour ? null : nightCore(skcMoonInfo(state.dateStr, lat, lon), state.site.bortle, lat, lon, state.dateStr);
+    let score = useHour ? hcPick.score : nightRef.score;
     /* v3.137 — 달력 칸·D-Day 카드·명소 카드와 **같은 눌림**을 씁니다.
        비·눈이 오거나 구름이 60% 이상이면 사실상 관측 불가라 12점으로 누르는 규칙이
        달력(darkPlan)에만 있어, v3.136까지는 같은 밤을 오늘 밤 카드(18점)와 달력 칸(12점)이
        다르게 적었습니다. 한 곳(여기)에서 같은 재료로 같은 값을 냅니다. */
     const rmm = rain ? (Number(rain.mm) || 0) : 0;
     const rprob = rain ? (Number(rain.prob) || 0) : 0;
-    const wet = useHour ? hcPick.wet : (cloud != null && (rmm > DARK.wetMm || rprob >= DARK.wetProb));
-    const bad = useHour ? hcPick.bad : (cloud != null && (wet || cloud >= DARK.badCloud));
+    const wet = useHour ? hcPick.wet : nightRef.wet;
+    const bad = useHour ? hcPick.bad : nightRef.bad;
     const scoreFinal = bad ? Math.min(score, 12) : score;
     /* v3.137 — 이 지수가 **어느 시간대**로 셈했는지 함께 돌려줍니다.
        시각을 고르면(시각 칸·타임머신) 그 시각 1시간으로, 아니면 그 밤(어두운 시간) 평균으로 셌습니다.
@@ -1432,7 +1439,7 @@
       ['위상', c.phase.name],
       ['밝기', nf(c.phase.illum * 100) + '%'],
       ['월령', nf(c.phase.age, 1) + '일'],
-      ['거리', Math.round(c.phase.distanceKm).toLocaleString() + ' km'],
+      ['거리', Math.round(c.phase.distanceKm).toLocaleString() + 'km'],
       ['현재 고도', (c.moonHor.alt > 0 ? Math.round(c.moonHor.alt) + '° ' + dirName(c.moonHor.az) : '지평선 아래')],
       ['월출 / 월몰', n.moonlessNight
         ? '이 밤 달 없음 · 다음 월출 ' + A.fmtDateKorean(n.moonRise) + ' ' + A.fmtClock(n.moonRise)
@@ -2887,7 +2894,7 @@
   }
   function ucDistTxt(d) {
     if (d == null || !isFinite(d)) return '—';
-    return d >= 1e6 ? (d / 1e6).toFixed(1) + '백만 광년' : Math.round(d).toLocaleString('en-US') + '광년';
+    return d >= 1e6 ? (d / 1e6).toFixed(1) + '백만광년' : Math.round(d).toLocaleString('en-US') + '광년';
   }
 
   /* ---------------------------------------------------------- 행 목록
@@ -3521,7 +3528,7 @@
         stat('ZHR', o.meteor.zhr + '개/시간', '완벽한 조건에서 시간당 유성 수(이론값). 실제는 훨씬 적습니다.') +
         stat('활성 기간', o.meteor.from[0] + '/' + o.meteor.from[1] + ' ~ ' + o.meteor.to[0] + '/' + o.meteor.to[1]) +
         stat('모천체', o.meteor.parent) +
-        stat('유속', o.meteor.speed + ' km/s') +
+        stat('유속', o.meteor.speed + 'km/s') +
         stat('복사점 적경', fmtRA(pos.raH), '유성이 퍼져 나오는 것처럼 보이는 하늘의 점.') +
         stat('복사점 적위', fmtDec(pos.decD), '복사점 고도가 높을수록 유성이 많이 보입니다.') +
         stat('관측 난이도', '★'.repeat(o.diff) + '☆'.repeat(Math.max(0, 5 - o.diff))) +
@@ -3956,9 +3963,9 @@
     $('#mgOutM').textContent = (out.m > 0 ? '+' : '') + nf(out.m, 2);
     $('#mgOutAbs').textContent = (out.M > 0 ? '+' : '') + nf(out.M, 2);
     const lyOut = out.pc * 3.26156;
-    $('#mgOutDist').textContent = lyOut >= 1e6 ? nf(lyOut / 1e6, 2) + '백만 광년'
-      : lyOut >= 1000 ? nf(lyOut / 1000, 2) + '천 광년'
-      : nf(lyOut, 2) + ' 광년';
+    $('#mgOutDist').textContent = lyOut >= 1e6 ? nf(lyOut / 1e6, 2) + '백만광년'
+      : lyOut >= 1000 ? nf(lyOut / 1000, 2) + '천광년'
+      : nf(lyOut, 2) + '광년';
     $('#mgOutLum').textContent = lumRatio >= 1000 ? nf(lumRatio, 0) + '배'
       : lumRatio >= 0.01 ? nf(lumRatio, 2) + '배' : nf(lumRatio, 4) + '배';
     $('#mgOutNote').textContent = out.M < -10
@@ -5212,7 +5219,7 @@
     } else if (kind === 'sun') {
       const sp = A.sunPos(jd);
       raH = sp.raH; decD = sp.decD; name = '태양'; mag = -26.7;
-      sub = '항성 · 지름 139만 km(지구의 109배) · 지구까지 ' + nf(sp.distAU, 3) + ' AU · 시지름 약 32′';
+      sub = '항성 · 지름 139만km(지구의 109배) · 지구까지 ' + nf(sp.distAU, 3) + ' AU · 시지름 약 32′';
       note = '태양을 맨눈으로 직접 보거나 망원경·쌍안경·카메라 뷰파인더로 들여다보면 즉시 눈이 상해 실명할 수 있습니다. 태양 관측은 태양 전용 필터(ISO 12312-2 안경, 망원경 앞쪽 태양 필터)를 갖춘 장비로만 하고, 필터를 접안부 쪽에 끼우는 방식은 열로 깨질 수 있어 쓰지 않습니다.';
     }
     if (raH == null) return null;
@@ -10530,7 +10537,7 @@
      자료의 「새벽 4:50 월출」·「천문박명 6:13」 → 두 자리 시각(04:50·06:13).
      D-Day·일정 목록 카드 제목(.dd-title · .event-body strong)에 text-wrap: balance — 「날」·「80)」·「기회」만 남던 외톨이 줄.
      「앞으로 30일」 안내의 「달 밝기·어두운 시간·(예보 구간 구름·강수)으로 계산」 → 「…·예보가 있는 날의 구름·강수로 계산」. */
-  const APP_PATCH = '110';
+  const APP_PATCH = '111';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -15996,6 +16003,18 @@
       if (e.key === 'r' || e.key === 'R') { $('#btnRed').click(); }
       else if (e.key === '/') { e.preventDefault(); const s = $('#searchInput'); if (s) { s.focus(); s.scrollIntoView({ block: 'center' }); } }
       else if (e.key === '?') { toast('단축키 — R: 레드라이트 · /: 천체 검색 · Esc: 창 닫기'); }
+    });
+
+    /* v3.201 — 검색 상자(.search-box)의 위아래 여백을 눌러도 입력칸에 커서가 가게.
+       도감·용어사전 검색 상자는 <div> 라 여백이 입력칸 밖이었습니다(「내가 찍은 하늘」 검색은 <label> 이라 이미 됨).
+       지우기 버튼·입력칸을 직접 누른 경우는 그대로 둡니다. */
+    document.addEventListener('click', function (e) {
+      const t = e.target;
+      const box = t && t.closest ? t.closest('.search-box') : null;
+      if (!box) return;
+      if (t.closest('input, button, a, select, textarea')) return;
+      const inp = box.querySelector('input');
+      if (inp) inp.focus();
     });
 
     // 섹션 활성 표시는 initNav 의 단일 스크롤 스파이에서 처리한다.

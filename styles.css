@@ -8261,3 +8261,45 @@ body.red .mn-row-lead .mn-row-ico { background: rgba(255, 106, 61, .16); }
    v3.180 의 제목 규칙(h1·h2 = pretty)과 같은 결로, 줄 수는 그대로 두고 줄을 고르게 합니다.
    ========================================================================= */
 .bd-ttl, .principle summary, .explain summary { text-wrap: balance; }
+
+/* =========================================================================
+   v3.201 — 14시 대규모 업데이트: 문장 속 글자 링크 손끝 30px · 13칸 관측 지수 폭 24px
+   ① 문장 속 글자 링크 — 밑줄로 읽히게, 자리는 그대로 누름 면만 30px
+      (초보자 가이드 .step p a · 자료 출처 .source-list a · 관측 원리 .explain p a 는
+       밑줄이 없고 높이 13px 이었습니다. .src-link·.inline-link 와 한 꼴로.)
+   ② 시각별 관측 지수 13칸 — 390 이상에서 칸 폭 24px 이상 (WCAG 2.2 AA 손끝 최소 24×24)
+   ========================================================================= */
+
+/* ①-a 문장 속 앵커 — 밑줄 + 양쪽 여백을 바깥 여백으로 상쇄(줄 높이는 그대로, 누름 면 13 → 30px) */
+.step p a, .source-list a, .explain p a {
+  color: var(--accent-3); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px;
+  padding: 8.5px 2px; margin: -8.5px -2px;
+}
+.step p a:hover, .source-list a:hover, .explain p a:hover { color: var(--accent); }
+body.red .step p a, body.red .source-list a, body.red .explain p a { color: var(--accent); }
+
+/* ①-b 문장 속 버튼 링크(.inline-link)와 「위경도 직접 입력」(.link-btn) — 보이는 높이는 그대로,
+   위아래 30px 누름 면을 의사 요소로 덧댑니다(버튼은 여백을 주면 줄 높이가 바뀌므로). */
+.inline-link, .link-btn { position: relative; }
+.inline-link::after, .link-btn::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 30px;
+  transform: translateY(-50%);
+}
+
+/* ①-c 문장 속 출처 링크(a.src-link) — 21~22px → 30px (v3.182 의 양쪽 여백 방식을 그대로 키움.
+   button.src-link 는 v3.200 의 min-height 30px 그대로 — 9.5px 여백을 주면 36.6px 로 커져 건드리지 않음) */
+a.src-link { padding: 9.5px 3px; margin: -9.5px -3px; }
+
+/* ② 시각별 관측 지수 13칸 — 막대(.cc-cols)와 같은 간격을 함께 줄여 390: 22.9 → 24.15px */
+.cc-cols, .cc-scores { gap: 2px; }
+@media (max-width: 560px) {
+  /* html[data-layout="mobile"] .panel(padding 14px 13px)보다 좌우 2px 씩 좁게 — 칸이 24px 를 넘도록 (테두리 1px 포함 338 ÷ 13 = 24.15px) */
+  html[data-layout="mobile"] .panel.cloud-panel { padding-left: 11px; padding-right: 11px; }
+}
+@media (max-width: 380px) {
+  /* 360: 13칸이 한 줄에 들어가도록 간격 0 · 좌우 여백 8 → (360-28-2-16) ÷ 13 = 24.15px
+     (layout-mobile.css 의 html[data-layout="mobile"] .cc-cols{gap:2px} 보다 한 단계 높게) */
+  .cc-scores { gap: 0; }
+  html[data-layout="mobile"] .cloud-chart .cc-cols { gap: 0; }
+  html[data-layout="mobile"] .panel.cloud-panel { padding-left: 8px; padding-right: 8px; }
+}

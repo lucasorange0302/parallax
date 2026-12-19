@@ -76,9 +76,9 @@ def part_source():
     figs = (ROOT / 'learn-figs.js').read_text(encoding='utf-8')
     notices = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.198', "const APP_PATCH = '110'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '111'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-19.5'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-19.6'" in sw)
     ok('A3 인용 부호 「」 — data.js 문장 속 "…" → 「…」 (반짝이는 다이아몬드 · 한국에서 볼 만한 월식 · 시상 좋은 밤 · 도심 탈출 · 별바다)',
        '「반짝이는 다이아몬드」' in data and '\\"반짝이는 다이아몬드\\"' not in data
        and '「한국에서 볼 만한 월식」' in data and '\\"한국에서 볼 만한 월식\\"' not in data
@@ -104,7 +104,7 @@ def part_source():
        '>월출 / 월몰</span>' in idx and '달 출/몰</span>' not in idx
        and '뜨는 시각(월출)' in idx and '지는 시각(월몰)' in idx, '')
     ok('A9 자료 시각 두 자리 — 「새벽 04:50 월출」·「천문박명 06:13」·「서울 06:13」 (한 자리 0)',
-       '13% (새벽 04:50 월출)' in data and '13% (새벽 4:50 월출)' not in data
+       '12% (새벽 04:47 월출)' in data and '12% (새벽 4:47 월출)' not in data
        and '(천문박명 06:13)' in data and '(천문박명 6:13)' not in data
        and '(서울 06:13)' in extra and '(서울 6:13)' not in extra, '')
     ok('A10 index.html — 30일 안내 문구 「…·예보가 있는 날의 구름·강수로 계산」 · 옛 괄호 문구 0',
@@ -117,13 +117,13 @@ def part_source():
        and '.event-body strong { display: block; font-size: .94rem; margin-bottom: 2px; text-wrap: balance; }' in single
        and '>월출 / 월몰</span>' in single
        and '예보가 있는 날의 구름·강수로 계산' in single
-       and '13% (새벽 04:50 월출)' in single, '')
-    ok('A12 README 첫 절이 v3.198', '## 2026-12-19 11시' in readme[:600] and '「v3.200」' in readme[:2800],
+       and '12% (새벽 04:47 월출)' in single, '')
+    ok('A12 README 첫 절이 v3.198', '## 2026-12-19 14시' in readme[:600] and '「v3.201」' in readme[:2800],
        readme[:48])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A13 %s 표기 v3.198' % f, '>PARALLAX v3.200</p>' in html)
-    ok('A14 단일 파일판 표기 v3.198', '>PARALLAX v3.200</p>' in single)
+        ok('A13 %s 표기 v3.198' % f, '>PARALLAX v3.201</p>' in html)
+    ok('A14 단일 파일판 표기 v3.198', '>PARALLAX v3.201</p>' in single)
     ok('A15 data-notices.js 에 v3.196 공지', '"v": "3.196"' in notices, '')
 
 
@@ -244,7 +244,7 @@ def part_390(br, base):
     ok('B10 달력 D-Day·일정 목록 제목 외톨이 줄 0 (전 3 — 「날」·「80)」·「기회」)', o2 == [], o2[:3])
     txt = pg.evaluate("() => document.querySelector('#calendar').innerText")
     ok('B11 달력 글자 — 「새벽 04:50 월출」·「천문박명 06:13」 두 자리 시각 (한 자리 시각 0)',
-       '13% (새벽 04:50 월출)' in txt and '천문박명 06:13' in txt
+       '12% (새벽 04:47 월출)' in txt and '천문박명 06:13' in txt
        and not re.search(r'(?<![\d:])[0-9]:[0-5]\d', txt), re.findall(r'(?<![\d:])[0-9]:[0-5]\d', txt)[:4])
     ok('B12 달력 390 콘솔 오류 0 · 넘침 0', errs == [] and
        pg.evaluate("() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)") == 0, errs[:2])

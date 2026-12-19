@@ -190,8 +190,11 @@ def click(br):
     ok('C6 띠 머리·「밤 전체로」가 보인다', '20시 기준' in a['note'] and a['reset'], a['note'])
     ok('C7 발치 값도 그 시각 기준(20시 구름)', '20시 구름' in a['foot'], a['foot'][:80])
     ok('C8 근거 배지도 20시 기준', '20시 구름' in a['basis'], a['basis'])
-    ok('C9 카드 점수가 밤 지수와 실제로 다르다(시각 기준으로 셈)', a['hero'] != base['hero'],
-       {'night': base['hero'], 'at20': a['hero']})
+    # v3.201 — 「오늘 밤」 카드 점수도 달력처럼 밤 22:00 기준으로 통일(남현님 결정 ①): 처음 카드 = nightScore,
+    #   20시를 고르면 근거 배지가 20시 기준으로 바뀐다(그 칸 점수와 같은 지는 C1 이 확인).
+    ok('C9 밤 기준 카드 점수 = nightScore (22:00 통일) · 20시를 누르면 근거가 20시 기준으로 바뀐다',
+       base['hero'] == base['night'] and a['basis'] != base['basis'],
+       {'night': base['night'], 'hero': base['hero'], 'basis20': a['basis'][:60]})
 
     # 새벽 시각 — 그 밤의 다음 날
     pg.click('#cloudChart button.cc-sc[data-abs="27"]')

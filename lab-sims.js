@@ -161,7 +161,7 @@ window.LabSims = (function () {
         fateNote = '적색거성 → 행성상성운 → 탄소·산소 백색왜성(지구 크기, 약 0.6 M☉)';
       } else if (m < 25) {
         fate = '중성자별'; fateColor = '#9fd8ff';
-        fateNote = '초신성(II형) 폭발 → 지름 20 km 남짓 중성자별';
+        fateNote = '초신성(II형) 폭발 → 지름 20km 남짓 중성자별';
       } else {
         fate = '블랙홀'; fateColor = '#b48cff';
         fateNote = '초신성 폭발 뒤 중심핵이 블랙홀로 붕괴(경계는 회전·금속함량에 따라 20~25 M☉)';
@@ -325,10 +325,10 @@ window.LabSims = (function () {
         return [
           ['근일점 거리', nf(rP, 3) + ' AU'],
           ['원일점 거리', nf(rA, 3) + ' AU'],
-          ['근일점 속도', nf(speedAt(rP) * 4.74047, 2) + ' km/s', true],
-          ['원일점 속도', nf(speedAt(rA) * 4.74047, 2) + ' km/s', true],
+          ['근일점 속도', nf(speedAt(rP) * 4.74047, 2) + 'km/s', true],
+          ['원일점 속도', nf(speedAt(rA) * 4.74047, 2) + 'km/s', true],
           ['속도 비 (근/원)', nf((rA / rP), 2) + '배'],
-          ['지금 거리·속도', nf(r, 3) + ' AU · ' + nf(v * 4.74047, 2) + ' km/s']
+          ['지금 거리·속도', nf(r, 3) + ' AU · ' + nf(v * 4.74047, 2) + 'km/s']
         ];
       }
     });
@@ -338,7 +338,7 @@ window.LabSims = (function () {
      ③ 도플러 효과 & 우주 적색편이
      · z = √((1+β)/(1−β)) − 1  (β = v/c)
      · 관측 파장 λ_obs = λ_rest × (1+z)
-     · 허블 법칙(가까운 우주 근사) 거리 d ≈ (c·z)/H₀, H₀ = 70 km/s/Mpc
+     · 허블 법칙(가까운 우주 근사) 거리 d ≈ (c·z)/H₀, H₀ = 70km/s/Mpc
      ================================================================== */
   var LINES = [
     { nm: 393.37, name: 'Ca K', col: '#b9a6ff' },
@@ -394,7 +394,7 @@ window.LabSims = (function () {
         ctx.fillStyle = faint(); ctx.font = '600 9px system-ui, sans-serif';
         ['400', '500', '600', '700', '800', '900'].forEach(function (nm, ni, arr) {
           var x = xOf(Number(nm));
-          /* 오른쪽 끝 「900 nm」가 잘리지 않게 양 끝은 안쪽으로 정렬합니다. */
+          /* 오른쪽 끝 「900nm」가 잘리지 않게 양 끝은 안쪽으로 정렬합니다. */
           ctx.textAlign = ni === 0 ? 'left' : ni === arr.length - 1 ? 'right' : 'center';
           ctx.fillText(nm + ' nm', x, barY + barH + 12);
         });
@@ -432,10 +432,10 @@ window.LabSims = (function () {
         var dMpc = z < 0.3 ? z * C / H0 : null;   // 가까운 우주 근사만 정직하게
         return [
           ['적색편이 z', nf(z, 3), true],
-          ['후퇴 속도', nf(vKm, 0) + ' km/s'],
+          ['후퇴 속도', nf(vKm, 0) + 'km/s'],
           ['Hα 관측 파장', nf(656.28 * (1 + z), 1) + ' nm (기준 656.3)', true],
           ['파장 늘어난 비율', '+' + nf(z * 100, 1) + ' %'],
-          ['허블 거리(근사)', dMpc == null ? '먼 우주 — 우주론 계산 필요' : nf(dMpc, 0) + ' Mpc (' + nf(dMpc * 3.26, 0) + '백만 광년)'],
+          ['허블 거리(근사)', dMpc == null ? '먼 우주 — 우주론 계산 필요' : nf(dMpc, 0) + ' Mpc (' + nf(dMpc * 3.26, 0) + '백만광년)'],
           ['보이는 색', z < 0.02 ? '거의 그대로' : z < 0.2 ? '살짝 붉게' : z < 1 ? '뚜렷이 붉게' : '적외선으로 밀려남']
         ];
       }

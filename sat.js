@@ -420,9 +420,9 @@ window.SatSky = (function () {
 
     var facts = [
       ['지금 방위·고도', dirOf(cur.az) + ' ' + nf(cur.alt, 0) + '° (방위 ' + nf(cur.az, 0) + '°)'],
-      ['지상 고도', nf(cur.heightKm, 0) + ' km'],
-      ['속도', nf(cur.speed, 2) + ' km/s (시속 ' + nf(cur.speed * 3600, 0) + ' km)'],
-      ['지구까지 거리', nf(cur.range, 0) + ' km'],
+      ['지상 고도', nf(cur.heightKm, 0) + 'km'],
+      ['속도', nf(cur.speed, 2) + 'km/s (시속 ' + nf(cur.speed * 3600, 0) + 'km)'],
+      ['지구까지 거리', nf(cur.range, 0) + 'km'],
       ['지금 햇빛', cur.sunlit ? '☀️ 받는 중 — 밝게 보입니다' : '🌑 지구 그림자 속'],
       ['겉보기 밝기(보통)', info.mag],
       ['궤도 아래 지점', nf(cur.subLat, 1) + '°, ' + nf(cur.subLon, 1) + '°'],
@@ -493,7 +493,7 @@ window.SatSky = (function () {
       html += '</div>';
     });
     html += '<div class="sat-foot"><button class="mini-btn" type="button" data-sat-off>🛰 위성 표시 끄기</button></div>' +
-      '<p class="sat-caveat">위성은 초속 7~8 km 로 지나가 4~6분이면 사라집니다. 가장 밝은 순간은 최대 고도 무렵입니다. TLE 오차로 ±1분 어긋날 수 있으니 1~2분 일찍 나가 하늘을 훑어보세요.</p>';
+      '<p class="sat-caveat">위성은 초속 7~8km 로 지나가 4~6분이면 사라집니다. 가장 밝은 순간은 최대 고도 무렵입니다. TLE 오차로 ±1분 어긋날 수 있으니 1~2분 일찍 나가 하늘을 훑어보세요.</p>';
     card.innerHTML = html;
   }
 

@@ -415,7 +415,7 @@
       box.innerHTML = '<p class="ck-recent-title">지금 하늘</p><div class="ck-sky-row">' +
         '<div><span>관측지</span><strong>' + esc(st.site.name) + '</strong></div>' +
         '<div><span>달</span><strong>' + esc(c.phase.name) + ' ' + Math.round(c.phase.illum * 100) + '%</strong></div>' +
-        '<div><span>관측지수</span><strong>' + c.score + '/100</strong></div>' +
+        '<div><span>관측 지수</span><strong>' + c.score + '/100</strong></div>' +
         (pl ? '<div><span>뜬 행성</span><strong>' + esc(pl.name) + ' ' + pl.hor.alt.toFixed(0) + '°</strong></div>' : '') +
         '</div>';
     } catch (e) { box.innerHTML = ''; }
@@ -1528,7 +1528,7 @@
       ['겉보기 등급', o.m == null || o.m >= 90 ? '—' : (o.m > 0 ? '+' : '') + o.m.toFixed(2) + '등'],
       ['절대 등급', absM == null ? '—' : (absM > 0 ? '+' : '') + absM.toFixed(2) + '등'],
       ['별자리', o.c ? conName(o.c) : '—'],
-      ['거리', o.d ? (o.d >= 1000000 ? (o.d / 1000000).toFixed(2) + '백만 광년' : o.d >= 1000 ? Math.round(o.d).toLocaleString('en-US') + '광년' : o.d + '광년') : '—'],
+      ['거리', o.d ? (o.d >= 1000000 ? (o.d / 1000000).toFixed(2) + '백만광년' : o.d >= 1000 ? Math.round(o.d).toLocaleString('en-US') + '광년' : o.d + '광년') : '—'],
       ['겉보기 크기', o.s ? (o.s >= 60 ? (o.s / 60).toFixed(2) + '°' : o.s.toFixed(1) + '′') :
         (o.k === 's' ? '점광원 (< 0.01″)' : o.k === 'd' ? '기록 없음 (OpenNGC)' : '—')],
       ['지금 고도', h ? (h.alt > 0 ? nf(h.alt, 0) + '° (' + dirName(h.az) + ')' : '지평선 아래 ' + nf(h.alt, 0) + '°') : '—']
@@ -1562,7 +1562,7 @@
     }
     var desc = o.x || '';
     var tdesc = {
-      G: '은하입니다. 수백만~수억 광년 밖의 거대한 별의 집합으로, 밝은 중심과 나선팔·먼지띠가 보입니다.',
+      G: '은하입니다. 수백만~수억광년 밖의 거대한 별의 집합으로, 밝은 중심과 나선팔·먼지띠가 보입니다.',
       OCl: '산개성단입니다. 같은 가스 구름에서 태어난 젊은 별들이 느슨하게 모여 있습니다.',
       GCl: '구상성단입니다. 수십만 개의 늙은 별이 구형으로 빽빽하게 모여 있습니다.',
       PN: '행성상성운입니다. 태양 같은 별이 생애 끝에 뿜어낸 가스 껍질입니다.',
@@ -1822,7 +1822,7 @@
   }
 
   /* v3.105 — 「지금 상태」 줄은 인사말을 만들 때(페이지 시작 직후) 한 번 찍히고 끝이었습니다.
-     구름·강수 자료는 조금 뒤에 도착해 관측지수가 바뀌는데(예: 73 → 6), 화면은 73 그대로,
+     구름·강수 자료는 조금 뒤에 도착해 관측 지수가 바뀌는데(예: 73 → 6), 화면은 73 그대로,
      AI 에게는 6 이 가서 "AI 가 숫자를 틀렸다"처럼 보였습니다. 열 때·물을 때마다 다시 찍습니다. */
   function refreshCtxLine() {
     var el = document.getElementById('aiCtxLine');
@@ -1833,7 +1833,7 @@
     try {
       var st = window.OneulBam.state, c = st.last || window.OneulBam.computeNight();
       var ph = c.phase;
-      return st.site.name + ' · ' + st.dateStr + ' ' + (st.timeStr || '지금') + ' · 달 ' + ph.name + ' ' + Math.round(ph.illum * 100) + '% · 관측지수 ' + c.score;
+      return st.site.name + ' · ' + st.dateStr + ' ' + (st.timeStr || '지금') + ' · 달 ' + ph.name + ' ' + Math.round(ph.illum * 100) + '% · 관측 지수 ' + c.score;
     } catch (e) { return '하늘 정보 준비 중'; }
   }
 
@@ -1852,9 +1852,9 @@
       : (nn.moonRise && nn.moonSet
         ? '월출 ' + window.Astro.fmtClock(nn.moonRise) + ' · 월몰 ' + window.Astro.fmtClock(nn.moonSet)
         : '자료 없음')));
-    lines.push('관측지수: ' + c.score + '/100, 완전한 어둠 ' + (c.darkHours ? c.darkHours.toFixed(1) : '?') + '시간');
+    lines.push('관측 지수: ' + c.score + '/100, 완전한 어둠 ' + (c.darkHours ? c.darkHours.toFixed(1) : '?') + '시간');
     /* v3.106 — 구름·비는 앱이 이미 계산해 두고도 AI 문맥에 없었습니다. 그래서 "오늘 구름 어때?"
-       에 "사이트 데이터에 없다"고 답했습니다(관측지수 6/100 의 근거가 구름 86%·비인데도). */
+       에 "사이트 데이터에 없다"고 답했습니다(관측 지수 6/100 의 근거가 구름 86%·비인데도). */
     var cloudWhen = (c.cloudAt != null && c.cloud != null && c.cloudAt === c.cloud) ? '선택한 시각' : '관측 시간대';
     lines.push('구름·비(' + cloudWhen + '): ' + (c.cloud == null ? '자료 없음' : '구름 ' + Math.round(c.cloud) + '%')
       + (c.rain ? ' · 시간당 최대 강수 ' + (Number(c.rain.mmMax) || 0).toFixed(1) + 'mm · 강수확률 '
@@ -1897,7 +1897,7 @@
       var history = AI.msgs.slice(-6).map(function (m) { return { role: m.role, text: m.text }; });
       history.push({ role: 'user', text: q });
       apiChat(AI.provider, aiKey(AI.provider), AI.model || defaultModel(AI.provider), AI.endpoint, history,
-        '너는 대한민국 천체관측 사이트 "패럴랙스(PARALLAX)"의 천문 도우미다. 아래 사이트 데이터를 근거로 한국어로 친절하고 정확하게 답한다. 주어진 수치(관측지수·구름·달·고도)는 적힌 값을 그대로 인용하고 새로 계산하지 않는다. 모르면 모른다고 말한다. 답은 3~6문장으로 간결하게.\n\n[사이트 데이터]\n' + buildContext())
+        '너는 대한민국 천체관측 사이트 "패럴랙스(PARALLAX)"의 천문 도우미다. 아래 사이트 데이터를 근거로 한국어로 친절하고 정확하게 답한다. 주어진 수치(관측 지수·구름·달·고도)는 적힌 값을 그대로 인용하고 새로 계산하지 않는다. 모르면 모른다고 말한다. 답은 3~6문장으로 간결하게.\n\n[사이트 데이터]\n' + buildContext())
         .then(function (txt) {
           typing.innerHTML = '<div class="ai-bubble">' + esc(txt).replace(/\n/g, '<br>') + '</div>';
           AI.msgs.push({ role: 'user', text: q }, { role: 'assistant', text: txt });
@@ -1973,7 +1973,7 @@
   var AI_SYSTEM = [
     '너는 대한민국 천체관측 사이트 "패럴랙스(PARALLAX)"의 AI 천문 도우미다.',
     '규칙:',
-    '1. 아래 [사이트 데이터]는 방문자가 지금 화면에서 보고 있는 하늘의 실제 계산값이다. 날짜·시각·위치·관측지수·구름·달·행성 수치를 우선 사용한다. "지평선 아래 행성"은 지금은 보이지 않는다는 뜻이니 그렇게 밝히고, 함께 적힌 오늘 최고 고도를 알려 준다. 관측지수·구름·달·고도 같은 수치는 적힌 값을 **그대로** 인용하고, 반올림하거나 새로 계산하거나 다른 숫자로 바꾸지 않는다(예: 73/100 을 4/100 이라고 쓰지 않는다).',
+    '1. 아래 [사이트 데이터]는 방문자가 지금 화면에서 보고 있는 하늘의 실제 계산값이다. 날짜·시각·위치·관측 지수·구름·달·행성 수치를 우선 사용한다. "지평선 아래 행성"은 지금은 보이지 않는다는 뜻이니 그렇게 밝히고, 함께 적힌 오늘 최고 고도를 알려 준다. 관측 지수·구름·달·고도 같은 수치는 적힌 값을 **그대로** 인용하고, 반올림하거나 새로 계산하거나 다른 숫자로 바꾸지 않는다(예: 73/100 을 4/100 이라고 쓰지 않는다).',
     '2. 한국어로 친절하고 정확하게, 3~6문장으로 간결하게 답한다. 중학생도 이해할 수 있는 말로 쓴다.',
     '3. 확실하지 않거나 사이트 데이터에 없는 값은 추측하지 말고 "확인할 수 없다"고 말한다.',
     '4. 마크다운 제목(#)·표·코드블록은 쓰지 않는다. 목록이 필요하면 "- " 로 짧게 쓴다.',
@@ -2311,7 +2311,7 @@
         var h = altitudeOf(o); if (h && h.alt > 12) picks.push({ o: o, alt: h.alt, az: h.az });
       });
       picks.sort(function (a, b) { return b.alt - a.alt; });
-      parts.push('<div class="ai-bubble"><strong>' + esc(st.site.name) + ' ' + esc(st.dateStr) + ' ' + esc(st.timeStr || '지금') + '</strong> 기준입니다.<br>달은 <strong>' + esc(c.phase.name) + ' ' + Math.round(c.phase.illum * 100) + '%</strong>, 관측지수 <strong>' + c.score + '/100</strong>입니다.');
+      parts.push('<div class="ai-bubble"><strong>' + esc(st.site.name) + ' ' + esc(st.dateStr) + ' ' + esc(st.timeStr || '지금') + '</strong> 기준입니다.<br>달은 <strong>' + esc(c.phase.name) + ' ' + Math.round(c.phase.illum * 100) + '%</strong>, 관측 지수 <strong>' + c.score + '/100</strong>입니다.');
       var pl = (c.planets || []).filter(function (p) { return p.hor && p.hor.alt > 5 && p.mag != null && p.mag < 6.5; }).sort(function (a, b) { return a.mag - b.mag; }).slice(0, 3);
       var sunUp = c.sunHor && c.sunHor.alt > 0;
       if (sunUp) parts.push('<span class="ai-small">☀️ 지금은 해가 떠 있어 맨눈 관측은 어렵습니다. 아래는 ‘지금 하늘’의 위치이고, 밤에 볼 대상은 화면 위 시각을 22:00으로 바꾸면 보입니다.</span>');
@@ -2337,7 +2337,7 @@
         : (mn.moonRise && mn.moonSet
           ? ' 오늘 밤 월출 ' + window.Astro.fmtClock(mn.moonRise) + ' · 월몰 ' + window.Astro.fmtClock(mn.moonSet) + '.'
           : '');
-      return '<div class="ai-bubble">지금 달은 <strong>' + esc(ph.name) + '</strong>, 조명률 <strong>' + Math.round(ph.illum * 100) + '%</strong>, 삭부터 <strong>' + ph.age.toFixed(1) + '일</strong> 지났습니다. 거리 ' + Math.round(ph.distanceKm).toLocaleString('en-US') + ' km, 지금 고도 <strong>' + c2.moonHor.alt.toFixed(0) + '°</strong>(' + dirName(c2.moonHor.az) + ')입니다.' + esc(moonWhen) +
+      return '<div class="ai-bubble">지금 달은 <strong>' + esc(ph.name) + '</strong>, 조명률 <strong>' + Math.round(ph.illum * 100) + '%</strong>, 삭부터 <strong>' + ph.age.toFixed(1) + '일</strong> 지났습니다. 거리 ' + Math.round(ph.distanceKm).toLocaleString('en-US') + 'km, 지금 고도 <strong>' + c2.moonHor.alt.toFixed(0) + '°</strong>(' + dirName(c2.moonHor.az) + ')입니다.' + esc(moonWhen) +
         '<br><span class="ai-small">달이 밝을수록 은하수·성운은 보기 어려워집니다. 대신 크레이터·달의 바다를 보거나 행성 관측을 하세요.</span></div>';
     }
     if (intent === 'meteor') {
@@ -2455,7 +2455,7 @@
   function objectAnswer(o, howto) {
     var h = altitudeOf(o);
     var alt = h ? (h.alt > 0 ? '지금 <strong>' + dirName(h.az) + ' ' + h.alt.toFixed(0) + '°</strong>에 떠 있습니다.' : '지금은 지평선 아래(' + h.alt.toFixed(0) + '°)입니다.') : '';
-    var meta = esc(TYPE_LABEL[o.t] || o.t) + (o.c ? ' · ' + esc(o.c) + '자리' : '') + (o.m != null && o.m < 90 ? ' · ' + o.m.toFixed(1) + '등' : '') + (o.d ? ' · ' + (o.d >= 1e6 ? (o.d / 1e6).toFixed(1) + '백만 광년' : Math.round(o.d).toLocaleString('en-US') + '광년') : '');
+    var meta = esc(TYPE_LABEL[o.t] || o.t) + (o.c ? ' · ' + esc(o.c) + '자리' : '') + (o.m != null && o.m < 90 ? ' · ' + o.m.toFixed(1) + '등' : '') + (o.d ? ' · ' + (o.d >= 1e6 ? (o.d / 1e6).toFixed(1) + '백만광년' : Math.round(o.d).toLocaleString('en-US') + '광년') : '');
     var tip = howto || /찾|어떻게|어디/.test('') ? findTip(o) : '';
     return '<div class="ai-bubble"><strong>' + esc(o.ko) + '</strong>' + (o.M ? ' (' + esc(o.M) + ')' : '') + ' — ' + meta + '.<br>' + alt +
       (o.x ? '<br>' + esc(o.x) : '') +
@@ -2528,7 +2528,7 @@
     var d = $('#aiDrawer');
     if (!d) return;
     d.hidden = false;
-    refreshCtxLine();               // v3.105 — 늦게 도착한 구름·강수로 바뀐 관측지수를 다시 찍습니다
+    refreshCtxLine();               // v3.105 — 늦게 도착한 구름·강수로 바뀐 관측 지수를 다시 찍습니다
     aiCoolTick();                   // v3.118 — 무료 AI 한도로 쉬는 중이면 남은 초를 바로 보여 줍니다
     document.body.classList.add('space-lock');
     if (window.SkyHist) SkyHist.open('aiDrawer', spaceClose);
