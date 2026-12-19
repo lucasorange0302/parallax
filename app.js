@@ -3683,9 +3683,17 @@
     if (!m) return;
     m.hidden = true;
     document.body.style.overflow = '';
-    if (state._lastFocus && state._lastFocus.focus) {
-      try { state._lastFocus.focus(); } catch (e) { /* ignore */ }
+    /* v3.204 — 열었을 때의 요소가 그사이 다시 그려졌으면(추천 카드 시각 갱신 등) 같은 selector 로 찾아 되돌립니다. */
+    const af = state._lastFocus;
+    let done = false;
+    if (af && af.focus && document.contains(af)) {
+      try { af.focus({ preventScroll: true }); done = true; } catch (e) { try { af.focus(); done = true; } catch (e2) { /* ignore */ } }
     }
+    if (!done && state._lastFocusSel) {
+      const again = document.querySelector(state._lastFocusSel);
+      if (again && again.focus) { try { again.focus({ preventScroll: true }); } catch (e3) { /* ignore */ } }
+    }
+    state._lastFocus = null; state._lastFocusSel = null;
     /* v3.88 — ✕·배경·Escape 로 직접 닫을 때만 기록 칸을 정리합니다.
        (addEventListener 가 넘기는 이벤트 객체를 fromHistory 로 오인하지 않도록 === true) */
     if (fromHistory !== true && window.SkyHist) SkyHist.dismiss('modal');
@@ -3697,6 +3705,14 @@
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     state._lastFocus = document.activeElement;
+    state._lastFocusSel = null;
+    const af = document.activeElement;
+    if (af && af !== document.body) {
+      if (af.id) state._lastFocusSel = '#' + af.id;
+      else if (af.getAttribute && af.getAttribute('data-obj')) {
+        state._lastFocusSel = '.top3-item[data-obj="' + af.getAttribute('data-obj') + '"], .obj-card[data-obj="' + af.getAttribute('data-obj') + '"], [data-obj="' + af.getAttribute('data-obj') + '"]';
+      }
+    }
     if (window.SkyHist) SkyHist.open('modal', closeModal);
     return modal;
   }
@@ -10562,7 +10578,14 @@
      → var(--faint) 로 한 꼴(레드라이트에서는 붉은빛). 가리킴·포커스 테두리도 함께.
      관측 원리 제목 「왜 행성은 반짝이고 별은 반짝이는가」(본문은 반대 — 별은 반짝이고 행성은 덜 반짝임)
      → 「왜 별은 반짝이고 행성은 반짝이지 않는가 — 점광원과 원반」. */
-  const APP_PATCH = '113';
+  /* v3.204 — 23시 대규모 업데이트: 「겹침 창 키보드 지킴이 · 데스크톱 슬라이더 누름 높이」 —
+     [role=dialog][aria-modal=true] 겹침 창 9종(상세·밤하늘 카드·뉴스·공유·피드백·로그인·게시글·사진·라이선스 ·
+     우주 쿠키·AI 드로어 포함)에서 Tab/Shift+Tab 이 창 밖으로 빠지던 것 → 맨 아래 SkyDialog 가 보이는 창 하나만 고르고
+     보이는 조작 요소 사이에서만 돌게 함(닫힌 <details> 속 링크·position:fixed 사진 화살표 포함).
+     닫을 때 연 버튼으로 초점이 돌아오지 않던 창(뉴스·공유·피드백·로그인·게시글·사진)에 초점 되돌림 · 공유 창 열림 시 닫기 버튼으로 초점.
+     데스크톱(마우스) 슬라이더 7개(라이브 방위·고도·시야·격자, 관측 로그 시상·투명도, 실험실 노출 시간)의 실제 누름 높이
+     16~22px → 26px(WCAG 2.2 AA 24×24) — 보이는 막대·차지 높이는 그대로. 게시판 공감 버튼 title 오타 「취소합니땀」 → 「취소합니다」. */
+  const APP_PATCH = '114';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -15063,14 +15086,24 @@
   }
 
   let shareCardEl = null;
+  let shareCardPrev = null;      /* v3.204 — 공유 카드를 닫으면 연 버튼으로 초점을 되돌립니다 */
   function closeShareCard() {
+    const had = !!shareCardEl;
     if (shareCardEl && shareCardEl.parentNode) shareCardEl.parentNode.removeChild(shareCardEl);
     shareCardEl = null;
     document.removeEventListener('keydown', shareCardKey);
+    if (had && shareCardPrev) {
+      if (window.SkyDialog) SkyDialog.restore(shareCardPrev);
+      else if (shareCardPrev.focus && document.contains(shareCardPrev)) {
+        try { shareCardPrev.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+      }
+    }
+    shareCardPrev = null;
   }
   function shareCardKey(e) { if (e.key === 'Escape') closeShareCard(); }
   function openShareCard() {
     closeShareCard();
+    const shareOpener = document.activeElement;
     const el = document.createElement('div');
     el.className = 'bwshare';
     el.setAttribute('role', 'dialog');
@@ -15108,7 +15141,11 @@
     });
     document.body.appendChild(el);
     shareCardEl = el;
+    shareCardPrev = (shareOpener && shareOpener !== document.body) ? shareOpener : null;
     document.addEventListener('keydown', shareCardKey);
+    /* v3.204 — 열리면 닫기 버튼으로 초점을 옮깁니다(전에는 초점이 창 뒤에 그대로 남았습니다). */
+    const scx = el.querySelector('[data-share-close]');
+    if (scx) { try { scx.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
   }
 
   function shareApp() {
@@ -16018,14 +16055,9 @@
     document.addEventListener('keydown', function (e) {
       const modalOpen = !$('#modal').hidden;
       if (e.key === 'Escape' && modalOpen) { closeModal(); return; }
-      if (e.key === 'Tab' && modalOpen) {
-        const focusables = $$('#modal button, #modal a[href], #modal summary, #modal input, #modal select, #modal textarea')
-          .filter(function (el) { return el.offsetParent !== null; });
-        if (!focusables.length) return;
-        const first = focusables[0], last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
+      /* v3.204 — Tab 갇힘은 맨 아래 SkyDialog 한 곳이 모든 대화상자에 대해 맡습니다.
+         (예전 여기 있던 목록은 position:fixed 인 사진 화살표를 offsetParent 로 걸러 버려
+          상세 창에서 Tab 이 창 밖으로 나갔습니다.) */
     });
 
     // 키보드 단축키: R = 레드라이트, / = 검색, ? = 도움말 토스트
@@ -17181,4 +17213,90 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+/* ==========================================================================
+   v3.204 — 겹침 창(대화상자) 키보드 초점 지킴이 · SkyDialog
+   · [role="dialog"][aria-modal="true"] 창이 화면에 떠 있으면 Tab / Shift+Tab 이
+     그 창 안의 조작 요소 사이에서만 돕니다(상세 창·밤하늘 카드·뉴스·공유·로그인·
+     게시판·사진첩·피드백·라이선스·우주 쿠키·AI 도우미·자료 라이트박스 모두).
+     전에는 상세 창에만 있던 갇힘 목록이 position:fixed 요소를 offsetParent 로 걸러
+     Tab 이 창 밖으로 빠졌고, 다른 창에는 아예 없었습니다.
+   · remember()/restore() 로 창을 닫을 때 연 버튼으로 초점을 되돌립니다.
+   ========================================================================== */
+(function () {
+  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]';
+  function isShown(el) {
+    if (!el || el.hidden) return false;
+    if (el.closest && el.closest('[hidden]')) return false;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    return el.getClientRects().length > 0;
+  }
+  function visibleDialogs() {
+    var out = [];
+    var all = document.querySelectorAll('[role="dialog"][aria-modal="true"]');
+    for (var i = 0; i < all.length; i++) {
+      if (isShown(all[i])) out.push(all[i]);
+    }
+    return out;
+  }
+  function topDialog() {
+    var ds = visibleDialogs();
+    return ds.length ? ds[ds.length - 1] : null;
+  }
+  function focusables(dlg) {
+    var out = [];
+    var list = dlg.querySelectorAll(FOCUSABLE);
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (el.disabled || el.tabIndex < 0) continue;
+      if (el.closest('[hidden]')) continue;
+      /* 닫힌 <details> 안쪽은 브라우저가 Tab 으로 건너뜁니다(getClientRects 는 0이 아님) */
+      var det = el.closest('details');
+      if (det && !det.open && el.tagName !== 'SUMMARY') continue;
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if (!el.getClientRects().length) continue;
+      out.push(el);
+    }
+    return out;
+  }
+  function handleTab(e) {
+    if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+    var dlg = topDialog();
+    if (!dlg) return;
+    var list = focusables(dlg);
+    var a = document.activeElement;
+    var inside = !!(a && (a === dlg || dlg.contains(a)));
+    if (!list.length) { e.preventDefault(); try { dlg.focus(); } catch (err) { /* ignore */ } return; }
+    var first = list[0], last = list[list.length - 1];
+    if (!inside) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+    if (e.shiftKey) {
+      if (a === first || a === dlg) { e.preventDefault(); last.focus(); }
+    } else if (a === last) { e.preventDefault(); first.focus(); }
+  }
+  document.addEventListener('keydown', handleTab, true);
+
+  function remember() {
+    var a = document.activeElement;
+    return (a && a !== document.body && a.focus) ? a : null;
+  }
+  function restore(el) {
+    if (!el || !el.focus) return false;
+    /* ☰ 더보기 메뉴 항목에서 연 창은 닫힌 메뉴 안이라 보이지 않습니다 — 메뉴 버튼으로 대신 돌립니다 */
+    if (el.closest && el.closest('#moreMenu') && (!el.getClientRects().length)) {
+      var cands = [document.querySelector('#btnMore'), document.querySelector('#tabMore')];
+      for (var k = 0; k < cands.length; k++) {
+        if (cands[k] && cands[k].getClientRects().length) { el = cands[k]; break; }
+      }
+    }
+    if (document.contains(el)) {
+      try { el.focus({ preventScroll: true }); return true; } catch (e1) { try { el.focus(); return true; } catch (e2) { /* ignore */ } }
+    }
+    return false;
+  }
+  window.SkyDialog = {
+    top: topDialog, focusables: focusables, remember: remember, restore: restore
+  };
 })();

@@ -537,9 +537,11 @@ window.SkyAuth = (function () {
       '</div>';
   }
 
+  var authPrev = null;        /* v3.204 — 로그인 창을 닫으면 연 버튼으로 초점을 되돌립니다 */
   function openPanel(html, focusId) {
     boot();
     var d = ensureEl();
+    if (d.hidden) authPrev = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     d.innerHTML = html;
     d.hidden = false;
     document.body.classList.add('au-open');
@@ -766,6 +768,7 @@ window.SkyAuth = (function () {
   function open(mode, reason) {
     boot();
     var d = ensureEl();
+    if (d.hidden) authPrev = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     S.mode = mode === 'signup' ? 'signup' : (mode === 'admin' ? 'admin' : 'login');
     d.innerHTML = tpl(S.mode, reason || '');
     d.hidden = false;
@@ -781,9 +784,16 @@ window.SkyAuth = (function () {
 
   function close(fromHistory) {
     var d = document.getElementById('authModal');
+    var wasOpen = !!(d && !d.hidden);
+    var opener = authPrev;
+    authPrev = null;
     if (d) { d.hidden = true; d.innerHTML = ''; }
     document.body.classList.remove('au-open');
     if (S.pending) { var p = S.pending; S.pending = null; p.resolve(null); }
+    if (wasOpen && fromHistory !== true && opener) {
+      if (window.SkyDialog) SkyDialog.restore(opener);
+      else if (opener.focus) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
     if (fromHistory !== true && window.SkyHist) SkyHist.dismiss('authModal');
   }
 

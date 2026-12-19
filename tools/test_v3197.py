@@ -114,9 +114,9 @@ def part_a():
     qna = (ROOT / 'learn-qna.js').read_text(encoding='utf-8')
     notices = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.198', "const APP_PATCH = '113'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '114'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-19.8'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-19.9'" in sw)
     ok('A3 styles.css — .site-coord opacity 제거 · .cc-sort opacity 1',
        '.site-coord { font-variant-numeric: tabular-nums; }' in css
        and '.site-coord { font-variant-numeric: tabular-nums; opacity' not in css
@@ -149,12 +149,12 @@ def part_a():
        and '픽셀 수 (MP)' in single and '센서·픽셀에서 계산' in single and '20픽셀' in single
        and "nf(H, 2) + '등 (1 AU 기준)'" in single and "if (e.type === '유성우') name = name.replace(" in single
        and '밤 −180°C' in single and '밤 −170°C' in single and '낮 430°C' in single, '')
-    ok('A11 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-19 20시') and '「v3.203」' in readme[:3000],
+    ok('A11 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-19 23시') and '「v3.204」' in readme[:3000],
        readme[:60])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.198' % f, '>PARALLAX v3.203</p>' in html)
-    ok('A13 단일 파일판 표기 v3.198', '>PARALLAX v3.203</p>' in single)
+        ok('A12 %s 표기 v3.198' % f, '>PARALLAX v3.204</p>' in html)
+    ok('A13 단일 파일판 표기 v3.198', '>PARALLAX v3.204</p>' in single)
     m = re.search(r'생성 2026-12-19 · (\d+)개', notices)
     ok('A14 data-notices.js — v3.198 · 공지 170개 이상', '"v": "3.198"' in notices and bool(m) and int(m.group(1)) >= 171,
        m.group(1) if m else None)

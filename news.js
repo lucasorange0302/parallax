@@ -527,10 +527,12 @@
       }).join('') + '</div>';
   }
 
+  var detailPrev = null;      /* v3.204 — 뉴스 상세를 닫으면 연 기사 카드로 초점을 되돌립니다 */
   function openDetail(a) {
     if (!a) return;
     var m = $('#newsModal');
     if (!m) return;
+    if (m.hidden) detailPrev = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     m.hidden = false;
     document.body.classList.add('space-lock');
     N.detail = a;
@@ -557,8 +559,15 @@
   function closeDetail(fromHistory) {
     var m = $('#newsModal');
     if (!m) return;
+    var wasOpen = !m.hidden;
+    var opener = detailPrev;
+    detailPrev = null;
     m.hidden = true;
     document.body.classList.remove('space-lock');
+    if (wasOpen && fromHistory !== true && opener) {
+      if (window.SkyDialog) SkyDialog.restore(opener);
+      else if (opener.focus) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
     if (fromHistory !== true && window.SkyHist) SkyHist.dismiss('newsModal');
   }
 

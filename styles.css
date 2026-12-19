@@ -8317,3 +8317,29 @@ a.src-link { padding: 9.5px 3px; margin: -9.5px -3px; }
   html[data-layout="mobile"] .cloud-chart .cc-cols { gap: 0; }
   html[data-layout="mobile"] .panel.cloud-panel { padding-left: 8px; padding-right: 8px; }
 }
+
+/* ==========================================================================
+   v3.204 — 마우스(포인터)에서도 슬라이더를 누르는 높이 24px 이상으로 (WCAG 2.2 AA 2.5.8)
+   · 폰(터치)은 v3.81 의 30~34px 그대로 — 데스크톱만 6~22px 이었습니다.
+   · 보이는 막대(6px)·손잡이 크기·차지하는 줄 높이는 그대로 두고
+     input 상자만 키워 위아래 -여백으로 되돌립니다(실측: 상세 before/after 참고).
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  /* 라이브 ⚙ 조작 — 방위·고도·시야 (6 → 26px, 차지 높이 그대로) */
+  .live-field input[type="range"] {
+    height: 26px; margin: -8px 0; background: transparent;
+  }
+  .live-field input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .1);
+  }
+  .live-field input[type="range"]::-webkit-slider-thumb { margin-top: -6px; }
+  .live-field input[type="range"]::-moz-range-track {
+    height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .1);
+  }
+  /* 라이브 격자 진하기 (16 → 26px) */
+  .live-grid-range input[type="range"] { height: 26px; margin: -5px 0; }
+  /* 관측 로그 — 시상·투명도 (22 → 26px) */
+  .log-form input[type="range"] { height: 26px; margin: -2px 0; }
+  /* 실험실 — 별 점상 노출 시간 (16 → 26px) */
+  .ex-preview-range { height: 26px; margin: -2px 0 -6px; }
+}

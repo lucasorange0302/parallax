@@ -321,9 +321,11 @@
     }
   }
 
+  var fbPrev = null;          /* v3.204 — 피드백 창을 닫으면 연 요소로 초점을 되돌립니다 */
   function open() {
     var d = $('#feedbackDrawer');
     if (!d) { build(); d = $('#feedbackDrawer'); }
+    if (d.hidden) fbPrev = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     d.hidden = false;
     document.body.classList.add('space-lock');
     /* v3.88 — 뒤로 가기 한 번에 피드백 창이 닫힙니다. */
@@ -342,8 +344,15 @@
   function close(fromHistory) {
     var d = $('#feedbackDrawer');
     if (!d) return;
+    var wasOpen = !d.hidden;
+    var opener = fbPrev;
+    fbPrev = null;
     d.hidden = true;
     document.body.classList.remove('space-lock');
+    if (wasOpen && fromHistory !== true && opener) {
+      if (window.SkyDialog) SkyDialog.restore(opener);
+      else if (opener.focus) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
     if (fromHistory !== true && window.SkyHist) SkyHist.dismiss('feedbackDrawer');
   }
 

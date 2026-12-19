@@ -196,10 +196,12 @@ window.ShareBoard = (function () {
     return null;
   }
 
+  var bdPrevPost = null, bdPrevForm = null;   /* v3.204 — 닫을 때 연 요소로 초점 되돌림 */
   function openPost(id) {
     var p = findRow(id);
     var box = $('#bdModal');
     if (!p || !box) return;
+    if (box.hidden) bdPrevPost = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     B.open = id;
     var cat = catOf(p.category);
     var mine = isMine(p.user_id);
@@ -217,7 +219,7 @@ window.ShareBoard = (function () {
       '  <div class="bd-detail-acts">' +
       '    <button class="mini-btn bd-like' + (isLiked(p.id) ? ' is-liked' : '') + '" type="button" data-bd-like="' + esc(p.id) + '"'
       + ' aria-pressed="' + (isLiked(p.id) ? 'true' : 'false') + '"'
-      + ' title="' + (isLiked(p.id) ? '다시 누르면 공감을 취소합니땀' : '한 번 누르면 공감이 남습니다') + '">👍 공감 <span id="bdLikeN">' + (Number(p.likes) || 0) + '</span>'
+      + ' title="' + (isLiked(p.id) ? '다시 누르면 공감을 취소합니다' : '한 번 누르면 공감이 남습니다') + '">👍 공감 <span id="bdLikeN">' + (Number(p.likes) || 0) + '</span>'
       + (isLiked(p.id) ? '<em class="bd-like-cancel">취소</em>' : '') + '</button>' +
       (isPending(p) && isAdmin() ? '<button class="btn btn-primary btn-sm" type="button" data-bd-approve="' + esc(p.id) + '">✅ 승인</button>' : '') +
       (manage ? '<button class="mini-btn" type="button" data-bd-edit="' + esc(p.id) + '">✏ 수정</button>' +
@@ -241,10 +243,17 @@ window.ShareBoard = (function () {
   function closePost(fromHistory) {
     var box = $('#bdModal');
     if (!box) return;
+    var wasOpen = !box.hidden;
+    var opener = bdPrevPost;
+    bdPrevPost = null;
     box.hidden = true; box.innerHTML = '';
     document.body.classList.remove('bd-open');
     B.open = null;
     B.cmts = [];
+    if (wasOpen && fromHistory !== true && opener) {
+      if (window.SkyDialog) SkyDialog.restore(opener);
+      else if (opener.focus) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
     if (fromHistory !== true && window.SkyHist) SkyHist.dismiss('bdModal');
   }
 
@@ -444,6 +453,7 @@ window.ShareBoard = (function () {
   function openForm(post) {
     var box = $('#bdForm');
     if (!box) return;
+    if (box.hidden) bdPrevForm = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     var editing = !!(post && post.id);
     B.edit = editing ? post.id : null;
     box.innerHTML =
@@ -474,9 +484,16 @@ window.ShareBoard = (function () {
   function closeForm(fromHistory) {
     var box = $('#bdForm');
     if (!box) return;
+    var wasOpen = !box.hidden;
+    var opener = bdPrevForm;
+    bdPrevForm = null;
     box.hidden = true; box.innerHTML = '';
     document.body.classList.remove('bd-open');
     B.edit = null;
+    if (wasOpen && fromHistory !== true && opener) {
+      if (window.SkyDialog) SkyDialog.restore(opener);
+      else if (opener.focus) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
     if (fromHistory !== true && window.SkyHist) SkyHist.dismiss('bdForm');
   }
 

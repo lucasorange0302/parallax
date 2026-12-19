@@ -453,10 +453,12 @@
     if (foot) foot.textContent = '출처는 각 쿠키에 표시됩니다';
   }
 
+  var spacePrev = null;       /* v3.204 — 서랍·라이트박스를 닫으면 연 버튼으로 초점을 되돌립니다 */
   function openCookie() {
     closeAll();
     var d = $('#cookieDrawer');
     if (!d) return;
+    if (d.hidden) spacePrev = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     d.hidden = false;
     document.body.classList.add('space-lock');
     if (window.SkyHist) SkyHist.open('cookieDrawer', spaceClose);
@@ -966,6 +968,7 @@
   function openLightbox() {
     var m = $('#spaceModal');
     if (!m) return;
+    if (m.hidden) spacePrev = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     if (window.SkyHist) SkyHist.open('spaceModal', spaceClose);
     var list = STATE.lbList && STATE.lbList.length ? STATE.lbList : SD.GALLERY.map(function (g, i) { return i; });
     var gi = list[STATE.lbIndex];
@@ -1486,6 +1489,7 @@
   function openCatalogModal(o) {
     var m = $('#spaceModal');
     if (!m) return;
+    if (m.hidden) spacePrev = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     STATE.lbList = []; STATE.lbIndex = 0;
     m.hidden = false;
     document.body.classList.add('space-lock');
@@ -2491,6 +2495,7 @@
   var SPACE_KEYS = ['cookieDrawer', 'aiDrawer', 'spaceModal'];
 
   function spaceClose(fromHistory) {
+    spacePrev = null;
     SPACE_KEYS.forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.hidden = true;
@@ -2508,8 +2513,14 @@
   }
 
   function closeAll(fromHistory) {
+    var prev = spacePrev;
+    spacePrev = null;
     spaceClose(true);
     if (fromHistory !== true && window.SkyHist) SkyHist.dismissTop(SPACE_KEYS);
+    if (fromHistory !== true && prev) {
+      if (window.SkyDialog) SkyDialog.restore(prev);
+      else if (prev.focus) { try { prev.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
   }
 
   document.addEventListener('keydown', function (e) {
@@ -2527,6 +2538,7 @@
     closeAll();
     var d = $('#aiDrawer');
     if (!d) return;
+    if (d.hidden) spacePrev = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     d.hidden = false;
     refreshCtxLine();               // v3.105 — 늦게 도착한 구름·강수로 바뀐 관측 지수를 다시 찍습니다
     aiCoolTick();                   // v3.118 — 무료 AI 한도로 쉬는 중이면 남은 초를 바로 보여 줍니다

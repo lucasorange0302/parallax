@@ -336,10 +336,12 @@ window.SkyBoard = (function () {
   }
 
   /* ------------------------------------------------------------- 모달 */
+  var msPrevPost = null, msPrevForm = null;   /* v3.204 — 닫을 때 연 요소로 초점 되돌림 */
   function openPost(id) {
     var p = B.posts.concat(B.shared).filter(function (x) { return x.id === id; })[0];
     var box = $('#msModal');
     if (!p || !box) return;
+    if (box.hidden) msPrevPost = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     B.openId = id;
     var rows = [
       ['관측 대상', p.target],
@@ -381,10 +383,17 @@ window.SkyBoard = (function () {
   function closePost(fromHistory) {
     var box = $('#msModal');
     if (!box) return;
+    var wasOpen = !box.hidden;
+    var opener = msPrevPost;
+    msPrevPost = null;
     box.hidden = true;
     box.innerHTML = '';
     document.body.classList.remove('ms-open');
     B.openId = null;
+    if (wasOpen && fromHistory !== true && opener) {
+      if (window.SkyDialog) SkyDialog.restore(opener);
+      else if (opener.focus) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
     if (fromHistory !== true && window.SkyHist) SkyHist.dismiss('msModal');
   }
 
@@ -394,6 +403,7 @@ window.SkyBoard = (function () {
   function openForm(prefillImg, post) {
     var box = $('#msForm');
     if (!box) return;
+    if (box.hidden) msPrevForm = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     var editing = !!(post && post.rid);
     B.edit = editing ? post.id : null;
     DRAFT.img = prefillImg || (editing ? post.img : '');
@@ -544,9 +554,16 @@ window.SkyBoard = (function () {
   function closeForm_(fromHistory) {
     var box = $('#msForm');
     if (!box) return;
+    var wasOpen = !box.hidden;
+    var opener = msPrevForm;
+    msPrevForm = null;
     box.hidden = true; box.innerHTML = '';
     document.body.classList.remove('ms-open');
     B.edit = null;
+    if (wasOpen && fromHistory !== true && opener) {
+      if (window.SkyDialog) SkyDialog.restore(opener);
+      else if (opener.focus) { try { opener.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
     if (fromHistory !== true && window.SkyHist) SkyHist.dismiss('msForm');
   }
 

@@ -67,9 +67,9 @@ def part_source():
     fb = (ROOT / 'feedback.js').read_text(encoding='utf-8')
     myp = (ROOT / 'mypage.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.198', "const APP_PATCH = '113'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '114'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-19.8'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-19.9'" in sw)
     mko = re.search(r"var SCREEN_KO = \{(.*?)\};", fb, re.S)
     kbody = mko.group(1) if mko else ''
     want_ko = {'today': '오늘 밤', 'live': '라이브 하늘', 'skymap': '전천 지도', 'catalog': '도감',
@@ -100,12 +100,12 @@ def part_source():
     ok('A9 단일 파일판에도 같은 내용', "mypage: '마이페이지'" in single
        and '「오늘 밤」에서 바꿀 수 있습니다' in single
        and '라이브 하늘 19 · 전천 지도 7 · 관측 일정 2 · 공통 9' in single
-       and '이 사이트 「오늘 밤」' in single and "APP_PATCH = '113'" in single, '')
-    ok('A10 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-19 20시') and '「v3.203」' in readme[:3000],
+       and '이 사이트 「오늘 밤」' in single and "APP_PATCH = '114'" in single, '')
+    ok('A10 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-19 23시') and '「v3.204」' in readme[:3000],
        readme[:60])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.198' % f, '>PARALLAX v3.203</p>' in html)
+        ok('A11 %s 표기 v3.198' % f, '>PARALLAX v3.204</p>' in html)
     ok('A12 가이드 링크 셋 — #today 둘 · #plan 하나 (문구만 바뀜)',
        idx.count('<a href="#today">「오늘 밤」</a>') == 2 and '<a href="#plan">관측 로그</a>' in idx, '')
 
