@@ -38,7 +38,7 @@
 - 기대값을 옮긴 곳: `test_v3187`~`test_v3203` A1·A2(APP_PATCH 114 · 캐시 2026-12-19.9) · README 첫 절(v3.204) · 표기 v3.204 · 공지 176개 (`test_v3199` B9 · `test_v3200` A15 · `test_v3201` A10 · `test_v3202` A6 · `test_v3203` A9).
 - `sw.js` **`2026-12-19.9`** · 앱 **`v3.204`** (APP_PATCH 114) · 공지 **176개** · 코드 커밋 **`913f100`** · 문서 **`f086c8e`**.
 - 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.204` + `2026-12-19.9`** · 핵심 여덟 파일 해시 세 곳 동일(`1a5fdc02fd` app.js · `203a454062` styles.css · `180a43f841` kr-map.js · `e4db846d26` sw.js · `afe94f98aa` data-notices.js · `93628352d7` index.html · `400a1498ae` mobile.html · `c4cea82ea7` desktop.html) · 실서버 `test_v3204` **33/33**(Vercel) · **33/33**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
-- 스크린샷 `/workspace/screenshots/v3204/` — before(v3.203 실서버) ↔ after(v3.204 로컬) **63장**(before 31 + after 32) + `before_sweep.json`: `*_dialog_detail/nightcard/news/share/feedback_390`(before·after) · `*_dialog_detail/news/share_1280` · `*_slider_live/plan/lab_1280` · 20화면 전수(before·after 각 390). `/workspace/screenshots/v3204_remote/` — `vercel_*` 7장 · `pages_*` 7장 = **14장**(today 390 · dialog detail/news/share/feedback 390 · slider live/plan 1280).
+- 스크린샷 `/workspace/screenshots/v3204/` — before(v3.203 실서버) ↔ after(v3.204 로컬) **62장**(before 31 + after 31) + `before_sweep.json`: `*_dialog_detail/nightcard/news/share/feedback_390`(before·after) · `*_dialog_detail/news/share_1280` · `*_slider_live/plan/lab_1280` · 20화면 전수(before·after 각 390). `/workspace/screenshots/v3204_remote/` — `vercel_*` 7장 · `pages_*` 7장 = **14장**(today 390 · dialog detail/news/share/feedback 390 · slider live/plan 1280).
 
 ### 남긴 판단
 
