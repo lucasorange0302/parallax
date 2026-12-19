@@ -115,6 +115,10 @@ a:hover{ text-decoration: underline; }
 ul { margin: 0; padding-left: 1.1em; }
 button { font-family: inherit; }
 ::selection { background: rgba(255, 212, 121, .25); }
+/* v3.203 — 입력칸 안내 글자(placeholder)가 브라우저 기본 회색(#757575)이라
+   카드 면 위에서 3.99~4.37:1 (WCAG AA 4.5:1 미달)이었습니다. 본문과 같은 --faint
+   (레드라이트에서는 어두운 붉은빛)로 두어 대비를 맞춥니다. */
+input::placeholder, textarea::placeholder { color: var(--faint); opacity: 1; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
@@ -442,6 +446,14 @@ body.red #btnNow[aria-pressed="true"] { background: rgba(255, 106, 61, .18); col
 .top3-item strong { font-size: .92rem; }
 .top3-why { color: var(--muted); font-size: .78rem; margin-left: auto; text-align: right; white-space: nowrap; }
 .top3-band { grid-column: 1 / -1; margin-left: 32px; }
+/* v3.203 — 누를 수 있는 카드(.top3-item[role=button])에 가리킴·포커스 반응. */
+@media (hover: hover) and (pointer: fine) {
+  .top3-item[role="button"]:hover { border-color: var(--border-hi); background: rgba(255, 255, 255, .075); }
+}
+.top3-item[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* v3.203 — 진짜 버튼이 된 두 조작의 누름(:active) 반응 (v3.184·v3.195 누름 눈금) */
+.top3-item[role="button"]:active { transform: scale(.995); opacity: .94; }
+.live-inview .iv-item:active { transform: scale(.97); opacity: .82; }
 
 /* --------------------------------------------- 밤 사이 보이는 시간 띠 (v3.119) */
 .vb { display: inline-flex; align-items: center; gap: 7px; min-width: 0; max-width: 100%; }
@@ -680,7 +692,7 @@ body.red .culture-mini[aria-pressed="true"] {
 }
 .hour-time { display: flex; align-items: center; gap: 6px; }
 .hour-now {
-  font-size: .6rem; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+  font-size: .64rem; font-weight: 800; padding: 1px 6px; border-radius: 999px;   /* v3.203 — .6rem(9.6px) → .64rem(10.24px): 읽기 바닥 */
   background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(255, 212, 121, .32);
 }
 .hour-cell.is-now {
@@ -690,7 +702,7 @@ body.red .culture-mini[aria-pressed="true"] {
 .hour-cell.is-now::before { background: linear-gradient(90deg, transparent, rgba(255, 212, 121, .7), transparent); }
 .hour-obj { display: flex; align-items: center; gap: 5px; text-wrap: balance; min-height: 30px; }   /* v3.199 — 24 → 30 (손끝 크기) */
 .hour-again {
-  font-size: .58rem; font-weight: 700; padding: 1px 5px; border-radius: 999px; flex: none;
+  font-size: .64rem; font-weight: 700; padding: 1px 5px; border-radius: 999px; flex: none;   /* v3.203 — .58rem(9.28px) → .64rem(10.24px) */
   color: var(--faint); border: 1px solid var(--border); background: rgba(255, 255, 255, .04);
 }
 .hour-cell.is-again .hour-obj { color: var(--muted); }
@@ -2041,8 +2053,9 @@ body.red .live-comp-hint { border-color: rgba(255, 138, 92, .45); }
   background: rgba(255, 255, 255, .05); border: 1px solid var(--border); color: var(--muted);
 }
 @media (hover: hover) and (pointer: fine) {
-.live-inview .iv-item:hover{ color: var(--text); border-color: var(--border-hi); }
+.live-inview .iv-item:hover, .live-inview .iv-item:focus-visible{ color: var(--text); border-color: var(--border-hi); }
 }
+.live-inview .iv-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .live-inview .iv-item b { color: var(--accent); font-weight: 700; }
 .live-inview .iv-empty { font-size: .74rem; color: var(--faint); }

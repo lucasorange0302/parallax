@@ -822,7 +822,9 @@
     } else {
       top.innerHTML = topHead + recs.map(function (r, i) {
         const band = nightBandHtml(c, r.obj, false);
-        return '<div class="top3-item" data-obj="' + esc(r.obj.id) + '">' +
+        /* v3.203 — 누르면 상세가 열리는 카드가 <div> 뿐이라 키보드로는 닿지 못했습니다.
+           role=button · tabindex=0 · Enter/Space 로 진짜 버튼처럼 엽니다. */
+        return '<div class="top3-item" role="button" tabindex="0" data-obj="' + esc(r.obj.id) + '">' +
           '<span class="top3-rank">' + (i + 1) + '</span>' +
           '<strong>' + esc(r.obj.name) + '</strong>' +
           '<span class="top3-why">' + esc(r.why) + '</span>' +
@@ -831,6 +833,12 @@
       $$('.top3-item[data-obj]').forEach(function (el) {
         el.style.cursor = 'pointer';
         el.addEventListener('click', function () { openObject(el.getAttribute('data-obj')); });
+        el.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+            ev.preventDefault();
+            openObject(el.getAttribute('data-obj'));
+          }
+        });
       });
     }
 
@@ -9979,7 +9987,9 @@
         const top = inView.filter(function (o) { return !o.deep && o.kind !== 'star'; }).slice(0, 8);
         box.innerHTML = top.length
           ? top.map(function (o) {
-            return '<span class="iv-item" data-iv="' + o.kind + ':' + esc(o.key) + '">' + esc(o.name) + ' <b>' + dirName(o.az) + ' ' + nf(o.alt, 0) + '°</b></span>';
+            /* v3.203 — 「지금 볼 수 있는 것」도 누르면 그 방향으로 시선이 가는 조작이라
+               키보드로 닿게 role=button · tabindex=0 (Enter/Space 는 아래 위임 처리). */
+            return '<span class="iv-item" role="button" tabindex="0" data-iv="' + o.kind + ':' + esc(o.key) + '">' + esc(o.name) + ' <b>' + dirName(o.az) + ' ' + nf(o.alt, 0) + '°</b></span>';
           }).join('')
           : '<span class="iv-empty">이 방향 시야에 밝은 천체가 없습니다. 방위를 돌려 보세요.</span>';
       }
@@ -10545,7 +10555,14 @@
      마커마다 보이지 않는 누름 원(.kr-hit, 화면 지름 26px · viewBox 환산 · resize 마다 다시) — 보이는 모습은 그대로.
      ⛰ 관측 명소 카드·지도 명소 목록의 해발 1,000m 이상 천 단위 쉼표(해발 1100m → 1,100m · 1303m → 1,303m · 1614m → 1,614m,
      같은 화면 산문의 「해발 1,300m」와 한 꼴). */
-  const APP_PATCH = '112';
+  /* v3.203 — 20시 대규모 업데이트: 「키보드·낭독기로 닿는 두 조작, 읽히는 안내 글자, 제목 바로잡기」 —
+     「오늘 밤 맨눈 추천」 카드(.top3-item ×3)와 라이브 하늘 「지금 볼 수 있는 것」(.iv-item ×8, 1280)이
+     <div>·<span> 에 click 만 붙어 있어 포인터로만 닿던 것 → role="button" · tabindex="0" · Enter/Space.
+     입력칸 안내 글자(::placeholder)가 브라우저 기본 회색(#757575)이라 카드 면 위 3.99~4.37:1(AA 미달)
+     → var(--faint) 로 한 꼴(레드라이트에서는 붉은빛). 가리킴·포커스 테두리도 함께.
+     관측 원리 제목 「왜 행성은 반짝이고 별은 반짝이는가」(본문은 반대 — 별은 반짝이고 행성은 덜 반짝임)
+     → 「왜 별은 반짝이고 행성은 반짝이지 않는가 — 점광원과 원반」. */
+  const APP_PATCH = '113';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -13431,11 +13448,18 @@
     });
     const iv = $('#liveInView');
     if (iv) {
-      iv.addEventListener('click', function (ev) {
+      const ivGo = function (ev) {
         const el = ev.target.closest ? ev.target.closest('[data-iv]') : null;
         if (!el) return;
         const v = el.getAttribute('data-iv').split(':');
         aimAt(v[0], v.slice(1).join(':'));
+      };
+      iv.addEventListener('click', ivGo);
+      iv.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
+        if (!(ev.target.closest && ev.target.closest('[data-iv]'))) return;
+        ev.preventDefault();
+        ivGo(ev);
       });
     }
     const insp = $('#skyInspector');
