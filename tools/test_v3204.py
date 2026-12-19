@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.203 → v3.204 — 「겹침 창 키보드 지킴이 · 초점 되돌림 · 데스크톱 슬라이더 누름 높이」
+"""🚀 PARALLAX v3.203 → v3.205 — 「겹침 창 키보드 지킴이 · 초점 되돌림 · 데스크톱 슬라이더 누름 높이」
 
   23시 회차(실행 23:05~). 수정 전 v3.203 실서버 전수 점검은 깨끗해(20화면 × 5기기 가로 넘침·콘솔·깨진그림·잘림 0 ·
   audit_flows 30/30 · audit_v3152 0) 남현님 요청 ① 디자인·UI 와 ② 안내·문구·정보 위계 를 키보드로 대화상자를 닫는 길에서 찾았습니다.
@@ -115,10 +115,10 @@ def part_a():
     sui = (ROOT / 'space-ui.js').read_text(encoding='utf-8')
     idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.204 (APP_PATCH 114 · RELEASE 39)',
-       "const APP_PATCH = '114'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.205 (APP_PATCH 115 · RELEASE 39)',
+       "const APP_PATCH = '115'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.9', "var VERSION = '2026-12-19.9'" in sw)
+    ok('A2 캐시 2026-12-20.0', "var VERSION = '2026-12-20.0'" in sw)
     ok('A3 app.js — SkyDialog 한 곳: 보이는 aria-modal 창을 고르고 Tab 을 가둔다 · 닫힌 details 걸러냄',
        'window.SkyDialog = {' in app and "document.addEventListener('keydown', handleTab, true);" in app
        and "el.closest('details')" in app and "role=\"dialog\"][aria-modal=\"true\"" in app, '')
@@ -143,20 +143,20 @@ def part_a():
        and '.ex-preview-range { height: 26px; margin: -2px 0 -6px; }' in css, '')
     ok('A8 board.js — 공감 버튼 title 오타 「취소합니땀」 → 「취소합니다」',
        '취소합니땀' not in board and '다시 누르면 공감을 취소합니다' in board, '')
-    ok('A9 data-notices.js — v3.204 · 공지 176개 · 2026-12-19 생성',
-       ntc.count('"v": "3.204"') == 1 and ntc.count('"v": "3.203"') == 1
-       and re.search(r'생성 2026-12-19 · 176개', ntc) is not None and ntc.count('"i": ') == 176,
+    ok('A9 data-notices.js — v3.205 · 공지 177개 · 2026-12-20 생성',
+       ntc.count('"v": "3.205"') == 1 and ntc.count('"v": "3.203"') == 1
+       and re.search(r'생성 2026-12-20 · 177개', ntc) is not None and ntc.count('"i": ') == 177,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.204' % f, '>PARALLAX v3.204</p>' in html)
-    ok('A11 단일 파일판 — SkyDialog · 슬라이더 규칙 · 판 v3.204',
+        ok('A10 %s 표기 v3.205' % f, '>PARALLAX v3.205</p>' in html)
+    ok('A11 단일 파일판 — SkyDialog · 슬라이더 규칙 · 판 v3.205',
        'window.SkyDialog = {' in single and '.live-field input[type="range"] {\n    height: 26px; margin: -8px 0; background: transparent;' in single
-       and '>PARALLAX v3.204</p>' in single, '')
-    ok('A12 README 첫 절이 23시 v3.204',
-       readme.lstrip().startswith('## 2026-12-19 23시') and '「v3.204」' in readme[:3000], readme[:60])
-    ok('A13 일정·정보 최종 확인일 2026.12.19 그대로',
-       '일정 최종 확인일 <b>2026.12.19</b>' in idx and '정보 최종 확인일 2026.12.19.' in idx, '')
+       and '>PARALLAX v3.205</p>' in single, '')
+    ok('A12 README 첫 절이 02시 v3.205',
+       readme.lstrip().startswith('## 2026-12-20 02시') and '「v3.205」' in readme[:3000], readme[:60])
+    ok('A13 일정·정보 최종 확인일 2026.12.20 그대로',
+       '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx, '')
 
 
 # ---------------------------------------------------------------- 공통 대화상자 실측

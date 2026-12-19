@@ -141,7 +141,7 @@ def part_a():
     T.ok('A19 README 에 v3.186 절이 남아 있음',
          '## 2026-12-18 04시 야간 대규모 업데이트 (44.38)' in readme and '「v3.186」' in readme, readme[:60])
     T.ok('A20 공지에 3.186 이 남아 있음', '"v": "3.186"' in notices, '')
-    n = re.search(r'생성 2026-12-19 · (\d+)개', notices)
+    n = re.search(r'생성 2026-12-20 · (\d+)개', notices)
     T.ok('A21 공지 개수 158개 이상', bool(n) and int(n.group(1)) >= 158, n.group(1) if n else None)
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')

@@ -8343,3 +8343,16 @@ a.src-link { padding: 9.5px 3px; margin: -9.5px -3px; }
   /* 실험실 — 별 점상 노출 시간 (16 → 26px) */
   .ex-preview-range { height: 26px; margin: -2px 0 -6px; }
 }
+
+/* ==========================================================================
+   v3.205 — 02시 대규모 업데이트: 겹침 창 안 링크 손끝 30px (WCAG 2.2 AA 2.5.8)
+   · 「자료 출처 및 라이선스」 창의 출처 링크 58개(a.lic-n 22px · a.lic-tag-l 23px)와
+     상세 창 사진 갤러리 「원본 보기 ↗」(a.sg-link · a.cp-link 17~18px)가 폰·데스크톱 모두
+     24px 아래였습니다 — 보이는 글자·줄·자리는 그대로 두고 누름 면만 30px 로 덧댑니다
+     (v3.201 의 .inline-link·.link-btn 과 같은 방식).
+   ========================================================================== */
+a.lic-n, a.lic-tag-l, a.sg-link, a.cp-link { position: relative; }
+a.lic-n::after, a.lic-tag-l::after, a.sg-link::after, a.cp-link::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 30px;
+  transform: translateY(-50%);
+}

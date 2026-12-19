@@ -63,6 +63,29 @@ window.DDay = (function () {
     return e.type === '유성우' ? '23:00' : '21:00';
   }
 
+  /* v3.205 — 자료(data.js)에 「그 현상을 가장 잘 보는 밤」이 night·at 으로 적힌 일정은
+     정규식·기본값 대신 그 밤·시각을 그대로 씁니다(앱의 「오늘 밤」 빠른 칩 qaNight 과 같은 규칙 — v3.168 자료).
+     전에는 사분의자리(1/3 밤 03:00)가 「그날 23:00」·1/4 밤 지수·1/4 23:00 점프로,
+     수성 서방최대이각(3/16 밤 05:00)이 「그날 21:00」·3/17 밤 지수로 어긋났습니다. */
+  function bestNight(e) {
+    if (e.night) return { date: e.night, time: e.at || '22:00' };
+    var t = eventTime(e);
+    var h = Number(t.split(':')[0]);
+    return { date: h < 6 ? shiftDate(e.date, -1) : e.date, time: t };
+  }
+  /* 실제로 화면에 열리는 달력 날짜 — 새벽 시각(12시 전)은 그 밤의 다음 날 새벽입니다(app.js nightDateFor 와 같은 규칙). */
+  function shownDate(e) {
+    var n = bestNight(e);
+    var h = Number(String(n.time).slice(0, 2));
+    return (isFinite(h) && h < 12) ? shiftDate(n.date, 1) : n.date;
+  }
+  function whenLabel(e) {
+    var n = bestNight(e), s = shownDate(e);
+    if (s === e.date) return '그날 ' + n.time;
+    var p = s.split('-');
+    return Number(p[1]) + '/' + Number(p[2]) + ' ' + n.time;
+  }
+
   function upcoming(n) {
     var ev = (window.SKY_DATA && window.SKY_DATA.events) || [];
     var t = todayKST().replace(/-/g, '');
@@ -80,9 +103,8 @@ window.DDay = (function () {
     return new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)).toISOString().slice(0, 10);
   }
   function nightDate(e) {
-    var h = Number(String(eventTime(e)).split(':')[0]);
     /* 00~05시 일정은 전날 밤에 속합니다(그 밤의 새벽). 낙·해·정오 일정은 그날 밤 그대로. */
-    return h < 6 ? shiftDate(e.date, -1) : e.date;
+    return bestNight(e).date;
   }
   function scoreOf(e) {
     try {
@@ -107,7 +129,8 @@ window.DDay = (function () {
   }
   function ariaFor(e) {
     var sc = scoreOf(e);
-    return esc(titleText(e)) + ' — ' + esc(window.pxDotted ? window.pxDotted(e.date) : e.date) + ' 밤 하늘로 이동' +
+    var d = shownDate(e);
+    return esc(titleText(e)) + ' — ' + esc(window.pxDotted ? window.pxDotted(d) : d) + ' 밤 하늘로 이동' +
       (sc ? ', 그 밤 관측 지수 ' + sc.score + '점(' + sc.tierName + ')' : '');
   }
 
@@ -146,7 +169,7 @@ window.DDay = (function () {
       '<strong class="dd-title">' + esc(window.pxDottedText ? window.pxDottedText(titleText(e)) : titleText(e)) + '</strong>' +
       '<span class="dd-meta">' + p[0] + '.' + p[1] + '.' + p[2] + ' (' + weekday(e.date) + ')' + (moon ? ' · ' + esc(moon) : '') + '</span>' +
       scoreHtml(e) +
-      '<span class="dd-go">그날 ' + eventTime(e) + ' 하늘로 →</span>' +
+      '<span class="dd-go">' + whenLabel(e) + ' 하늘로 →</span>' +
       '</button>';
   }
 
@@ -197,10 +220,11 @@ window.DDay = (function () {
   function jump(i) {
     var e = LIST[i];
     if (!e) return;
-    var time = eventTime(e);
+    var night = bestNight(e);
+    var time = night.time;
     var hit = null;
     try {
-      if (window.OneulBam && window.OneulBam.setViewDate) window.OneulBam.setViewDate(nightDate(e), time);
+      if (window.OneulBam && window.OneulBam.setViewDate) window.OneulBam.setViewDate(night.date, time);
       var name = String(e.title);
       if (e.type === '유성우') {
         var key = Object.keys(RADIANT).filter(function (k) { return name.indexOf(k) >= 0; })[0];
@@ -216,7 +240,8 @@ window.DDay = (function () {
       }
       if (window.__views) window.__views.go('live');
       if (!hit && window.OneulBam && window.OneulBam.toast) {
-        window.OneulBam.toast('하늘 시각을 ' + (window.pxDotted ? window.pxDotted(e.date) : e.date) + ' ' + time + '(KST)로 옮겼습니다.');
+        var shown = shownDate(e);
+        window.OneulBam.toast('하늘 시각을 ' + (window.pxDotted ? window.pxDotted(shown) : shown) + ' ' + time + '(KST)로 옮겼습니다.');
       }
     } catch (err) {
       if (window.OneulBam && window.OneulBam.toast) window.OneulBam.toast('시간 이동에 실패했습니다: ' + (err && err.message));
@@ -249,8 +274,8 @@ window.DDay = (function () {
     jump: function (i) { jump(i); },
     list: function () {
       return LIST.map(function (e) {
-        return { date: e.date, type: e.type, title: e.title, visible: !!e.visible,
-          days: daysUntil(e.date), time: eventTime(e), moon: e.moon, source: e.source };
+        return { date: e.date, night: nightDate(e), shown: shownDate(e), type: e.type, title: e.title, visible: !!e.visible,
+          days: daysUntil(e.date), time: bestNight(e).time, moon: e.moon, source: e.source };
       });
     },
     todayKST: todayKST,

@@ -96,7 +96,7 @@ def part_a(br, base):
          "const APP_RELEASE = '39'" in app and patch >= 60, {'patch': patch})
     sw = (ROOT / 'sw.js').read_text(encoding='utf-8')
     swv = _re.search(r"var VERSION = '([^']+)'", sw).group(1)
-    T.ok('A6 sw.js 캐시 2026-12-13.2 이상', swv.startswith('2026-12-1') and swv >= '2026-12-13.2', swv)
+    T.ok('A6 sw.js 캐시 2026-12-13.2 이상', swv.startswith('2026-12-') and swv >= '2026-12-13.2', swv)
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')[:4000]
     T.ok('A7 README 최상단에 v3.150 이후 기록',
          bool(_re.search(r'v3\.(1(5|6|7|8|9)\d|2\d\d)', readme[:4000])), readme[:80])

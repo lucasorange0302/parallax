@@ -140,9 +140,9 @@ def part_a():
     single = (ROOT / '패럴랙스지도.html').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.203 (APP_PATCH 113 · RELEASE 39)',
-       "const APP_PATCH = '114'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '115'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.8', "var VERSION = '2026-12-19.9'" in sw)
+    ok('A2 캐시 2026-12-19.8', "var VERSION = '2026-12-20.0'" in sw)
     ok('A3 styles.css — ::placeholder 를 var(--faint) 로 (opacity 1)',
        'input::placeholder, textarea::placeholder { color: var(--faint); opacity: 1; }' in css, '')
     ok('A4 styles.css — .top3-item[role="button"] 가리킴·포커스·누름 테두리',
@@ -165,24 +165,24 @@ def part_a():
        "title: '왜 별은 반짝이고 행성은 반짝이지 않는가 — 점광원과 원반'," in data
        and '왜 행성은 반짝이고 별은 반짝이는가' not in data, '')
     ok('A9 data-notices.js — v3.203 · 공지 175개 · 2026-12-19 생성',
-       ntc.count('"v": "3.204"') == 1 and ntc.count('"v": "3.202"') == 1
-       and re.search(r'생성 2026-12-19 · 176개', ntc) is not None and ntc.count('"i": ') == 176,
+       ntc.count('"v": "3.205"') == 1 and ntc.count('"v": "3.202"') == 1
+       and re.search(r'생성 2026-12-20 · 177개', ntc) is not None and ntc.count('"i": ') == 177,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.203' % f, '>PARALLAX v3.204</p>' in html)
+        ok('A10 %s 표기 v3.203' % f, '>PARALLAX v3.205</p>' in html)
     ok('A11 단일 파일판 — 같은 규칙·제목·판 v3.202→v3.203',
        'input::placeholder, textarea::placeholder { color: var(--faint); opacity: 1; }' in single
        and '.top3-item[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }' in single
        and '<div class="top3-item" role="button" tabindex="0" data-obj="' in single
        and '<span class="iv-item" role="button" tabindex="0" data-iv="' in single
        and "title: '왜 별은 반짝이고 행성은 반짝이지 않는가 — 점광원과 원반'," in single
-       and '>PARALLAX v3.204</p>' in single, '')
+       and '>PARALLAX v3.205</p>' in single, '')
     ok('A13 styles.css — 「지금」·「이어서」 배지 10px 아래(.6rem 9.6 · .58rem 9.28) → .64rem(10.24px)',
        '.hour-now {\n  font-size: .64rem; font-weight: 800; padding: 1px 6px; border-radius: 999px;' in css
        and '.hour-again {\n  font-size: .64rem; font-weight: 700; padding: 1px 5px; border-radius: 999px; flex: none;' in css, '')
     ok('A12 README 첫 절이 20시 v3.203',
-       readme.lstrip().startswith('## 2026-12-19 23시') and '「v3.204」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-20 02시') and '「v3.205」' in readme[:3000], readme[:60])
 
 
 # ---------------------------------------------------------------- B. 390 실측
@@ -393,8 +393,8 @@ def part_widths(br, base):
 def part_keep(br, base):
     idx = (ROOT / 'index.html').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
-    ok('F1 일정·정보 최종 확인일 2026.12.19 그대로 · 달력 일정 38개 이상',
-       '일정 최종 확인일 <b>2026.12.19</b>' in idx and '정보 최종 확인일 2026.12.19.' in idx
+    ok('F1 일정·정보 최종 확인일 2026.12.20 그대로 · 달력 일정 38개 이상',
+       '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx
        and data.count('{ date: "') >= 38, data.count('{ date: "'))
     ok('F2 관측 명소 34곳 URL 그대로 (34곳 · 방문안내 4곳 visitkorea 포함)',
        data.count("siteUrl: 'http") == 34 and all(u in data for u in ['visitkorea.or.kr/detail/ms_detail.do?cotid=b5632ae2',

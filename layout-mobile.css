@@ -897,3 +897,12 @@ html[data-layout="mobile"] .score-basis { margin-top: 2px; }
   html[data-layout="mobile"] .sum-moon { gap: 8px; }
   html[data-layout="mobile"] .sum-moon .moon-svg-wrap { width: 54px; height: 54px; }
 }
+
+/* v3.205 — 360 좁은 화면에서 구름 예보가 있을 때 관측 지수 근거(「밤 평균 구름 24% · 달 83%」)가
+   열 폭 117px 에서 두 줄(33px)로 접히던 것 → 한 줄(14px)로.
+   글자 바닥(v3.199 10.2px)은 지키고 근거 줄 10.56px · 달 줄 11.2px · 간격만 줄입니다. 달 그림 54px 그대로. */
+@media (max-width: 380px) {
+  html[data-layout="mobile"] .score-basis { font-size: .66rem; gap: 2px 2px; letter-spacing: -.03em; }
+  html[data-layout="mobile"] .summary-grid { gap: 12px 3px; }
+  html[data-layout="mobile"] .sum-moon { gap: 3px; }
+}
