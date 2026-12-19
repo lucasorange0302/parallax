@@ -38,11 +38,12 @@
 ### ⑧ ✅ 검증·배포
 
 - 새 검사 `tools/test_v3207.py` **45검사**(판·소스 17 · 390 메뉴 10 · 390 달력 6 · 1280 5 · 지켜진 것 7) — **로컬 45/45 · Vercel 45/45 · GitHub Pages 45/45**.
-- 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3207` 45/45 · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 33/33 · `test_v3203` 48/48 · `test_v3202` 44/44 · `test_v3201` 58/58 · `test_v3200` 59/59 · `test_v3199` 65/65 · `test_v3194` 38/38 · `test_v3187` 64/64.
-- 기대값을 옮긴 곳: `test_v3187`~`test_v3206` A1·A2(APP_PATCH 117 · 캐시 2026-12-20.2) · README 첫 절·표기 v3.207 · 공지 179개 · `test_v3194` A4(메뉴 설명 두 줄).
-- `sw.js` **`2026-12-20.2`** · 앱 **`v3.207`** (APP_PATCH 117) · 공지 **179개** · 코드 커밋 **`(code)`** · 문서 **`(doc)`**.
-- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.207` + `2026-12-20.2`** · 핵심 파일 해시 세 곳 동일(`(hash)`) · 실서버 `test_v3207` **45/45**(Vercel) · **45/45**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
-- 스크린샷 `/workspace/screenshots/v3207/` — before(v3.206 실서버) ↔ after(v3.207 로컬) + `before_sweep.json`: `*_menu_390` · `*_menu_arrow_390` · `*_menu_scroll_390` · `*_menu_1280` · `*_calendar_focus_390` · `*_calendar_1280` · `*_learn_tab_390` · 20화면 전수(390). `/workspace/screenshots/v3207_remote/` — `vercel_*` 7장 · `pages_*` 7장 = **14장**.
+- 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3207` 45/45 · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 33/33 · `test_v3203` 48/48 · `test_v3202` 44/44 · `test_v3201` 58/58 · `test_v3200` 59/59 · `test_v3199` 65/65 · `test_v3198` 68/68 · `test_v3197` 47/48 · `test_v3196` 43/43 · `test_v3195` 38/38 · `test_v3194` 38/38 · `test_v3193` 30/30 · `test_v3192` 49/50 · `test_v3191` 43/44 · `test_v3190` 35/35 · `test_v3189` 35/35 · `test_v3188` 38/38 · `test_v3187` 64/64 · `test_v3130` 45/45.
+- ⚠️ 이번에 새로 돈 `test_v3132` **9실패** · `test_v3112` **3실패** 는 오래된 문구·치수를 기대하는 검사(달력 범례 「80+ 최상」·「오늘 밤」 시각 폭 등)로 수정 전 v3.206 실서버에서도 같은 실패(v3132 는 실서버 재실행으로 확인) — 이번 판과 무관합니다.
+- 기대값을 옮긴 곳: `test_v3187`~`test_v3206` A1·A2(APP_PATCH 117 · 캐시 2026-12-20.2) · README 첫 절·표기 v3.207 · 공지 179개 · 첫 공지 3.207(`test_v3187` A16 · `test_v3200` A) · `test_v3194` A4(메뉴 설명 두 줄) · `test_v3206` A5(styles.css 끝 규칙 뒤 v3.207 절 확인).
+- `sw.js` **`2026-12-20.2`** · 앱 **`v3.207`** (APP_PATCH 117) · 공지 **179개** · 코드 커밋 **`2f52eb2`** · 문서 **`(doc)`** → **`(doc2)`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.207` + `2026-12-20.2`** · 핵심 파일 해시 세 곳 동일(`bd1b4cd737` app.js · `cac1c7967b` styles.css · `94f3e8ba17` sw.js · `cdb859006c` index.html · `bd1979a5bf` mobile.html · `5c7bd7da95` desktop.html · `cd3ead786d` sitefind.js · `fcee4c0206` views.js · `98a09eeebc` data-notices.js · `9607ed1550` 패럴랙스지도.html) · 실서버 `test_v3207` **45/45**(Vercel) · **45/45**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
+- 스크린샷 `/workspace/screenshots/v3207/` — before(v3.206 실서버) ↔ after(v3.207 로컬) **58장**(before 29 + after 29) + `before_sweep.json` · `before_after.json`: `*_menu_390` · `*_menu_arrow_390` · `*_menu_scroll_390` · `*_menu_1280` · `*_calendar_focus_390` · `*_calendar_focus_1280` · `*_learn_tab_390` · `*_cloud_hint_390` · `*_manual_tip_390` · 20화면 전수(390). `/workspace/screenshots/v3207_remote/` — `vercel_*` 7장 · `pages_*` 7장 = **14장**(today 390 · menu 390 · menu_arrow 390 · calendar_focus 390 · manual_tip 390 · menu 1280 · calendar_focus 1280).
 
 ### 남긴 판단
 
