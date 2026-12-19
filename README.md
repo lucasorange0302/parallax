@@ -38,12 +38,12 @@
 ### ⑦ ✅ 검증·배포
 
 - 새 검사 `tools/test_v3205.py` **39검사** — **로컬 39/39 · Vercel 39/39 · GitHub Pages 39/39**.
-- 회귀(로컬): (REGRESSION)
-- ⚠️ 미통과 4건은 이번 판과 무관한 날짜·날씨 의존(수정 전 v3.204 실서버도 같음) — `test_v3197` B14(금성 H −3.79등 — 12/19 현재 거리·등급 기준) · `test_v3192` B5(예보 없음 — Open-Meteo) · `test_v3191` E1(밤이라 「낮」 칩 없음) · `test_v3172` B15(1024×768 결과 카드 아래 3px).
-- 기대값을 옮긴 곳: `test_v3188`~`test_v3204` A1·A2(APP_PATCH 115 · 캐시 2026-12-20.0) · README 첫 절(v3.205) · 표기 v3.205 · 공지 177개 · 최종 확인일 2026.12.20 (`test_v3188` A10 · `test_v3199` B9 · `test_v3200` A15 · `test_v3201` A10·E1 · `test_v3202` E1 · `test_v3203` F1 · `test_v3204` A13).
-- `sw.js` **`2026-12-20.0`** · 앱 **`v3.205`** (APP_PATCH 115) · 공지 **177개** · 코드 커밋 **CODE_COMMIT** · 문서 **DOC_COMMIT**.
-- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.205` + `2026-12-20.0`** · 핵심 여덟 파일 해시 세 곳 동일(HASHES) · 실서버 `test_v3205` **39/39**(Vercel) · **39/39**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
-- 스크린샷 `/workspace/screenshots/v3205/` — before(v3.204 실서버) ↔ after(v3.205 로컬) **SHOTCOUNT장** + `before_sweep.json` · `before_after.json`: `*_dialog_license_390/1280` · `*_dialog_detail_390/1280` · `*_dday_quad_390/1280` · 20화면 전수(before·after 각 390). `/workspace/screenshots/v3205_remote/` — `vercel_*` 7장 · `pages_*` 7장 = **14장**.
+- 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3205` 39/39 · `test_v3204` 33/33 · `test_v3203` 48/48 · `test_v3202` 44/44 · `test_v3201` 58/58 · `test_v3200` 59/59 · `test_v3199` 65/65 · `test_v3198` 68/68 · `test_v3197` 47/48 · `test_v3196` 43/43 · `test_v3195` 38/38 · `test_v3194` 38/38 · `test_v3193` 30/30 · `test_v3192` 49/50 · `test_v3191` 43/44 · `test_v3190` 35/35 · `test_v3189` 35/35 · `test_v3188` 38/38 · `test_v3187` 64/64 · `test_v3186` 66/66 · `test_v3185` 45/45 · `test_v3184` 52/52 · `test_v3182` 69/69 · `test_v3150` 107/107 · `test_v3139` 74검사 중 실패 1 · `test_v3172` 40/41.
+- ⚠️ 미통과 5건은 이번 판과 무관한 날짜·날씨 의존(수정 전 v3.204 실서버도 같음) — `test_v3197` B14(금성 H −3.89등 — 날짜 기준 거리·등급) · `test_v3192` B5(예보 없음 — Open-Meteo) · `test_v3191` E1(밤이라 「낮」 칩 없음) · `test_v3139` E9(동지 05시 칸) · `test_v3172` B15(1024×768 결과 카드 아래 3px).
+- 기대값을 옮긴 곳: `test_v3188`~`test_v3204` A1·A2(APP_PATCH 115 · 캐시 2026-12-20.0) · README 첫 절·표기 v3.205 · 공지 177개(`test_v3184`~`test_v3187`·`test_v3200`~`test_v3204`) · 최종 확인일 2026.12.20(`test_v3188` A10 · `test_v3199` B9 · `test_v3200` A15 · `test_v3201` E1 · `test_v3202` E1 · `test_v3203` F1 · `test_v3204` A13) · `test_v3182` A2·`test_v3150` A6 캐시 날짜 꼴(2026-12-20 허용) · `test_v3192` A6(events.js `shownDate`).
+- `sw.js` **`2026-12-20.0`** · 앱 **`v3.205`** (APP_PATCH 115) · 공지 **177개** · 코드 커밋 **`e8a15ad`** · 문서 **DOC_COMMIT**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.205` + `2026-12-20.0`** · 핵심 여덟 파일 해시 세 곳 동일(`ba4b26ff4a` app.js · `9680f38002` styles.css · `391f8598df` kr-map.js · `5e5454df33` sw.js · `20661aee0d` data-notices.js · `f1c4670c57` index.html · `a4d9062a2d` mobile.html · `68df8fb7e7` desktop.html · `74fd26ef5b` events.js · `dd236bc1a5` layout-mobile.css) · 실서버 `test_v3205` **39/39**(Vercel) · **39/39**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
+- 스크린샷 `/workspace/screenshots/v3205/` — before(v3.204 실서버) ↔ after(v3.205 로컬) **58장**(before 29 + after 29) + `before_sweep.json` · `before_after.json`: `*_dialog_license_390/1280` · `*_dialog_detail_390/1280` · `*_dday_quad_390/1280` · `*_today_360_summary` · 20화면 전수(before·after 각 390). `/workspace/screenshots/v3205_remote/` — `vercel_*` 7장 · `pages_*` 7장 = **14장**.
 
 ### 남긴 판단
 
