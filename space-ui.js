@@ -93,14 +93,14 @@
   var STATE = { cookie: 0, cookieSeen: store('ck.seen') || [], catPage: 0, catPer: 40, lightbox: null, lbIndex: 0, lbList: [] };
 
   /* ======================================================================
-     공통: 라이브뷰에서 찾기
+     공통: 라이브 하늘에서 찾기
      ====================================================================== */
   function aimAt(o) {
     if (!window.OneulBam) return;
     if (o.planet) { window.OneulBam.aimAt('planet', o.planet); closeAll(); return; }
     if (o.moon) { window.OneulBam.aimAt('moon', ''); closeAll(); return; }
     if (o.ra != null && o.dec != null) { window.OneulBam.aimRaDec(o.ra, o.dec, o.name || '천체'); closeAll(); return; }
-    toastLocal('이 천체는 좌표가 없어 라이브뷰에서 찾을 수 없습니다.');
+    toastLocal('이 천체는 좌표가 없어 라이브 하늘에서 찾을 수 없습니다.');
   }
   function toastLocal(msg) {
     var t = $('#spaceToast');
@@ -1001,7 +1001,7 @@
     var cat = findCatalogByName(g.obj);
     var acts = '';
     if (cat && cat.ra != null) {
-      acts += '<button class="btn btn-primary btn-sm" data-lb-aim=\'' + esc(JSON.stringify({ ra: cat.ra, dec: cat.dec, name: cat.ko })) + '\'>🎯 라이브뷰에서 찾기</button>';
+      acts += '<button class="btn btn-primary btn-sm" data-lb-aim=\'' + esc(JSON.stringify({ ra: cat.ra, dec: cat.dec, name: cat.ko })) + '\'>🎯 라이브 하늘에서 찾기</button>';
     }
     if (g.nasa) acts += '<a class="btn btn-ghost btn-sm" href="https://images.nasa.gov/details/' + esc(g.nasa) + '" target="_blank" rel="noopener noreferrer">NASA 원본 페이지 ↗</a>';
     else if (g.src) acts += '<a class="btn btn-ghost btn-sm" href="' + esc(g.src) + '" target="_blank" rel="noopener noreferrer">원본·출처 열기 ↗</a>';
@@ -1445,7 +1445,7 @@
         '<span class="c2-mag">' + (o.m == null || o.m >= 90 ? '—' : (o.m > 0 ? '+' : '') + Number(o.m).toFixed(1) + '등') + '</span></div>' +
         (o.s ? '<div class="c2-size">겉보기 ' + (o.s >= 60 ? (o.s / 60).toFixed(1) + '°' : o.s.toFixed(0) + '′') + '</div>' : '') +
         c2GradeHtml(o) +
-        (canAim(o) ? '<button class="mini-btn c2-aim" data-c2aim="' + esc(o.i) + '" aria-label="' + esc(nm) + ' 라이브뷰에서 찾기">🎯</button>' : '') +
+        (canAim(o) ? '<button class="mini-btn c2-aim" data-c2aim="' + esc(o.i) + '" aria-label="' + esc(nm) + ' 라이브 하늘에서 찾기">🎯</button>' : '') +
         '</article>';
     }).join('') || '<p class="cat2-empty">조건에 맞는 천체가 없습니다. 필터를 바꿔 보세요.</p>';
     $('#c2count').textContent = list.length
@@ -1466,12 +1466,12 @@
   function aimAtCatalog(o) {
     var nm = (o && (o.nm || (/[가-힣]/.test(o.ko || '') ? o.ko : displayId(o.i)))) || '천체';
     if (o.t === 'moon') return aimAt({ moon: true });
-    if (o.t === 'sun') { toastLocal('태양은 라이브뷰에서 찾을 수 없습니다. ☀️ 태양 카드를 확인하세요. (직접 보면 위험합니다)'); return; }
+    if (o.t === 'sun') { toastLocal('태양은 라이브 하늘에서 찾을 수 없습니다. ☀️ 태양 카드를 확인하세요. (직접 보면 위험합니다)'); return; }
     if (o.t === 'planet' || o.t === 'dwarf') {
       var pmap = { Mercury: 'mercury', Venus: 'venus', Mars: 'mars', Jupiter: 'jupiter', Saturn: 'saturn', Uranus: 'uranus', Neptune: 'neptune' };
       if (pmap[o.en]) return aimAt({ planet: pmap[o.en], name: nm });
     }
-    if (o.ra == null || o.dec == null) { toastLocal('이 천체는 좌표가 없어 라이브뷰에서 찾을 수 없습니다.'); return; }
+    if (o.ra == null || o.dec == null) { toastLocal('이 천체는 좌표가 없어 라이브 하늘에서 찾을 수 없습니다.'); return; }
     aimAt({ ra: o.ra, dec: o.dec, name: nm });
   }
 
@@ -1572,14 +1572,14 @@
       var: '변광성입니다. 밝기가 주기적으로 또는 불규칙하게 변합니다.',
       star: '항성입니다. 스스로 빛을 내는 별로, 겉보기 등급과 분광형을 함께 적었습니다.',
       moon: '위성입니다. 모행성 주위를 도는 천체입니다.',
-      planet: '행성입니다. 위치가 매일 변하므로 이 도감에서는 이름과 특징을 기준으로 찾고, 라이브뷰에서 찾기는 실시간 위치로 합니다.',
+      planet: '행성입니다. 위치가 매일 변하므로 이 도감에서는 이름과 특징을 기준으로 찾고, 라이브 하늘에서 찾기는 실시간 위치로 합니다.',
       dwarf: '왜소행성입니다. 행성만큼 크지 않지만 자기 중력으로 둥근 모양을 유지합니다.',
       bh: '블랙홀입니다. 빛조차 빠져나오지 못하는 천체입니다.'
     };
     $('#smDesc').textContent = (desc ? desc + ' ' : '') + (tdesc[o.t] || '');
     var acts = '';
     if (o.ra != null && o.dec != null && o.t !== 'sun') {
-      acts += '<button class="btn btn-primary btn-sm" data-lb-aim=\'' + esc(JSON.stringify({ ra: o.ra, dec: o.dec, name: nmMain })) + '\'>🎯 라이브뷰에서 찾기</button>';
+      acts += '<button class="btn btn-primary btn-sm" data-lb-aim=\'' + esc(JSON.stringify({ ra: o.ra, dec: o.dec, name: nmMain })) + '\'>🎯 라이브 하늘에서 찾기</button>';
     }
     /* v3.87 — 전체 하늘 도감에서도 같은 ⭐ 즐겨찾기 (계정에 저장) */
     if (window.SkyFav) {
@@ -2461,7 +2461,7 @@
       (o.x ? '<br>' + esc(o.x) : '') +
       (tip ? '<br><span class="ai-small">' + tip + '</span>' : '') +
       '<div class="ai-chips"><button class="ai-chip" data-ai-open="' + esc(o.i) + '">상세 정보</button>' +
-      (o.ra != null ? '<button class="ai-chip" data-ai-aim=\'' + esc(JSON.stringify({ ra: o.ra, dec: o.dec, name: o.ko })) + '\'>🎯 라이브뷰 찾기</button>' : '') +
+      (o.ra != null ? '<button class="ai-chip" data-ai-aim=\'' + esc(JSON.stringify({ ra: o.ra, dec: o.dec, name: o.ko })) + '\'>🎯 라이브 하늘에서 찾기</button>' : '') +
       '</div></div>';
   }
 
@@ -2477,7 +2477,7 @@
     if (o.t === 'moon') return '달은 가장 밝아서 찾기 쉽습니다. 남쪽 하늘에서 밝은 원반을 찾으세요.';
     if (o.t === 'planet') return '행성은 깜빡이지 않고 일정한 밝기로 빛납니다. 그 별자리에서 가장 밝은 점을 찾으세요.';
     if (o.t === 'G' || o.t === 'GCl' || o.t === 'OCl') return '먼저 주변 별자리를 찾고, 카드의 좌표로 별을 따라가며 찾으세요. 쌍안경이면 충분한 대상도 많습니다.';
-    if (o.t === 'star' || o.t === 'var') return '별자리 그림에서 가장 밝은 별을 기준으로 각거리를 따라가면 찾을 수 있습니다. 라이브뷰의 🔍 천체 찾기에서 이름으로 찾으면 방향이 바로 나옵니다.';
+    if (o.t === 'star' || o.t === 'var') return '별자리 그림에서 가장 밝은 별을 기준으로 각거리를 따라가면 찾을 수 있습니다. 라이브 하늘의 🔍 천체 찾기에서 이름으로 찾으면 방향이 바로 나옵니다.';
     return '밝은 별을 길잡이로 삼아 조금씩 이동하며 찾으세요. 달이 없는 밤과 광공해가 적은 곳이 유리합니다.';
   }
 
@@ -3172,7 +3172,7 @@
       resolveObject(row, function (o) { if (o) openCatalogModal(o); });
       return true;
     },
-    /* v3.110 — 라이브뷰 「천체 찾기」가 쓰는 검색·찾기.
+    /* v3.110 — 라이브 하늘 「천체 찾기」가 쓰는 검색·찾기.
        내장 2,589종 + (불러온 경우) 확장 2만 3천여 종에서 이름·번호로 찾습니다. */
     searchCatalog: function (q, limit) {
       var nq = qnorm(q);
@@ -3216,7 +3216,7 @@
         };
       });
     },
-    /* 라이브뷰에서 고른 전체 도감 항목으로 시선을 돌립니다(좌표·상세는 청크에서 풀어서). */
+    /* 라이브 하늘에서 고른 전체 도감 항목으로 시선을 돌립니다(좌표·상세는 청크에서 풀어서). */
     aimCatalogId: function (id, cb) {
       var row = findRow(String(id || ''));
       if (!row) { if (cb) cb(false); return false; }
@@ -3227,7 +3227,7 @@
       });
       return true;
     },
-    /* 확장 목록을 미리 받아 둡니다(라이브뷰 검색이 2만 3천여 종 + HYG 11만 6천 별까지 찾도록). */
+    /* 확장 목록을 미리 받아 둡니다(라이브 하늘 검색이 2만 3천여 종 + HYG 11만 6천 별까지 찾도록). */
     loadIndex: function () {
       if (window.StarIndex) StarIndex.load();
       return loadCatalogIndex();

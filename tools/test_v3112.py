@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🔭 PARALLAX v3.112 — 화면 버전 전환이 취소되던 결함 + 도감 상세 창 「라이브뷰에서 찾기」
+"""🔭 PARALLAX v3.112 — 화면 버전 전환이 취소되던 결함 + 도감 상세 창 「라이브 하늘에서 찾기」
 
 이번 회차 (2026-12-09 09:00 다중 기기 점검)
   A  파일 — 더보기 메뉴의 다른 문서 링크 처리 · 상세 창 aim 버튼 · 버전·캐시
@@ -8,7 +8,7 @@
      (v3.111 까지: closeMenu → SkyHist.dismiss → 다음 틱 history.back() 이 이동을 취소,
       desktop.html 요청이 net::ERR_ABORTED 로 끊기고 mobile.html 에 머물렀습니다)
   C  메뉴 회귀 — 해시 링크 이동 · Escape · 브라우저 뒤로 가기
-  D  도감 상세 창 — 「🎯 라이브뷰에서 찾기」가 화면 안에 있고, 누르면 라이브 하늘로 이동
+  D  도감 상세 창 — 「🎯 라이브 하늘에서 찾기」가 화면 안에 있고, 누르면 라이브 하늘로 이동
   E  다섯 뷰포트 × 17화면 — 넘침 0 · 쪼개짐 0 · 콘솔 오류 0
 
   로컬: LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu \\
@@ -111,7 +111,7 @@ def run(base):
     # ------------------------------------------------------------------ A · 파일
     ok('A1 더보기 — 다른 문서 링크는 기록 칸을 이동이 이어받게(takeForNav)',
        "if (href && href.charAt(0) !== '#') {" in _app and 'SkyHist.takeForNav();' in _app)
-    ok('A2 상세 창 — 「🎯 라이브뷰에서 찾기」 버튼(data-obj-aim)', 'data-obj-aim=' in _app
+    ok('A2 상세 창 — 「🎯 라이브 하늘에서 찾기」 버튼(data-obj-aim)', 'data-obj-aim=' in _app
        and 'md-aim-row' in _app)
     ok('A3 상세 창 aim 클릭 — closeModal → aimObject', "ev.target.closest('[data-obj-aim]')" in _app
        and 'aimObject(objAim.getAttribute' in _app)
@@ -229,8 +229,8 @@ def run(base):
                 return {t: b.textContent.trim(), w: Math.round(r.width), h: Math.round(r.height),
                         y: Math.round(r.y), vh: innerHeight,
                         hit: el ? el.tagName + '.' + String(el.className).slice(0, 24) : null}; }""")
-            ok('D1 %s — 상세 창 버튼 「🎯 라이브뷰에서 찾기」 (눌리는 자리)' % name,
-               bool(btn and '라이브뷰에서 찾기' in btn['t'] and btn['w'] > 90 and btn['h'] > 30
+            ok('D1 %s — 상세 창 버튼 「🎯 라이브 하늘에서 찾기」 (눌리는 자리)' % name,
+               bool(btn and '라이브 하늘에서 찾기' in btn['t'] and btn['w'] > 90 and btn['h'] > 30
                     and btn['hit'] and ('BUTTON' in btn['hit'] or 'btn' in btn['hit'])), btn)
             pg.evaluate("() => document.querySelector('#modal [data-obj-aim]').click()")
             pg.wait_for_timeout(1500)

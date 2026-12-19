@@ -91,9 +91,9 @@ def part_a():
     T.ok('A9 별점 눈금 32 · 글자 크기 버튼 30',
          re.search(r'\.lf-scale-ticks \{[^}]*height: 32px', css, re.S) is not None
          and re.search(r'\.lu-fonts button \{[^}]*min-height: 30px', css, re.S) is not None)
-    T.ok('A10 Q&A 펼침 29 · 원리 펼침 26',
-         re.search(r'\.rec-qa summary \{[^}]*min-height: 28px', css, re.S) is not None
-         and re.search(r'\.explain summary \{[^}]*min-height: 26px', css, re.S) is not None)
+    T.ok('A10 Q&A 펼침 32 · 원리 펼침 32 (v3.200 — 29·26 → 32)',
+         re.search(r'\.rec-qa summary \{[^}]*min-height: 32px', css, re.S) is not None
+         and re.search(r'\.explain summary \{[^}]*min-height: 32px', css, re.S) is not None)
     T.ok('A11 지도 버튼 40 · 확대 버튼 40',
          re.search(r'\.krmap-jump \{[^}]*min-height: 40px', css, re.S) is not None
          and re.search(r'\.live-zbtn \{\s*width: 40px; height: 40px;', css) is not None)
@@ -109,7 +109,7 @@ def part_a():
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
         T.ok('A16 %s 표기 v3.182' % f,
-             bool(re.search(r'<p class="more-ver" id="appVer"[^>]*>PARALLAX v(3\.182|3\.18[3-9]|3\.19\d|[4-9]\.\d+)</p>', html)))
+             bool(re.search(r'<p class="more-ver" id="appVer"[^>]*>PARALLAX v(3\.182|3\.18[3-9]|3\.19\d|3\.20\d|[4-9]\.\d+)</p>', html)))
 
 
 # ------------------------------------------------------------------ B 390 실측
@@ -140,7 +140,7 @@ def part_b(br):
     pg.evaluate("location.hash = '#records'")
     pg.wait_for_timeout(800)
     T.ok('B9 기록관 필터 칩 40', heights(pg, '#records .rec-chip') == [40], hs(pg, '#records .rec-chip'))
-    T.ok('B10 기록관 Q&A 펼침 29', heights(pg, '#records .rec-qa summary') == [29], hs(pg, '#records .rec-qa summary'))
+    T.ok('B10 기록관 Q&A 펼침 32 (v3.200 — 29 → 32)', heights(pg, '#records .rec-qa summary') == [32], hs(pg, '#records .rec-qa summary'))
 
     pg.evaluate("location.hash = '#notices'")
     pg.wait_for_timeout(800)
@@ -164,7 +164,7 @@ def part_b(br):
     pg.evaluate("location.hash = '#guide'")
     pg.wait_for_timeout(700)
     G = heights(pg, '#guide .explain summary')
-    T.ok('B16 원리 펼침 줄 26 이상(두 줄이면 47)', G and min(G) >= 26, hs(pg, '#guide .explain summary'))
+    T.ok('B16 원리 펼침 줄 32 이상(두 줄이면 47 · v3.200 — 26 → 32)', G and min(G) >= 32, hs(pg, '#guide .explain summary'))
     ctx.close()
 
 

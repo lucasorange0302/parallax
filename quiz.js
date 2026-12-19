@@ -1455,17 +1455,17 @@
     if (!o) return '';
     if (o.conAbbr) {
       return '<button type="button" class="mini-btn" data-con-open="' + esc(o.conAbbr) + '">별자리</button>' +
-        '<button type="button" class="mini-btn" data-con-aim="' + esc(o.conAbbr) + '">🎯 라이브뷰 찾기</button>';
+        '<button type="button" class="mini-btn" data-con-aim="' + esc(o.conAbbr) + '">🎯 라이브 하늘에서 찾기</button>';
     }
     if (o.id) {
       return '<button type="button" class="mini-btn" data-open="' + esc(o.id) + '">도감</button>' +
-        '<button type="button" class="mini-btn" data-aim="' + esc(o.id) + '">🎯 라이브뷰 찾기</button>';
+        '<button type="button" class="mini-btn" data-aim="' + esc(o.id) + '">🎯 라이브 하늘에서 찾기</button>';
     }
     if (!o.wide) return '';
     var out = '<button type="button" class="mini-btn" data-open-wide="' + esc(o.wide) + '">도감</button>';
     if (o.ra != null && o.dec != null) {
       out += '<button type="button" class="mini-btn" data-aim-radec="' + o.ra + ',' + o.dec +
-        '" data-name="' + esc(o.name) + '">🎯 라이브뷰 찾기</button>';
+        '" data-name="' + esc(o.name) + '">🎯 라이브 하늘에서 찾기</button>';
     }
     return out;
   }

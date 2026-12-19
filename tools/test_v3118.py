@@ -5,7 +5,7 @@
   A  파일 — sw 캐시 이름(parallax-)·옛 접두사 정리 · app v3.118 · deep 조회 순서 ·
              api/gaia diag·빈 결과 캐시 · dev 표본 필터 · README · 설명서
   B  네 판 — v3.118 표기 · 콘솔 오류 0
-  C  사용 설명서 — 비밀번호 보기·찾기 · 라이브뷰에서 찾기 항목 · 개수(14·6·9)
+  C  사용 설명서 — 비밀번호 보기·찾기 · 라이브 하늘에서 찾기 항목 · 개수(14·6·9)
   D  툴팁·첫 사용 안내 — 🎯 버튼 title · 한 번만 뜨는 안내 토스트 · 용어 통일
   E  검사 표본 — 합계에서 빠짐 · 안내 문구 · 지우기(DELETE) 요청
   F  기록 가드 — webdriver · Playwright UA · ?probe=1 은 남기지 않음, 보통 방문은 1행
@@ -168,8 +168,8 @@ def run():
 
     ok('A8 README — %s 기록 · 검증 항목' % VER_RD, VER_RD in _rd and '검사 표본' in _rd)
 
-    ok('A9 index.html — 설명서 비밀번호 보기·찾기 + 라이브뷰에서 찾기 항목 + 개수 14·6·9',
-       '비밀번호 보기 · 찾기' in _html and '도감·기록관의 「라이브뷰에서 찾기」' in _html
+    ok('A9 index.html — 설명서 비밀번호 보기·찾기 + 라이브 하늘에서 찾기 항목 + 개수 14·6·9',
+       '비밀번호 보기 · 찾기' in _html and '도감·기록관의 「라이브 하늘에서 찾기」' in _html
        and '라이브 14 · 지도 6 · 공통 9' in _html, )
     ok('A10 설명서에 개발자 전용 창은 없음(관리자 전용 유지)',
        '개발자 전용 창' not in _html)
@@ -195,8 +195,8 @@ def run():
           cats: [...document.querySelectorAll('#manual .op-cat-n')].map(e => e.textContent.trim()),
           ovf: Math.max(0, document.documentElement.scrollWidth - innerWidth)
         })""")
-        ok('C1 설명서 — 비밀번호 보기·찾기 · 라이브뷰에서 찾기 · 로그인 안내',
-           all(k in man['txt'] for k in ('비밀번호 보기 · 찾기', '라이브뷰에서 찾기', '로그인 · 마이페이지')), man['txt'][:160])
+        ok('C1 설명서 — 비밀번호 보기·찾기 · 라이브 하늘에서 찾기 · 로그인 안내',
+           all(k in man['txt'] for k in ('비밀번호 보기 · 찾기', '라이브 하늘에서 찾기', '로그인 · 마이페이지')), man['txt'][:160])
         ok('C2 설명서 — 조작 사전 개수 14 · 6 · 9', man['cats'] == ['14', '6', '9'], man['cats'])
         ok('C3 설명서 — 390 가로 넘침 0 · 콘솔 오류 0', man['ovf'] == 0 and not errs, {'ovf': man['ovf'], 'errs': errs[:2]})
         ctx.close()
@@ -209,12 +209,12 @@ def run():
         pg.wait_for_timeout(900)
         tip = pg.evaluate("""() => {
           const m = document.getElementById('modal');
-          const b = m && [...m.querySelectorAll('[data-obj-aim],[data-card-aim],[data-aim]')].find(x => /라이브뷰에서 찾기/.test(x.textContent));
+          const b = m && [...m.querySelectorAll('[data-obj-aim],[data-card-aim],[data-aim]')].find(x => /라이브 하늘에서 찾기/.test(x.textContent));
           return b ? { title: b.getAttribute('title') || '', text: b.textContent.trim() } : null; }""")
-        ok('D1 도감 상세 — 「🎯 라이브뷰에서 찾기」 title 설명',
+        ok('D1 도감 상세 — 「🎯 라이브 하늘에서 찾기」 title 설명',
            bool(tip and '화살표' in tip['title'] and '찾기' in tip['text']), tip)
         pg.evaluate("""() => { const m = document.getElementById('modal');
-          const b = m && [...m.querySelectorAll('[data-obj-aim],[data-card-aim],[data-aim]')].find(x => /라이브뷰에서 찾기/.test(x.textContent));
+          const b = m && [...m.querySelectorAll('[data-obj-aim],[data-card-aim],[data-aim]')].find(x => /라이브 하늘에서 찾기/.test(x.textContent));
           if (b) b.click(); }""")
         pg.wait_for_timeout(3000)
         toast1 = pg.evaluate("() => (document.getElementById('toast')||{}).textContent || ''")

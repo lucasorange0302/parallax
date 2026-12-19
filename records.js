@@ -9,7 +9,7 @@
    · 모든 수치는 공개 논문·NASA·ESA·위키백과 원문에서 확인한 값.
      측정이 갈리는 값은 '논쟁 중'을 함께 적었습니다.
    · 시리우스·금성·화성·해왕성·목성·안드로메다·프록시마는
-     도감 카드와 🎯 라이브뷰에서 찾기로 바로 이어집니다.
+     도감 카드와 🎯 라이브 하늘에서 찾기로 바로 이어집니다.
    ========================================================================= */
 (function () {
   'use strict';
@@ -720,13 +720,13 @@
       '<p class="rec-doubt"><b>확실히 알아 두세요</b> ' + esc(r.doubt) + '</p>' : '';
     var acts = [];
     if (r.aim) {
-      acts.push('<button type="button" class="rec-btn rec-btn-aim" data-rec-aim="' + esc(r.id) + '">🎯 ' + esc(r.aim.label || '라이브뷰에서 찾기') + '</button>');
+      acts.push('<button type="button" class="rec-btn rec-btn-aim" data-rec-aim="' + esc(r.id) + '">🎯 ' + esc(r.aim.label || '라이브 하늘에서 찾기') + '</button>');
     }
     if (r.catalog) {
       acts.push('<button type="button" class="rec-btn" data-rec-cat="' + esc(r.catalog) + '">📖 도감 카드</button>');
     }
     var see = (r.aim && r.aim.kind === 'radec' && !r.catalog)
-      ? '<p class="rec-see">🔭 이 천체는 맨눈으로 보이지 않아요. 찾기는 라이브뷰에서 그 방향을 알려 줍니다.</p>' : '';
+      ? '<p class="rec-see">🔭 이 천체는 맨눈으로 보이지 않아요. 찾기는 라이브 하늘에서 그 방향을 알려 줍니다.</p>' : '';
     return '<article class="rec-card' + (isOpen ? ' is-open' : '') + '" data-rec="' + esc(r.id) + '" data-cat="' + esc(r.cat) + '">' +
       '<button class="rec-head" type="button" data-rec-toggle="' + esc(r.id) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-controls="recb-' + esc(r.id) + '">' +
         '<span class="rec-ico" aria-hidden="true">' + esc(r.ico) + '</span>' +
@@ -826,7 +826,7 @@
       '</div>' +
       /* v3.195 — 화면 소개(section-sub)가 이미 「카드를 누르면 펼쳐지고」를 말하므로 안내 줄에서는
          같은 말을 빼고, 버튼 이름과 동작만 남깁니다. */
-      '<p class="rec-guide"><b>🎯 라이브뷰에서 찾기</b>를 누르면 라이브 하늘 화면이 그 방향으로 돌아가요. <span class="rec-count" id="recCount" aria-live="polite"></span></p>' +
+      '<p class="rec-guide"><b>🎯 라이브 하늘에서 찾기</b>를 누르면 화면이 그 방향으로 돌아가요. <span class="rec-count" id="recCount" aria-live="polite"></span></p>' +
       '<div class="rec-list" id="recList"></div>' +
       '<p class="rec-foot">수치는 공개 논문·NASA·ESA 자료에서 확인한 값이고, 측정이 갈리는 값은 <b>확실히 알아 두세요</b>에 함께 적었습니다.</p>';
     renderList();

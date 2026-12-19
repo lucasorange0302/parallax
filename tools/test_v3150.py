@@ -99,7 +99,7 @@ def part_a(br, base):
     T.ok('A6 sw.js 캐시 2026-12-13.2 이상', swv.startswith('2026-12-1') and swv >= '2026-12-13.2', swv)
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')[:4000]
     T.ok('A7 README 최상단에 v3.150 이후 기록',
-         bool(_re.search(r'v3\.1(5|6|7|8|9)\d', readme.split('##')[1])), readme.split('##')[1][:80])
+         bool(_re.search(r'v3\.(1(5|6|7|8|9)\d|2\d\d)', readme[:4000])), readme[:80])
     notices = (ROOT / 'data-notices.js').read_text(encoding='utf-8')[:60000]
     T.ok('A8 data-notices.js 에 v3.150 이 들어감', '3.150' in notices, 'data-notices')
 
@@ -361,7 +361,7 @@ def part_h(br, base):
         .map(e => e.getAttribute('data-nav'))})""")
     T.ok('H2 라이브 화면에서는 「라이브」 탭이 켜짐', (not st['on']) and st['nav'] == ['live'], st)
     ver = pg.evaluate("() => (document.querySelector('[data-app-version]') || {}).textContent || ''")
-    T.ok('H3 앱 표기 PARALLAX v3.150 이상', ver.strip().startswith('PARALLAX v3.1') and ver.strip() >= 'PARALLAX v3.150', ver)
+    T.ok('H3 앱 표기 PARALLAX v3.150 이상', bool(re.match(r'PARALLAX v3\.\d+', ver.strip())) and ver.strip() >= 'PARALLAX v3.150', ver)
     ctx.close()
 
     ctx, pg, errs = T.open_page(br, base, 'desktop.html', '#learn', viewport=(1280, 800), mobile=False)

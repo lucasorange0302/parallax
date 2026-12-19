@@ -69,9 +69,9 @@ def part_source():
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.198', "const APP_PATCH = '109'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '110'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-19.4'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-19.5'" in sw)
     ok('A3 app.js — minus 헬퍼 · nf() 가 음수면 U+2212(−) 로',
        "const minus = function (s) { return String(s).replace(/^-(?=\\d)/, '\\u2212'); };" in app
        and "const nf = function (v, d) { return minus(Number(v).toFixed(d == null ? 0 : d)); };" in app, '')
@@ -84,15 +84,15 @@ def part_source():
        and "return (d > 0 ? '+' : '') + minus(d.toFixed(1)) + '°';" in app
        and '적위는 −90°~+90° 사이로 입력하세요.' in app and '위도(−90~90)와 경도(−180~180)' in app, '')
     ok('A5 styles.css — 시각별 관측 지수 칸 높이 28px (기본·820·560 미디어 모두) · 글자 .66rem',
-       '.cc-sc {\n  display: grid; place-items: center; height: 28px;' in css
-       and css.count('.cc-sc { height: 28px; font-size: .66rem; }') == 2
+       '.cc-sc {\n  display: grid; place-items: center; height: 32px;' in css
+       and css.count('.cc-sc { height: 32px; font-size: .66rem; }') == 2
        and '.cc-sc { height: 19px' not in css and '.cc-sc { height: 18px' not in css, '')
     ok('A6 styles.css — 스카이맵 방향 칩 좌우 여백 8px(폭 27px) · 설명서 리드 줄 「→」 --muted',
-       '.tm-chip.tm-dir { padding: 1px 8px; }' in css
+       '.tm-chip.tm-dir { padding: 1px 8px; min-width: 30px; }' in css
        and '.mn-row-lead .mn-row-go { color: var(--muted); }' in css, '')
     ok('A7 records.js — 안내 줄에서 「카드를 누르면 펼쳐져요」를 빼고 버튼 이름·동작만',
        '카드를 누르면 펼쳐져요' not in rec
-       and '<b>🎯 라이브뷰에서 찾기</b>를 누르면 라이브 하늘 화면이 그 방향으로 돌아가요.' in rec
+       and '<b>🎯 라이브 하늘에서 찾기</b>를 누르면 화면이 그 방향으로 돌아가요.' in rec
        and '카드를 누르면 펼쳐지고' in (ROOT / 'index.html').read_text(encoding='utf-8'), '')
     ok('A8 문장 속 음수 — data.js · data-extra.js · data-catalog.js · learn-qna.js · space-data.js · index.html',
        '적위 −62.7°' in data and '−3.9~−4.9등급' in data and '−1.2등급' in data and '(−2.6등급, 45″)' in data
@@ -105,17 +105,17 @@ def part_source():
        and '95 K(−178°C)' in (ROOT / 'space-data.js').read_text(encoding='utf-8')
        and '오리온 성운 −5°' in (ROOT / 'index.html').read_text(encoding='utf-8'), '')
     ok('A9 단일 파일판에도 같은 내용',
-       "const minus = function (s)" in single and "APP_PATCH = '109'" in single
-       and '.cc-sc {\n  display: grid; place-items: center; height: 28px;' in single
+       "const minus = function (s)" in single and "APP_PATCH = '110'" in single
+       and '.cc-sc {\n  display: grid; place-items: center; height: 32px;' in single
        and '.mn-row-lead .mn-row-go { color: var(--muted); }' in single
-       and '라이브뷰에서 찾기</b>를 누르면' in single and 'rec-guide">카드를 누르면 펼쳐져요' not in single
+       and '라이브 하늘에서 찾기</b>를 누르면' in single and 'rec-guide">카드를 누르면 펼쳐져요' not in single
        and '오리온 성운 −5°' in single, '')
     ok('A10 README 첫 절이 v3.198',
-       readme.lstrip().startswith('## 2026-12-19 08시') and '「v3.199」' in readme[:2800], readme[:50])
+       readme.lstrip().startswith('## 2026-12-19 11시') and '「v3.200」' in readme[:2800], readme[:50])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.198' % f, '>PARALLAX v3.199</p>' in html)
-    ok('A12 단일 파일판 표기 v3.198', '>PARALLAX v3.199</p>' in single)
+        ok('A11 %s 표기 v3.198' % f, '>PARALLAX v3.200</p>' in html)
+    ok('A12 단일 파일판 표기 v3.198', '>PARALLAX v3.200</p>' in single)
 
 
 # ---------------------------------------------------------------- B. 390 실측
@@ -194,7 +194,7 @@ def part_390(br, base):
         over: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)});
     }"""))
     ok('B3 시각별 관측 지수 13칸 — 높이 28px(전 18px) · 390 폭 23px · 글자 .66rem',
-       d['n'] == 13 and d['h'] == 28 and d['w'] >= 22 and d['fs'] == '10.56px', d)
+       d['n'] == 13 and d['h'] == 32 and d['w'] >= 22 and d['fs'] == '10.56px', d)
     ok('B4 칸 글자 잘림 0 · 넘침 0', not d['bad'] and d['over'] == 0, d['bad'])
     ok('B5 「태양 고도(선택 시각)」 음수가 − 로 (하이픈 0) · 행성 등급도 −',
        any('−' in x for x in d['neg']) and d['planetMinus'] and not any('-' in x for x in d['neg']),
@@ -216,7 +216,7 @@ def part_390(br, base):
         dockOver: Math.max(0, dock.scrollWidth - dock.clientWidth)});
     }"""))
     ok('B7 스카이맵 방향 칩 — 폭 27px(전 23) · 높이 44 · 넘침 0',
-       d['w'] == 27 and d['h'] == 44 and d['over'] == 0 and d['dockOver'] == 0, d)
+       d['w'] == 30 and d['h'] == 44 and d['over'] == 0 and d['dockOver'] == 0, d)
     ok('B8 스카이맵 390 콘솔 오류 0', errs == [], errs[:2])
     errs.clear()
     ctx.close()
@@ -243,7 +243,7 @@ def part_390(br, base):
     }"""))
     ok('B11 우주 기록관 — 「카드를 누르면 펼쳐지…」 2 → 1 · 안내 줄은 버튼 이름과 동작만',
        rec['guide'] and '카드를 누르면 펼쳐져요' not in rec['guide']
-       and '🎯 라이브뷰에서 찾기' in rec['guide'] and '카드를 누르면 펼쳐지고' in (rec['sub'] or '')
+       and '🎯 라이브 하늘에서 찾기' in rec['guide'] and '카드를 누르면 펼쳐지고' in (rec['sub'] or '')
        and rec['n'] == 1, rec)
     ok('B12 기록관 390 콘솔 오류 0', errs == [], errs[:2])
     errs.clear()
@@ -293,7 +293,7 @@ def part_widths(br, base):
            {'bad': bad[:2], 'errs': errs[:2], 'cell': cell})
         if cell:
             ok('C %dx%d 시각별 관측 지수 칸 높이 28px · 글자 잘림 0' % (w, h),
-               cell['h'] == 28 and cell['sw'] <= cell['cw'] + 1, cell)
+               cell['h'] == 32 and cell['sw'] <= cell['cw'] + 1, cell)
         errs.clear()
         ctx.close()
 

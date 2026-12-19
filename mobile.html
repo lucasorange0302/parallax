@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.199</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.200</p>
         </div>
       </div>
     </div>
@@ -618,7 +618,7 @@ body.red #bwSplash .bws-veil{
         <div class="live-zoom">
           <button class="live-zbtn live-tool" id="liveSatBtn" type="button" aria-pressed="false" aria-expanded="false" aria-controls="satCard" title="인공위성 궤적 표시 (ISS·톈궁·허블)">🛰</button>
           <!-- v3.110 — 이름·번호로 천체를 찾아 바로 시선을 돌립니다 -->
-          <button class="live-zbtn live-tool" id="liveFindBtn" type="button" aria-pressed="false" aria-expanded="false" aria-controls="liveFindCard" title="천체 찾기 — 이름·번호로 찾아 라이브뷰에서 바로 보기">🔍</button>
+          <button class="live-zbtn live-tool" id="liveFindBtn" type="button" aria-pressed="false" aria-expanded="false" aria-controls="liveFindCard" title="천체 찾기 — 이름·번호로 찾아 라이브 하늘에서 바로 보기">🔍</button>
           <button class="live-zbtn live-tool" id="liveFovBtn" type="button" aria-pressed="false" aria-expanded="false" aria-controls="fovCard" title="내 장비의 화각 가이드">🔭</button>
           <!-- v3.88 — 라이브 하늘 안에서 즐겨찾기 목록을 열고 원터치로 찾기 -->
           <button class="live-zbtn live-tool" id="liveFavBtn" type="button" aria-pressed="false" aria-expanded="false" aria-controls="liveFavCard" title="즐겨찾기한 천체 목록·찾기">⭐</button>
@@ -686,7 +686,7 @@ body.red #bwSplash .bws-veil{
           </div>
           <div class="lf-body" id="liveFavBody"></div>
         </div>
-        <!-- 🔍 라이브뷰에서 천체 찾기 (live-find.js) -->
+        <!-- 🔍 라이브 하늘에서 천체 찾기 (live-find.js) -->
         <div class="live-time-card live-find-card" id="liveFindCard" hidden>
           <div class="ltc-head">
             <b>🔍 천체 찾기</b>
@@ -695,7 +695,7 @@ body.red #bwSplash .bws-veil{
           </div>
           <div class="lf-find-top">
             <input type="search" id="liveFindQ" class="lf-find-input" placeholder="메시에 · M42 · 말머리 성운 · NGC 7000"
-                   aria-label="라이브뷰에서 찾을 천체 이름·번호 검색" autocomplete="off">
+                   aria-label="라이브 하늘에서 찾을 천체 이름·번호 검색" autocomplete="off">
           </div>
           <div class="lf-body" id="liveFindBody"></div>
           <p class="lf-find-foot">결과를 누르면 그 천체로 시선이 돌아가고, 화면 가장자리 화살표가 방향을 알려 줍니다.</p>
@@ -882,7 +882,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">천체 · 별자리 도감</p>
       <h2>오늘 밤 볼 수 있는 것들, <span class="grad">전부</span> 여기 있습니다</h2>
-      <p class="section-sub"><b>검색창 하나</b>로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진, 상세, 라이브뷰 찾기가 열립니다.</p>
+      <p class="section-sub"><b>검색창 하나</b>로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진, 상세, 라이브 하늘에서 찾기가 열립니다.</p>
     </div>
 
     <div class="cat-tabs" role="tablist" aria-label="도감 보기 전환">
@@ -1956,15 +1956,15 @@ body.red #bwSplash .bws-veil{
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>🔍</kbd></span>
-              <span class="op-txt"><b>천체 찾기</b><span>이름이나 번호로 찾아 누르면 라이브뷰 시선이 그 천체로 돌아갑니다. 가장자리 화살표가 방향을 알려 줍니다.</span></span>
+              <span class="op-txt"><b>천체 찾기</b><span>이름이나 번호로 찾아 누르면 라이브 하늘 시선이 그 천체로 돌아갑니다. 가장자리 화살표가 방향을 알려 줍니다.</span></span>
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>🎯</kbd></span>
-              <span class="op-txt"><b>도감·기록관의 「라이브뷰에서 찾기」</b><span>누르면 라이브 하늘로 넘어가 그 천체 자리에 화살표와 「중앙까지 몇 도」가 뜹니다. 화살표를 따라 폰을 돌리면 「찾았어요!」. 안내는 ✕ 로 끕니다.</span></span>
+              <span class="op-txt"><b>도감·기록관의 「라이브 하늘에서 찾기」</b><span>누르면 라이브 하늘로 넘어가 그 천체 자리에 화살표와 「중앙까지 몇 도」가 뜹니다. 화살표를 따라 폰을 돌리면 「찾았어요!」. 안내는 ✕ 로 끕니다.</span></span>
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>⭐</kbd></span>
-              <span class="op-txt"><b>즐겨찾기에서 찾기</b><span>로그인해 담아 둔 목록에서 🎯 라이브뷰 찾기를 누르면 그 천체로 시선이 이동합니다.</span></span>
+              <span class="op-txt"><b>즐겨찾기에서 찾기</b><span>로그인해 담아 둔 목록에서 🎯 라이브 하늘에서 찾기를 누르면 그 천체로 시선이 이동합니다.</span></span>
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>🧭 나침반 맞추기</kbd></span>

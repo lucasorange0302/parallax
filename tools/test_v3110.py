@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🔭 PARALLAX v3.110 — 도감 메시에 110종·유명 천체 전수 보강 · 통합 검색 · 라이브뷰 천체 찾기
+"""🔭 PARALLAX v3.110 — 도감 메시에 110종·유명 천체 전수 보강 · 통합 검색 · 라이브 하늘 천체 찾기
 
 이번 회차
   A  데이터 — 메시에 110종 모두 한국어 이름·거리·설명 · 유명 NGC/IC · 밝은 별 이름
@@ -9,8 +9,8 @@
   C  통합 검색 — 상단 「천체 검색」이 대표 52종 + 전체 도감을 한 목록으로:
      「메시에」 110 · 「M4」 1 · 「말머리 성운」 · 「솜브레로 은하」 · 「M42」 대표 우선
   D  전체 도감 — 「메시에」 110종 · 별자리 필터·카드 한글화 · 상세 모달의 M 번호·한글 별자리·거리
-  E  라이브뷰 — 🔍 천체 찾기 카드 · 「메시에」 110 · M4·말머리 성운 선택 → 찾기 안내(시선 이동)
-  F  조작키 문구 — 「조준」·「방향 맞추기」가 화면에서 사라지고 「라이브뷰에서 찾기」·「나침반 맞추기」로
+  E  라이브 하늘 — 🔍 천체 찾기 카드 · 「메시에」 110 · M4·말머리 성운 선택 → 찾기 안내(시선 이동)
+  F  조작키 문구 — 「조준」·「방향 맞추기」가 화면에서 사라지고 「라이브 하늘에서 찾기」·「나침반 맞추기」로
   G  버전 — 네 판 PARALLAX v3.110 · sw.js 2026-12-08.2 · README
   H  화면 — 390·1280 가로 넘침 0 · 콘솔 오류 0 · 찾기 카드가 화면 안
 
@@ -161,7 +161,7 @@ def run(base):
     body_ui = _idx
     ok('F1 화면 문구에 「조준」 없음', body_ui.count('조준') == 0, body_ui.count('조준'))
     ok('F2 「방향 맞추기」 대신 「나침반 맞추기」', '방향 맞추기' not in body_ui and '나침반 맞추기' in body_ui)
-    ok('F3 도감 카드 버튼 「라이브뷰에서 찾기」', '🎯 라이브뷰에서 찾기' in _app and '🎯 라이브뷰에서 찾기' in _su)
+    ok('F3 도감 카드 버튼 「라이브 하늘에서 찾기」', '🎯 라이브 하늘에서 찾기' in _app and '🎯 라이브 하늘에서 찾기' in _su)
     ok('F4 조작 사전에 🔍 천체 찾기 항목', '<kbd>🔍</kbd>' in body_ui and '<b>천체 찾기</b>' in body_ui)
     ok('F5 조작 사전 항목 수 표기(라이브 13)', '라이브 13' in body_ui)
 
@@ -214,11 +214,11 @@ def run(base):
             actions: document.getElementById('smActions').textContent })""")
         ok('D4 상세 모달 제목에 메시에 번호', '(M4)' in m['title'], m['title'])
         ok('D5 상세 모달 별자리 한글·거리 값', '전갈자리' in m['facts'] and '7,200광년' in m['facts'], m['facts'][:120])
-        ok('D6 상세 모달 버튼 「라이브뷰에서 찾기」', '라이브뷰에서 찾기' in m['actions'], m['actions'])
+        ok('D6 상세 모달 버튼 「라이브 하늘에서 찾기」', '라이브 하늘에서 찾기' in m['actions'], m['actions'])
         pg.click('.sm-close')
         pg.wait_for_timeout(250)
 
-        # --------------------------------------------------------- E · 라이브뷰
+        # --------------------------------------------------------- E · 라이브 하늘
         pg.goto(base + '/mobile.html#live', wait_until='load')
         pg.wait_for_timeout(2200)
         pg.evaluate("""() => { ['bwSplash','bwWelcome'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); });
@@ -229,8 +229,8 @@ def run(base):
             return { hidden: c.hidden, w: Math.round(r.width), x: Math.round(r.x), y: Math.round(r.y) }; }""")
         ok('E1 🔍 버튼 → 찾기 카드 열림', not st['hidden'] and st['w'] > 200, st)
         r = live_find(pg, '메시에', 700)
-        ok('E2 라이브뷰 「메시에」 → 110개', r['cnt'].startswith('110'), r)
-        ok('E3 라이브뷰 결과에 M 번호·한글 이름', 'M1' in r['names'][0] and '게성운' in r['names'][0], r['names'][:2])
+        ok('E2 라이브 하늘 「메시에」 → 110개', r['cnt'].startswith('110'), r)
+        ok('E3 라이브 하늘 결과에 M 번호·한글 이름', 'M1' in r['names'][0] and '게성운' in r['names'][0], r['names'][:2])
         live_find(pg, 'M4')
         pg.click('#liveFindBody .lf-find-row')
         pg.wait_for_timeout(1000)
@@ -267,7 +267,7 @@ def run(base):
                      vw: window.innerWidth, vh: window.innerHeight }; }""")
         ok('H3 데스크톱 1280 찾기 카드가 화면 안', (not st['hidden']) and st['x'] >= 0 and st['x'] + st['w'] <= st['vw'] and st['y'] >= 0 and st['y'] < st['vh'], st)
         r = live_find(pgd, '솜브레로 은하')
-        ok('H4 데스크톱 라이브뷰 검색', r['rows'] >= 2 and '솜브레로 은하' in r['names'][0], r)
+        ok('H4 데스크톱 라이브 하늘 검색', r['rows'] >= 2 and '솜브레로 은하' in r['names'][0], r)
         ov = pgd.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
         ok('H5 데스크톱 1280 가로 넘침 0', ov <= 0, ov)
         ok('H6 데스크톱 콘솔 오류 0', not [e for e in errsd if 'ERR_' not in e and 'Failed to load' not in e and 'net::' not in e], errsd[:4])

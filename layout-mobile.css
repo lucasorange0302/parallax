@@ -173,7 +173,7 @@ html[data-layout="mobile"] .summary-side .sum-actions .btn {
 }
 /* 인쇄는 보조 동작 — 카드 발치에서 조용한 글자 링크로 두어 주 동작 둘을 가리지 않습니다. */
 html[data-layout="mobile"] .summary-side #btnPrintPlan {
-  grid-column: 1 / -1; justify-self: center; min-height: 26px; margin-top: 1px;
+  grid-column: 1 / -1; justify-self: center; min-height: 30px; margin-top: 1px;   /* v3.200 — 26 → 30px */
   padding: 0 6px; font-size: .72rem; font-weight: 600; color: var(--faint);
   background: none; border: 0;
 }
