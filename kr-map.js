@@ -211,10 +211,36 @@ window.KrMap = (function () {
     S.built = true;
   }
 
+  /* v3.206 — 누른 자리에서 가장 가까운 마커를 고릅니다.
+     v3.202 의 투명 누름 원(.kr-hit 26px)끼리 겹치면 DOM 순서가 뒤인 마커가 위에 있어,
+     서울·세종 같은 빽빽한 곳이나 「관측 명소 34」·「함께 보기」에서 점 한가운데를 눌러도
+     이웃 마커가 골라지거나(390: 지역 1 · 명소 9 · 함께 15곳) 아예 눌리지 않는 마커가 있었습니다
+     (1280 「함께 보기」 대전시민천문대·부산시민천문대 0px). 보이는 글자·점을 직접 누르면
+     그 마커를, 투명 누름 원·바다·땅을 누르면 손끝 반경 PICK_PX/2 안의 가장 가까운 마커를 고릅니다. */
+  var PICK_PX = 40;
+  function nearestMarker(x, y) {
+    if (typeof x !== 'number' || typeof y !== 'number' || (!x && !y)) return null;
+    var svg = $('#krMap'); if (!svg) return null;
+    var lim = PICK_PX / 2, best = null, bd = lim + 1;
+    $$('.kr-pt', svg).forEach(function (g) {
+      if (!g.getClientRects().length) return;            /* 숨은 층(시·도 / 명소)은 빼고 */
+      var d = g.querySelector('.kr-dot'); if (!d) return;
+      var r = d.getBoundingClientRect();
+      var dx = r.left + r.width / 2 - x, dy = r.top + r.height / 2 - y;
+      var dd = Math.sqrt(dx * dx + dy * dy);
+      if (dd < bd) { bd = dd; best = g.getAttribute('data-kr'); }
+    });
+    return bd <= lim ? best : null;
+  }
   function onPick(e) {
-    var g = e.target.closest && e.target.closest('[data-kr]');
+    var t = e.target;
+    var glyph = t && t.closest ? t.closest('.kr-dot, .kr-num, .kr-name') : null;
+    if (glyph) { var g0 = glyph.closest('[data-kr]'); if (g0) { pick(g0.getAttribute('data-kr')); return; } }
+    var near = nearestMarker(e.clientX, e.clientY);
+    if (near) { pick(near); return; }
+    var g = t && t.closest ? t.closest('[data-kr]') : null;
     if (g) { pick(g.getAttribute('data-kr')); return; }
-    var pv = e.target.closest && e.target.closest('[data-krprov]');
+    var pv = t && t.closest ? t.closest('[data-krprov]') : null;
     if (pv) pick('r:' + pv.getAttribute('data-krprov'));
   }
 

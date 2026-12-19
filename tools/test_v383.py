@@ -126,7 +126,7 @@ def test_records(br, base):
     ok('B3 기존 15종 유지', all(k in ids for k in ['ton618', 'stephenson', 'sirius', 'olympus', 'jades']))
     vals = pg.evaluate("""() => Object.fromEntries(window.Records.list().map(r => [r.id, [r.value, r.unit, r.src]]))""")
     ok('B4 부메랑 성운 1 K · 보이저 1호 259억 km · 토성 274개',
-       '1' in vals['boomerang'][0] and '259' in vals['voyager1'][0] and vals['saturnmoons'][0] == '274', vals['voyager1'])
+       '1' in vals['boomerang'][0] and '259' in vals['voyager1'][0] and vals['saturnmoons'][0] == '274개', vals['voyager1'])
     aim = pg.evaluate("""() => window.Records.list().filter(r => r.aim).map(r => r.id)""")
     ok('B5 좌표가 있는 기록에 🎯 조준이 붙음',
        all(k in aim for k in ['boomerang', 'ic1101', 'gaiabh1', 'm87star', 'sgr1806', 's4714', 'tarantula', 'saturnmoons']), aim)

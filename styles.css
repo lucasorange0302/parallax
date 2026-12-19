@@ -8356,3 +8356,12 @@ a.lic-n::after, a.lic-tag-l::after, a.sg-link::after, a.cp-link::after {
   content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 30px;
   transform: translateY(-50%);
 }
+
+/* ==========================================================================
+   v3.206 — 04시 대규모 업데이트: 화면 제목(.section-head h2) 줄 나눔을 고르게(balance)
+   · v3.180 의 `h1, h2, .section-head h2 { text-wrap: pretty; }` 가 21px 화면 제목에도
+     덮어써, 360 에서 10개 화면 제목이 두 줄이면서 마지막 줄에 한 낱말만 남았습니다
+     (예: 도감 「…전부 여기 / 있습니다」 27% · 초보자 가이드 「…실패하지 않는 / 7단계」 17%).
+   · 27.5px 큰 첫 제목(.hero-head h1)은 v3.180 대로 pretty 를 두고, 21px 화면 제목만 balance.
+   ========================================================================== */
+.section-head h2 { text-wrap: balance; }

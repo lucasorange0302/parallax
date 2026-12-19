@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.204 → v3.205 — 「겹침 창 안 링크 손끝 30px · D-Day 카드의 밤·시각·지수 · 화면 랜드마크 이름」
+"""🚀 PARALLAX v3.204 → v3.206 — 「겹침 창 안 링크 손끝 30px · D-Day 카드의 밤·시각·지수 · 화면 랜드마크 이름」
 
   02시 회차(실행 02:05~). 수정 전 v3.204 실서버 전수 점검은 깨끗해(20화면 × 5기기 가로 넘침·콘솔·깨진그림·잘림 0 ·
   audit_flows 30/30 · audit_v3152 0) 남현님 요청 ① 디자인·UI 와 ② 안내·문구·정보 위계 를 화면 전수에서 빠져 있던
@@ -109,10 +109,10 @@ def part_a():
     idx = (ROOT / 'index.html').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.205 (APP_PATCH 115 · RELEASE 39)',
-       "const APP_PATCH = '115'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.206 (APP_PATCH 116 · RELEASE 39)',
+       "const APP_PATCH = '116'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.0', "var VERSION = '2026-12-20.0'" in sw)
+    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-20.1'" in sw)
     ok('A3 styles.css — 겹침 창 링크 4종(a.lic-n · a.lic-tag-l · a.sg-link · a.cp-link) ::after 30px 누름 면',
        'a.lic-n, a.lic-tag-l, a.sg-link, a.cp-link { position: relative; }' in css
        and "a.lic-n::after, a.lic-tag-l::after, a.sg-link::after, a.cp-link::after {" in css
@@ -141,19 +141,19 @@ def part_a():
     ok('A7 data.js — night·at 4건 그대로 (사분의자리 1/3·03:00 · 수성 3/16·05:00 · 쌍둥이 12/14 · 작은곰 12/22)',
        'night: "2027-01-03", at: "03:00"' in data and 'night: "2027-03-16", at: "05:00"' in data
        and 'night: "2027-12-14"' in data and 'night: "2027-12-22"' in data, '')
-    ok('A8 data-notices.js — v3.205 · 공지 177개 · 2026-12-20 생성',
-       ntc.count('"v": "3.205"') == 1 and ntc.count('"v": "3.204"') == 1
-       and re.search(r'생성 2026-12-20 · 177개', ntc) is not None and ntc.count('"i": ') == 177,
+    ok('A8 data-notices.js — v3.206 · 공지 178개 · 2026-12-20 생성',
+       ntc.count('"v": "3.206"') == 1 and ntc.count('"v": "3.204"') == 1
+       and re.search(r'생성 2026-12-20 · 178개', ntc) is not None and ntc.count('"i": ') == 178,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.205' % f, '>PARALLAX v3.205</p>' in html)
-    ok('A10 단일 파일판 — 겹침 창 링크 규칙 · bestNight · 판 v3.205',
+        ok('A9 %s 표기 v3.206' % f, '>PARALLAX v3.206</p>' in html)
+    ok('A10 단일 파일판 — 겹침 창 링크 규칙 · bestNight · 판 v3.206',
        'a.lic-n, a.lic-tag-l, a.sg-link, a.cp-link { position: relative; }' in single
        and 'function bestNight(e) {' in single
-       and '>PARALLAX v3.205</p>' in single, '')
-    ok('A11 README 첫 절이 02시 v3.205',
-       readme.lstrip().startswith('## 2026-12-20 02시') and '「v3.205」' in readme[:3000], readme[:60])
+       and '>PARALLAX v3.206</p>' in single, '')
+    ok('A11 README 첫 절이 02시 v3.206',
+       readme.lstrip().startswith('## 2026-12-20 04시') and '「v3.206」' in readme[:3000], readme[:60])
     ok('A12 일정·정보 최종 확인일 2026.12.20',
        '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx, '')
     ok('A13 관측 명소 34곳 URL 그대로 · 개인 위치(세마동) 없음',

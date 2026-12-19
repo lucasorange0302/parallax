@@ -64,9 +64,9 @@ def part_source():
     cph = (ROOT / 'catalog-photos.js').read_text(encoding='utf-8')
     psets = (ROOT / 'photo-sets.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.198', "const APP_PATCH = '115'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '116'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.0'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.1'" in sw)
     ok('A3 시각 범위 줄표 도우미 dashClock', "window.pxDashClock = dashClock" in app
        and r"(\d{1,2}:\d{2})~(\d{1,2}:\d{2})" in app and "'$1–$2'" in app, '')
     ok('A4 사진 출처 날짜 — photo-ui.js·gallery.js 가 pxDotted 를 씀',
@@ -111,14 +111,14 @@ def part_source():
     ok('A16 단일 파일판에도 같은 내용', 'window.pxDashClock = dashClock' in single
        and '2027.02.21 08:13' in single and '<b>촬영 · 광학 계산기</b>' in single
        and '공유한 사진은 아래 「📸 내 사진」에 모입니다' in single
-       and "APP_PATCH = '115'" in single, '')
+       and "APP_PATCH = '116'" in single, '')
     ok('A17 자료는 그대로 — 「18:10~01:30」·ISO 날짜 「2017-12-08」', "18:10~01:30" in data
        and "date: '2017-12-08'" in cph and '"date": "2017-12-08"' in psets, '')
-    ok('A18 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 02시') and '「v3.205」' in readme[:3000],
+    ok('A18 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 04시') and '「v3.206」' in readme[:3000],
        readme[:60])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A19 %s 표기 v3.198' % f, '>PARALLAX v3.205</p>' in html)
+        ok('A19 %s 표기 v3.198' % f, '>PARALLAX v3.206</p>' in html)
 
 
 # ---------------------------------------------------------------- B. 390 실측
