@@ -271,7 +271,7 @@ def part_d(br, base):
          {'worst': round(worst, 3), 'rows': rows})
 
     hero = pg.evaluate("() => { const e = document.getElementById('heroMoonPct'); return e ? e.textContent : ''; }")
-    T.ok('D2 「오늘 밤」 카드가 같은 값(밝기 …% · N.N일)', bool(re.search(r'밝기 \d+% · \d+\.\d일', hero)), hero)
+    T.ok('D2 「오늘 밤」 카드가 같은 값(밝기 …% · 월령 N.N일)', bool(re.search(r'밝기 \d+% · 월령 \d+\.\d일', hero)), hero)
 
     ctx2, pg2, e2 = T.open_page(br, base, 'mobile.html', '#today', viewport=(390, 844), mobile=True)
     pg2.evaluate("try{document.getElementById('firstVisit').hidden=true;}catch(e){}")

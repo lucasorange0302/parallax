@@ -688,7 +688,7 @@ body.red .culture-mini[aria-pressed="true"] {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 20px rgba(255, 212, 121, .1);
 }
 .hour-cell.is-now::before { background: linear-gradient(90deg, transparent, rgba(255, 212, 121, .7), transparent); }
-.hour-obj { display: flex; align-items: center; gap: 5px; text-wrap: balance; min-height: 24px; }   /* v3.182 — 22 → 24 */
+.hour-obj { display: flex; align-items: center; gap: 5px; text-wrap: balance; min-height: 30px; }   /* v3.199 — 24 → 30 (손끝 크기) */
 .hour-again {
   font-size: .58rem; font-weight: 700; padding: 1px 5px; border-radius: 999px; flex: none;
   color: var(--faint); border: 1px solid var(--border); background: rgba(255, 255, 255, .04);
@@ -1112,11 +1112,11 @@ body.red .site-link-official:hover{ background: rgba(255, 106, 61, .22); border-
 }
 .lf-scale input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 99px; }
 body.red .lf-scale input[type="range"] { filter: none; }
-.lf-scale-ticks { position: relative; height: 24px; margin: 0; overflow: hidden; }   /* v3.182 — 17 → 24 */
+.lf-scale-ticks { position: relative; height: 32px; margin: 0; overflow: visible; }   /* v3.199 — 24 → 32 (손끝 크기) */
 .lf-tick {
   position: absolute; top: 0; left: calc(10px + (100% - 20px) * var(--t, 0)); transform: translateX(-50%);
   display: inline-flex; align-items: center; justify-content: center;
-  width: 24px; height: 24px; padding: 0; border: 0; background: none;
+  width: 32px; height: 32px; padding: 0; border: 0; background: none;   /* v3.199 — 24 → 32 */
   color: var(--faint); font-family: inherit; font-size: .68rem; font-weight: 700; line-height: 1;
   font-variant-numeric: tabular-nums; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
@@ -1151,7 +1151,7 @@ body.red .lf-tick::before { background: rgba(255, 120, 80, .32); }
   border: 1px dashed var(--border-hi); border-radius: 10px; background: rgba(255, 255, 255, .02);
   color: var(--faint); font-family: inherit; font-size: 1.05rem; line-height: 1; cursor: pointer;
 }
-.lf-photo-add small { font-size: .6rem; font-weight: 700; }
+.lf-photo-add small { font-size: .66rem; font-weight: 700; }   /* v3.199 — .6rem(9.6px) → .66rem(10.56px) */
 .lf-photo-add[disabled] { opacity: .45; cursor: default; }
 @media (hover: hover) and (pointer: fine) {
 .lf-photo-add:hover { border-color: var(--accent); color: var(--accent); }
@@ -1676,7 +1676,7 @@ body.red .tm-chip.tm-dir.is-active { color: #1a0805; background: #ff8a5c; border
   background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--tm-fill, 0%), #1a2338 var(--tm-fill, 0%), #1a2338 100%);
 }
 .tm-dock .tm-slider::-webkit-slider-thumb { width: 16px; height: 16px; }
-.tm-dock .tm-scale { font-size: .58rem; }
+.tm-dock .tm-scale { font-size: .66rem; }   /* v3.199 — .58rem(9.28px) → .66rem(10.56px) */
 .tm-dial {
   flex: 0 0 auto; width: 54px; display: flex; flex-direction: column; align-items: center;
   cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
@@ -1690,7 +1690,7 @@ body.red .tm-chip.tm-dir.is-active { color: #1a0805; background: #ff8a5c; border
 .tm-dial-ticks line { stroke: rgba(255, 255, 255, .24); stroke-width: 1.1; stroke-linecap: round; }
 .tm-dial-needle line { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
 .tm-dial-hub { fill: var(--panel-solid); stroke: var(--accent); stroke-width: 1.4; }
-.tm-dial-val { font-size: .58rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; margin-top: -1px; white-space: nowrap; }
+.tm-dial-val { font-size: .66rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; margin-top: -1px; white-space: nowrap; }
 body.red .tm-play { color: #180502; background: radial-gradient(circle at 35% 30%, #ffd0b8, #ff7a4a); border-color: rgba(255, 120, 80, .6); box-shadow: 0 0 16px rgba(255, 100, 60, .3); }
 body.red .tm-dial-arc, body.red .tm-dial-needle line { stroke: #ff8a5c; }
 body.red .tm-dial-bg { stroke: rgba(255, 140, 100, .18); }
@@ -1773,7 +1773,7 @@ body.red .tm-dock .tm-slider { background: linear-gradient(90deg, #ff8a5c 0%, #f
    카드 자체는 pointer-events:none 이라, 천체가 잡혔을 때만 이름 버튼이 클릭을 받습니다. */
 .live-center-card .lc-name {
   pointer-events: auto; cursor: pointer;
-  display: inline-flex; align-items: center; min-height: 24px;   /* v3.182 — 20 → 24 */
+  display: inline-flex; align-items: center; min-height: 30px;   /* v3.199 — 24 → 30 (손끝 크기) */
   font: inherit; font-weight: 800; color: var(--accent);
   background: rgba(255, 212, 121, .13); border: 1px solid rgba(255, 212, 121, .38);
   border-radius: 8px; padding: 2px 8px; margin: 0 1px;
@@ -1982,7 +1982,7 @@ body.red .lguide-pill { background: rgba(12, 2, 1, .86); border-color: rgba(255,
 .lo-note { margin: 0; font-size: .69rem; line-height: 1.5; color: var(--faint); }
 .lo-note b { color: var(--accent); }
 .lo-raw { display: grid; gap: 2px; padding-top: 6px; border-top: 1px dashed var(--border); }
-.lo-raw-tag { font-size: .62rem; letter-spacing: .04em; color: var(--faint); }
+.lo-raw-tag { font-size: .66rem; letter-spacing: .04em; color: var(--faint); }   /* v3.199 — .62rem(9.92px) → .66rem(10.56px) */
 .lo-raw-line {
   font-family: var(--mono); font-size: .68rem; line-height: 1.55; color: var(--muted);
   font-variant-numeric: tabular-nums; word-break: keep-all;
@@ -5256,7 +5256,7 @@ body.red .lf-aim { color: #ffb59a; border-color: rgba(255, 106, 61, .4); }
 
 /* v3.110 — 통합 검색에서 전체 도감 항목 카드에 붙는 메시에 배지 */
 .obj-mbadge {
-  display: inline-block; font-size: .62rem; font-weight: 800; color: #0b1020; background: var(--accent);
+  display: inline-block; font-size: .66rem; font-weight: 800; color: #0b1020; background: var(--accent);   /* v3.199 — .62rem(9.92px) → .66rem(10.56px) */
   border-radius: 6px; padding: 1px 6px; vertical-align: 2px;
 }
 .obj-card-wide .type-tag { background: rgba(125, 180, 255, .14); color: #9dc4ff; }
@@ -5398,7 +5398,7 @@ body.red .dd-badge { color: #1a0805; }
 .ms-thumb { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #04060d; }
 .ms-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ms-badge {
-  position: absolute; left: 8px; top: 8px; font-size: .62rem; font-weight: 800;
+  position: absolute; left: 8px; top: 8px; font-size: .66rem; font-weight: 800;   /* v3.199 — .62rem(9.92px) → .66rem(10.56px) */
   padding: 2px 6px; border-radius: 6px; background: rgba(6,10,20,.78); color: var(--accent);
   border: 1px solid rgba(255,212,121,.4);
 }
@@ -6666,7 +6666,7 @@ body.red .obj-card[data-tone]::before { background: rgba(255, 150, 110, .8); }
   .tm-readout .tm-clock { font-size: .86rem; }
   .tm-dial { width: 50px; }
   .tm-dial svg { width: 48px; height: 38px; }
-  .tm-dial-val { font-size: .55rem; }
+  .tm-dial-val { font-size: .66rem; }   /* v3.199 — .55rem(8.8px) → .66rem(10.56px) */
 }
 
 /* ===================================================================
@@ -6783,7 +6783,7 @@ body.red .obj-card[data-tone] .type-tag { color: #ffc9b6; }
   font-variant-numeric: tabular-nums;
 }
 .nt-badge {
-  font-size: .62rem; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+  font-size: .66rem; font-weight: 800; padding: 2px 8px; border-radius: 99px;   /* v3.199 — .62rem(9.92px) → .66rem(10.56px) */
   background: rgba(255, 212, 121, .16); color: #ffd479; border: 1px solid rgba(255, 212, 121, .4);
 }
 .nt-date { margin-left: auto; font-size: .72rem; color: var(--faint); font-variant-numeric: tabular-nums; }
@@ -6918,7 +6918,7 @@ body.red .mn-find-tip { border-left-color: #ff8a5c; background: rgba(255, 106, 6
 .skc-dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .skc-dow span {
   text-align: center; padding-bottom: 5px;
-  font-size: .62rem; font-weight: 700; letter-spacing: .05em; color: var(--faint);
+  font-size: .66rem; font-weight: 700; letter-spacing: .05em; color: var(--faint);   /* v3.199 — .62rem(9.92px) → .66rem(10.56px) */
 }
 .skc-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .skc-day {

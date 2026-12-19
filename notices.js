@@ -110,7 +110,7 @@ window.SkyNotices = (function () {
     });
     $('#ntStats').innerHTML = rows.length === items.length
       ? '<b>' + items.length + '</b>번의 업데이트 · ' + esc(dateText(items[items.length - 1].date)) +
-        ' ~ ' + esc(dateText(items[0].date)) + ' · 지금 <b>' + esc(label(items[0])) + '</b>'
+        '~' + esc(dateText(items[0].date)) + ' · 지금 <b>' + esc(label(items[0])) + '</b>'
       : '<b>' + rows.length + '</b>건 / 전체 ' + items.length + '건';
     if (!rows.length) {
       box.innerHTML = '<p class="nt-empty">찾는 기록이 없습니다 — 다른 낱말이나 거르개로 찾아보세요.</p>';

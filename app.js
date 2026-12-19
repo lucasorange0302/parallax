@@ -670,7 +670,7 @@
 
     $('#heroMoonSvg').innerHTML = moonSvg(c.phase.illum, c.phase.waxing);
     $('#heroMoonName').textContent = c.phase.name;
-    $('#heroMoonPct').textContent = '밝기 ' + nf(c.phase.illum * 100) + '% · ' + nf(c.phase.age, 1) + '일';
+    $('#heroMoonPct').textContent = '밝기 ' + nf(c.phase.illum * 100) + '% · 월령 ' + nf(c.phase.age, 1) + '일';
 
     const start = c.darkStart, end = c.darkEnd;
     /* v3.186 — 같은 밤의 같은 구간이 화면 안에서 세 꼴(→ · ~ · ~)이었습니다.
@@ -4965,7 +4965,7 @@
       facts.push(['추천 시기', esc(s.season)]);
       return '<article class="site-card">' +
         '<div class="site-top"><div><h3>' + esc(s.name) + '</h3><div class="site-region-tag">' + esc(s.region) + '</div></div>' +
-        '<span class="site-bortle">Bortle ' + nf(s.bortle, 1) + ' 추정</span></div>' +
+        '<span class="site-bortle">Bortle ' + nf(s.bortle, 1).replace(/\.0$/, '') + ' 추정</span></div>' +   /* v3.199 — 5.0 → 5 (kr-map 명소 목록과 한 꼴 · 4.5 는 그대로) */
         '<div class="site-stats">' + siteScoreBadge(s) + siteCloudBadge(s) +
         '<span class="site-dist" title="지금 고른 관측지에서 직선거리">거리 ' + nf(dk, 0) + 'km</span>' +
         (s.elev ? '<span>해발 ' + s.elev + 'm</span>' : '') +
@@ -10530,7 +10530,7 @@
      자료의 「새벽 4:50 월출」·「천문박명 6:13」 → 두 자리 시각(04:50·06:13).
      D-Day·일정 목록 카드 제목(.dd-title · .event-body strong)에 text-wrap: balance — 「날」·「80)」·「기회」만 남던 외톨이 줄.
      「앞으로 30일」 안내의 「달 밝기·어두운 시간·(예보 구간 구름·강수)으로 계산」 → 「…·예보가 있는 날의 구름·강수로 계산」. */
-  const APP_PATCH = '108';
+  const APP_PATCH = '109';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

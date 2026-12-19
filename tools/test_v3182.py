@@ -78,7 +78,7 @@ def part_a():
     T.ok('A3 라이브 HUD 칩 min-height 30', 'align-items: center; min-height: 30px;' in css
          and re.search(r'\.live-chip \{[^}]*min-height: 30px', css, re.S) is not None)
     T.ok('A4 딥스카이 칩 min-height 30', re.search(r'\.live-deep-chip \{[^}]*min-height: 30px', css, re.S) is not None)
-    T.ok('A5 시야 중앙 이름 min-height 24', re.search(r'\.lc-name \{[^}]*min-height: 24px', css, re.S) is not None)
+    T.ok('A5 시야 중앙 이름 min-height 30', re.search(r'\.lc-name \{[^}]*min-height: 30px', css, re.S) is not None)
     T.ok('A6 aim-btn min-height 32 · 표 안도 32',
          re.search(r'\.aim-btn \{[^}]*min-height: 32px', css, re.S) is not None
          and '#planetTable .aim-btn { min-height: 32px' in css)
@@ -88,8 +88,8 @@ def part_a():
          re.search(r'\.rec-chip \{[^}]*min-height: 40px', css, re.S) is not None
          and re.search(r'\.rec-lucky \{[^}]*min-height: 40px', css, re.S) is not None
          and '.nt-chip { padding: 7px 12px; min-height: 40px;' in css)
-    T.ok('A9 별점 눈금 24 · 글자 크기 버튼 30',
-         re.search(r'\.lf-scale-ticks \{[^}]*height: 24px', css, re.S) is not None
+    T.ok('A9 별점 눈금 32 · 글자 크기 버튼 30',
+         re.search(r'\.lf-scale-ticks \{[^}]*height: 32px', css, re.S) is not None
          and re.search(r'\.lu-fonts button \{[^}]*min-height: 30px', css, re.S) is not None)
     T.ok('A10 Q&A 펼침 29 · 원리 펼침 26',
          re.search(r'\.rec-qa summary \{[^}]*min-height: 28px', css, re.S) is not None
@@ -119,7 +119,7 @@ def part_b(br):
     T.ok('B0 390 콘솔 오류 0', not errs, errs[:2])
     T.ok('B1 라이브 HUD 상태 칩 30', heights(pg, '#live .live-chip') == [30], hs(pg, '#live .live-chip'))
     T.ok('B2 딥스카이 칩 30', heights(pg, '#live .live-deep-chip') == [30], hs(pg, '#live .live-deep-chip'))
-    T.ok('B3 시야 중앙 천체 이름 24', heights(pg, '#live .lc-name') == [24], hs(pg, '#live .lc-name'))
+    T.ok('B3 시야 중앙 천체 이름 30 (v3.199 — 24 → 30)', heights(pg, '#live .lc-name') == [30], hs(pg, '#live .lc-name'))
     off = json.loads(pg.evaluate("""() => {
       const de = document.documentElement;
       return JSON.stringify({over: Math.max(0, de.scrollWidth - de.clientWidth)});
@@ -128,7 +128,7 @@ def part_b(br):
 
     pg.evaluate("location.hash = '#today'")
     pg.wait_for_timeout(700)
-    T.ok('B5 시간대 계획 천체 24', heights(pg, '#today .hour-obj') == [24], hs(pg, '#today .hour-obj'))
+    T.ok('B5 시간대 계획 천체 30 (v3.199 — 24 → 30)', heights(pg, '#today .hour-obj') == [30], hs(pg, '#today .hour-obj'))
     T.ok('B6 관측 지수 지도 버튼 40', heights(pg, '#today .krmap-jump') == [40], hs(pg, '#today .krmap-jump'))
 
     pg.evaluate("location.hash = '#catalog'")
@@ -154,7 +154,7 @@ def part_b(br):
 
     pg.evaluate("location.hash = '#plan'")
     pg.wait_for_timeout(800)
-    T.ok('B14 별점 눈금 24 (10개)', heights(pg, '#plan .lf-tick') == [24] and len(hs(pg, '#plan .lf-tick')) == 10,
+    T.ok('B14 별점 눈금 32 (10개 · v3.199 — 24 → 32)', heights(pg, '#plan .lf-tick') == [32] and len(hs(pg, '#plan .lf-tick')) == 10,
          hs(pg, '#plan .lf-tick'))
 
     pg.evaluate("location.hash = '#learn'")
