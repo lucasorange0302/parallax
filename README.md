@@ -39,7 +39,7 @@
 ### ⑦ ✅ 검증·배포
 
 - 새 검사 `tools/test_v3206.py` **39검사**(판·소스 15 · 390 실측 12 · 1280 실측 5 · 지켜진 것 5 · 레드라이트 1 · 지도 누르기 실측) — **로컬 39/39 · Vercel 39/39 · GitHub Pages 39/39**.
-- 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 33/33 · `test_v3203` 48/48 · `test_v3202` 44/44 · `test_v3201` 58/58 · `test_v3199` 65/65 · `test_v3194` 38/38 · `test_v3187` 64/64.
+- 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 33/33 · `test_v3203` 48/48 · `test_v3202` 44/44 · `test_v3201` 58/58 · `test_v3200` 59/59 · `test_v3199` 65/65 · `test_v3194` 38/38 · `test_v3187` 64/64.
 - 기대값을 옮긴 곳: `test_v3188`~`test_v3205` A1·A2(APP_PATCH 116 · 캐시 2026-12-20.1) · README 첫 절·표기 v3.206 · 공지 178개(`test_v3187`·`test_v3199`·`test_v3200`~`test_v3205`·`test_v3204` A9) · `test_v383` B4(토성 274개).
 - `sw.js` **`2026-12-20.1`** · 앱 **`v3.206`** (APP_PATCH 116) · 공지 **178개** · 코드 커밋 **`f6f4318`** · 문서 **`6b5cd60`**.
 - 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.206` + `2026-12-20.1`** · 핵심 아홉 파일 해시 세 곳 동일(`65bf4b51a6` app.js · `1e6a234ce6` styles.css · `569598f4d6` kr-map.js · `8c5024573f` sw.js · `e47d372149` data-notices.js · `a1924cc511` index.html · `8ed75794bd` mobile.html · `35c9aa3538` desktop.html · `11b1a382de` records.js) · 실서버 `test_v3206` **39/39**(Vercel) · **39/39**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
