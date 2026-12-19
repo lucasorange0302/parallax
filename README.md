@@ -36,9 +36,9 @@
 - 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3204` 33/33 · `test_v3203` 48/48 · `test_v3202` 44/44 · `test_v3201` 58/58 · `test_v3200` 59/59 · `test_v3199` 65/65 · `test_v3198` 68/68 · `test_v3197` 47/48 · `test_v3196` 43/43 · `test_v3195` 38/38 · `test_v3194` 38/38 · `test_v3193` 30/30 · `test_v3192` 49/50 · `test_v3191` 43/44 · `test_v3190` 35/35 · `test_v3189` 35/35 · `test_v3188` 38/38 · `test_v3187` 64/64 · `test_v3186` 66/66 · `test_v3185` 45/45 · `test_v3184` 52/52 · `test_v3182` 69/69 · `test_v3150` 107/107 · `test_v3139` 74/74 · `test_v3172` 40/41.
 - ⚠️ 미통과 4건은 이번 판과 무관한 날짜·날씨 의존(수정 전 v3.203 실서버도 같음) — `test_v3197` B14(금성 H −3.79등 — 12/19 현재 거리·등급 기준, 실서버 v3.203 도 −3.79) · `test_v3192` B5(예보 없음 — Open-Meteo) · `test_v3191` E1(밤이라 「낮」 칩 없음) · `test_v3172` B15(1024×768 결과 카드 아래 3px).
 - 기대값을 옮긴 곳: `test_v3187`~`test_v3203` A1·A2(APP_PATCH 114 · 캐시 2026-12-19.9) · README 첫 절(v3.204) · 표기 v3.204 · 공지 176개 (`test_v3199` B9 · `test_v3200` A15 · `test_v3201` A10 · `test_v3202` A6 · `test_v3203` A9).
-- `sw.js` **`2026-12-19.9`** · 앱 **`v3.204`** (APP_PATCH 114) · 공지 **176개** · 코드 커밋 **`(코드)`** · 문서 **`(문서)`**.
-- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.204` + `2026-12-19.9`** · 실서버 `test_v3204` **33/33**(두 주소) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
-- 스크린샷 `/workspace/screenshots/v3204/` — before(v3.203 실서버) ↔ after(v3.204 로컬) + `before_sweep.json`: 대화상자(before/after 10종 × 390·1280) · 데스크톱 슬라이더(live·plan·lab 1280) + 화면 전수. `/workspace/screenshots/v3204_remote/` — `vercel_*` · `pages_*`.
+- `sw.js` **`2026-12-19.9`** · 앱 **`v3.204`** (APP_PATCH 114) · 공지 **176개** · 코드 커밋 **`913f100`** · 문서 **`(문서)`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.204` + `2026-12-19.9`** · 핵심 여덟 파일 해시 세 곳 동일(`1a5fdc02fd` app.js · `203a454062` styles.css · `180a43f841` kr-map.js · `e4db846d26` sw.js · `afe94f98aa` data-notices.js · `93628352d7` index.html · `400a1498ae` mobile.html · `c4cea82ea7` desktop.html) · 실서버 `test_v3204` **33/33**(Vercel) · **33/33**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
+- 스크린샷 `/workspace/screenshots/v3204/` — before(v3.203 실서버) ↔ after(v3.204 로컬) **63장**(before 31 + after 32) + `before_sweep.json`: `*_dialog_detail/nightcard/news/share/feedback_390`(before·after) · `*_dialog_detail/news/share_1280` · `*_slider_live/plan/lab_1280` · 20화면 전수(before·after 각 390). `/workspace/screenshots/v3204_remote/` — `vercel_*` 7장 · `pages_*` 7장 = **14장**(today 390 · dialog detail/news/share/feedback 390 · slider live/plan 1280).
 
 ### 남긴 판단
 
