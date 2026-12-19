@@ -4975,7 +4975,7 @@
         '<span class="site-bortle">Bortle ' + nf(s.bortle, 1).replace(/\.0$/, '') + ' 추정</span></div>' +   /* v3.199 — 5.0 → 5 (kr-map 명소 목록과 한 꼴 · 4.5 는 그대로) */
         '<div class="site-stats">' + siteScoreBadge(s) + siteCloudBadge(s) +
         '<span class="site-dist" title="지금 고른 관측지에서 직선거리">거리 ' + nf(dk, 0) + 'km</span>' +
-        (s.elev ? '<span>해발 ' + s.elev + 'm</span>' : '') +
+        (s.elev ? '<span>해발 ' + (s.elev >= 1000 ? s.elev.toLocaleString('en-US') : s.elev) + 'm</span>' : '') +   /* v3.202 — 1,000m 이상은 천 단위 쉼표(1,303m) */
         '<span class="site-coord">' + nf(s.lat, 2) + '°N ' + nf(s.lon, 2) + '°E</span></div>' +
         '<div class="site-facts">' + facts.map(function (f) { return '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>'; }).join('') + '</div>' +
         (s.warn ? '<div class="site-warn">' + esc(dashClock(s.warn)) + '</div>' : '') +
@@ -10537,7 +10537,15 @@
      자료의 「새벽 4:50 월출」·「천문박명 6:13」 → 두 자리 시각(04:50·06:13).
      D-Day·일정 목록 카드 제목(.dd-title · .event-body strong)에 text-wrap: balance — 「날」·「80)」·「기회」만 남던 외톨이 줄.
      「앞으로 30일」 안내의 「달 밝기·어두운 시간·(예보 구간 구름·강수)으로 계산」 → 「…·예보가 있는 날의 구름·강수로 계산」. */
-  const APP_PATCH = '111';
+  /* v3.202 — 17시 대규모 업데이트: 「손끝에 남은 작은 조작 셋과 해발 천 단위」 —
+     ⚙ 필터 체크 상자(.check-inline — 달력 「지난 일정 숨기기」 · 도감 「오늘 밤 지평선 위에 뜨는 것만」 ·
+     명소 「예약 없이 가는 곳만」)의 누름 면 21~22px → 30px(위아래 여백 4.5px · 바깥 여백 −4.5px, 자리·줄 높이 그대로).
+     🔎 학습관 「개념 검색」 라벨(.lu-search-label) 20 → 30px.
+     🗺️ 관측 지도 마커(지역 17 · 명소 34) — 360·390 폭에서 지역 20~22px · 명소 12~13px 로 손끝 24×24(WCAG 2.2 AA) 아래 →
+     마커마다 보이지 않는 누름 원(.kr-hit, 화면 지름 26px · viewBox 환산 · resize 마다 다시) — 보이는 모습은 그대로.
+     ⛰ 관측 명소 카드·지도 명소 목록의 해발 1,000m 이상 천 단위 쉼표(해발 1100m → 1,100m · 1303m → 1,303m · 1614m → 1,614m,
+     같은 화면 산문의 「해발 1,300m」와 한 꼴). */
+  const APP_PATCH = '112';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

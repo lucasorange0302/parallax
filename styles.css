@@ -911,7 +911,7 @@ body.red .ease { color: #ffc9b6; background: rgba(255, 150, 110, .12); border-co
 /* ------------------------------------------------ 정렬·필터 보조 UI */
 .sort-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
 .sort-row select { background: rgba(6, 10, 20, .75); color: var(--text); border: 1px solid var(--border-hi); border-radius: 9px; padding: 6px 9px; font-size: .8rem; }
-.check-inline { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--muted); cursor: pointer; }
+.check-inline { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--muted); cursor: pointer; padding-block: 4.5px; margin-block: -4.5px; }   /* v3.202 — 누름 면 21 → 30px (자리·줄 높이는 그대로) */
 .check-inline input { accent-color: var(--accent); width: 15px; height: 15px; }
 .site-tools, .event-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 16px 0 12px; }
 .site-tools .site-regions, .event-tools .chip-row { margin: 0; }
@@ -4410,7 +4410,7 @@ body.red .next-event { background: linear-gradient(120deg, rgba(255, 106, 61, .1
   margin: 0 0 14px;
 }
 .lu-search { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; min-width: 0; }
-.lu-search-label { font-size: .78rem; color: var(--faint); font-weight: 700; white-space: nowrap; }
+.lu-search-label { display: inline-flex; align-items: center; padding-block: 5px; margin-block: -5px; font-size: .78rem; color: var(--faint); font-weight: 700; white-space: nowrap; }   /* v3.202 — 누름 면 20 → 30px */
 .lu-search input[type="search"] {
   flex: 1 1 auto; min-width: 0; padding: 9px 12px; border-radius: 10px;
   border: 1px solid var(--border); background: rgba(255,255,255,.04);
@@ -7112,6 +7112,7 @@ body.red .kr-top { background: rgba(255, 255, 255, .03); }
 .kr-prov.kr-t0 { fill: rgba(150, 161, 180, .08); }
 .kr-prov.is-sel { stroke: #ffd479; stroke-width: 1.8; }
 .kr-pt { cursor: pointer; }
+.kr-hit { fill: transparent; stroke: none; pointer-events: all; }   /* v3.202 — 보이지 않는 누름 원(화면 지름 26px) · 손끝 24×24 이상 */
 .kr-pt:focus { outline: none; }
 .kr-pt:focus-visible .kr-halo { stroke: #ffd479; stroke-width: 1.4; fill: rgba(255, 212, 121, .14); }
 .kr-halo { fill: transparent; stroke: transparent; }

@@ -180,6 +180,7 @@ window.KrMap = (function () {
       var q = proj(r.lon, r.lat);
       return '<g class="kr-pt kr-reg" data-kr="r:' + r.code + '" tabindex="0" role="button" ' +
         'aria-label="' + esc(r.name + ' ' + r.city) + '">' +
+        '<circle class="kr-hit" cx="' + nf(q.x, 1) + '" cy="' + nf(q.y, 1) + '" r="14.5"/>' +
         '<circle class="kr-halo" cx="' + nf(q.x, 1) + '" cy="' + nf(q.y, 1) + '" r="12"/>' +
         '<circle class="kr-dot" cx="' + nf(q.x, 1) + '" cy="' + nf(q.y, 1) + '" r="8"/>' +
         '<text class="kr-num" x="' + nf(q.x, 1) + '" y="' + nf(q.y + 3.2, 1) + '" text-anchor="middle">–</text>' +
@@ -194,6 +195,7 @@ window.KrMap = (function () {
       var q = proj(s.lon, s.lat);
       return '<g class="kr-pt kr-site" data-kr="s:' + i + '" tabindex="0" role="button" ' +
         'aria-label="' + esc(s.name) + '">' +
+        '<circle class="kr-hit" cx="' + nf(q.x, 1) + '" cy="' + nf(q.y, 1) + '" r="14.5"/>' +
         '<circle class="kr-halo" cx="' + nf(q.x, 1) + '" cy="' + nf(q.y, 1) + '" r="7"/>' +
         '<circle class="kr-dot" cx="' + nf(q.x, 1) + '" cy="' + nf(q.y, 1) + '" r="3.1"/>' +
         '</g>';
@@ -306,9 +308,23 @@ window.KrMap = (function () {
     ensure();        /* 그 밤 예보는 그때 받습니다 */
   }
 
+  /* ------------------------------------------------------------ 누름 원 (v3.202)
+     지도 마커(지역 17 · 명소 34)는 점과 이름표가 작아 폰에서 누르기 어렵습니다 — 360 폭에서
+     지역 20px · 명소 12px. 마커마다 보이지 않는 원(.kr-hit)을 두고, 화면에서 지름 26px(WCAG 2.2 AA
+     24×24 이상)이 되도록 viewBox(360) 단위로 반지름을 환산합니다. 보이는 모습은 그대로. */
+  var HIT_PX = 26;
+  function sizeHits() {
+    var svg = $('#krMap'); if (!svg) return;
+    var wpx = svg.getBoundingClientRect().width;
+    var r = wpx > 40 ? HIT_PX * (W / 2) / wpx : 14.5;
+    r = Math.max(6, Math.min(16, r));
+    $$('.kr-hit', svg).forEach(function (c) { c.setAttribute('r', r.toFixed(2)); });
+  }
+
   /* ------------------------------------------------------------ 그리기 */
   function paint() {
     build();
+    sizeHits();
     paintNights();
     paintProvince();
     paintMarkers();
@@ -541,7 +557,7 @@ window.KrMap = (function () {
         '<div class="krl-grid is-site">' + rows.map(function (r) {
           var t = r.sc ? tierOf(r.sc.score) : null;
           var facts = [esc(r.s.region), 'Bortle ' + nf(r.s.bortle, 1).replace(/\.0$/, '')];
-          if (r.s.elev) facts.push('해발 ' + r.s.elev + 'm');
+          if (r.s.elev) facts.push('해발 ' + (r.s.elev >= 1000 ? r.s.elev.toLocaleString('en-US') : r.s.elev) + 'm');   /* v3.202 — 1,000m 이상 쉼표 */
           if (here) facts.push('거리 ' + Math.round(distKm(here, r.s)) + 'km');
           var label = r.s.name + (r.sc ? ' — 관측 지수 ' + r.sc.score + '점, 눌러 지도에서 보기' : ' — 눌러 지도에서 보기');
           return '<button type="button" class="krl-item is-site' + (S.sel === 's:' + r.i ? ' is-sel' : '') + '"' +
@@ -620,6 +636,7 @@ window.KrMap = (function () {
       red.dataset.krmap = '1';
       red.addEventListener('click', function () { setTimeout(function () { paintCard(); }, 0); });
     }
+    window.addEventListener('resize', function () { try { sizeHits(); } catch (e) { } });
   }
 
   function state() {
