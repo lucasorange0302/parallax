@@ -32,12 +32,12 @@
 
 ### ⑥ ✅ 검증·배포
 
-- 새 검사 `tools/test_v3217.py` **47검사**(판·소스 15 · 머리말·본문 44px 9 · 장비 탭 ARIA 4 · 숫자 정렬·목록 페이드 4 · 문구 6 · 지켜진 것 9) — **로컬 47/47** (실서버 결과는 아래에 기입).
+- 새 검사 `tools/test_v3217.py` **47검사**(판·소스 15 · 머리말·본문 44px 9 · 장비 탭 ARIA 4 · 숫자 정렬·목록 페이드 4 · 문구 6 · 지켜진 것 9) — **로컬 47/47 · Vercel 47/47 · GitHub Pages 47/47**.
 - 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3216` 43/43 · `test_v3215` 39/39 · `test_v3214` 37/37 · `test_v3213` 46/46 · `test_v3212` 44/44 · `test_v3211` 45/45 · `test_v3210` 74/74 · `test_v3209` 42/42 · `test_v3208` 49/49 · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 33/33 · `test_v3203` 39/39. 기존 실패(이번 수정과 무관): `test_v3207` 41통과·4실패(달력 「오늘」 기대값 2026-12-20 고정 — KST 날짜가 2026-12-21로 넘어감, v3.216 때와 같음) · `test_v3202` 43/44(v3.215에서 지운 `.check-inline padding-block` 우회 문구를 찾는 오래된 기대값) · `test_v3194` 37/38(A7의 「맨 위 📘 패럴랙스 사용 설명서」 문구가 이전 회차에 바뀜 — 수정 전 파일에도 없음).
 - 기대값을 옮긴 곳: `test_v3187`~`test_v3216`(APP_PATCH 127 · 캐시 2026-12-21.1 · 표기 v3.217 · README 04시 · 공지 189개 · 첫 공지 3.217) · `test_v3216` A3/A4(A3 `.chip` min-width 44 · A4 `.sens-btn` min-width 44, CSS 주석 표기 유지) · `test_v3212` D2(1280 라이브 패널 top 295→297) · `test_v3210` A3/B(두 줄 머리말 102→113px · 한 줄 63→65px · 레일 top 113px · scroll-padding 135/86px) · `test_v3210`·`v3209`·`v3211`·`v3213`·`v3214`·`v3215`(문구 7차로 바뀐 줄·글자 수 합 — v3210 1,191→1,174 · v3213 695→688 · v3215 1,132→1,098 · v3214 829→815 · v3211 618→612).
-- `sw.js` **`2026-12-21.1`** · 앱 **`v3.217`**(APP_PATCH 127) · 공지 **189개** · 코드 커밋 **`(기입 예정)`** · 문서 **`(기입 예정)`**.
-- 실서버: (기입 예정)
-- 스크린샷 `/workspace/screenshots/v3217/` — before(v3.216 실서버) ↔ after(v3.217 로컬) 30+30장 + `measure_before.json`·`measure_after.json` + 5기기 스윕·대비·레드라이트 실측 JSON. `/workspace/screenshots/v3217_remote/` — `vercel_*` · `pages_*` (기입 예정).
+- `sw.js` **`2026-12-21.1`** · 앱 **`v3.217`**(APP_PATCH 127) · 공지 **189개** · 코드 커밋 **`6b7ff56`** · 문서 **`(기입 예정)`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.217` + `2026-12-21.1`** · 핵심 파일 해시 세 곳 동일(`0879ea2e8c` app.js · `ae1cc91d56` styles.css · `fe25271cff` layout-mobile.css · `554cbacdf6` layout-desktop.css · `0183b7feb9` views.js · `c4561c632c` sw.js · `7f90484688` index.html · `b63d0c96fb` mobile.html · `803a02e1c2` desktop.html · `3b42b28793` data-notices.js · `a6426d3d8e` night-card.js · `f36d053c47` news.js · `f1a830fbe8` space-ui.js · `270cee849f` 패럴랙스지도.html) · 실서버 `test_v3217` **47/47**(Vercel)·**47/47**(Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
+- 스크린샷 `/workspace/screenshots/v3217/` — before(v3.216 실서버) ↔ after(v3.217 로컬) 30+30장 + `measure_before.json`·`measure_after.json` + 5기기 스윕(`before_part_d0~d4`·`after_part_d0~d4`)·대비(`c390`/`c1280`)·레드라이트(`red`) 실측 JSON. `/workspace/screenshots/v3217_remote/` — `vercel_*` 24장 · `pages_*` 24장 = **48장** (today_390 · learn_font_390 · sites_foot_390 · calendar_hint_390 · live_tools_390 · header_768/1024/1280 · today_1280 · live_tools_1280 · live_close_1280 · sites_foot_1280 등).
 
 ### 남긴 판단
 
