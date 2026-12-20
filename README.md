@@ -36,8 +36,8 @@
 - 수정 전 v3.212 실서버 20화면 × 5기기 **가로 넘침 0 · 콘솔 오류 0 · 깨진 이미지 0 · 잘린 글자 0 · 대비 AA 미달 0(`.grad`·버튼 그라디언트 제외) · 레드라이트 0**(남는 tiny 는 예전과 같은 점선 낱말·체크박스·문장 속 버튼) → 수정 뒤 로컬 전수 같은 수(1024·1280 문제 묶음 9 → 7) · 대비 AA 미달 0 → 배포 뒤 Vercel·GitHub Pages `audit_v3152` **0** · `audit_flows_1213` **30/30**.
 - 새 검사 `tools/test_v3213.py` **46검사**(판·소스 17 · 건너뛰기 4 · 화면 이름 4 · 검색 초점 4 · 입력 44px 5 · 문구 3 · 레드라이트 3 · 지켜진 것 6) — **로컬 46/46 · Vercel 46/46 · GitHub Pages 46/46**.
 - 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3212` 44/44 · `test_v3211` 45/45 · `test_v3210` 74/74 · `test_v3209` 42/42 · `test_v3208` 49/49 · `test_v3207` 45/45 · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 150초까지 22검사 통과·실패 0(시간 제한 중단). 기대값을 옮긴 곳: `test_v3187`~`test_v3212`(APP_PATCH 123 · 캐시 2026-12-20.8 · 표기 v3.213 · README 첫 절 19시 · 공지 185개 · 첫 공지 3.213).
-- `sw.js` **`2026-12-20.8`** · 앱 **`v3.213`** (APP_PATCH 123) · 공지 **185개** · 코드 커밋 **`CODE_HASH`** · 문서 **`DOC_HASH`**.
-- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.213` + `2026-12-20.8`** · 핵심 파일 해시 세 곳 동일(HASHES) · 실서버 `test_v3213` **46/46**(Vercel) · **46/46**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
+- `sw.js` **`2026-12-20.8`** · 앱 **`v3.213`** (APP_PATCH 123) · 공지 **185개** · 코드 커밋 **`945b0c9`** · 문서 **`DOC_HASH`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.213` + `2026-12-20.8`** · 핵심 파일 해시 세 곳 동일(`a9e0af79a4` app.js · `8070d3d6f1` styles.css · `bc40ef9c15` layout-mobile.css · `185bf27f7e` views.js · `3245ae14b9` sw.js · `e8e9e4a524` index.html · `e5d5057039` mobile.html · `580abedbea` desktop.html · `3291943a76` data-notices.js · `11b4011d8f` 패럴랙스지도.html) · 실서버 `test_v3213` **46/46**(Vercel) · **46/46**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
 - 스크린샷 `/workspace/screenshots/v3213/` — before(v3.212 실서버) ↔ after(v3.213 로컬) + `measure_before.json`·`measure_after.json`·`before_part_d0~d4`·`after_part_d0~d4`·`before_part_c390/c1280/red`·`after_part_c390/c1280/red`. `/workspace/screenshots/v3213_remote/` — `vercel_*` · `pages_*`.
 
 ### 남긴 판단
