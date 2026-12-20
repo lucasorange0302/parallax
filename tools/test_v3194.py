@@ -72,9 +72,9 @@ def part_source():
     views = (ROOT / 'views.js').read_text(encoding='utf-8')
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.198', "const APP_PATCH = '117'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '118'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.2'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.3'" in sw)
 
     s3 = section3(idx)
     # 메뉴 묶음 머리글과 설명서 묶음 머리글 비교 (index.html 안에서)
@@ -126,13 +126,13 @@ def part_source():
     ok('A11 단일 파일판에도 같은 내용', 'class="mn-row mn-row-lead" href="#manual"' in single
        and '<b>딥스카이 확장</b>' in single and '<b>사용자 피드백</b>' in single
        and ".lf-tick:active { transform: translateX(-50%) scale(.88); opacity: .8; }" in single
-       and "APP_PATCH = '117'" in single, '')
-    ok('A12 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 06시') and '「v3.207」' in readme[:3000],
+       and "APP_PATCH = '118'" in single, '')
+    ok('A12 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 08시') and '「v3.208」' in readme[:3000],
        readme[:50])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A13 %s 표기 v3.198' % f, '>PARALLAX v3.207</p>' in html)
-    ok('A14 단일 파일판 표기 v3.198', '>PARALLAX v3.207</p>' in single)
+        ok('A13 %s 표기 v3.198' % f, '>PARALLAX v3.208</p>' in html)
+    ok('A14 단일 파일판 표기 v3.198', '>PARALLAX v3.208</p>' in single)
 
 
 # ---------------------------------------------------------------- Force (CDP)

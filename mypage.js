@@ -263,6 +263,7 @@ window.SkyMypage = (function () {
       var on = b.getAttribute('data-mp-tab') === M.tab;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;           // v3.208 — 한 묶음에 Tab 정지점 하나(roving)
     });
   }
 
@@ -353,6 +354,21 @@ window.SkyMypage = (function () {
     var sec = document.getElementById('mypage');
     if (!sec || sec.dataset.mpWired) return;
     sec.dataset.mpWired = '1';
+    /* v3.208 — 「내가 남긴 것」 탭 키보드: ←/→ 이전·다음 · Home/End 처음·끝 (click 과 같은 길로 바꿉니다) */
+    var mpTabs = sec.querySelector('#mpTabs');
+    if (mpTabs) {
+      mpTabs.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+        var list = Array.prototype.slice.call(mpTabs.querySelectorAll('[data-mp-tab]'));
+        var i = list.indexOf(document.activeElement);
+        if (i < 0 || list.length < 2) return;
+        e.preventDefault();
+        var n = k === 'Home' ? 0 : k === 'End' ? list.length - 1 : (i + (k === 'ArrowRight' ? 1 : list.length - 1)) % list.length;
+        list[n].focus();
+        list[n].click();
+      });
+    }
     sec.addEventListener('click', function (e) {
       var t = e.target;
       if (t.closest('#mpNickBtn')) { M.nickEdit = true; renderAccount(); var i = $('#mpNickInput'); if (i) { i.focus(); try { i.select(); } catch (err) { } } return; }

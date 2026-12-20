@@ -8372,3 +8372,13 @@ a.lic-n::after, a.lic-tag-l::after, a.sg-link::after, a.cp-link::after {
    ========================================================================= */
 .section-head h1:focus[tabindex="-1"], .section-head h2:focus[tabindex="-1"],
 .hero-head h1:focus[tabindex="-1"] { outline: none; }
+
+/* =========================================================================
+   v3.208 — 08시 대규모 업데이트: 학습관 탭 전환 페이드
+   · 학습관 탭(교육과정 · Q&A · 천문학사 · 인터랙티브 실험실)을 바꾸면 본문이 툭 바뀌었습니다
+     → 허브 탭(.hub-panel, hubIn .22s)과 같은 결의 짧은 페이드(.2s)로 이어 줍니다.
+   · 보이는 색·대비·자리와 레드라이트 모드는 그대로이고, prefers-reduced-motion 이면 움직이지 않습니다.
+   ========================================================================= */
+.learn-panel:not([hidden]) { animation: learnIn .2s cubic-bezier(.22, 1, .36, 1) backwards; }
+@keyframes learnIn { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .learn-panel:not([hidden]) { animation: none; } }

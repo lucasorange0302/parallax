@@ -2354,6 +2354,7 @@
       b.className = 'chip learn-level' + (k === currentLevel ? ' is-active' : '');
       b.setAttribute('role', 'tab');
       b.setAttribute('data-level', k);
+      b.tabIndex = (k === currentLevel ? 0 : -1);   // v3.208 — 한 묶음에 Tab 정지점 하나(roving)
       b.innerHTML = '<span aria-hidden="true">' + CURRICULUM[k].icon + '</span> ' + CURRICULUM[k].label;
       chips.appendChild(b);
     });
@@ -2361,8 +2362,10 @@
     function renderLevel(key) {
       currentLevel = key;
       $$('.learn-level', chips).forEach(function (b) {
-        b.classList.toggle('is-active', b.getAttribute('data-level') === key);
-        b.setAttribute('aria-selected', String(b.getAttribute('data-level') === key));
+        var on = b.getAttribute('data-level') === key;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;         // v3.208 — 한 묶음에 Tab 정지점 하나(roving)
       });
       var data = CURRICULUM[key];
       $('#learnLevelNote').textContent = data.sub;
@@ -2619,6 +2622,18 @@
       levelsBar.hidden = false; levelNote.hidden = false;
       renderLevel(b.getAttribute('data-level'));
     });
+    /* v3.208 — 교육 단계 칩 키보드: ←/→ 이전·다음 · Home/End 처음·끝 (click 과 같은 길로 바꿉니다) */
+    chips.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+      var list = $$('.learn-level', chips);
+      var i = list.indexOf(document.activeElement);
+      if (i < 0 || list.length < 2) return;
+      e.preventDefault();
+      var n = k === 'Home' ? 0 : k === 'End' ? list.length - 1 : (i + (k === 'ArrowRight' ? 1 : list.length - 1)) % list.length;
+      list[n].focus();
+      list[n].click();
+    });
     renderLevel(currentLevel);
     API.openUnit = openUnit;
     API.renderLevel = renderLevel;
@@ -2631,8 +2646,8 @@
     var view = 'era';      // era(시대순) | who(천문학자별)
     root.innerHTML =
       '<div class="history-views" role="tablist" aria-label="천문학사 보기">' +
-      '<button class="chip is-active" type="button" data-hview="era" role="tab" aria-selected="true">🕐 시대순</button>' +
-      '<button class="chip" type="button" data-hview="who" role="tab" aria-selected="false">👤 천문학자별</button></div>' +
+      '<button class="chip is-active" type="button" data-hview="era" role="tab" aria-selected="true" tabindex="0">🕐 시대순</button>' +
+      '<button class="chip" type="button" data-hview="who" role="tab" aria-selected="false" tabindex="-1">👤 천문학자별</button></div>' +
       '<div class="learn-eras chip-row" role="group" aria-label="시대 선택">' +
       '<button class="chip is-active" data-era="">전체</button>' +
       Object.keys(ERA_LABEL).map(function (k) {
@@ -2678,6 +2693,20 @@
       }).join('');
     }
     var era = '';
+    /* v3.208 — 천문학사 보기 탭 키보드: ←/→ 이전·다음 · Home/End 처음·끝 */
+    root.addEventListener('keydown', function (e) {
+      var v = e.target.closest('[data-hview]');
+      if (!v) return;
+      var k = e.key;
+      if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+      var list = $$('[data-hview]', root);
+      var i = list.indexOf(v);
+      if (i < 0 || list.length < 2) return;
+      e.preventDefault();
+      var n = k === 'Home' ? 0 : k === 'End' ? list.length - 1 : (i + (k === 'ArrowRight' ? 1 : list.length - 1)) % list.length;
+      list[n].focus();
+      list[n].click();
+    });
     root.addEventListener('click', function (e) {
       var v = e.target.closest('[data-hview]');
       if (v) {
@@ -2686,6 +2715,7 @@
           var on = x === v;
           x.classList.toggle('is-active', on);
           x.setAttribute('aria-selected', String(on));
+          x.tabIndex = on ? 0 : -1;       // v3.208 — 한 묶음에 Tab 정지점 하나(roving)
         });
         root.classList.toggle('is-who', view === 'who');
         render(era);
@@ -2711,6 +2741,7 @@
       var on = x.getAttribute('data-learn-tab') === key;
       x.classList.toggle('is-active', on);
       x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;           // v3.208 — 한 묶음에 Tab 정지점 하나(roving)
     });
     var cur = $('#learnCurriculum'), his = $('#learnHistory'), qna = $('#learnQna'), lab = $('#learnLab');
     if (cur) cur.hidden = key !== 'curriculum';
@@ -2736,7 +2767,21 @@
     if (!tabs.length) return;
     tabs.forEach(function (t) {
       t.addEventListener('click', function () { activateTab(t.getAttribute('data-learn-tab')); });
+      /* v3.208 — 학습관 탭 키보드: ←/→ 이전·다음 · Home/End 처음·끝 (고르면 바로 활성화) */
+      t.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+        var i = tabs.indexOf(t);
+        if (i < 0 || tabs.length < 2) return;
+        e.preventDefault();
+        var n = k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[n].focus();
+        tabs[n].click();
+      });
     });
+    /* 초기 roving — 활성 탭 하나만 Tab 정지점 */
+    var curTab = tabs.filter(function (x) { return x.classList.contains('is-active'); })[0] || tabs[0];
+    tabs.forEach(function (x) { x.tabIndex = (x === curTab) ? 0 : -1; });
     TAB.activate = activateTab;
   }
 

@@ -222,11 +222,11 @@ body.red #bwSplash .bws-veil{
           <div class="more-find" role="search">
             <div class="mf-box">
               <span class="mf-ico" aria-hidden="true">🔎</span>
-              <input id="siteFind" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="기능 찾기 — 구름 · 유성우 · 퀴즈" aria-label="사이트 기능 찾기">
+              <input id="siteFind" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="기능 찾기 — 구름 · 유성우 · 퀴즈" aria-label="사이트 기능 찾기" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="siteFindList">
               <button class="mf-x" type="button" id="siteFindClear" aria-label="검색어 지우기" hidden>✕</button>
             </div>
             <p class="mf-note" id="siteFindNote" role="status" hidden></p>
-            <div class="mf-list" id="siteFindList" role="list" hidden></div>
+            <div class="mf-list" id="siteFindList" role="listbox" aria-label="기능 찾기 결과" hidden></div>
           </div>
           <div class="more-group more-group-lead" role="group" aria-label="사용 설명서">
             <a href="#manual" class="more-item more-item-lead" role="menuitem" id="moreManualLink">
@@ -309,7 +309,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.207</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.208</p>
         </div>
       </div>
     </div>
@@ -840,7 +840,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">전천 지도</p>
       <h2>지금 하늘을 <span class="grad">한 장에</span></h2>
-      <p class="section-sub">머리 위 하늘 전체를 한 장에 펼칩니다. 은하수, 별, 행성, 달을 누르면 고도와 방위, 출몰 시각이 열리고, 아래 도크로 밤새 움직임을 재생합니다.</p>
+      <p class="section-sub">머리 위 하늘 전체를 한 장에 펼칩니다. 은하수·별·행성·달을 누르면 고도·방위·출몰 시각이 열리고, 아래 도크로 밤새 움직임을 재생합니다.</p>
     </div>
     <div class="grid-1">
       <!-- 전천 지도 -->
@@ -1247,7 +1247,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">💬 공유 게시판 · 별을 보는 사람들</p>
       <h2>같은 하늘을 본 <span class="grad">사람들의 이야기</span></h2>
-      <p class="section-sub">관측 후기, 장비와 요령, 궁금한 것을 나눕니다. 글마다 👍 공감과 댓글을 달 수 있습니다. 욕설·광고·개인정보(주소·전화번호)는 쓰지 말아 주세요.</p>
+      <p class="section-sub">관측 후기·장비·궁금한 것을 나눕니다. 글마다 👍 공감과 댓글. 욕설·광고·개인정보(주소·전화번호)는 쓰지 말아 주세요.</p>
     </div>
     <div class="bd-bar">
       <div class="chip-row" id="bdChips" role="group" aria-label="게시판 분류"></div>
@@ -1531,7 +1531,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">천문 뉴스</p>
       <h2>오늘 우주에서는 <span class="grad">무슨 일</span>이 있었을까요</h2>
-      <p class="section-sub">천문학 발견, 천체 현상, 로켓 발사, 우주탐사 소식을 모았습니다. 기사를 누르면 요약과 원문 링크가 열리고, 인터넷이 끊겨도 최근 소식은 남습니다.</p>
+      <p class="section-sub">천문학 발견·천체 현상·로켓 발사·우주탐사 소식. 기사를 누르면 요약과 원문 링크가 열리고, 인터넷이 끊겨도 최근 소식은 남습니다.</p>
     </div>
     <div id="newsApp"></div>
   </div>
@@ -1566,14 +1566,14 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">촬영 · 광학 계산기</p>
       <h2>감이 아니라 <span class="grad">계산</span>으로 찍습니다</h2>
-      <p class="section-sub">별 점상 노출, 망원경 배율·시야·사출동공, 등급과 거리 변환을 실제 공식으로 계산합니다. 「별 점상 노출」에서 노출을 바꾸면 <b>별이 얼마나 늘어나는지 그림</b>으로 보입니다.</p>
+      <p class="section-sub">별 점상 노출, 망원경 배율·시야·사출동공, 등급·거리 변환을 실제 공식으로 계산합니다. 노출을 바꾸면 <b>별이 늘어나는 모습을 그림</b>으로 보입니다.</p>
     </div>
 
     <div class="lab-tabs" role="tablist" id="labTabs">
-      <button class="lab-tab is-active" role="tab" data-tab="exposure" aria-selected="true">별 점상 노출</button>
-      <button class="lab-tab" role="tab" data-tab="optics" aria-selected="false">망원경 광학</button>
-      <button class="lab-tab" role="tab" data-tab="magnitude" aria-selected="false">등급 · 거리</button>
-      <button class="lab-tab" role="tab" data-tab="fov" aria-selected="false">시야 시뮬레이터</button>
+      <button class="lab-tab is-active" role="tab" data-tab="exposure" aria-selected="true" tabindex="0">별 점상 노출</button>
+      <button class="lab-tab" role="tab" data-tab="optics" aria-selected="false" tabindex="-1">망원경 광학</button>
+      <button class="lab-tab" role="tab" data-tab="magnitude" aria-selected="false" tabindex="-1">등급 · 거리</button>
+      <button class="lab-tab" role="tab" data-tab="fov" aria-selected="false" tabindex="-1">시야 시뮬레이터</button>
     </div>
 
     <!-- 노출 계산기 -->
@@ -1786,7 +1786,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head mn-head">
       <p class="eyebrow">📘 패럴랙스 사용 설명서</p>
       <h2>기능이 많아도, <span class="grad">30초</span>면 시작합니다</h2>
-      <p class="section-sub">세 단계로 오늘 밤 하늘을 엽니다. 아래 카드에서 필요한 기능을 누르면 그 화면으로 바로 가고, 버튼과 제스처는 맨 아래 <b>조작 사전</b>에 한 줄씩 있습니다.</p>
+      <p class="section-sub">세 단계로 오늘 밤 하늘을 엽니다. 카드를 누르면 그 화면으로 바로 가고, 버튼·제스처는 맨 아래 <b>조작 사전</b>에 한 줄씩 있습니다.</p>
     </div>
 
     <div class="mn-block">
@@ -2170,9 +2170,9 @@ body.red #bwSplash .bws-veil{
     <div class="panel mp-mine" id="mpMine">
       <div class="panel-head"><h2>📚 내가 남긴 것</h2><span class="panel-note" id="mpMineNote">로그인하면 내 글·사진·댓글이 모입니다</span></div>
       <div class="chip-row" id="mpTabs" role="tablist" aria-label="내가 남긴 것">
-        <button class="chip is-active" type="button" role="tab" aria-selected="true" data-mp-tab="posts">📝 내 게시글</button>
-        <button class="chip" type="button" role="tab" aria-selected="false" data-mp-tab="photos">📸 내 사진</button>
-        <button class="chip" type="button" role="tab" aria-selected="false" data-mp-tab="comments">💬 내 댓글</button>
+        <button class="chip is-active" type="button" role="tab" aria-selected="true" data-mp-tab="posts" tabindex="0">📝 내 게시글</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-mp-tab="photos" tabindex="-1">📸 내 사진</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-mp-tab="comments" tabindex="-1">💬 내 댓글</button>
       </div>
       <div class="mp-list" id="mpList" aria-live="polite"></div>
     </div>

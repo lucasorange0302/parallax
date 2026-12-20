@@ -2273,9 +2273,10 @@
   /* ------------------------------------------------------ 오늘 밤 추천 목록 */
   function renderTargets(c) {
     const tiers = D.equipmentTiers;
-    $('#tierTabs').innerHTML = tiers.map(function (t) {
+    const tierEl = $('#tierTabs');
+    tierEl.innerHTML = tiers.map(function (t) {
       return '<button class="tier-tab' + (t.level === state.equip ? ' is-active' : '') + '" data-tier="' + t.level +
-        '" role="tab" aria-selected="' + (t.level === state.equip) + '">' + esc(t.name) + '</button>';
+        '" role="tab" aria-selected="' + (t.level === state.equip) + '" tabindex="' + (t.level === state.equip ? '0' : '-1') + '">' + esc(t.name) + '</button>';
     }).join('');
     $$('#tierTabs .tier-tab').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -2283,6 +2284,24 @@
         renderTargets(state.last);
       });
     });
+    /* v3.208 — 장비 단계 탭 키보드: ←/→ 이전·다음 · Home/End 처음·끝. 고르면 다시 그려지므로
+       같은 단계 버튼을 다시 찾아 초점을 돌려줍니다. 한 묶음에 Tab 정지점은 하나(roving). */
+    if (!tierEl.__tierKeys) {
+      tierEl.__tierKeys = true;
+      tierEl.addEventListener('keydown', function (e) {
+        const k = e.key;
+        if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+        const tabs = $$('#tierTabs .tier-tab');
+        const i = tabs.indexOf(document.activeElement);
+        if (i < 0 || tabs.length < 2) return;
+        e.preventDefault();
+        const n = k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        const lv = tabs[n].getAttribute('data-tier');
+        tabs[n].click();
+        const nb = $$('#tierTabs .tier-tab').filter(function (b) { return b.getAttribute('data-tier') === lv; })[0];
+        if (nb) nb.focus();
+      });
+    }
 
     const recs = recommend(c, state.equip, 10);
     const box = $('#tonightTargets');
@@ -10671,7 +10690,13 @@
      → 누른 자리에서 가장 가까운 마커(손끝 반경 20px)를 고르고, 점·숫자·이름표를 직접 누르면 그 마커.
      21px 화면 제목(.section-head h2)이 두 줄일 때 마지막 줄에 한 낱말만 남던 것 → text-wrap: balance.
      우주 기록관 카드 「2019 년 4월 10일」·「274 개 확인」 → 「2019년 4월 10일」·「274개 확인」. */
-  const APP_PATCH = '117';
+  /* v3.208 — 08시 대규모 업데이트: 「기능 찾기 ARIA 콤보박스 · 탭 위젯 키보드(오늘밤·도감·학습관·실험실·마이페이지) · 문구 다듬기 · 학습관 탭 페이드」 —
+     기능 찾기(#siteFind) 검색창에 role="combobox" · aria-expanded · aria-controls · aria-activedescendant,
+     결과 목록 role="listbox" · 항목 role="option" · aria-selected 로 화면 낭독기까지 지금 고른 결과를 읽게 함.
+     탭 묶음 7개(오늘 밤 장비 단계 · 도감 · 학습관 3종 · 실험실 계산기 · 마이페이지 「내가 남긴 것」)에
+     ←/→ 이전·다음 · Home/End 처음·끝 · 한 묶음에 Tab 정지점 하나(roving tabindex) — 도감 탭에 Home/End 추가.
+     안내 문구 5줄 428 → 370자(13.6%↓) · 학습관 탭 전환 페이드(.2s). */
+  const APP_PATCH = '118';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -15913,12 +15938,31 @@
     // 랩 탭
     $$('.lab-tab').forEach(function (t) {
       t.addEventListener('click', function () {
-        $$('.lab-tab').forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-selected', 'false'); });
-        t.classList.add('is-active');
-        t.setAttribute('aria-selected', 'true');
+        $$('.lab-tab').forEach(function (x) {
+          const on = x === t;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+          x.tabIndex = on ? 0 : -1;          // v3.208 — 한 묶음에 Tab 정지점 하나(roving)
+        });
         $$('.lab-panel').forEach(function (p) { p.classList.remove('is-active'); });
         $('#tab-' + t.getAttribute('data-tab')).classList.add('is-active');
       });
+      /* v3.208 — 계산기 탭 키보드: ←/→ 이전·다음 · Home/End 처음·끝 */
+      t.addEventListener('keydown', function (e) {
+        const k = e.key;
+        if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+        const tabs = $$('.lab-tab');
+        const i = tabs.indexOf(t);
+        if (i < 0 || tabs.length < 2) return;
+        e.preventDefault();
+        const n = k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[n].focus();
+        tabs[n].click();
+      });
+    });
+    /* 초기 roving — 활성 계산기 탭 하나만 Tab 정지점 (index.html 에도 표시해 둠) */
+    $$('.lab-tab').forEach(function (x) {
+      x.tabIndex = x.classList.contains('is-active') ? 0 : -1;
     });
 
     // 계산기 입력
@@ -16987,10 +17031,12 @@
         try { history.replaceState(null, '', key === 'const' ? '#constellations' : '#catalog'); } catch (e) {}
       });
       t.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
         e.preventDefault();
         const i = tabs.indexOf(t);
-        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        const n = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1
+          : (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        const next = tabs[n];
         next.focus();
         next.click();
       });

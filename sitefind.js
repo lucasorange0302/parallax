@@ -199,14 +199,23 @@ window.SkyFind = (function () {
   }
 
   function render() {
-    var box = $('#siteFindList'), note = $('#siteFindNote'), m = menu();
+    var box = $('#siteFindList'), note = $('#siteFindNote'), m = menu(), inp = $('#siteFind');
     if (!box || !note || !m) return;
     var q = ST.q.trim();
+    /* v3.208 — 화면 낭독기가 결과 목록의 펼쳐짐과 지금 고른 항목을 읽도록 ARIA 연결
+       (검색창 role="combobox" · aria-controls="siteFindList" · aria-activedescendant). */
+    function setActive(id) {
+      if (!inp) return;
+      if (id) inp.setAttribute('aria-activedescendant', id);
+      else inp.removeAttribute('aria-activedescendant');
+    }
     if (!q) {
       m.classList.remove('is-finding');
       box.hidden = true;
       note.hidden = true;
       box.innerHTML = '';
+      if (inp) inp.setAttribute('aria-expanded', 'false');
+      setActive('');
       return;
     }
     m.classList.add('is-finding');
@@ -219,15 +228,17 @@ window.SkyFind = (function () {
         '<a href=\"#manual\">사용 설명서에서 전체 목록 보기</a>';
     }
     box.hidden = ST.rows.length === 0;
+    if (inp) inp.setAttribute('aria-expanded', ST.rows.length ? 'true' : 'false');
     box.innerHTML = ST.rows.map(function (r, n) {
       var f = r.f;
-      return '<a class="mf-item" href="#" data-mf="' + n + '">' +
+      return '<a class="mf-item" id="mf-opt-' + n + '" role="option" aria-selected="false" href="#" data-mf="' + n + '">' +
         '<span class="mf-ico" aria-hidden="true">' + f.i + '</span>' +
         '<span class="mf-txt"><b>' + esc(f.t) + '</b><small>' +
           (hubOf(f) ? '<span class="mf-hub">' + esc(hubOf(f)) + '</span> · ' : '') + esc(f.s) + '</small></span>' +
         (f.a ? '<span class="mf-tag">바로 실행</span>' : '') + '</a>';
     }).join('');
     ST.act = -1;
+    setActive('');
   }
 
   function reset() {
@@ -260,7 +271,11 @@ window.SkyFind = (function () {
         ST.act = e.key === 'ArrowDown'
           ? (ST.act + 1) % items.length
           : (ST.act <= 0 ? items.length - 1 : ST.act - 1);
-        items.forEach(function (a, n) { a.classList.toggle('is-act', n === ST.act); });
+        items.forEach(function (a, n) {
+          a.classList.toggle('is-act', n === ST.act);
+          a.setAttribute('aria-selected', n === ST.act ? 'true' : 'false');
+        });
+        inp.setAttribute('aria-activedescendant', items[ST.act].id);
         items[ST.act].scrollIntoView({ block: 'nearest' });
       } else if (e.key === 'Enter') {
         e.preventDefault();
