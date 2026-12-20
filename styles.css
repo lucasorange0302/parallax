@@ -8489,3 +8489,42 @@ html[data-layout="desktop"] .search-box.search-sm,
 html[data-layout="desktop"] .ms-search { min-height: 44px; padding-top: 0; padding-bottom: 0; }
 .link-btn { min-height: 44px; }
 body.red ::selection { background: rgba(255, 120, 80, .30); }
+
+/* ==========================================================================
+   v3.214 — 「맨 위로」 버튼 + 표 머리글 scope
+   ① 긴 화면(설명서·공지 185개·가이드·기록관 등)을 640px 넘게 내려 읽을 때만
+      왼쪽 아래에 44px 원형 버튼이 부드럽게 떠오릅니다. 화면 맨 위로 돌아가며
+      초점은 지금 화면 제목으로 옮깁니다(views.js wireToTop).
+      · 폰: 하단 탭 바(61px) 위 · 왼쪽 14px — 떠다니는 쿠키(오른쪽)와 겹치지 않게.
+      · 데스크톱: 레일(248px)과 본문 여백(36px) 사이 통로(240px) · 아래 24px — 글자를 가리지 않음.
+        1000px 아래(레일 접힘)는 왼쪽 16px · 아래 20px.
+      · 레드라이트에서는 붉은 톤 · reduced-motion 이면 전환 없음.
+   ========================================================================== */
+.to-top {
+  position: fixed; left: 14px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 88;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--border-hi); background: rgba(12, 18, 32, .84); color: var(--text);
+  cursor: pointer; box-shadow: 0 8px 22px rgba(0, 0, 0, .45);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  opacity: 0; visibility: hidden; transform: translateY(8px) scale(.96); pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s,
+              background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.to-top.is-shown {
+  opacity: .94; visibility: visible; transform: none; pointer-events: auto;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s,
+              background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.to-top svg { width: 20px; height: 20px; display: block; }
+.to-top:hover { background: rgba(20, 28, 46, .95); border-color: var(--accent); color: var(--accent); }
+.to-top:active { transform: scale(.94); }
+.to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body.red .to-top { background: rgba(30, 10, 6, .9); border-color: rgba(255, 120, 80, .45); color: #ffd0bf; }
+body.red .to-top:hover { border-color: #ff8a5c; color: #ffb08f; }
+@media (prefers-reduced-motion: reduce) {
+  .to-top, .to-top.is-shown { transition: none; }
+}
+html[data-layout="desktop"] .to-top { left: 240px; bottom: 24px; }
+@media (max-width: 1000px) {
+  html[data-layout="desktop"] .to-top { left: 16px; bottom: 20px; }
+}

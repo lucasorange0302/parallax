@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.212 → v3.213 — 「건너뛰기 링크·화면 이름 · 검색칸 초점 통일 · 데스크톱·태블릿 입력칸 44px · 안내 문구 3차 다듬기」
+"""🚀 PARALLAX v3.212 → v3.214 — 「건너뛰기 링크·화면 이름 · 검색칸 초점 통일 · 데스크톱·태블릿 입력칸 44px · 안내 문구 3차 다듬기」
 
   19시 회차(실행 19:05~). 수정 전 v3.212 실서버는 가로 넘침 0 · 콘솔 0 · 깨진 그림 0 · 잘림 0 ·
   대비 AA 미달 0(.grad·버튼 그라디언트 제외) · 레드라이트 0 이었고, 남은 체감 문제를 네 곳에서 찾았습니다.
@@ -82,10 +82,10 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.213 (APP_PATCH 123 · RELEASE 39)',
-       "const APP_PATCH = '123'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.214 (APP_PATCH 123 · RELEASE 39)',
+       "const APP_PATCH = '124'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.8', "var VERSION = '2026-12-20.8'" in sw)
+    ok('A2 캐시 2026-12-20.9', "var VERSION = '2026-12-20.9'" in sw)
     ok('A3 views.js — 화면 이름표 20 · document.title 갱신 · #viewAnnounce 알림(첫 show 제외) · 건너뛰기 링크 처리',
        "var LABELS = {" in views and "today: '오늘 밤'" in views and "notices: '공지사항'" in views
        and "var nextTitle = label + ' · ' + baseTitle;" in views and "document.title = nextTitle;" in views
@@ -116,24 +116,24 @@ def part_a():
     plain_idx = re.sub('<[^>]+>', '', idx)
     ok('A9 안내 문구 9줄 새 문장 — index.html 에 그대로 9개 · 옛 문구 9개 사라짐',
        all(t in plain_idx for _, t, _ in NEW_COPY) and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A10 README 첫 절이 19시 v3.213', readme.lstrip().startswith('## 2026-12-20 19시') and '「v3.213」' in readme[:4000], readme[:60])
-    ok('A11 data-notices.js — v3.213 · 공지 185개 · 2026-12-20 생성',
-       ntc.count('"v": "3.213"') == 1 and ntc.count('"v": "3.212"') == 1
-       and re.search(r'생성 2026-12-20 · 185개', ntc) is not None and ntc.count('"i": ') == 185,
+    ok('A10 README 첫 절이 19시 v3.214', readme.lstrip().startswith('## 2026-12-20 21시') and '「v3.214」' in readme[:4000], readme[:60])
+    ok('A11 data-notices.js — v3.214 · 공지 186개 · 2026-12-20 생성',
+       ntc.count('"v": "3.214"') == 1 and ntc.count('"v": "3.213"') == 1
+       and re.search(r'생성 2026-12-20 · 186개', ntc) is not None and ntc.count('"i": ') == 186,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.213' % f, '>PARALLAX v3.213</p>' in html)
+        ok('A12 %s 표기 v3.214' % f, '>PARALLAX v3.214</p>' in html)
     ok('A13 일정·정보 최종 확인일 2026.12.20 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
-    ok('A14 단일 파일판 — 건너뛰기·화면 이름·검색 초점·44px·판 v3.213',
+    ok('A14 단일 파일판 — 건너뛰기·화면 이름·검색 초점·44px·판 v3.214',
        "live.id = 'viewAnnounce';" in single and "okHead = focusHead();" in single
        and '.ms-search:focus-within, .nt-search:focus-within, .mf-box:focus-within { border-color: var(--accent); }' in single
        and 'html[data-layout="desktop"] select { min-height: 44px; }' in single
        and '<main id="mainContent" tabindex="-1">' in single
-       and "APP_PATCH = '123'" in single and '>PARALLAX v3.213</p>' in single, '')
+       and "APP_PATCH = '124'" in single and '>PARALLAX v3.214</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 건너뛰기 링크

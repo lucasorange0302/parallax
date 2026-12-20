@@ -309,7 +309,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.213</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.214</p>
         </div>
       </div>
     </div>
@@ -541,7 +541,7 @@ body.red #bwSplash .bws-veil{
       <div class="table-scroll planet-scroll" tabindex="0" role="region" aria-label="오늘 밤 행성 표 — 가로로 스크롤">
         <table class="data-table" id="planetTable">
           <thead><tr>
-            <th>행성</th><th>등급</th><th>고도</th><th>방위</th><th>시지름</th><th><span class="term" data-tip="그 행성이 지평선 위로 뜨는 시각입니다.">출</span></th><th><span class="term" data-tip="그 행성이 남쪽 하늘에서 가장 높이 오르는 시각입니다.">남중</span></th><th><span class="term" data-tip="그 행성이 지평선 아래로 지는 시각입니다.">몰</span></th><th>관측</th><th>찾기</th>
+            <th scope="col">행성</th><th scope="col">등급</th><th scope="col">고도</th><th scope="col">방위</th><th scope="col">시지름</th><th scope="col"><span class="term" data-tip="그 행성이 지평선 위로 뜨는 시각입니다.">출</span></th><th scope="col"><span class="term" data-tip="그 행성이 남쪽 하늘에서 가장 높이 오르는 시각입니다.">남중</span></th><th scope="col"><span class="term" data-tip="그 행성이 지평선 아래로 지는 시각입니다.">몰</span></th><th scope="col">관측</th><th scope="col">찾기</th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -690,7 +690,7 @@ body.red #bwSplash .bws-veil{
             <label class="ltc-date"><span>날짜</span><input type="date" id="ltcDate"></label>
             <label class="ltc-time"><span>시각</span><input type="time" id="ltcTime" step="300"></label>
           </div>
-          <p class="ltc-note">0~11시는 그 밤의 다음 날 새벽으로 계산합니다. 다이얼을 한 바퀴 돌리면 자정을 지나 다음 날로 이어집니다.</p>
+          <p class="ltc-note">0~11시는 그 밤의 다음 날 새벽입니다. 다이얼을 한 바퀴 돌리면 자정을 지나 다음 날로 이어집니다.</p>
         </div>
         <!-- 🔭 장비 화각 가이드 (fov.js) -->
         <div class="live-time-card fov-card" id="fovCard" hidden></div>
@@ -766,7 +766,7 @@ body.red #bwSplash .bws-veil{
             </button>
             <span class="lo-state" id="liveCompState">켜짐</span>
           </div>
-          <p class="lo-note" id="liveCompNote">실내에서 방위가 틀어지면 <b>추적 중 좌우로 드래그</b>해 방위를 직접 맞추세요. 한 번 맞추면 나침반이 흔들려도 자이로가 그 방향을 지킵니다.</p>
+          <p class="lo-note" id="liveCompNote">실내에서는 방위가 틀어지기 쉽습니다. <b>추적 중 좌우로 드래그</b>해 맞추면, 나침반이 흔들려도 자이로가 그 방향을 지킵니다.</p>
           <!-- v3.92 — 🌐 지역별 자북 편각(Magnetic Declination) 자동 보정 · 현재 위치의 편각 표시 -->
           <div class="lo-head lo-head-decl">
             <button class="lo-switch" id="liveMagDecl" type="button" role="switch" aria-checked="true" aria-pressed="true" aria-labelledby="liveMagDeclLbl">
@@ -826,7 +826,7 @@ body.red #bwSplash .bws-veil{
       </div>
 
       <div class="live-foot">
-        <div class="live-day-hint" id="liveDayHint" hidden>지금은 낮입니다 — 화면은 밤하늘 기준이라 별이 보이지만, 실제 낮 하늘에서는 잘 보이지 않습니다. <b class="ldh-key">🕒 시각</b>에서 밤으로 바꿔 보세요.</div>
+        <div class="live-day-hint" id="liveDayHint" hidden>지금은 낮입니다 — 화면은 밤하늘 기준입니다. 실제 낮 하늘에서는 별이 잘 보이지 않으니 <b class="ldh-key">🕒 시각</b>에서 밤으로 바꿔 보세요.</div>
         <div class="live-inview" id="liveInView"></div>
         <p class="live-help" id="liveHelp">드래그하거나 <b>북·동·남·서·천정</b> 버튼으로 돌려 보세요. 센서는 보안 연결에서만 동작합니다(iOS는 권한 허용 필요).</p>
       </div>
@@ -975,7 +975,7 @@ body.red #bwSplash .bws-veil{
           </button>
           <span class="culture-note" id="conCultureNote">서양 IAU 88별자리 · 그리스·로마 신화</span>
         </div>
-        <p class="cat-panel-lead" id="conLead">한국 하늘 33~38°N에서 뜨는 IAU 별자리 88개를 빠짐없이 담았습니다. 카드를 누르면 설명이 열리고, <b>🎯</b>를 누르면 라이브 하늘 뷰가 그 별자리로 돌아갑니다.</p>
+        <p class="cat-panel-lead" id="conLead">한국 하늘 33~38°N에서 뜨는 IAU 별자리 88개를 모두 담았습니다. 카드를 누르면 설명이, <b>🎯</b>를 누르면 라이브 하늘이 그 별자리로 돌아갑니다.</p>
         <div class="panel">
           <div class="con-tools">
             <input type="search" id="conSearch" class="con-search" placeholder="별자리 이름 · 영문 · 약자로 찾기" aria-label="별자리 검색">
@@ -1059,7 +1059,7 @@ body.red #bwSplash .bws-veil{
       <div class="skc-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
       <div class="skc-grid" id="skcGrid" aria-label="관측 지수와 천문 일정 달력"></div>
       <p class="skc-legend"><span><i class="skc-lg lg-t4" aria-hidden="true"></i>80 이상 최상</span><span><i class="skc-lg lg-t3" aria-hidden="true"></i>60–79 양호</span><span><i class="skc-lg lg-t2" aria-hidden="true"></i>40–59 보통</span><span><i class="skc-lg lg-t1" aria-hidden="true"></i>39 이하 어려움</span><span><i class="skc-lg lg-ev" aria-hidden="true"></i>천문 일정</span><span><i class="skc-lg lg-today" aria-hidden="true"></i>오늘</span></p>
-      <p class="skc-hint">칸 색·숫자는 그 밤 관측 지수(0~100)입니다. 달 밝기·<b>달이 떠 있던 시간</b>·Bortle·어두운 시간으로 계산하고, 예보 범위(앞 16일) 안의 날은 구름·강수까지 반영합니다. <span id="skcCeil"></span> 밤 10시에 달이 지평선 아래면 밝기 % 대신 <b>뜨는(↑)·지는(↓) 시각</b>, 그 밤 내내 달이 없으면 <b>달 없음</b>을 적습니다. 날짜를 누르면 그 밤의 「오늘 밤」이 열립니다.</p>
+      <p class="skc-hint">칸 색·숫자는 그 밤 관측 지수(0~100)입니다. 달 밝기·<b>달이 떠 있던 시간</b>·Bortle·어두운 시간으로 계산하고, 앞 16일 예보 범위 안의 날은 구름·강수도 반영합니다. <span id="skcCeil"></span> 밤 10시에 달이 지평선 아래면 밝기 % 대신 <b>뜨는(↑)·지는(↓) 시각</b>, 그 밤 내내 없으면 <b>달 없음</b>입니다. 날짜를 누르면 그 밤 「오늘 밤」이 열립니다.</p>
     </div>
 
     <div class="panel dday-panel">
@@ -1153,7 +1153,7 @@ body.red #bwSplash .bws-veil{
       <span class="site-count" id="siteCount" aria-live="polite"></span>
     </div>
     <p class="site-wx-note" id="siteWxNote" hidden></p>
-    <p class="site-warn-note"><b>정보 최종 확인일 2026.12.20.</b> 운영 시간·요금·예약은 방문 전에 공식 홈페이지·전화로 확인하세요. 야간 관측은 날씨에 따라 취소되고, 흐리면 영상·강의로 대체되기도 합니다. 산길 야간 운전·결빙 주의.</p>
+    <p class="site-warn-note"><b>정보 최종 확인일 2026.12.20.</b> 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림이면 취소 또는 영상·강의로 대체되며, 산길 야간 운전·결빙에 주의하세요.</p>
     <div class="site-grid" id="siteGrid"></div>
   </div>
   </div>
@@ -1393,7 +1393,7 @@ body.red #bwSplash .bws-veil{
       <div class="panel-head"><h2>별 보러 갔는데 아무것도 안 보였다 — 실패 원인 14가지</h2><span class="panel-note">대부분은 하늘 문제가 아니라 준비 문제입니다</span></div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="실패 원인 14가지 표 — 가로로 스크롤">
         <table class="data-table failure-table">
-          <thead><tr><th>#</th><th>실패 원인</th><th>실제로 일어나는 일</th><th>해결</th></tr></thead>
+          <thead><tr><th scope="col">#</th><th scope="col">실패 원인</th><th scope="col">실제로 일어나는 일</th><th scope="col">해결</th></tr></thead>
           <tbody id="failureTable"></tbody>
         </table>
       </div>
@@ -1696,7 +1696,7 @@ body.red #bwSplash .bws-veil{
       <div class="calc-layout">
         <div class="calc-inputs">
           <h3>내 장비로 무엇이 얼마나 크게 보일까</h3>
-          <p class="calc-help">망원경+아이피스 또는 카메라+렌즈를 넣으면 실제 시야각을 계산해, 보름달(0.52°)·목성·M42(85′×60′)·M31(178′×63′)이 화면에 어느 크기로 들어오는지 그려 줍니다.</p>
+          <p class="calc-help">망원경+아이피스 또는 카메라+렌즈의 실제 시야각을 계산해, 보름달(0.52°)·목성·M42(85′×60′)·M31(178′×63′)이 화면에 들어오는 크기를 그려 줍니다.</p>
           <div class="seg-row" role="group" aria-label="장비 종류">
             <button class="seg-btn is-active" data-fovmode="scope" type="button" aria-pressed="true">망원경 + 아이피스</button>
             <button class="seg-btn" data-fovmode="camera" type="button" aria-pressed="false">카메라 + 렌즈</button>
@@ -2193,7 +2193,7 @@ body.red #bwSplash .bws-veil{
       <a href="https://www.imo.net/" target="_blank" rel="noopener">IMO 유성우 자료</a>
       <a href="https://eclipse.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA Eclipse</a>
     </div>
-    <p class="footer-note"><b>패럴랙스지도.html</b>은 인터넷 연결 없이도 열리는 저장용 한 파일 페이지입니다. 계산값은 근사 천문 공식으로 만든 참고값입니다. 안전한 관측을 위해 사유지·통제구역에 출입하지 말고, 태양을 망원경·쌍안경으로 직접 보지 마세요.</p>
+    <p class="footer-note"><b>패럴랙스지도.html</b>은 인터넷 없이 열리는 저장용 한 파일 페이지입니다. 계산값은 근사 천문 공식의 참고값입니다. 사유지·통제구역에 출입하지 말고, 태양을 망원경·쌍안경으로 직접 보지 마세요.</p>
   </div>
 </footer>
 
@@ -2222,7 +2222,7 @@ body.red #bwSplash .bws-veil{
       <button class="btn btn-ghost" type="button" id="ncShare" hidden>공유</button>
       <button class="btn btn-ghost" type="button" id="ncCopy" hidden>복사</button>
     </div>
-    <p class="nc-hint" id="ncHint">「이미지로 저장」을 누르면 내려받기 폴더에 PNG 로 저장됩니다. 위 카드를 길게 눌러 저장할 수도 있습니다.</p>
+    <p class="nc-hint" id="ncHint">「이미지로 저장」은 내려받기 폴더에 PNG로 저장합니다. 위 카드를 길게 눌러 저장할 수도 있습니다.</p>
   </div>
 </div>
 
@@ -2245,6 +2245,9 @@ body.red #bwSplash .bws-veil{
     <div id="newsModalBody"></div>
   </div>
 </div>
+
+<!-- v3.214 — 맨 위로 (긴 화면에서만 아래 왼쪽에 떠오름 · 44px) -->
+<button type="button" class="to-top" id="toTop" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
 <!-- 하단 탭 바 (모바일판) — 화면 최하단에서 이동, 본문을 가리지 않음 -->
 <nav class="tabbar" id="tabBar" aria-label="화면 이동">

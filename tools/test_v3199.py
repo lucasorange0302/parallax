@@ -97,9 +97,9 @@ def part_a():
     ntc = (ROOT / 'notices.js').read_text(encoding='utf-8')
     notices = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.199', "const APP_PATCH = '123'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.199', "const APP_PATCH = '124'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.4', "var VERSION = '2026-12-20.8'" in sw)
+    ok('A2 캐시 2026-12-19.4', "var VERSION = '2026-12-20.9'" in sw)
     ok('A3 명소 카드 Bortle — 정수는 .0 을 뗌 (kr-map 목록과 한 꼴 · 4.5 는 그대로)',
        "Bortle ' + nf(s.bortle, 1).replace(/\\.0$/, '') + ' 추정</span>" in app, '')
     ok('A4 기록관 「배」 5장 — 값 쪽에 「배」, 단위는 caption (옛 「태양 질량 배」 0)',
@@ -142,12 +142,12 @@ def part_a():
        and '>🌙 오늘 밤 22:00으로 보기</button>' in single and '<b>시야 1′~180°</b>' in single
        and "'% · 월령 ' + nf(c.phase.age, 1) + '일'" in single
        and "font-size: .66rem; font-weight: 700; letter-spacing: .05em; color: var(--faint);" in single, '')
-    ok('A13 README 첫 절이 08시 v3.199', readme.lstrip().startswith('## 2026-12-20 19시') and '「v3.213」' in readme[:3000],
+    ok('A13 README 첫 절이 08시 v3.199', readme.lstrip().startswith('## 2026-12-20 21시') and '「v3.214」' in readme[:3000],
        readme[:60])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A14 %s 표기 v3.199' % f, '>PARALLAX v3.213</p>' in html)
-    ok('A15 단일 파일판 표기 v3.199', '>PARALLAX v3.213</p>' in single)
+        ok('A14 %s 표기 v3.199' % f, '>PARALLAX v3.214</p>' in html)
+    ok('A15 단일 파일판 표기 v3.199', '>PARALLAX v3.214</p>' in single)
     m = re.search(r'생성 2026-12-20 · (\d+)개', notices)
     ok('A16 data-notices.js — v3.199 · 공지 171개 이상', '"v": "3.199"' in notices and bool(m) and int(m.group(1)) >= 171,
        m.group(1) if m else None)

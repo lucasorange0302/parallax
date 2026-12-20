@@ -69,9 +69,9 @@ def part_source():
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.198', "const APP_PATCH = '123'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '124'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.8'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.9'" in sw)
     ok('A3 app.js — minus 헬퍼 · nf() 가 음수면 U+2212(−) 로',
        "const minus = function (s) { return String(s).replace(/^-(?=\\d)/, '\\u2212'); };" in app
        and "const nf = function (v, d) { return minus(Number(v).toFixed(d == null ? 0 : d)); };" in app, '')
@@ -105,17 +105,17 @@ def part_source():
        and '95 K(−178°C)' in (ROOT / 'space-data.js').read_text(encoding='utf-8')
        and '오리온 성운 −5°' in (ROOT / 'index.html').read_text(encoding='utf-8'), '')
     ok('A9 단일 파일판에도 같은 내용',
-       "const minus = function (s)" in single and "APP_PATCH = '123'" in single
+       "const minus = function (s)" in single and "APP_PATCH = '124'" in single
        and '.cc-sc {\n  display: grid; place-items: center; height: 32px;' in single
        and '.mn-row-lead .mn-row-go { color: var(--muted); }' in single
        and '라이브 하늘에서 찾기</b>를 누르면' in single and 'rec-guide">카드를 누르면 펼쳐져요' not in single
        and '오리온 성운 −5°' in single, '')
     ok('A10 README 첫 절이 v3.198',
-       readme.lstrip().startswith('## 2026-12-20 19시') and '「v3.213」' in readme[:3000], readme[:50])
+       readme.lstrip().startswith('## 2026-12-20 21시') and '「v3.214」' in readme[:3000], readme[:50])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.198' % f, '>PARALLAX v3.213</p>' in html)
-    ok('A12 단일 파일판 표기 v3.198', '>PARALLAX v3.213</p>' in single)
+        ok('A11 %s 표기 v3.198' % f, '>PARALLAX v3.214</p>' in html)
+    ok('A12 단일 파일판 표기 v3.198', '>PARALLAX v3.214</p>' in single)
 
 
 # ---------------------------------------------------------------- B. 390 실측

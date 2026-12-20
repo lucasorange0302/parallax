@@ -687,6 +687,45 @@
     });
   }
 
+
+  /* v3.214 — 「맨 위로」 버튼 (#toTop)
+     · 640px 넘게 내려 읽을 때만 .is-shown 으로 떠오릅니다(숨김은 visibility:hidden — 초점·낭독기에서 빠짐).
+     · 누르면 맨 위로(모션 줄이기면 곧바로) + 초점은 지금 화면 제목으로 옮겨 키보드 흐름이 끊기지 않게.
+     · 화면을 바꾸면 맨 위로 가므로(scroll→0) scroll 이벤트가 버튼을 다시 숨깁니다. */
+  var toTopBtn = document.getElementById('toTop');
+  if (toTopBtn) {
+    var TOP_SHOW_Y = 640;
+    var topRaf = 0;
+    var syncToTop = function () {
+      topRaf = 0;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var show = y > TOP_SHOW_Y;
+      if (show === toTopBtn.classList.contains('is-shown')) return;
+      toTopBtn.classList.toggle('is-shown', show);
+      if (show) { toTopBtn.removeAttribute('aria-hidden'); toTopBtn.removeAttribute('tabindex'); }
+      else { toTopBtn.setAttribute('aria-hidden', 'true'); toTopBtn.setAttribute('tabindex', '-1'); }
+    };
+    window.addEventListener('scroll', function () {
+      if (topRaf) return;
+      topRaf = (window.requestAnimationFrame || function (f) { return setTimeout(f, 60); })(syncToTop);
+    }, { passive: true });
+    toTopBtn.setAttribute('aria-hidden', 'true');
+    toTopBtn.setAttribute('tabindex', '-1');
+    toTopBtn.addEventListener('click', function () {
+      var reduce = false;
+      try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e0) { }
+      try { window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' }); }
+      catch (e1) { window.scrollTo(0, 0); }
+      var ok = false;
+      try { ok = focusHead(); } catch (e2) { }
+      if (!ok) {
+        var m = document.getElementById('mainContent');
+        if (m) { try { m.focus({ preventScroll: true }); } catch (e3) { try { m.focus(); } catch (e4) { } } }
+      }
+    });
+    syncToTop();
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); });
   } else {

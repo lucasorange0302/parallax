@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import test_v38 as T
+from playwright.sync_api import sync_playwright
+STATES = ['today','live','skymap','catalog','calendar','sites','plan','board','mysky','learn','guide','glossary','science','records','news','spacearchive','notices','lab','manual','mypage']
+OUT = pathlib.Path('/workspace/screenshots/v3195/_explore'); OUT.mkdir(parents=True, exist_ok=True)
+with sync_playwright() as p:
+    br = p.chromium.launch(args=['--no-sandbox'])
+    srv, base = T.local_server()
+    ctx, pg, errs = T.open_page(br, base, 'desktop.html', '#today', viewport=(1280, 800), mobile=False)
+    pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
+    pg.wait_for_timeout(1600)
+    for st in STATES:
+        pg.evaluate("(s) => { location.hash = '#' + s; }", st); pg.wait_for_timeout(900)
+        pg.screenshot(path=str(OUT / ('1280_%s.png' % st)))
+    ctx.close(); br.close(); srv.shutdown()
+print('done')
