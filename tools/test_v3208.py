@@ -68,9 +68,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.208 (APP_PATCH 118 · RELEASE 39)',
-       "const APP_PATCH = '127'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '128'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-21.1'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-21.2'" in sw)
 
     ok('A3 index.html — #siteFind role="combobox" · aria-autocomplete · aria-expanded · aria-controls="#siteFindList" · 목록 role="listbox"',
        'id="siteFind"' in idx and 'role="combobox"' in idx and 'aria-autocomplete="list"' in idx
@@ -143,18 +143,18 @@ def part_a():
 
     ok('A14 data-notices.js — v3.208 · 공지 180개 · 2026-12-20 생성',
        ntc.count('"v": "3.208"') == 1 and ntc.count('"v": "3.207"') == 1
-       and re.search(r'생성 2026-12-21 · 189개', ntc) is not None and ntc.count('"i": ') == 189,
+       and re.search(r'생성 2026-12-21 · 190개', ntc) is not None and ntc.count('"i": ') == 190,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A15 %s 표기 v3.208' % f, '>PARALLAX v3.217</p>' in html)
+        ok('A15 %s 표기 v3.208' % f, '>PARALLAX v3.218</p>' in html)
     ok('A16 단일 파일판 — 콤보박스 ARIA · 탭 키보드 · 페이드 · 판 v3.208',
        'role="combobox"' in single and 'id="siteFindList" role="listbox"' in single
        and 'const nb = $$(\'#tierTabs .tier-tab\').filter' in single
        and 'b.tabIndex = on ? 0 : -1;' in single and '.learn-panel:not([hidden]) { animation: learnIn .2s' in single
-       and '>PARALLAX v3.217</p>' in single, '')
+       and '>PARALLAX v3.218</p>' in single, '')
     ok('A17 README 첫 절이 08시 v3.208',
-       readme.lstrip().startswith('## 2026-12-21 04시') and '「v3.217」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-21 07시') and '「v3.218」' in readme[:3000], readme[:60])
     ok('A18 일정·정보 최종 확인일 2026.12.21 그대로',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx, '')
     ok('A19 관측 명소 34곳 URL 그대로 · 개인 위치(세마동) 없음',

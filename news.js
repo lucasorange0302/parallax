@@ -576,7 +576,7 @@
     if (!app) return;
     app.innerHTML =
       '<div class="news-head">' +
-      '  <div class="chip-row" id="newsChips">' +
+      '  <div class="chip-row" id="newsChips" role="group" aria-label="뉴스 갈래">' +
       '    <button class="chip is-active" data-news-cat="" aria-pressed="true">전체</button>' +
       '    <button class="chip" data-news-cat="astro" aria-pressed="false">🔭 천문학·관측</button>' +
       '    <button class="chip" data-news-cat="space" aria-pressed="false">🚀 로켓·우주탐사</button>' +

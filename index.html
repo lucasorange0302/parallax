@@ -309,7 +309,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.217</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.218</p>
         </div>
       </div>
     </div>
@@ -482,7 +482,7 @@ body.red #bwSplash .bws-veil{
         <span class="panel-note" id="ddayNote">—</span>
       </div>
       <div class="dday-rail" id="ddayRail"></div>
-      <p class="panel-foot">카드를 누르면 <b>그날 밤 하늘로 이동</b> · 유성우는 복사점, 월식·보름달은 달, 행성은 그 행성 · 점수는 <b>그 밤(17시 → 새벽)</b> 관측 지수 · 자료: KASI · IMO · NASA GSFC</p>
+      <p class="panel-foot">카드를 누르면 <b>그날 밤 하늘로 이동</b> — 유성우는 복사점, 월식·보름달은 달, 행성은 그 행성 · 점수는 <b>그 밤(17시 → 새벽)</b> 관측 지수 · 자료: KASI·IMO·NASA GSFC</p>
     </div>
 
     <!-- 밤 타임라인 -->
@@ -547,7 +547,7 @@ body.red #bwSplash .bws-veil{
           <tbody></tbody>
         </table>
       </div>
-      <p class="panel-foot">출 = 뜨는 시각 · 남중 = 가장 높이 오는 시각 · 몰 = 지는 시각. 「좋음·낮음」은 지금 고도, 「낮」은 해가 뜬 때, 「초저녁·밤중·새벽」은 오늘 밤 보기 좋은 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때입니다.</p>
+      <p class="panel-foot">출·남중·몰 = 뜨는·가장 높이 오는·지는 시각. 「좋음·낮음」은 지금 고도, 「낮」은 해가 뜬 때, 「초저녁·밤중·새벽」은 오늘 밤 보기 좋은 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때.</p>
     </div>
 
     <!-- 시간대별 계획 -->
@@ -902,7 +902,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">천체 · 별자리 도감</p>
       <h2>오늘 밤 볼 수 있는 것들, <span class="grad">전부</span> 여기 있습니다</h2>
-      <p class="section-sub"><b>검색창 하나</b>로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진·상세·라이브 찾기.</p>
+      <p class="section-sub"><b>검색창 하나</b>로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88). 카드를 누르면 사진·상세·라이브 찾기.</p>
     </div>
 
     <div class="cat-tabs" role="tablist" aria-label="도감 보기 전환">
@@ -925,9 +925,9 @@ body.red #bwSplash .bws-veil{
           <span class="fs-vals" id="filterSummaryVals">없음</span>
           <button class="mini-btn fs-btn" type="button" id="filterSummaryBtn" aria-expanded="false" aria-controls="typeFilters equipFilters seasonFilters">필터 열기</button>
         </div>
-        <div class="chip-row" id="typeFilters" data-group="type"></div>
-        <div class="chip-row" id="equipFilters" data-group="equip"></div>
-        <div class="chip-row" id="seasonFilters" data-group="season"></div>
+        <div class="chip-row" id="typeFilters" data-group="type" role="group" aria-label="천체 갈래"></div>
+        <div class="chip-row" id="equipFilters" data-group="equip" role="group" aria-label="장비"></div>
+        <div class="chip-row" id="seasonFilters" data-group="season" role="group" aria-label="계절"></div>
         <div class="sort-row">
           <label class="field field-inline"><span class="field-label">별자리</span>
             <select id="conSelect" aria-label="별자리로 거르기">
@@ -980,11 +980,11 @@ body.red #bwSplash .bws-veil{
         <div class="panel">
           <div class="con-tools">
             <input type="search" id="conSearch" class="con-search" placeholder="별자리 이름 · 영문 · 약자로 찾기" aria-label="별자리 검색">
-            <div class="chip-row con-season" id="conSeason"></div>
+            <div class="chip-row con-season" id="conSeason" role="group" aria-label="별자리 계절"></div>
             <span class="con-count" id="conCount">88개</span>
           </div>
           <div class="con-grid" id="conGrid"></div>
-          <p class="panel-foot" id="conFoot">연결선은 Stellarium 현대 IAU 별자리 그림, 좌표·등급은 J2000 카탈로그를 썼습니다. ‘가장 밝은 별’은 그 별자리에 속한 별 중 겉보기 등급이 가장 낮은 별입니다.</p>
+          <p class="panel-foot" id="conFoot">연결선은 Stellarium 현대 IAU 별자리 그림, 좌표·등급은 J2000 카탈로그입니다. ‘가장 밝은 별’은 그 별자리에서 겉보기 등급이 가장 낮은 별입니다.</p>
         </div>
       </div>
     </div>
@@ -1042,8 +1042,8 @@ body.red #bwSplash .bws-veil{
 
     <div class="panel lunar-note">
       <div class="panel-head"><h2>⚠ 2027년에는 한국에서 볼 만한 월식이 없습니다</h2><span class="panel-note">NASA GSFC 월식 목록 확인</span></div>
-      <p>2027년 월식은 <b>3회 모두 반영식</b>입니다. 2027.02.21 08:13(한국 일출 이후·달 진 뒤), 2027.07.19 01:03(식분 0.002로 사실상 없음), 2027.08.17 16:14(한낮). 부분식·개기식은 한 번도 없습니다.</p>
-      <p><b>다음 기회:</b> 2028.07.06 부분식(한국 2028.07.07 03:20 최대) → <b>2028.12.31 개기월식</b>(최대 16:53 UT = <b>2029.01.01 01:53 KST</b>, 개기 1시간 11분).</p>
+      <p>2027년 월식 <b>3회는 모두 반영식</b>입니다. 2027.02.21 08:13(한국 일출 이후·달 진 뒤), 2027.07.19 01:03(식분 0.002로 사실상 없음), 2027.08.17 16:14(한낮). 부분식·개기식은 없습니다.</p>
+      <p><b>다음 기회:</b> 2028.07.06 부분식(한국 2028.07.07 03:20 최대) → <b>2028.12.31 개기월식</b>(16:53 UT = <b>2029.01.01 01:53 KST</b>, 개기 1시간 11분).</p>
     </div>
 
     <div class="panel skycal-panel" id="skyCalPanel">
@@ -1060,7 +1060,7 @@ body.red #bwSplash .bws-veil{
       <div class="skc-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
       <div class="skc-grid" id="skcGrid" aria-label="관측 지수와 천문 일정 달력"></div>
       <p class="skc-legend"><span><i class="skc-lg lg-t4" aria-hidden="true"></i>80 이상 최상</span><span><i class="skc-lg lg-t3" aria-hidden="true"></i>60–79 양호</span><span><i class="skc-lg lg-t2" aria-hidden="true"></i>40–59 보통</span><span><i class="skc-lg lg-t1" aria-hidden="true"></i>39 이하 어려움</span><span><i class="skc-lg lg-ev" aria-hidden="true"></i>천문 일정</span><span><i class="skc-lg lg-today" aria-hidden="true"></i>오늘</span></p>
-      <p class="skc-hint">칸 색·숫자는 그 밤 관측 지수(0~100)입니다. 달 밝기·<b>달이 떠 있던 시간</b>·Bortle·어두운 시간으로 계산, 앞 16일 예보 범위의 날은 구름·강수도 반영합니다. <span id="skcCeil"></span> 밤 10시에 달이 지평선 아래면 밝기 % 대신 <b>뜨는(↑)·지는(↓) 시각</b>, 그 밤 내내 없으면 <b>달 없음</b>입니다. 누르면 그 밤 「오늘 밤」이 열립니다.</p>
+      <p class="skc-hint">칸 색·숫자는 그 밤 관측 지수(0~100). 달 밝기·<b>달이 떠 있던 시간</b>·Bortle·어두운 시간으로 계산하고, 앞 16일 예보 범위는 구름·강수도 반영합니다. <span id="skcCeil"></span> 밤 10시에 달이 지평선 아래면 밝기 % 대신 <b>뜨는(↑)·지는(↓) 시각</b>, 밤 내내 없으면 <b>달 없음</b>. 누르면 그 밤 「오늘 밤」이 열립니다.</p>
     </div>
 
     <div class="panel dday-panel">
@@ -1070,7 +1070,7 @@ body.red #bwSplash .bws-veil{
 
     <div class="next-event" id="nextEvent"></div>
     <div class="event-tools">
-      <div class="chip-row" id="eventFilters"></div>
+      <div class="chip-row" id="eventFilters" role="group" aria-label="일정 갈래"></div>
       <label class="check-inline"><input type="checkbox" id="hidePast" checked> 지난 일정 숨기기</label>
     </div>
     <div class="event-list" id="eventList"></div>
@@ -1141,7 +1141,7 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <div class="site-tools">
-      <div class="chip-row site-regions" id="siteRegions"></div>
+      <div class="chip-row site-regions" id="siteRegions" role="group" aria-label="명소 지역"></div>
       <label class="check-inline"><input type="checkbox" id="onlyNoBooking"> 예약 없이 가는 곳만</label>
       <div class="site-sorts" role="group" aria-label="명소 정렬">
         <button class="mini-btn" id="btnSortSites" aria-pressed="false" title="지금 고른 관측지에서 가까운 곳부터 보여 줍니다">가까운 순</button>
@@ -1490,7 +1490,7 @@ body.red #bwSplash .bws-veil{
                 <input type="search" id="glossSearch" placeholder="용어 검색 (예: 적위, Bortle, 시상)" aria-label="용어 검색">
                 <button class="clear-btn" id="glossClear" type="button" aria-label="검색어 지우기" hidden>×</button>
               </div>
-              <div class="chip-row" id="glossGroups"></div>
+              <div class="chip-row" id="glossGroups" role="group" aria-label="용어 갈래"></div>
             </div>
             <div class="glossary-list" id="glossaryList"></div>
           </div>
@@ -1848,8 +1848,8 @@ body.red #bwSplash .bws-veil{
 
     <div class="mn-block">
       <h3 class="mn-h"><span class="mn-h-no" aria-hidden="true">3</span>더보기 주요 기능 <small>4묶음 · 14줄</small></h3>
-      <p class="mn-find-tip"><span aria-hidden="true">🧩</span><span>비슷한 화면은 위쪽 탭으로 갈아 끼웁니다 — 「관측 계획」·「커뮤니티」·「천문 학습관」·「우주 소식 · 자료」. 예전 주소(#calendar·#guide·#notices …)도 그 탭으로 열립니다.</span></p>
-      <p class="mn-find-tip"><span aria-hidden="true">🔎</span><span><b>☰ 더보기 맨 위 「기능 찾기」</b>에 낱말을 넣으면 바로 찾습니다 — 예: 구름 · 유성우 · 퀴즈. <b>「📘 패럴랙스 사용 설명서」</b>와 <b>「📲 앱으로 설치」</b>(설치할 때만)를 빼면 아래 네 묶음은 ☰ 더보기와 한 줄씩 같습니다.</span></p>
+      <p class="mn-find-tip"><span aria-hidden="true">🧩</span><span>화면 갈아 끼우기는 위쪽 탭 — 「관측 계획」·「커뮤니티」·「천문 학습관」·「우주 소식 · 자료」. 예전 주소(#calendar·#guide·#notices …)도 그 탭으로 열립니다.</span></p>
+      <p class="mn-find-tip"><span aria-hidden="true">🔎</span><span><b>☰ 더보기 맨 위 「기능 찾기」</b>에 낱말을 넣으면 바로 찾습니다 — 예: 구름·유성우·퀴즈. <b>「📘 패럴랙스 사용 설명서」</b>·<b>「📲 앱으로 설치」</b>(설치할 때만)를 빼면 아래 네 묶음은 ☰ 더보기와 같은 줄.</span></p>
       <a class="mn-row mn-row-lead" href="#manual">
         <span class="mn-row-ico" aria-hidden="true">📘</span>
         <span class="mn-row-txt"><b>패럴랙스 사용 설명서</b><small>한눈에 보는 기능 안내 · 30초 시작 — 지금 보고 있는 이 화면</small></span>

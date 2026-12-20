@@ -726,6 +726,24 @@
     syncToTop();
   }
 
+  /* v3.218 — 스크롤을 내리면 머리말에 옅은 그림자가 깔려 본문과 층이 나뉩니다.
+     모바일 판은 머리말이 접혀 있어(display:none) 아무 일도 없고, 맨 위(scrollY ≤ 8)에서는
+     그림자를 걷습니다. toTop 과 같이 rAF 로 한 프레임에 한 번만 토글합니다. */
+  var headEl = document.querySelector('.site-header');
+  if (headEl) {
+    var headRaf = 0;
+    var syncHeadScroll = function () {
+      headRaf = 0;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      headEl.classList.toggle('is-scrolled', y > 8);
+    };
+    window.addEventListener('scroll', function () {
+      if (headRaf) return;
+      headRaf = (window.requestAnimationFrame || function (f) { return setTimeout(f, 60); })(syncHeadScroll);
+    }, { passive: true });
+    syncHeadScroll();
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); });
   } else {

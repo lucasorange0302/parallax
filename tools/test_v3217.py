@@ -50,7 +50,7 @@ OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.docume
 
 # ---------------------------------------------------------------- v3.217 문구 10줄 (평문 기준 글자 수)
 NEW_COPY = [
-    ('skc-hint', '칸 색·숫자는 그 밤 관측 지수(0~100)입니다. 달 밝기·달이 떠 있던 시간·Bortle·어두운 시간으로 계산, 앞 16일 예보 범위의 날은 구름·강수도 반영합니다. 밤 10시에 달이 지평선 아래면 밝기 % 대신 뜨는(↑)·지는(↓) 시각, 그 밤 내내 없으면 달 없음입니다. 누르면 그 밤 「오늘 밤」이 열립니다.', 178),
+    ('skc-hint', '칸 색·숫자는 그 밤 관측 지수(0~100). 달 밝기·달이 떠 있던 시간·Bortle·어두운 시간으로 계산하고, 앞 16일 예보 범위는 구름·강수도 반영합니다. 밤 10시에 달이 지평선 아래면 밝기 % 대신 뜨는(↑)·지는(↓) 시각, 밤 내내 없으면 달 없음. 누르면 그 밤 「오늘 밤」이 열립니다.', 169),
     ('krmap-foot', '관측 지수(0~100점)는 달 밝기·Bortle·어두운 시간·구름·강수로 냅니다 — 「오늘 밤」·달력·명소 카드와 같은 식. 60점 이상은 「관측 좋음」, 구름 예보가 없으면 맑은 하늘로 셉니다.', 109),
     ('site-warn-note', '정보 최종 확인일 2026.12.21. 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림 시 취소 또는 영상·강의로 대체, 산길 야간 운전·결빙 주의.', 105),
     ('sa-note', 'NASA·ESA·ESO·JAXA·KARI·SpaceX 등이 공개한 실제 촬영본. 제목·설명은 원문(영어) 그대로, 저작자·이용 조건은 사진 원본 링크에 있습니다. KARI는 KOGL 제1유형(출처 표시), Wikimedia Commons·Flickr는 원본의 CC BY / CC BY-SA 조건. 카드마다 촬영·제공 기관(credit)을 적습니다.', 194),
@@ -125,10 +125,10 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.217 (APP_PATCH 127 · RELEASE 39)',
-       "const APP_PATCH = '127'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.217 (APP_PATCH 128 · RELEASE 39)',
+       "const APP_PATCH = '128'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-21.1'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-21.2'" in sw)
     ok('A3 styles.css — 머리말·남은 버튼 44px (brand·nav-link·icon-btn 44 · .btn 44 · .mini-btn 44 · .chip min-width 44 · .lu-fonts button 44 · .lc-close 44 · .lc-name 44 · .tm-chip 44 · .iv-item 44 · button.src-link 44)',
        'flex: 0 0 auto; min-height: 44px; }   /* v3.217 — 34 → 44px */' in css
        and 'display: inline-flex; align-items: center; min-height: 44px;   /* v3.217 — 40 → 44px */' in css
@@ -174,14 +174,14 @@ def part_a():
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY if k in idx_keys)
        and all(re.sub(r'\s+', '', t) in re.sub(r'\s+', '', plain_news + plain_su) for k, t, _ in NEW_COPY if k in news_keys)
        and all(x not in plain_all for x in OLD_PHRASES), [x for x in OLD_PHRASES if x in plain_all][:4])
-    ok('A8 README 첫 절이 2026-12-21 04시 v3.217', readme.lstrip().startswith('## 2026-12-21 04시') and '「v3.217」' in readme[:4200], readme[:60])
-    ok('A9 data-notices.js — v3.217 · 공지 189개 · 2026-12-21 생성',
+    ok('A8 README 첫 절이 2026-12-21 04시 v3.217', readme.lstrip().startswith('## 2026-12-21 07시') and '「v3.218」' in readme[:4200], readme[:60])
+    ok('A9 data-notices.js — v3.218 · 공지 190개 · 2026-12-21 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-21 · 189개', ntc) is not None and ntc.count('"i": ') == 189,
+       and re.search(r'생성 2026-12-21 · 190개', ntc) is not None and ntc.count('"i": ') == 190,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.217</p>' in html)
+        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.218</p>' in html)
     ok('A11 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
@@ -189,8 +189,8 @@ def part_a():
     ok('A12 단일 파일판 — 44px 규칙 · tabular-nums · 장비 탭 ARIA · 새 문구 · 판 v3.217',
        '.btn { min-height: 44px; }' in single and 'id="tonightTargets" role="tabpanel" aria-labelledby="tierTab-1"' in single
        and 'aria-controls="tonightTargets"' in single and 'font-variant-numeric: tabular-nums;' in single
-       and '관측 지수(<b>0~100점</b>)' in single and '맑은 하늘로 셉니다' in single and "APP_PATCH = '127'" in single
-       and '>PARALLAX v3.217</p>' in single, '')
+       and '관측 지수(<b>0~100점</b>)' in single and '맑은 하늘로 셉니다' in single and "APP_PATCH = '128'" in single
+       and '>PARALLAX v3.218</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 머리말·본문 44px
@@ -338,7 +338,7 @@ def part_copy(br, base):
     lens = {k: len(t) for k, t, _ in NEW_COPY}
     tot = sum(lens.values())
     ok('E1 안내 문구 10줄 — 1,463 → %d자(4.9%%↓) · 줄마다 기대 글자 수와 같음' % tot,
-       tot == 1391 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
+       tot == 1382 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
     all_txt = ' '.join(t for _, t, _ in NEW_COPY)
     keep = ['0~100', '16일', '밤 10시', '뜨는(↑)·지는(↓)', '달 없음', '2026.12.21', '60점 이상', '관측 좋음',
             'OpenNGC (CC BY-SA 4.0)', 'HYG Database v4.1 (CC BY-SA 2.5)', 'NASA/IPAC', 'GPL-2.0-or-later',

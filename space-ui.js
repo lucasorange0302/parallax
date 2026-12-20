@@ -435,7 +435,7 @@
     var loaded = CK.lazy ? loadedCookieCount() : SD.COOKIES.length;
     body.innerHTML =
       '<div class="ck-list-head"><button class="mini-btn" data-ck="back">← 뽑기로</button></div>' +
-      '<div class="chip-row ck-chips">' + cats.map(function (p) {
+      '<div class="chip-row ck-chips" role="group" aria-label="쿠키 갈래">' + cats.map(function (p) {
         return '<button class="chip' + (cur === p[0] ? ' is-active' : '') + '" data-ck="cat" data-cat="' + esc(p[0]) + '" aria-pressed="' + (cur === p[0] ? 'true' : 'false') + '">' + esc(p[1]) + '</button>';
       }).join('') + '</div>' +
       '<div class="ck-list">' + rows.map(function (x) {
@@ -563,7 +563,7 @@
       '  <div class="section-head">' +
       '    <p class="eyebrow">자료관 · 실제 사진 10,000장</p>' +
       '    <h2>각국 우주기관이 보낸 <span class="grad">진짜 사진</span>으로 보는 우주</h2>' +
-      '    <p class="section-sub">제임스 웹·허블, 누리호·다누리, 로제타·유클리드, 하야부사 2, 팰컨 9·스타십 — NASA의 실제 관측·임무 사진 <b>10,000장</b>. 카드를 누르면 큰 사진·설명이 열립니다.</p>' +
+      '    <p class="section-sub">제임스 웹·허블, 누리호·다누리, 로제타·유클리드, 하야부사 2, 팰컨 9·스타십 — NASA의 관측·임무 사진 <b>10,000장</b>. 카드를 누르면 큰 사진·설명이 열립니다.</p>' +
       '  </div>' +
       '  <div class="sa-tools">' +
       '    <label class="sa-search"><span aria-hidden="true">🔍</span>' +
@@ -571,7 +571,7 @@
       '    </label>' +
       '    <button class="mini-btn sa-shuffle" id="saShuffle" type="button" title="다른 사진 묶음으로 다시 섞기">🔀 새로 섞기</button>' +
       '  </div>' +
-      '  <div class="chip-row" id="saChips">' + tags.map(function (t) {
+      '  <div class="chip-row" id="saChips" role="group" aria-label="자료 갈래">' + tags.map(function (t) {
         return '<button class="chip' + (t[0] === '' ? ' is-active' : '') + '" data-sa="' + t[0] + '" aria-pressed="' + (t[0] === '' ? 'true' : 'false') + '">' + t[1] + '</button>';
       }).join('') + '</div>' +
       '  <p class="result-count" id="saCount" aria-live="polite">—</p>' +

@@ -8546,3 +8546,21 @@ html[data-layout="desktop"] .to-top { left: 240px; bottom: 24px; }
 @media (prefers-reduced-motion: reduce) {
   #tonightTargets > *, #mpList > * { animation: none !important; }
 }
+
+/* ==========================================================================
+   v3.218 — 머리말 스크롤 층 나눔
+   · 데스크톱·태블릿 판에서 긴 화면을 내리면 머리말 아래에 옅은 그림자가 깔려
+     본문과 층이 나뉩니다(views.js 가 scrollY > 8 일 때 .site-header.is-scrolled).
+     모바일 판은 머리말이 접혀 있어 그대로입니다. 레드라이트에서도 붉은 테두리로 어울립니다.
+   · prefers-reduced-motion 이면 그림자 전환을 즉시 끝냅니다.
+   ========================================================================== */
+.site-header { transition: box-shadow .22s cubic-bezier(.22, 1, .36, 1), border-color .22s ease; }
+.site-header.is-scrolled {
+  border-bottom-color: var(--border-hi);
+  box-shadow: 0 16px 36px -24px rgba(0, 0, 0, .9);
+}
+body.red .site-header.is-scrolled {
+  border-bottom-color: rgba(255, 110, 80, .4);
+  box-shadow: 0 16px 36px -24px rgba(0, 0, 0, .95);
+}
+@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }

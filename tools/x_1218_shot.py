@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://parallax-kr.vercel.app').rstrip('/')
 TAG = sys.argv[2] if len(sys.argv) > 2 else 'before'
-OUT = pathlib.Path('/workspace/screenshots/v3188')
+OUT = pathlib.Path('/workspace/screenshots/v3189')
 OUT.mkdir(parents=True, exist_ok=True)
 
 SHOTS = [

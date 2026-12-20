@@ -248,7 +248,7 @@ html[data-layout="desktop"] main { grid-area: main; min-width: 0; }
 html[data-layout="desktop"] .site-footer { grid-area: foot; }
 html[data-layout="desktop"] .app-side {
   grid-area: side; align-self: start; position: sticky; top: 65px;   /* v3.217 — 머리말 63 → 65px */
-  height: calc(100dvh - 63px); overflow-y: auto;
+  height: calc(100dvh - 65px); overflow-y: auto;   /* v3.218 — 머리말 65px 와 정합(63 → 65: 아래 2px 넘침을 없앰) */
   padding: 16px 12px 24px; border-right: 1px solid var(--border);
   background: linear-gradient(180deg, rgba(9, 14, 26, .9), rgba(5, 8, 16, .65));
   backdrop-filter: blur(10px);
