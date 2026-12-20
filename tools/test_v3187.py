@@ -124,14 +124,14 @@ def part_a():
     # ⑤ 달 출/몰 탭 설명
     T.ok('A12 「월출 / 월몰」에 탭 설명', '월출 / 월몰</span>' in home and '뜨는 시각(월출)' in home, '')
     # ⑥ 시간대별 발치 설명
-    T.ok('A13 시간대별 카드의 방위·고도·등급 설명', '「북동 84°」처럼 적힌 값은 방위·고도' in home and
+    T.ok('A13 시간대별 카드의 방위·고도·등급 설명', '「북동 84°」는 방위·고도' in home and
          '겉보기 등급(작을수록 밝음)' in home, '')
     # 단일 파일판·문서
     T.ok('A14 단일 파일판에도 같은 문구', all(x in single for x in ['오늘 밤 맨눈 추천', '지금 보기 좋은 순',
-         "'」는 방위·고도'", '「북동 84°」처럼 적힌 값은']) and '뜨는 시각(월출)' in single, '')
-    T.ok('A15 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 08시') and '「v3.208」' in readme[:3000],
+         "'」는 방위·고도'", '「북동 84°」는 방위·고도']) and '뜨는 시각(월출)' in single, '')
+    T.ok('A15 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 10시') and '「v3.209」' in readme[:3000],
          readme[:60])
-    T.ok('A16 공지 1번이 3.206', '\"v\": \"3.208\"' in notices[:600], notices[:120])
+    T.ok('A16 공지 1번이 3.206', '\"v\": \"3.209\"' in notices[:600], notices[:120])
     n = re.search(r'생성 2026-12-20 · (\d+)개', notices)
     T.ok('A17 공지 개수 172개 이상', bool(n) and int(n.group(1)) >= 173, n.group(1) if n else None)
     for f in ('index.html', 'mobile.html', 'desktop.html'):
@@ -173,7 +173,7 @@ def part_b(br):
          tip2['text'][-90:])
     # 시간대별 발치
     foot = pg.evaluate("() => (document.querySelector('#hourlyPlan') ? document.querySelector('#hourlyPlan').closest('.panel').querySelector('.panel-foot').innerText : '')")
-    T.ok('B12 시간대별 발치에 방위·고도·겉보기 등급 설명', '「북동 84°」처럼 적힌 값은 방위·고도' in foot and '겉보기 등급' in foot, foot[:90])
+    T.ok('B12 시간대별 발치에 방위·고도·겉보기 등급 설명', '「북동 84°」는 방위·고도' in foot and '겉보기 등급' in foot, foot[:90])
     T.ok('B13 390 콘솔 오류 0 (탭 설명)', not errs, errs[:2])
     ctx.close()
 

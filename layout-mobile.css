@@ -581,7 +581,7 @@ html[data-layout="mobile"] #live .live-stage {
 html[data-layout="mobile"] .section-hero { padding-top: 14px; }
 html[data-layout="mobile"] .live-panel { margin-top: 0; }
 html[data-layout="mobile"] .li-card .sg-shot { aspect-ratio: 4 / 3; max-height: 34dvh; }
-html[data-layout="mobile"] .sg-thumb { width: 50px; height: 38px; }
+html[data-layout="mobile"] .sg-thumb { width: 50px; height: 44px; }
 html[data-layout="mobile"] .more-fs {
   display: flex; align-items: center; gap: 8px; padding: 6px 8px;
 }

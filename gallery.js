@@ -30,6 +30,7 @@
   var MEM = {};                       // 천체별 결과 캐시 (30분)
   var MEM_TTL = 30 * 60 * 1000;
   var TARGET = 8;                     // 최대 몇 장까지 보여 줄지 (최소 5~6장은 보장)
+  var GID = 0;                        // v3.209 — 갤러리마다 다른 id(썸네일 ↔ 사진 패널 연결)
 
   /* ------------------------------------------------------------- 이름 색인 */
   var IDX = {};
@@ -589,11 +590,14 @@
     opts = opts || {};
     var d = describe(o);
     var fig = document.createElement('figure');
+    var uid = ++GID;
+    var shotId = 'sgShot-' + uid;
+    var thId = function (k) { return 'sgTh-' + uid + '-' + k; };
     fig.className = 'sg' + (opts.variant === 'modal' ? ' is-modal' : '') + (opts.variant === 'sheet' ? ' is-sheet' : '');
     fig.setAttribute('role', 'group');
     fig.setAttribute('aria-label', d.label + ' 사진 갤러리');
     fig.innerHTML =
-      '<div class="sg-shot" tabindex="0">' +
+      '<div class="sg-shot" id="' + shotId + '" role="tabpanel" aria-label="사진 보기" tabindex="0">' +
       '  <div class="sg-skel" aria-hidden="true"><span class="sg-shimmer"></span><span class="sg-skel-txt">사진 불러오는 중…</span></div>' +
       '  <img class="sg-img" alt="' + esc(d.label) + ' 사진" decoding="async" draggable="false" hidden>' +
       '  <div class="sg-fallback" hidden></div>' +
@@ -661,22 +665,67 @@
       var it = S.items[S.idx];
       skel.hidden = true;
       fb.hidden = true;
+      var wasShown = !img.hidden;
       img.hidden = false;
-      img.src = it.src;
+      /* v3.209 — 사진을 넘길 때마다 페이드(cpFade .3s)를 처음부터 다시. reduced-motion 이면 CSS 가 끕니다. */
+      if (img.getAttribute('data-src') !== it.src) {
+        img.src = it.src;
+        img.setAttribute('data-src', it.src);
+        if (wasShown && window.CSS && CSS.supports && CSS.supports('animation', 'x 1s')
+            && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          img.style.animation = 'none';
+          void img.offsetWidth;
+          img.style.animation = '';
+        }
+      }
       img.alt = (it.title || d.label) + ' 사진';
       titleEl.textContent = it.title || d.label;
       creditEl.textContent = it.credit || '';
       if (it.link) { linkEl.hidden = false; linkEl.href = it.link; }
       else linkEl.hidden = true;
+      shot.setAttribute('aria-label', '사진 보기 · ' + (it.title || d.label) + ' (' + (S.idx + 1) + '/' + n + ')');
 
-      thumbsEl.innerHTML = S.items.map(function (t, k) {
-        return '<button type="button" class="sg-thumb' + (k === S.idx ? ' is-active' : '') + '"' +
-          ' data-i="' + k + '" role="tab" aria-selected="' + (k === S.idx) + '"' +
-          ' aria-label="사진 ' + (k + 1) + '">' +
-          '<img src="' + esc(t.thumb) + '" alt="" loading="lazy" decoding="async"></button>';
-      }).join('');
+      /* v3.209 — 썸네일 탭: 활성 하나만 Tab 정지점(roving) · id·aria-controls 로 사진 패널과 연결.
+         장 수가 그대로면 버튼을 다시 만들지 않고 표시만 바꿔 초점·이미지가 깜빡이지 않게 합니다. */
+      var thFocus = null;
+      var ae = document.activeElement;
+      if (ae && ae.classList && ae.classList.contains('sg-thumb') && thumbsEl.contains(ae)) thFocus = S.idx;
+      var btns = thumbsEl.querySelectorAll('.sg-thumb');
+      if (btns.length !== n) {
+        thumbsEl.innerHTML = S.items.map(function (t, k) {
+          return '<button type="button" class="sg-thumb' + (k === S.idx ? ' is-active' : '') + '"' +
+            ' id="' + thId(k) + '" data-i="' + k + '" role="tab" aria-controls="' + shotId + '"' +
+            ' aria-selected="' + (k === S.idx) + '" tabindex="' + (k === S.idx ? '0' : '-1') + '"' +
+            ' aria-label="사진 ' + (k + 1) + ' · ' + esc(t.title || d.label) + '">' +
+            '<img src="' + esc(t.thumb) + '" alt="" loading="lazy" decoding="async"></button>';
+        }).join('');
+        btns = thumbsEl.querySelectorAll('.sg-thumb');
+      } else {
+        for (var bk = 0; bk < btns.length; bk++) {
+          var b = btns[bk];
+          var bon = bk === S.idx;
+          b.classList.toggle('is-active', bon);
+          b.setAttribute('aria-selected', bon ? 'true' : 'false');
+          b.tabIndex = bon ? 0 : -1;
+        }
+      }
+      if (thFocus !== null) {
+        var ab = thumbsEl.querySelector('.sg-thumb[data-i="' + S.idx + '"]');
+        if (ab) { try { ab.focus({ preventScroll: true }); } catch (err) { try { ab.focus(); } catch (err2) { } } }
+      }
+      thumbIntoView();
       var nx = S.items[(S.idx + 1) % n];
       if (nx) { var pre = new Image(); pre.src = nx.src; }
+    }
+
+    /* 활성 썸네일이 가로 띠 밖이면 그만큼만 보이도록 띠를 밉니다(창 전체를 스크롤하지 않음). */
+    function thumbIntoView() {
+      var ab = thumbsEl.querySelector('.sg-thumb.is-active');
+      if (!ab || thumbsEl.scrollWidth <= thumbsEl.clientWidth + 1) return;
+      var ar = ab.getBoundingClientRect(), tr = thumbsEl.getBoundingClientRect();
+      if (!ar.width) return;
+      if (ar.left < tr.left) thumbsEl.scrollLeft -= (tr.left - ar.left + 8);
+      else if (ar.right > tr.right) thumbsEl.scrollLeft += (ar.right - tr.right + 8);
     }
 
     function go(i) {
@@ -835,6 +884,22 @@
     shot.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); go(S.idx + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(S.idx - 1); }
+    });
+    /* v3.209 — 썸네일 탭 키보드: ←/→ 이전·다음(순환) · Home/End 처음·끝 · 옮기면 그 사진으로 바로. 초점은 옮긴 썸네일에. */
+    thumbsEl.addEventListener('keydown', function (e) {
+      var b = e.target.closest ? e.target.closest('.sg-thumb') : null;
+      if (!b) return;
+      var k = e.key;
+      if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+      var n = S.items.length;
+      if (!n) return;
+      e.preventDefault();
+      var cur = Number(b.getAttribute('data-i')) || 0;
+      var to = k === 'Home' ? 0 : k === 'End' ? n - 1
+        : (cur + (k === 'ArrowRight' ? 1 : -1) + n) % n;
+      go(to);
+      var nb = thumbsEl.querySelector('.sg-thumb[data-i="' + to + '"]');
+      if (nb) { try { nb.focus({ preventScroll: true }); } catch (err) { try { nb.focus(); } catch (err2) { } } }
     });
     var sx = null, sy = null;
     shot.addEventListener('touchstart', function (e) {

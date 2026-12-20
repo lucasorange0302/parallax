@@ -707,9 +707,11 @@ window.SkyAuth = (function () {
         : '  읽기·관측·검색·공감은 로그인 없이 그대로 쓸 수 있어요. <b>글·댓글·사진을 남길 때만</b> 계정이 필요합니다.') + '</p>' +
       (admin ? '' :
         '  <div class="au-tabs" role="tablist" aria-label="로그인 또는 회원가입">' +
-        '    <button class="au-tab' + (login ? ' is-active' : '') + '" type="button" role="tab" aria-selected="' + login + '" data-au-tab="login">로그인</button>' +
-        '    <button class="au-tab' + (login ? '' : ' is-active') + '" type="button" role="tab" aria-selected="' + (!login) + '" data-au-tab="signup">바로 회원가입</button>' +
+        '    <button class="au-tab' + (login ? ' is-active' : '') + '" type="button" role="tab" id="auTabLogin" aria-controls="auForm" aria-selected="' + login + '" tabindex="' + (login ? '0' : '-1') + '" data-au-tab="login">로그인</button>' +
+        '    <button class="au-tab' + (login ? '' : ' is-active') + '" type="button" role="tab" id="auTabSignup" aria-controls="auForm" aria-selected="' + (!login) + '" tabindex="' + (login ? '-1' : '0') + '" data-au-tab="signup">바로 회원가입</button>' +
         '  </div>') +
+      /* v3.209 — 탭과 폼을 tabpanel 로 잇고, 활성 탭만 Tab 정지점(roving) · 화살표/Home/End 로 오가며 바로 바뀝니다. */
+      (admin ? '  <div class="au-panel">' : '  <div class="au-panel" id="auForm" role="tabpanel" aria-labelledby="' + (login ? 'auTabLogin' : 'auTabSignup') + '">') +
       '  <label class="field"><span class="field-label">이메일</span>' +
       '    <input type="email" id="auEmail" inputmode="email" autocomplete="email" maxlength="120" placeholder="' + (admin ? ADMIN_EMAIL : 'example@email.com') + '" value="' + (admin ? ADMIN_EMAIL : '') + '"></label>' +
       '  <div class="field au-pw-field"><label class="field-label" for="auPw">비밀번호</label>' +
@@ -723,6 +725,7 @@ window.SkyAuth = (function () {
       '    <button class="btn btn-primary btn-sm" type="button" id="auSubmit">' + (admin ? '개발자 로그인' : (login ? '로그인' : '가입하고 시작하기')) + '</button>' +
       (admin ? '    <button class="mini-btn" type="button" id="auJoin">처음이면 가입</button>' : '') +
       '    <button class="mini-btn" type="button" data-au-close="1">나중에</button>' +
+      '  </div>' +
       '  </div>' +
       '  <p class="au-foot">' + (admin
         ? '비밀번호는 코드에 저장하지 않습니다. Supabase Auth 가 직접 확인합니다.'
@@ -753,6 +756,24 @@ window.SkyAuth = (function () {
       if (e.target.closest('#auSubmit')) { submit(false); return; }
     });
     d.addEventListener('keydown', function (e) {
+      /* v3.209 — 로그인/회원가입 탭: ←/→ 이전·다음(순환) · Home/End 처음·끝 · 옮기면 바로 그 탭으로 */
+      var atab = e.target.closest ? e.target.closest('[data-au-tab]') : null;
+      if (atab) {
+        var ak = e.key;
+        if (ak === 'ArrowRight' || ak === 'ArrowLeft' || ak === 'Home' || ak === 'End') {
+          e.preventDefault();
+          var alist = Array.prototype.slice.call(d.querySelectorAll('[data-au-tab]'));
+          var ai = alist.indexOf(atab);
+          var an = ak === 'Home' ? 0 : ak === 'End' ? alist.length - 1
+            : (ai + (ak === 'ArrowRight' ? 1 : -1) + alist.length) % alist.length;
+          var anb = alist[an];
+          if (anb) {
+            switchTab(anb.getAttribute('data-au-tab'));
+            try { anb.focus(); } catch (err) { }
+          }
+        }
+        return;
+      }
       if (e.key !== 'Enter') return;
       var id = e.target.id;
       if (id === 'auNewPw' || id === 'auNewPw2') { e.preventDefault(); submitNewPw(); return; }
@@ -807,7 +828,10 @@ window.SkyAuth = (function () {
       var on = tabs[i].getAttribute('data-au-tab') === S.mode;
       tabs[i].classList.toggle('is-active', on);
       tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;          // v3.209 — 한 묶음에 Tab 정지점 하나(roving)
     }
+    var panel = $('#auForm', d);
+    if (panel) panel.setAttribute('aria-labelledby', toSignup ? 'auTabSignup' : 'auTabLogin');
     var title = $('#auTitle', d);
     if (title) title.textContent = toSignup ? '이메일로 바로 가입합니다' : '글을 쓰려면 로그인이 필요합니다';
     var nf = d.querySelector('.au-nick-field');

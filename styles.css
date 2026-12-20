@@ -3457,11 +3457,18 @@ body.red .li-backdrop { background: rgba(10, 0, 0, .55); }
 .sg-thumbs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .sg-thumbs::-webkit-scrollbar { display: none; }
 .sg-thumb {
-  flex: 0 0 auto; width: 58px; height: 42px; padding: 0; border-radius: 8px; overflow: hidden;
+  flex: 0 0 auto; width: 58px; height: 44px; padding: 0; border-radius: 8px; overflow: hidden;
   border: 1px solid var(--border); background: #05080f; cursor: pointer; opacity: .72;
 }
 .sg-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sg-thumb.is-active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .sg-thumb:hover { opacity: .95; }
+  .sg-thumb.is-active:hover { opacity: 1; }
+}
+.sg-thumb:active { transform: scale(.96); }
+.sg-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sg-img { animation: none; } }
 body.red .sg-count { background: rgba(20, 3, 1, .8); }
 body.red .sg-thumb.is-active { border-color: #ff8a6a; box-shadow: 0 0 0 1px #ff8a6a; }
 /* 도감 모달 안에서는 16:9 로 조금 낮게 */
@@ -5915,6 +5922,7 @@ html[data-screen="live"] .cookie-float { display: none; }
 }
 
 .au-card { display: grid; gap: 9px; }
+.au-panel { display: grid; gap: 9px; min-width: 0; }   /* v3.209 — 탭(tablist)과 폼(tabpanel)을 나눈 칸, 원래 9px 간격 그대로 */
 .au-card .field { display: block; margin: 0; }
 .au-card .field .field-label { display: block; margin-bottom: 5px; }
 .au-card .field em { font-style: normal; color: var(--faint); font-weight: 600; }
@@ -5953,11 +5961,18 @@ html[data-layout] .au-card .au-pw-wrap input { padding-right: 52px; font-size: 1
 .au-sub { margin: 0 0 4px; font-size: .78rem; line-height: 1.6; color: var(--muted); word-break: keep-all; }
 .au-tabs { display: flex; gap: 6px; margin: 4px 0 2px; }
 .au-tab {
-  flex: 1 1 0; min-height: 42px; padding: 8px 10px; border-radius: 10px; cursor: pointer;
+  flex: 1 1 0; min-height: 44px; padding: 8px 10px; border-radius: 10px; cursor: pointer;
   border: 1px solid var(--border); background: var(--panel); color: var(--muted);
   font-size: .82rem; font-weight: 800; font-family: inherit;
+  transition: color .15s, border-color .15s, background .15s, transform .12s;   /* v3.209 — 손끝 44px · 누름/호버 마감 */
 }
 .au-tab.is-active { color: var(--accent); border-color: rgba(255, 212, 121, .45); background: var(--accent-soft); }
+@media (hover: hover) and (pointer: fine) {
+  .au-tab:hover { color: var(--text); border-color: var(--border-hi); }
+  .au-tab.is-active:hover { color: var(--accent); border-color: rgba(255, 212, 121, .6); }
+}
+.au-tab:active { transform: scale(.985); }
+.au-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .au-err { margin: 2px 0 0; font-size: .78rem; line-height: 1.55; color: #ff9d8a; }
 .au-foot { margin: 4px 0 0; font-size: .68rem; line-height: 1.55; color: var(--faint); word-break: keep-all; }
 .au-admin-card .au-title { color: var(--accent); }
