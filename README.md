@@ -41,7 +41,12 @@
 
 ### ⑧ ✅ 검증·배포
 
-- (검증·배포 기록은 아래에서 채움)
+- 새 검사 `tools/test_v3209.py` **42검사**(판·소스 22 · 390 로그인 5 · 390 갤러리 6 · 1280 3 · 지켜진 것 6) — **로컬 42/42 · Vercel 42/42 · GitHub Pages 42/42**.
+- 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3209` 42/42 · `test_v3208` 49/49 · `test_v3207` 45/45 · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 33/33 · `test_v3203` 48/48 · `test_v3200` 59/59 · `test_v3199` 65/65 · `test_v3195` 38/38 · `test_v3194` 38/38 · `test_v3190` 35/35 · `test_v3187` 64/64.
+- 기대값을 옮긴 곳: `test_v3187`~`test_v3208`(APP_PATCH 119 · 캐시 2026-12-20.4 · 표기 v3.209 · README 첫 절 10시 · 공지 181개 · 첫 공지 3.209) · `test_v3190`~`test_v3195` 단일 파일판 APP_PATCH(118→119) · `test_v3199` B9(공지 수 181) · `test_v3187` A13/A14/B12(「북동 84°」는 방위·고도).
+- `sw.js` **`2026-12-20.4`** · 앱 **`v3.209`** (APP_PATCH 119) · 공지 **181개** · 코드 커밋 **`fed86da`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.209` + `2026-12-20.4`** · 핵심 11파일 해시 세 곳 동일(`4876b83218` app.js · `da6b1d8a2c` auth.js · `baf5ce69e9` gallery.js · `4dc80255a5` styles.css · `c5146d7b02` layout-mobile.css · `f211cfb0a6` sw.js · `81aac806e0` index.html · `b7e75a524f` mobile.html · `87cf3342ff` desktop.html · `eea3c94e93` data-notices.js · `c3564832a8` 패럴랙스지도.html) · 실서버 `test_v3209` **42/42**(Vercel) · **42/42**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
+- 스크린샷 `/workspace/screenshots/v3209/` — before(v3.208 실서버) ↔ after(v3.209 로컬) **54장**(27+27) + `before_part_*.json`(전수 점검): `*_today_390` · `*_auth_login_390` · `*_auth_tab_390` · `*_gallery_thumb_390` · `*_gallery_tab_390` · `*_today_1280` · `*_auth_login_1280` · `*_gallery_tab_1280` · 20화면 전수(390). `/workspace/screenshots/v3209_remote/` — `vercel_*` 10장 · `pages_*` 10장 = **20장**(today · mypage · auth_tab · calendar · records · mysky · gallery_tab 390 · today · auth_tab · gallery_tab 1280).
 
 ### 남긴 판단
 
