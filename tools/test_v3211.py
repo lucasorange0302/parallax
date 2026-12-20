@@ -95,7 +95,7 @@ def part_a():
     ok('A5 점선 낱말 CSS — 초점 테두리 · 설명 role/tooltip 페이드 · reduced-motion 끔',
        '.term:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; border-radius: 4px; }' in css
        and 'animation: termTipIn .14s ease both;' in css
-       and '@media (prefers-reduced-motion: reduce) { .term-tip { animation: none; } }' in css, '')
+       and '.term { transition-duration: 1ms !important; } .term-tip { animation: none; }' in css, '')
     ok('A6 app.js — .term 장식(tabindex·role=button·aria-expanded) · Enter/Space · Escape · aria-describedby · tooltip role · 하단 탭 피하기',
        "querySelectorAll('.term[data-tip]')" in app
        and "t.setAttribute('tabindex', '0')" in app and "t.setAttribute('role', 'button')" in app

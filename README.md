@@ -14,11 +14,11 @@
 - → `app.js` `initTermTips`: `.term[data-tip]` 를 **tabindex="0" · role="button" · aria-expanded="false"** 로 장식. **Enter/Space 로 열고 닫기**, **Escape 로 닫기**(겹침 창 Escape 보다 먼저), **초점이 다른 곳으로 가면 닫기**. 열린 설명은 **role="tooltip" · id `termTipN` · `aria-describedby` 로 연결**. 실제 크기를 재 **아래에 넣으면 화면 밖이거나 폰 하단 탭(`#tabBar`)을 덮으면 낱말 위로 뒤집고**, 좌우도 8px 안으로 맞춥니다. 같은 낱말을 다시 누르면 닫힙니다. 상세 창의 통계 낱말(`stat()`)도 같은 속성으로 만들고, `styles.css` 에 초점 테두리 · `.term-tip` 페이드(.14s, reduced-motion 이면 끔).
 - 실측(수정 뒤 로컬·Vercel·Pages): 390 **9/9** · 1280 **12/12** 초점 가능 · role=button · aria-expanded=false · Enter 열기(role tooltip · `aria-describedby` = `termTip1` · true · 초점 유지) · Escape 닫기(false) · Space 다시 열기 · 같은 낱말 다시 누르면 닫힘 · 상세 창 낱말 5개도 동작 · 초점 이동 뒤 닫힘 · reduced-motion animation none · 390 하단 탭 769 위로 팁 633~706(수정 전 739~812) · 1280 팁 687~760(수정 전 795~867).
 
-### ③ 🖱 주요 조작 손끝 44px — 390 376개 중 369개 → 0 · 360 359개 → 0 · 1280 412개 → 0
+### ③ 🖱 주요 조작 손끝 44px — 390 369/376 → 0 · 360 359/376 → 0 · 1280 412/412 → 0
 
 - 실측(수정 전 v3.210 실서버): 공지 **「자세히 (N)」 `.nt-more` 144개 높이 34px** · 명소 **공식/지도 `.site-link` 68개 34px** · 뉴스 **「🌐 번역」 `.nc-tr` 30개 32px** · 도감·행성 **「🎯 라이브 하늘에서 찾기」 `.aim-btn` 390 41개(1280 77개) 32px** · 펼침 줄 `.explain summary`·`.rec-qa summary` 32px · 용어사전 `.gloss-item summary` 89개 40.5px — 390 **369/376** · 360 **359/376** · 1280 **412/412(1280 `.aim-btn` 너비 38px)** 이 44px 미만.
 - → `styles.css` v3.211: `.nt-more, .site-link, .nc-tr, .aim-btn, .explain summary, .rec-qa summary, .gloss-item summary { min-height: 44px; }` · `.aim-btn { min-width: 44px; justify-content: center; }` · `#planetTable .aim-btn { min-height: 44px; }` · `.explain summary, .rec-qa summary { align-content: center; }`(펼침 화살표 유지). 보이는 글꼴·색·자리는 그대로.
-- 실측(수정 뒤 로컬·Vercel·Pages): 390 **376/376 높이 ≥44px · 너비 미만 0** · 360 **376/376 · 0** · 1280 **412/412 · 0**(`.aim-btn` 최소 너비 38 → **44px**) · 10개 화면 가로 넘침 0 · 콘솔 오류 0. 레드라이트 390 도감 찾기 44px.
+- 실측(수정 뒤 로컬·Vercel·Pages): 390 **377/377 높이 ≥44px · 너비 미만 0** · 360 **377/377 · 0** · 1280 **413/413 · 0**(`.aim-btn` 최소 너비 38 → **44px**) · 10개 화면 가로 넘침 0 · 콘솔 오류 0. 레드라이트 390 도감 찾기 44px.
 
 ### ④ ✍ 안내 문구 다듬기 — 8줄 709 → 635자(10.4%↓), 숫자·조건·동작은 그대로
 
@@ -36,11 +36,11 @@
 
 ### ⑦ ✅ 검증·배포
 
-- 새 검사 `tools/test_v3211.py` **45검사**(판·소스 18 · 조판 4 · 손끝 4 · 툴팁 11 · 문구 3 · 지켜진 것 5) — **로컬 45/45 · Vercel REMOTE1V · GitHub Pages REMOTE2V**.
-- 회귀(로컬): REGRESSION_LINE
-- `sw.js` **`2026-12-20.6`** · 앱 **`v3.211`** (APP_PATCH 121) · 공지 **183개** · 코드 커밋 **CODEHASH** · 문서 **DOCHASH**.
-- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.211` + `2026-12-20.6`** · 핵심 파일 해시 세 곳 동일(HASHLINE) · 실서버 `test_v3211` **REMOTE1V**(Vercel) · **REMOTE2V**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
-- 스크린샷 `/workspace/screenshots/v3211/` — before(v3.210 실서버) ↔ after(v3.211 로컬) SCREENSHOTS + `measure_before.json`·`measure_after.json`: `*_today_390/1280` · `*_sites_390` · `*_notices_390` · `*_records_390` · `*_glossary_390` · `*_manual_390` · `*_term_keyboard_390` · `*_term_bottom_1280` · `*_sites_targets_1280` · 20화면 전수(390). `/workspace/screenshots/v3211_remote/` — REMOTE_SHOTS.
+- 새 검사 `tools/test_v3211.py` **45검사**(판·소스 18 · 조판 4 · 손끝 4 · 툴팁 11 · 문구 3 · 지켜진 것 5) — **로컬 45/45 · Vercel 45/45 · GitHub Pages 45/45**.
+- 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3211` 45/45 · `test_v3210` 74/74 · `test_v3209` 42/42 · `test_v3208` 49/49 · `test_v3207` 45/45 · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 33/33 · `test_v3203` 48/48 · `test_v3202` 44/44. 기대값을 옮긴 곳: `test_v3187`~`test_v3210`(APP_PATCH 121 · 캐시 2026-12-20.6 · 표기 v3.211 · README 첫 절 14시 · 공지 183개 · 첫 공지 3.211) · `test_v3209`·`test_v3210`(v3.211 안내 다듬기 3줄 — 명소 주의문·공지 머리말·자료관 머리말).
+- `sw.js` **`2026-12-20.6`** · 앱 **`v3.211`** (APP_PATCH 121) · 공지 **183개** · 코드 커밋 **`c8531a6`** · 문서 **DOCHASH**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.211` + `2026-12-20.6`** · 핵심 파일 해시 세 곳 동일(`e8bba40295` app.js · `59a82b3962` styles.css · `841e707840` sw.js · `deecef89e7` index.html · `717d09f876` mobile.html · `7b4a00b38f` desktop.html · `46c179d784` data-notices.js · `2f44b45313` space-ui.js · `416989c44b` 패럴랙스지도.html) · 실서버 `test_v3211` **45/45**(Vercel) · **45/45**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
+- 스크린샷 `/workspace/screenshots/v3211/` — before(v3.210 실서버) ↔ after(v3.211 로컬) **56장**(28+28) + `measure_before.json`·`measure_after.json`·`before_part_d0~d4`·`before_part_c390/c1280`·`before_part_red.json`: `*_today_390/1280` · `*_sites_390` · `*_sites_targets_390/1280` · `*_notices_390` · `*_notices_targets_390` · `*_records_390/1280` · `*_glossary_390` · `*_manual_390` · `*_term_keyboard_390` · `*_term_bottom_1280` · 20화면 전수(390). `/workspace/screenshots/v3211_remote/` — `vercel_*` 8장 · `pages_*` 8장 = **16장**(today_390 · notices_390 · records_390 · term_keyboard_390 · sites_targets_390 · today_1280 · term_bottom_1280 · sites_targets_1280).
 
 ### 남긴 판단
 
