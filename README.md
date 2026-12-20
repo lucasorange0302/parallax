@@ -1,3 +1,52 @@
+## 2026-12-21 04시 대규모 업데이트 (44.69) — 머리말·남은 버튼 44px, 장비 탭 ARIA 연결, 숫자 정렬·목록 페이드, 안내 문구 7차 다듬기 — 머리말 6·12·12 → 0 · 본문 남은 버튼 29·29·34·43·40 → 0 · 장비 탭 ARIA 0/4 → 4/4 · 숫자 정렬 13 → 0 · 문구 10줄 1,463 → 1,391자(4.9%↓) — 캐시 `2026-12-21.1` · 검사 47개 — 「v3.217」
+
+04시 대규모 회차(실행 04:05~). **20개 화면 × 5기기**(360·390·768·1024·1280)를 실브라우저로 열어 수정 전 v3.216 실서버 **가로 넘침 0 · 콘솔 오류 0 · 깨진 이미지 0 · 잘린 글자 0 · 대비 AA 미달 0(`.grad`·버튼 그라디언트 제외) · 레드라이트 0** 을 확인했습니다. 겉이 깨끗해 남현님 요청 **① 디자인·UI**와 **② 안내·문구**를 **머리말·남은 버튼 44px**, **장비 단계 탭 ARIA**, **숫자 정렬·목록 페이드**, **안내 문구 7차 다듬기**에서 찾았습니다.
+
+### ① 🖱 머리말 상단 바·본문 남은 버튼 44px — 머리말 768 6 · 1024 12 · 1280 12 → 0 · 본문 360 29 · 390 29 · 768 34 · 1024 43 · 1280 40 → 0
+
+- 실측(수정 전 v3.216 실서버): **머리말** 768 **6개**(brand 34 · 딥스카이 28×36 · 레드·공유·모바일·더보기 39) · 1024·1280 **12개**(brand 34 · nav-link 40 · A−/A+ 36×36 · 딥스카이 112×36 · 레드·공유 73×37 · 모바일 84×36 · 더보기 85×37). **본문**은 44px 미만 버튼이 360 **29** · 390 **29** · 768 **34** · 1024 **43** · 1280 **40**개 — `.btn` 40~42(내 위치·기록 저장·＋ 사진 올리기·센서로 하늘 비추기) · `.mini-btn` 30~32(플랜 인쇄 · PDF) · `.lu-fonts button` 30(학습관 글자 작게·보통·크게) · `.lc-close` 34~36 · `.lc-name` 30 · `.tm-chip` 30 · `.iv-item` 29 · `button.src-link` 30(출처·라이선스 전체) · 짧은 `.chip` 38폭(봄·달) · `.sens-btn` 38폭 · `.link-btn` 37폭(접기).
+- → `styles.css`: `.brand { min-height: 44px; }` · `.nav-link { display: inline-flex; align-items: center; min-height: 44px; }` · `.icon-btn { min-height: 44px; min-width: 44px; justify-content: center; }` · `.btn { min-height: 44px; }` · `.mini-btn { min-height: 44px; }` · `.chip { min-width: 44px; }` · `.lu-fonts button { min-height: 44px; min-width: 44px; }` · `.lc-close { min-height: 44px; }` · `.live-center-card .lc-name { min-height: 44px; min-width: 44px; }` · `.tm-chip { min-height: 44px; min-width: 44px; }` · `.live-inview .iv-item { display: inline-flex; align-items: center; min-height: 44px; }` · `button.src-link { min-height: 44px; }` · `.sens-btn { min-width: 44px; }` · `.link-btn { min-width: 44px; }`. `layout-desktop.css`: `#btnGeo` 42 → 44. `layout-mobile.css`: `.lc-close` 36 → 44 · `#btnPrintPlan` 30 → 44. 글꼴·색·글자 크기는 그대로.
+- 실측(수정 뒤 로컬·Vercel·Pages): 머리말 360·390·768·1024·1280 **0 / 0 / 0 / 0 / 0** (768 아이콘만 남는 버튼도 44×44) · 본문 남은 버튼 **0 / 0 / 0 / 0 / 0** · 390 대표 값 `.btn` 364×44 · `#btnPrintPlan` 96×44 · `.lu-fonts button` 44×44 · `.lc-close` 364×44 · `.lc-name` 44×44 · `.sens-btn` 49.3×44 · 1280 `.brand` 228×44 · `.nav-link` 73×44 · `.icon-btn` 44×44 · `.btn` 306×44 · `#btnGeo` 86×44 · `.tm-chip` 65×44 · `.iv-item` 77×44 · 넘침 0 · 콘솔 0.
+
+### ② ♿ 장비 단계 탭 ARIA 연결 — #tierTabs aria-label · .tier-tab 4/4 aria-controls · #tonightTargets role=tabpanel · aria-controls 0/4 → 4/4
+
+- 실측(수정 전 v3.216 실서버, 390): `#tierTabs` role=tablist **aria-label 없음** · `.tier-tab` 4개 모두 **id 없음 · aria-controls 없음**(role=tab · aria-selected · roving tabindex · ←/→ 키는 있었음) · `#tonightTargets` **role 없음 · aria-labelledby 없음**.
+- → `index.html`: `<div class="tier-tabs" id="tierTabs" role="tablist" aria-label="장비 단계">` · `<div class="target-list" id="tonightTargets" role="tabpanel" aria-labelledby="tierTab-1">`. `app.js` `renderTargets()`: `.tier-tab` 에 `id="tierTab-N"` · `aria-controls="tonightTargets"` 추가, 추천을 그릴 때 `#tonightTargets` 의 `aria-labelledby` 를 지금 탭(`tierTab-…`)으로 갱신.
+- 실측(수정 뒤 로컬·Vercel·Pages): 탭 **4/4** `id=tierTab-1~4` · `aria-controls="tonightTargets"` · tablist `aria-label="장비 단계"` · `#tonightTargets` **role=tabpanel · aria-labelledby="tierTab-1"** · 「쌍안경」 클릭 → `tierTab-2` 만 aria-selected true · `aria-labelledby="tierTab-2"` · → 키로 `tierTab-3` 이동 → `aria-selected true` · `aria-labelledby="tierTab-3"` · 기존 탭 연결 유지(학습관 4/4 · 계산기 4/4 · 마이페이지 3/3 · 도감 4/4) · 넘침 0 · 콘솔 0.
+
+### ③ 🎨 숫자 정렬(tabular-nums)·목록 페이드 — 날짜·시각·점수 칸 폭 고정 · 장비 단계·마이페이지 탭 전환에 0.22s 페이드
+
+- 실측(수정 전 v3.216 실서버, 390): 숫자를 품은데 `font-variant-numeric` 이 normal 인 클래스 **13종** — `.sa-meta` **200곳**(우주 자료관 200장의 날짜 「태양 · 2016.09.15」) · `.lq-btn.lq-time`(라이브 🕒 04:23 — 분이 바뀔 때 폭이 흔들림) · `.cat-tab`(천체 도감 13만 5천 종 · 별자리 88) · `.cat2-badge`(전체 135,772종) · `.lu-num` 5 · `.lu-badge` 4 · `.bortle-chip` 4 · 짧은 칩·버튼 몇 곳. 목록 전환: 「장비 단계」 탭을 바꾸면 `#tonightTargets` 자식들 animation **none 0s**, 마이페이지 탭을 바꾸면 `#mpList` 자식들 animation **none 0s**.
+- → `styles.css` + `layout-mobile.css`·`layout-desktop.css`(뒤에 로드되는 `font:` 단축 뒤에서도 유지): `.sa-meta · .lu-num · .lu-badge · .lq-btn · .live-quick .lq-btn · .cat-tab · .cat2-badge · .bortle-chip · .chip · .iv-item · .tm-chip · .src-link · .lc-name · .btn · .mini-btn · .lu-fonts button · .krl-item · .skc-day · .top3-item · .hour-obj · .target-item · .sa-card b · .ex-preview-range { font-variant-numeric: tabular-nums; }`. `#tonightTargets > *, #mpList > * { animation: fadeUp .22s cubic-bezier(.22, 1, .36, 1) backwards; }` · `@media (prefers-reduced-motion: reduce)` 에서 `animation: none !important`.
+- 실측(수정 뒤 로컬·Vercel·Pages): non-tabular 숫자 클래스 **13 → 0**(남은 것은 본문 문장·제목 글자뿐) · `.sa-meta`·`.lq-time`·`.cat-tab`·`.cat2-badge`·`.lu-num`·`.lu-badge`·`.bortle-chip`·`.target-item`·`.hour-obj`·`.btn`·`.skc-day` **모두 tabular-nums** · 장비 단계 전환 → `#tonightTargets > *` **fadeUp 0.22s** · 마이페이지 탭 전환 → `#mpList > *` **fadeUp 0.22s** · 모션 줄이기에서 **animationName none** · 넘침 0 · 콘솔 0.
+
+### ④ ✍ 안내 문구 7차 다듬기 — 10줄 1,463 → 1,391자(4.9%↓), 숫자·조건·동작은 그대로
+
+- 달력 지수 안내 186→178 · 명소 지도 발치 117→109 · 명소 주의문 111→105 · 자료관 발치 198→194 · 뉴스 발치 172→167 · 설명서 라이선스 안내 106→99 · 도감 출처 203→198 · 설명서 「별자리 통째로 숨기기」 118→108 · 설명서 「동양 성좌에도 그림」 139→129 · 설명서 「낮·박명에는 밤하늘 기준 안내」 113→104. 합계 **1,463 → 1,391자(4.9%↓)**.
+- 그대로 둔 것: **0~100 · 16일 · 밤 10시 · 뜨는(↑)·지는(↓) · 달 없음 · 2026.12.21 · 60점 이상 · 관측 좋음 · OpenNGC (CC BY-SA 4.0) · HYG Database v4.1 (CC BY-SA 2.5) · NASA/IPAC · Free Art License 1.3 · GPL-2.0-or-later · Spaceflight News API · Google 번역 · 기사 저작권은 각 언론사 · KARI는 KOGL 제1유형(출처 표시) · CC BY / CC BY-SA · NASA·ESA·ESO·JAXA·KARI·SpaceX · 비상업적 학습·포트폴리오 목적 · IAU 88별자리 · 사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원 · 312성좌 · 18:49 · 전천 지도**.
+
+### ⑤ 📅 최종 확인일·명소·게시판
+
+- 명소 34곳 URL HTTP 실측: **정상 200 33/34** · 404 0. 1곳(합천 황매산 `http://www.hc.go.kr/hwangmaesan.web`)은 서버 점검 환경에서 25~30초 타임아웃이었으나 **실제 브라우저(Chrome · Windows · KR)로 열어 공식 페이지가 정상 로드되는 것 확인**(「황매산숲속야영장·잣나무숲야영장 동절기 휴장안내」 팝업 포함) → 실제 사용자에게 열리는 공식 홈페이지라 그대로 유지. 「일정 최종 확인일」·「정보 최종 확인일」 **2026.12.21** 그대로(다음 일정 12/22 동지·작은곰자리 유성우 · 12/24 보름달). 「오늘 밤」 카드 = 달력 22시 지수 일치.
+- Supabase `pending_moderation_count()` **0 / 0 / 0**(sky_photos·board_posts·board_comments). 공개 게시판 시드 글 1 · 공개 댓글 0 · sky_photos 0행 은 그대로 두었습니다.
+
+### ⑥ ✅ 검증·배포
+
+- 새 검사 `tools/test_v3217.py` **47검사**(판·소스 15 · 머리말·본문 44px 9 · 장비 탭 ARIA 4 · 숫자 정렬·목록 페이드 4 · 문구 6 · 지켜진 것 9) — **로컬 47/47** (실서버 결과는 아래에 기입).
+- 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3216` 43/43 · `test_v3215` 39/39 · `test_v3214` 37/37 · `test_v3213` 46/46 · `test_v3212` 44/44 · `test_v3211` 45/45 · `test_v3210` 74/74 · `test_v3209` 42/42 · `test_v3208` 49/49 · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 33/33 · `test_v3203` 39/39. 기존 실패(이번 수정과 무관): `test_v3207` 41통과·4실패(달력 「오늘」 기대값 2026-12-20 고정 — KST 날짜가 2026-12-21로 넘어감, v3.216 때와 같음) · `test_v3202` 43/44(v3.215에서 지운 `.check-inline padding-block` 우회 문구를 찾는 오래된 기대값) · `test_v3194` 37/38(A7의 「맨 위 📘 패럴랙스 사용 설명서」 문구가 이전 회차에 바뀜 — 수정 전 파일에도 없음).
+- 기대값을 옮긴 곳: `test_v3187`~`test_v3216`(APP_PATCH 127 · 캐시 2026-12-21.1 · 표기 v3.217 · README 04시 · 공지 189개 · 첫 공지 3.217) · `test_v3216` A3/A4(A3 `.chip` min-width 44 · A4 `.sens-btn` min-width 44, CSS 주석 표기 유지) · `test_v3212` D2(1280 라이브 패널 top 295→297) · `test_v3210` A3/B(두 줄 머리말 102→113px · 한 줄 63→65px · 레일 top 113px · scroll-padding 135/86px) · `test_v3210`·`v3209`·`v3211`·`v3213`·`v3214`·`v3215`(문구 7차로 바뀐 줄·글자 수 합 — v3210 1,191→1,174 · v3213 695→688 · v3215 1,132→1,098 · v3214 829→815 · v3211 618→612).
+- `sw.js` **`2026-12-21.1`** · 앱 **`v3.217`**(APP_PATCH 127) · 공지 **189개** · 코드 커밋 **`(기입 예정)`** · 문서 **`(기입 예정)`**.
+- 실서버: (기입 예정)
+- 스크린샷 `/workspace/screenshots/v3217/` — before(v3.216 실서버) ↔ after(v3.217 로컬) 30+30장 + `measure_before.json`·`measure_after.json` + 5기기 스윕·대비·레드라이트 실측 JSON. `/workspace/screenshots/v3217_remote/` — `vercel_*` · `pages_*` (기입 예정).
+
+### 남긴 판단
+
+- **머리말·남은 버튼 44px** — 머리말은 44px 높이 버튼으로 키우며 두 줄 머리말이 102→113px, 한 줄이 63→65px 로 커져 `layout-desktop.css` 의 레일 top(113px)·scroll-padding(135/86px) 도 함께 맞췄습니다. 글꼴·색·좌우 폭은 그대로입니다.
+- **그대로 둔 것** — 시스템 규칙이 있는 것: 입력칸 안 「지금」 버튼(`.field-time .mini-btn` 30~32px, 44px 입력칸 안) · 명소 지도 마커(`g` 26~41px, 지도 좌표계) · 문장 속 글자 링크(`a.src-link`·클래스 없는 `<a>` 30px) · 점선 낱말 `.term`(19px) · 체크 상자 15·17px · 달력 날짜 칸 `.skc-day`(폭 40px, 7열) · 슬라이더(range) · 라이브 HUD 칩 `.live-chip`/`.live-deep-chip` 30px · `.cc-sc` 24×32 · `.lf-tick` 32×32 · 문장 속 버튼 `.inline-link` 21px.
+- **장비 단계 탭도 aria-controls · role=tabpanel · aria-labelledby 로 이름을 맞춤** — 추천을 다시 그릴 때마다 `aria-labelledby` 가 지금 탭을 가리킵니다.
+- **숫자 정렬은 layout css 에서도 다시 선언** — `layout-mobile.css`·`layout-desktop.css` 의 `font:` 단축이 tabular-nums 를 normal 로 되돌리던 것을 막기 위해 두 파일 끝에도 같은 규칙을 둡니다. 목록 페이드는 모션 줄이기에서 꺼집니다.
+- **문구는 숫자·조건·동작을 지키고 설명만** — 0~100 · 16일 · 밤 10시 · 60점 이상 · 2026.12.21 · 라이선스 4종 · 18:49 · 88별자리 · 28수 · 312성좌.
+- **합천 황매산** — 서버 점검 환경에서만 타임아웃(33/34)이고 실제 브라우저에서는 공식 페이지(`hc.go.kr/hwangmaesan.web`)가 정상 로드되어 교체하지 않았습니다.
 ## 2026-12-21 01시 대규모 업데이트 (44.68) — 필터·탭 칩 44px, 라이브·오늘 밤·명소 도구 44px, 탭–패널 ARIA 연결, 안내 문구 6차 다듬기 — 칩 40·30~34 → 44px(69개) · 도구 30~40 → 44px(32개) · 탭 aria-controls 0/11 → 11/11 · 문구 10줄 772 → 715자(7.4%↓) — 캐시 `2026-12-21.0` · 검사 43개 — 「v3.216」
 
 01시 대규모 회차(실행 01:05~). **20개 화면 × 5기기**(360·390·768·1024·1280)를 실브라우저로 열어 수정 전 v3.215 실서버 **가로 넘침 0 · 콘솔 오류 0 · 깨진 이미지 0 · 잘린 글자 0 · 대비 AA 미달 0(`.grad`·버튼 그라디언트 제외) · 레드라이트 0 었습니다. 겉이 깨끗해 남현님 요청 **① 디자인·UI**와 **② 안내·문구**를 **필터·탭 칩 44px**, **라이브 하늘·오늘 밤·명소 도구 44px**, **탭–패널 ARIA 연결**, **안내 문구 6차 다듬기**에서 찾았습니다.

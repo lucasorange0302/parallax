@@ -173,7 +173,7 @@ html[data-layout="mobile"] .summary-side .sum-actions .btn {
 }
 /* 인쇄는 보조 동작 — 카드 발치에서 조용한 글자 링크로 두어 주 동작 둘을 가리지 않습니다. */
 html[data-layout="mobile"] .summary-side #btnPrintPlan {
-  grid-column: 1 / -1; justify-self: center; min-height: 30px; margin-top: 1px;   /* v3.200 — 26 → 30px */
+  grid-column: 1 / -1; justify-self: center; min-height: 44px; margin-top: 1px;   /* v3.217 — 30 → 44px */
   padding: 0 6px; font-size: .72rem; font-weight: 600; color: var(--faint);
   background: none; border: 0;
 }
@@ -525,7 +525,7 @@ html[data-layout="mobile"] #live .live-panel.is-controls-open .live-hud-top { ri
 html[data-layout="mobile"] #live .live-panel.is-controls-open .live-quick { display: none; }
 html[data-layout="mobile"] #live .live-panel.is-controls-open .live-center-card { display: none; }
 html[data-layout="mobile"] .lc-close {
-  width: 100%; min-height: 36px; margin-bottom: 4px; border-radius: 10px;
+  width: 100%; min-height: 44px; margin-bottom: 4px; border-radius: 10px;   /* v3.217 — 36 → 44px */
   border: 1px solid var(--border); background: rgba(255, 255, 255, .05);
   color: var(--muted); font: 700 .8rem var(--font); cursor: pointer;
 }
@@ -928,3 +928,10 @@ html[data-layout="mobile"] .tm-play { min-height: 44px; }
 html[data-layout="mobile"] .mini-btn, html[data-layout="mobile"] .tm-play { min-width: 44px; }
 html[data-layout="mobile"] .live-actions .mini-btn,
 html[data-layout="mobile"] .obj-card-foot .mini-btn { min-height: 44px; }
+
+/* v3.217 — 숫자 자리 고정(tabular-nums)을 layout-*.css 의 font: 단축 뒤에서도 유지 */
+.sa-meta, .lu-num, .lu-badge, .lq-btn, .live-quick .lq-btn, .cat-tab, .cat2-badge, .bortle-chip, .chip,
+.iv-item, .tm-chip, .src-link, .lc-name, .btn, .mini-btn, .lu-fonts button,
+.krl-item, .skc-day, .top3-item, .hour-obj, .target-item, .sa-card b {
+  font-variant-numeric: tabular-nums;
+}

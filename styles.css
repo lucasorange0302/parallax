@@ -157,7 +157,7 @@ body.red .site-header { background: rgba(8, 0, 0, .8); }
   display: flex; align-items: center; gap: 14px;
   min-height: 58px;
 }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--accent); flex: 0 0 auto; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--accent); flex: 0 0 auto; min-height: 44px; }   /* v3.217 — 34 → 44px */
 @media (hover: hover) and (pointer: fine) {
 .brand:hover{ text-decoration: none; }
 }
@@ -170,6 +170,7 @@ body.red .site-header { background: rgba(8, 0, 0, .8); }
 .main-nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .main-nav::-webkit-scrollbar { display: none; }
 .nav-link {
+  display: inline-flex; align-items: center; min-height: 44px;   /* v3.217 — 40 → 44px */
   color: var(--muted); font-size: .86rem; font-weight: 600;
   padding: 8px 11px; border-radius: 99px; white-space: nowrap;
   transition: color .18s, background .18s;
@@ -183,7 +184,8 @@ body.red .nav-link.is-active { color: #1a0402; }
 
 .header-tools { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
 .icon-btn {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; min-width: 44px;   /* v3.217 — 36~39 → 44px(머리말 아이콘도 손끝 기준) */
   padding: 8px 11px; border-radius: 99px; cursor: pointer;
   background: rgba(255, 255, 255, .05); color: var(--muted);
   border: 1px solid var(--border); font-size: .78rem; font-weight: 600;
@@ -328,7 +330,7 @@ body.red .control-row-region #btnGeo.is-on { color: #ffb08a; border-color: rgba(
 .coord-note { font-size: .76rem; color: var(--faint); font-variant-numeric: tabular-nums; }
 .custom-coords { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; width: 100%; }
 .link-btn {
-  background: none; border: none; color: var(--accent-3); font-size: .8rem;
+  background: none; border: none; color: var(--accent-3); font-size: .8rem; min-width: 44px;   /* v3.217 */
   font-weight: 600; cursor: pointer; padding: 2px 0; text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1428,11 +1430,10 @@ h2 { letter-spacing: -0.025em; }
 .section-sub b, .panel-foot b { color: var(--accent-2); }
 
 /* 터치 영역 */
-.btn { min-height: 40px; }
-.mini-btn { min-height: 34px; padding: 7px 11px; }
-.chip { min-height: 44px; padding: 6px 13px; }   /* v3.216 — 32 → 44px */
+.btn { min-height: 44px; }   /* v3.217 — 40 → 44px (데스크톱·태블릿) */
+.mini-btn { min-height: 44px; padding: 7px 11px; }   /* v3.217 — 34 → 44px */
+.chip { min-height: 44px; min-width: 44px; padding: 6px 13px; }   /* v3.216 — 32 → 44px · v3.217 min-width 44 */
 .tier-tab, .lab-tab { min-height: 36px; }
-.icon-btn { min-height: 36px; }
 .clear-btn {
   flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; border: none; cursor: pointer;
   background: rgba(255, 255, 255, .09); color: var(--muted); font-size: .95rem; line-height: 1;
@@ -1667,7 +1668,7 @@ body.red .tm-sim.is-rev { color: #ffd0b8; }
 .tm-readout .tm-clock { font-size: .95rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .01em; white-space: nowrap; }
 .tm-quick { display: flex; gap: 4px; flex-wrap: wrap; row-gap: 3px; flex: 0 1 auto; min-width: 0; }
 .tm-chip {
-  min-height: 30px; padding: 1px 7px; border-radius: 99px; cursor: pointer;
+  min-height: 44px; min-width: 44px; padding: 1px 9px; border-radius: 99px; cursor: pointer;   /* v3.217 — 30 → 44px */
   font: inherit; font-size: .62rem; font-weight: 700; color: var(--muted);
   background: rgba(255, 255, 255, .06); border: 1px solid var(--border);
 }
@@ -1726,11 +1727,11 @@ body.red .tm-dock .tm-slider { background: linear-gradient(90deg, #ff8a5c 0%, #f
   .tm-quick { flex-wrap: wrap; row-gap: 3px; max-width: 100%; }
   .tm-chip.tm-dir .tm-dir-txt { display: none; }
   /* v3.195 — 아이콘만 남은 방향 칩의 폭이 23px(24px 미만)이라 좌우 여백을 2px 씩 늘려 27px 로 */
-  .tm-chip.tm-dir { padding: 1px 8px; min-width: 30px; }
+  .tm-chip.tm-dir { padding: 1px 8px; min-width: 44px; }   /* v3.217 — 30 → 44px */
   .tm-dial { grid-area: dial; }
   .tm-slide { grid-area: slide; }
   .tm-readout .tm-clock { font-size: .9rem; }
-  .tm-chip { min-height: 30px; }
+  .tm-chip { min-height: 44px; }
 }
 
 /* ------------------------------------------------------- 라이브 하늘 뷰 */
@@ -1785,7 +1786,7 @@ body.red .tm-dock .tm-slider { background: linear-gradient(90deg, #ff8a5c 0%, #f
    카드 자체는 pointer-events:none 이라, 천체가 잡혔을 때만 이름 버튼이 클릭을 받습니다. */
 .live-center-card .lc-name {
   pointer-events: auto; cursor: pointer;
-  display: inline-flex; align-items: center; min-height: 30px;   /* v3.199 — 24 → 30 (손끝 크기) */
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px;   /* v3.217 — 30 → 44px */
   font: inherit; font-weight: 800; color: var(--accent);
   background: rgba(255, 212, 121, .13); border: 1px solid rgba(255, 212, 121, .38);
   border-radius: 8px; padding: 2px 8px; margin: 0 1px;
@@ -2049,6 +2050,7 @@ body.red .live-comp-hint { border-color: rgba(255, 138, 92, .45); }
 .live-foot { display: grid; gap: 8px; margin-top: 10px; }
 .live-inview { display: flex; gap: 6px; flex-wrap: wrap; }
 .live-inview .iv-item {
+  display: inline-flex; align-items: center; min-height: 44px;   /* v3.217 — 29 → 44px */
   font-size: .72rem; padding: 4px 10px; border-radius: 99px; cursor: pointer;
   background: rgba(255, 255, 255, .05); border: 1px solid var(--border); color: var(--muted);
 }
@@ -3232,7 +3234,7 @@ body.red .ver-now { color: #1a0402; }
   background: rgba(255, 255, 255, .05); border: 1px solid var(--border);
 }
 .sens-btn {
-  flex: 1 1 0; min-height: 44px; padding: 3px 8px; border-radius: 99px;   /* v3.216 — 30 → 44px */
+  flex: 1 1 0; min-height: 44px; min-width: 44px; padding: 3px 8px; border-radius: 99px;   /* v3.216 — 30 → 44px · v3.217 min-width */
   border: 0; background: none; color: var(--muted); cursor: pointer;
   font: 700 .68rem var(--font); white-space: nowrap; transition: all .16s;
 }
@@ -3714,7 +3716,7 @@ body.red .tw-bar { filter: grayscale(1) sepia(1) saturate(3.2) hue-rotate(-35deg
 
 /* 라이브 조작 패널 닫기 버튼 — 데스크톱에서 브라우저 기본 회색 버튼으로 보이던 것 */
 .lc-close {
-  width: 100%; min-height: 34px; margin-bottom: 6px; border-radius: 10px;
+  width: 100%; min-height: 44px; margin-bottom: 6px; border-radius: 10px;   /* v3.217 — 34 → 44px */
   border: 1px solid var(--border); background: rgba(255, 255, 255, .04);
   color: var(--muted); font: 700 .78rem var(--font); cursor: pointer;
 }
@@ -4441,8 +4443,8 @@ body.red .next-event { background: linear-gradient(120deg, rgba(255, 106, 61, .1
 .lu-fonts span { font-size: .74rem; color: var(--faint); margin-right: 2px; }
 .lu-fonts button {
   padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border);
-  background: transparent; color: var(--muted); font-size: .78rem; cursor: pointer;
-  min-height: 30px;   /* v3.182 — 26 → 30 */
+  background: transparent; color: var(--muted); font-size: .78rem; cursor: pointer; min-width: 44px;
+  min-height: 44px;   /* v3.217 — 30 → 44px */
 }
 .lu-fonts button[aria-pressed="true"] { color: var(--accent); border-color: rgba(255,212,121,.5); background: var(--accent-soft); }
 .lu-search-note { flex: 1 1 100%; margin: 0; font-size: .78rem; color: var(--faint); min-height: 1em; }
@@ -7614,7 +7616,7 @@ body.red .bd-like.is-liked { background: rgba(255, 106, 61, .16); border-color: 
 }
 .src-link:hover { color: var(--accent); }
 /* v3.200 — 문장 속 링크가 아닌 버튼형 출처 링크(.cat2-src · .sa-note)도 손끝 30px */
-button.src-link { min-height: 30px; display: inline-flex; align-items: center; }
+button.src-link { min-height: 44px; display: inline-flex; align-items: center; }   /* v3.217 — 30 → 44px */
 body.red .src-link { color: var(--accent); }
 .src-all-btn { margin-left: auto; }
 .source-panel .panel-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -8528,4 +8530,19 @@ body.red .to-top:hover { border-color: #ff8a5c; color: #ffb08f; }
 html[data-layout="desktop"] .to-top { left: 240px; bottom: 24px; }
 @media (max-width: 1000px) {
   html[data-layout="desktop"] .to-top { left: 16px; bottom: 20px; }
+}
+
+/* ==========================================================================
+   v3.217 — ① 머리말·남은 버튼 44px ② 숫자 정렬(tabular-nums) ③ 목록 전환 페이드
+   ========================================================================== */
+/* ② 숫자 자리 고정 — 숫자가 바뀌어도 폭이 흔들리지 않게(날짜·시각·점수·개수 칸) */
+.sa-meta, .lu-num, .lu-badge, .lq-btn, .live-quick .lq-btn, .cat-tab, .cat2-badge, .bortle-chip, .chip,
+.iv-item, .tm-chip, .src-link, .lc-name, .btn, .mini-btn, .lu-fonts button,
+.krl-item, .skc-day, .top3-item, .hour-obj, .target-item, .sa-card b, .ex-preview-range {
+  font-variant-numeric: tabular-nums;
+}
+/* ③ 장비 단계를 바꾸거나 마이페이지 탭을 바꿀 때 목록이 짧게 페이드로 이어집니다 */
+#tonightTargets > *, #mpList > * { animation: fadeUp .22s cubic-bezier(.22, 1, .36, 1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  #tonightTargets > *, #mpList > * { animation: none !important; }
 }

@@ -2293,8 +2293,9 @@
     const tiers = D.equipmentTiers;
     const tierEl = $('#tierTabs');
     tierEl.innerHTML = tiers.map(function (t) {
-      return '<button class="tier-tab' + (t.level === state.equip ? ' is-active' : '') + '" data-tier="' + t.level +
-        '" role="tab" aria-selected="' + (t.level === state.equip) + '" tabindex="' + (t.level === state.equip ? '0' : '-1') + '">' + esc(t.name) + '</button>';
+      /* v3.217 — 탭–패널 ARIA 연결: 탭 id·aria-controls → #tonightTargets role=tabpanel · aria-labelledby */
+      return '<button class="tier-tab' + (t.level === state.equip ? ' is-active' : '') + '" id="tierTab-' + t.level + '" data-tier="' + t.level +
+        '" role="tab" aria-selected="' + (t.level === state.equip) + '" aria-controls="tonightTargets" tabindex="' + (t.level === state.equip ? '0' : '-1') + '">' + esc(t.name) + '</button>';
     }).join('');
     $$('#tierTabs .tier-tab').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -2323,6 +2324,7 @@
 
     const recs = recommend(c, state.equip, 10);
     const box = $('#tonightTargets');
+    if (box) box.setAttribute('aria-labelledby', 'tierTab-' + state.equip);   /* v3.217 */
     if (!recs.length) {
       box.innerHTML = '<p class="muted small">이 장비 단계에서 지금 볼 수 있는 대상이 없습니다. 시각을 바꾸거나 장비 단계를 올려 보세요.</p>';
       return;
@@ -10715,7 +10717,7 @@
      탭 묶음 7개(오늘 밤 장비 단계 · 도감 · 학습관 3종 · 실험실 계산기 · 마이페이지 「내가 남긴 것」)에
      ←/→ 이전·다음 · Home/End 처음·끝 · 한 묶음에 Tab 정지점 하나(roving tabindex) — 도감 탭에 Home/End 추가.
      안내 문구 5줄 428 → 370자(13.6%↓) · 학습관 탭 전환 페이드(.2s). */
-  const APP_PATCH = '126';
+  const APP_PATCH = '127';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

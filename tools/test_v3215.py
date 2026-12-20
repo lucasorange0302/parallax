@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.214 → v3.216 — 「체크 줄 44px · 센서 민감도·지금 볼 것 aria-pressed · 요약 카드 낭독 알림 정리 · 안내 문구 5차 다듬기」
+"""🚀 PARALLAX v3.214 → v3.217 — 「체크 줄 44px · 센서 민감도·지금 볼 것 aria-pressed · 요약 카드 낭독 알림 정리 · 안내 문구 5차 다듬기」
 
   23시 회차(실행 23:05~). 수정 전 v3.214 실서버 20화면 × 5기기는 넘침 0 · 콘솔 0 · 깨진 그림 0 ·
   잘림 0 · 대비 AA 미달 0(.grad·버튼 그라디언트 제외) · 레드라이트 0 이었고, 남은 체감 문제를 네 곳에서 찾았습니다.
@@ -47,14 +47,14 @@ OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.docume
 NEW_COPY = [
     ('planet-foot', '출 = 뜨는 시각 · 남중 = 가장 높이 오는 시각 · 몰 = 지는 시각. 「좋음·낮음」은 지금 고도, 「낮」은 해가 뜬 때, 「초저녁·밤중·새벽」은 오늘 밤 보기 좋은 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때입니다.', 130),
     ('catalog-sub', '검색창 하나로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진·상세·라이브 찾기.', 95),
-    ('krmap-foot', '관측 지수(0~100점)는 달 밝기·Bortle·어두운 시간·구름·강수로 냅니다 — 「오늘 밤」·달력·명소 카드와 같은 식. 60점 이상은 「관측 좋음」, 구름 예보가 없으면 맑은 하늘로 셈해 카드에 적습니다.', 117),
+    ('krmap-foot', '관측 지수(0~100점)는 달 밝기·Bortle·어두운 시간·구름·강수로 냅니다 — 「오늘 밤」·달력·명소 카드와 같은 식. 60점 이상은 「관측 좋음」, 구름 예보가 없으면 맑은 하늘로 셉니다.', 109),
     ('ms-note', '📌 사진은 올릴 때 1280px·JPEG로 줄어 공유 게시판에 올라가고, 원본은 서버로 보내지 않습니다. 서버에 닿지 않으면 이 기기에만 저장됩니다.', 83),
     ('find-tip-1', '🧩 비슷한 화면은 위쪽 탭으로 갈아 끼웁니다 — 「관측 계획」·「커뮤니티」·「천문 학습관」·「우주 소식 · 자료」. 예전 주소(#calendar·#guide·#notices …)도 그 탭으로 열립니다.', 112),
     ('find-tip-2', '🔎 ☰ 더보기 맨 위 「기능 찾기」에 낱말을 넣으면 바로 찾습니다 — 예: 구름 · 유성우 · 퀴즈. 「📘 패럴랙스 사용 설명서」와 「📲 앱으로 설치」(설치할 때만)를 빼면 아래 네 묶음은 ☰ 더보기와 한 줄씩 같습니다.', 123),
-    ('op-low-sun', '☀️ 지금은 낮🌆 아직 박명 낮·박명에는 밤하늘 기준 안내해가 떠 있으면 「☀️ 지금은 낮」, 해가 진 뒤 천문박명까지 남아 있으면(예: 18:49까지) 「🌆 아직 박명」이 폰 라이브 하늘 맨 위에 뜹니다. 누르면 「하늘 시각」에서 밤 시각으로 바로 옮깁니다.', 145),
-    ('op-con-art', '✨ 별자리 그림 동양 성좌에도 그림「✨ 별자리 그림」을 켜면 서양은 IAU 88별자리, 동양은 사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원 그림이 시야 중앙에 가까울수록 또렷해집니다. 나머지 성좌에도 금빛 광배와 전통 문양이 은은하게 깔려 312성좌가 하나도 비지 않습니다.', 158),
+    ('op-low-sun', '☀️ 지금은 낮🌆 아직 박명 낮·박명에는 밤하늘 기준 안내해가 떠 있으면 「☀️ 지금은 낮」, 해 진 뒤 천문박명까지 남으면(예: 18:49까지) 「🌆 아직 박명」이 폰 라이브 하늘 맨 위에 뜹니다. 누르면 「하늘 시각」의 밤 시각으로 갑니다.', 136),
+    ('op-con-art', '✨ 별자리 그림 동양 성좌에도 그림「✨ 별자리 그림」을 켜면 서양은 IAU 88별자리, 동양은 사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원 그림이 시야 중앙에 가까울수록 또렷합니다. 나머지 성좌에도 금빛 광배와 전통 문양이 깔려 312성좌가 비지 않습니다.', 148),
     ('live-sub', '이 자리 하늘을 실제 방위·고도로 그립니다. 드래그·방향 버튼으로 360° 돌리고, 별을 누르면 정보가 열립니다.', 63),
-    ('m-lic-lead', '패럴랙스는 비상업적 학습·포트폴리오 목적의 개인 프로젝트입니다. 광고·구독·유료 판매가 없고, 외부 자료를 재판매하지 않습니다. 자료마다 제공 기관·라이선스·원문 링크는 한 창에 모았습니다.', 106),
+    ('m-lic-lead', '패럴랙스는 비상업적 학습·포트폴리오 목적의 개인 프로젝트입니다. 광고·구독·유료 판매 없이 외부 자료를 재판매하지 않습니다. 제공 기관·라이선스·원문 링크는 한 창에 모았습니다.', 99),
 ]
 OLD_PHRASES = [
     '칸의 「좋음·낮음」은 지금 고도', '카드를 누르면 사진·상세·라이브 찾기가 열립니다',
@@ -85,10 +85,10 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.216 (APP_PATCH 126 · RELEASE 39)',
-       "const APP_PATCH = '126'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.217 (APP_PATCH 126 · RELEASE 39)',
+       "const APP_PATCH = '127'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.0', "var VERSION = '2026-12-21.0'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-21.1'" in sw)
     ok('A3 요약 카드 aria-live 제거 · sr-only #heroLive(role=status · polite · atomic) · app.js 밤 키가 바뀔 때만 알림',
        '<div class="sr-only" id="heroLive" role="status" aria-live="polite" aria-atomic="true"></div>' in idx
        and '<div class="summary-card" id="heroSummary">' in idx
@@ -111,27 +111,27 @@ def part_a():
        and 'padding-block: 4.5px; margin-block: -4.5px;' not in css, '')
     plain = re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', idx))
     plain_ns = re.sub(r'\s+', '', plain)
-    op_ok = ('천문박명까지 남아 있으면(예: 18:49까지)' in plain and '누르면 「하늘 시각」에서 밤 시각으로 바로 옮깁니다.' in plain
-             and '서양은 IAU 88별자리, 동양은 <b>사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원</b> 그림이 시야 중앙에 가까울수록 또렷해집니다.' in idx)
+    op_ok = ('천문박명까지 남으면(예: 18:49까지)' in plain and '누르면 「하늘 시각」의 밤 시각으로 갑니다.' in plain
+             and '서양은 IAU 88별자리, 동양은 <b>사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원</b> 그림이 시야 중앙에 가까울수록 또렷합니다.' in idx)
     ok('A7 안내 문구 10줄 새 문장 — index.html 에 그대로 · 옛 문구 10개 사라짐',
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY if k not in ('op-low-sun', 'op-con-art')) and op_ok
        and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A8 README 첫 절이 01시 v3.216', readme.lstrip().startswith('## 2026-12-21 01시') and '「v3.216」' in readme[:4000], readme[:60])
-    ok('A9 data-notices.js — v3.216 · 공지 188개 · 2026-12-20 생성',
-       ntc.count('"v": "3.216"') == 1 and ntc.count('"v": "3.214"') == 1
-       and re.search(r'생성 2026-12-21 · 188개', ntc) is not None and ntc.count('"i": ') == 188,
+    ok('A8 README 첫 절이 01시 v3.217', readme.lstrip().startswith('## 2026-12-21 04시') and '「v3.217」' in readme[:4000], readme[:60])
+    ok('A9 data-notices.js — v3.217 · 공지 189개 · 2026-12-20 생성',
+       ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
+       and re.search(r'생성 2026-12-21 · 189개', ntc) is not None and ntc.count('"i": ') == 189,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.216' % f, '>PARALLAX v3.216</p>' in html)
+        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.217</p>' in html)
     ok('A11 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
-    ok('A12 단일 파일판 — #heroLive · sens aria-pressed · 새 문구 · 판 v3.216',
+    ok('A12 단일 파일판 — #heroLive · sens aria-pressed · 새 문구 · 판 v3.217',
        'id="heroLive"' in single and 'data-sens="1" aria-pressed="true"' in single
-       and '비슷한 화면은 위쪽 탭으로 갈아 끼웁니다' in single and "APP_PATCH = '126'" in single
-       and '>PARALLAX v3.216</p>' in single, '')
+       and '비슷한 화면은 위쪽 탭으로 갈아 끼웁니다' in single and "APP_PATCH = '127'" in single
+       and '>PARALLAX v3.217</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 체크 줄 44px
@@ -259,7 +259,7 @@ def part_copy(br, base):
     lens = {k: len(t) for k, t, _ in NEW_COPY}
     tot = sum(lens.values())
     ok('E1 안내 문구 10줄 — 1,209 → %d자(6.4%%↓) · 줄마다 기대 글자 수와 같음' % tot,
-       tot == 1132 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
+       tot == 1098 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
     all_txt = ' '.join(t for _, t, _ in NEW_COPY)
     keep = ['0~100', '60점 이상', '1280px·JPEG', '360°', '13만 5천 종', '대표 52', '2,589', '11만 6천', '별자리 88', '312성좌', '18:49',
             'IAU 88별자리', '사신수', '28수', '삼원', '#calendar·#guide·#notices', '비상업적 학습·포트폴리오']
@@ -273,7 +273,7 @@ def part_copy(br, base):
       pick('live-sub','.section-sub','방위·고도로 그립니다'); pick('find-tip-1','p.mn-find-tip','위쪽 탭으로');
       pick('find-tip-2','p.mn-find-tip','기능 찾기'); pick('m-lic-lead','p.mn-lic-lead','비상업적 학습');
       const op=[...document.querySelectorAll('#manual .op-item')];
-      const low=op.find(x=>(x.innerText||'').includes('지금은 낮')); if(low) out['op-low-sun']=(low.innerText||'').includes('천문박명까지 남아 있으면');
+      const low=op.find(x=>(x.innerText||'').includes('지금은 낮')); if(low) out['op-low-sun']=(low.innerText||'').includes('천문박명까지 남으면');
       const art=op.find(x=>(x.innerText||'').includes('사신수')); if(art) out['op-con-art']=(art.innerText||'').includes('서양은 IAU 88별자리');
       return JSON.stringify(out); }"""
     ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#today', viewport=(390, 844), mobile=True)

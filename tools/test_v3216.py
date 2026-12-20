@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.215 → v3.216 — 「필터·탭 칩 44px · 라이브 하늘·오늘 밤 도구 44px · 탭–패널 ARIA 연결 · 안내 문구 6차 다듬기」
+"""🚀 PARALLAX v3.215 → v3.217 — 「필터·탭 칩 44px · 라이브 하늘·오늘 밤 도구 44px · 탭–패널 ARIA 연결 · 안내 문구 6차 다듬기」
 
   01시 회차(2026-12-21). 수정 전 v3.215 실서버 20화면 × 5기기는 넘침 0 · 콘솔 0 · 깨진 그림 0 ·
   잘림 0 · 대비 AA 미달 0(.grad·버튼 그라디언트 제외) · 레드라이트 0 이었고, 남은 체감 문제를 네 곳에서 찾았습니다.
@@ -92,12 +92,12 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.216 (APP_PATCH 126 · RELEASE 39)',
-       "const APP_PATCH = '126'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.217 (APP_PATCH 126 · RELEASE 39)',
+       "const APP_PATCH = '127'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.0', "var VERSION = '2026-12-21.0'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-21.1'" in sw)
     ok('A3 styles.css — .chip 44px (기본·820·768·krmap-nights·lf-chips) · layout-mobile .chip 44px',
-       '.chip { min-height: 44px; padding: 6px 13px; }' in css
+       '.chip { min-height: 44px; min-width: 44px; padding: 6px 13px; }' in css
        and '.chip { min-height: 44px; padding: 8px 14px; font-size: .8rem; }' in css
        and '.chip { min-height: 44px; }   /* v3.216' in css
        and '.lf-chips .chip { font-size: .7rem; min-height: 44px; padding: 0 11px; }' in css
@@ -108,7 +108,7 @@ def part_a():
        'min-height: 44px; padding: 6px 12px; border-radius: 99px; cursor: pointer;   /* v3.216' in css
        and 'min-height: 44px; padding: 6px 12px;   /* v3.216 — 36 → 44px */' in css
        and 'border-radius: 99px; border: 1px solid var(--border-hi); background: rgba(255, 255, 255, .05);' in css
-       and 'flex: 1 1 0; min-height: 44px; padding: 3px 8px; border-radius: 99px;' in css
+       and 'flex: 1 1 0; min-height: 44px; min-width: 44px; padding: 3px 8px; border-radius: 99px;' in css
        and 'width: 44px; height: 44px; border-radius: 10px; cursor: pointer;' in css
        and '.hour-obj { display: flex; align-items: center; gap: 5px; text-wrap: balance; min-height: 44px; }' in css
        and 'min-height: 44px; padding: 6px 9px; border-radius: 10px; cursor: pointer;' in css
@@ -135,23 +135,23 @@ def part_a():
        and NEW_COPY[6][1] in app and '」= 방위·고도' in app and '막대 = 고도 20° 이상 보이는 시간(못 미치면 「지평선 위」) · 흰 줄 = 지금</p>' in app
        and "'「⏳ 검토 대기 중」인 글도 내 계정에서는 보입니다.</p>'" in myp
        and all(x not in (idx + app + myp) for x in OLD_PHRASES), '')
-    ok('A9 README 첫 절이 2026-12-21 01시 v3.216', readme.lstrip().startswith('## 2026-12-21 01시') and '「v3.216」' in readme[:4000], readme[:60])
-    ok('A10 data-notices.js — v3.216 · 공지 188개 · 2026-12-21 생성',
-       ntc.count('"v": "3.216"') == 1 and ntc.count('"v": "3.215"') == 1
-       and re.search(r'생성 2026-12-21 · 188개', ntc) is not None and ntc.count('"i": ') == 188,
+    ok('A9 README 첫 절이 2026-12-21 01시 v3.217', readme.lstrip().startswith('## 2026-12-21 04시') and '「v3.217」' in readme[:4000], readme[:60])
+    ok('A10 data-notices.js — v3.217 · 공지 189개 · 2026-12-21 생성',
+       ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
+       and re.search(r'생성 2026-12-21 · 189개', ntc) is not None and ntc.count('"i": ') == 189,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.216' % f, '>PARALLAX v3.216</p>' in html)
+        ok('A11 %s 표기 v3.217' % f, '>PARALLAX v3.217</p>' in html)
     ok('A12 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
-    ok('A13 단일 파일판 — .chip 44px · 탭 aria-controls · 새 문구 · 판 v3.216',
-       '.chip { min-height: 44px; padding: 6px 13px; }' in single
+    ok('A13 단일 파일판 — .chip 44px · 탭 aria-controls · 새 문구 · 판 v3.217',
+       '.chip { min-height: 44px; min-width: 44px; padding: 6px 13px; }' in single
        and 'aria-controls="learnCurriculum"' in single and 'id="mpList" role="tabpanel" aria-labelledby="mpTab-posts"' in single
-       and '관측 후기·장비·질문을 나눕니다' in single and "APP_PATCH = '126'" in single
-       and '>PARALLAX v3.216</p>' in single, '')
+       and '관측 후기·장비·질문을 나눕니다' in single and "APP_PATCH = '127'" in single
+       and '>PARALLAX v3.217</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 칩 44px

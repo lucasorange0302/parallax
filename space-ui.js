@@ -581,7 +581,7 @@
       '    <span class="sa-more-note" id="saMoreNote"></span>' +
       '  </div>' +
       '  <div class="sa-sentinel" id="saSentinel" aria-hidden="true"></div>' +
-      '  <p class="sa-note">NASA·ESA·ESO·JAXA·KARI·SpaceX 등이 공개한 실제 촬영본. 제목·설명은 원문(영어) 그대로이고, 저작자·이용 조건은 각 사진 원본 링크에 있습니다. <b>KARI는 KOGL 제1유형(출처 표시)</b>, Wikimedia Commons·Flickr는 원본의 <b>CC BY / CC BY-SA</b> 조건. 카드마다 촬영·제공 기관(credit)을 적습니다. <button class="src-link" type="button" data-lic-open="guide">출처·라이선스 전체</button></p>' +
+      '  <p class="sa-note">NASA·ESA·ESO·JAXA·KARI·SpaceX 등이 공개한 실제 촬영본. 제목·설명은 원문(영어) 그대로, 저작자·이용 조건은 사진 원본 링크에 있습니다. <b>KARI는 KOGL 제1유형(출처 표시)</b>, Wikimedia Commons·Flickr는 원본의 <b>CC BY / CC BY-SA</b> 조건. 카드마다 촬영·제공 기관(credit)을 적습니다. <button class="src-link" type="button" data-lic-open="guide">출처·라이선스 전체</button></p>' +
       '</div>';
     if (hub) hub.appendChild(sec);
     else {

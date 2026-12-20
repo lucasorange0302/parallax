@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.216</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.217</p>
         </div>
       </div>
     </div>
@@ -556,8 +556,8 @@ body.red #bwSplash .bws-veil{
         <h2>오늘 밤 추천 천체</h2>
         <span class="panel-note">장비 단계별 추천 · 막대는 오늘 밤 고도 20° 이상 시간</span>
       </div>
-      <div class="tier-tabs" id="tierTabs" role="tablist"></div>
-      <div class="target-list" id="tonightTargets"></div>
+      <div class="tier-tabs" id="tierTabs" role="tablist" aria-label="장비 단계"></div>
+      <div class="target-list" id="tonightTargets" role="tabpanel" aria-labelledby="tierTab-1"></div>
     </div>
   </div>
 </section>
@@ -944,7 +944,7 @@ body.red #bwSplash .bws-veil{
         <span id="ucPage">1 / 1</span>
         <button class="mini-btn" type="button" id="ucNext">다음 →</button>
       </div>
-      <p class="cat2-src">좌표·등급 출처: OpenNGC (CC BY-SA 4.0), HYG Database v4.1 (CC BY-SA 2.5), NASA/IPAC 외계행성 아카이브, d3-celestial Messier (BSD-3), Stellarium 별자리 선·그림 (Free Art License 1.3 · GPL-2.0-or-later). 적색편이로 계산한 거리는 추정값입니다. <button class="src-link" type="button" data-lic-open="guide">출처·라이선스 전체</button></p>
+      <p class="cat2-src">좌표·등급 출처: OpenNGC (CC BY-SA 4.0), HYG Database v4.1 (CC BY-SA 2.5), NASA/IPAC 외계행성 아카이브, d3-celestial Messier (BSD-3), Stellarium 별자리 선·그림 (Free Art License 1.3 · GPL-2.0-or-later). 적색편이 거리는 추정값입니다. <button class="src-link" type="button" data-lic-open="guide">출처·라이선스 전체</button></p>
     </div>
 
     <div class="cat-panel" id="panelConstellations" role="tabpanel" aria-labelledby="tabConst" hidden>
@@ -1041,7 +1041,7 @@ body.red #bwSplash .bws-veil{
       <div class="skc-dow" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
       <div class="skc-grid" id="skcGrid" aria-label="관측 지수와 천문 일정 달력"></div>
       <p class="skc-legend"><span><i class="skc-lg lg-t4" aria-hidden="true"></i>80 이상 최상</span><span><i class="skc-lg lg-t3" aria-hidden="true"></i>60–79 양호</span><span><i class="skc-lg lg-t2" aria-hidden="true"></i>40–59 보통</span><span><i class="skc-lg lg-t1" aria-hidden="true"></i>39 이하 어려움</span><span><i class="skc-lg lg-ev" aria-hidden="true"></i>천문 일정</span><span><i class="skc-lg lg-today" aria-hidden="true"></i>오늘</span></p>
-      <p class="skc-hint">칸 색·숫자는 그 밤 관측 지수(0~100)입니다. 달 밝기·<b>달이 떠 있던 시간</b>·Bortle·어두운 시간으로 계산하고, 앞 16일 예보 범위 안의 날은 구름·강수도 반영합니다. <span id="skcCeil"></span> 밤 10시에 달이 지평선 아래면 밝기 % 대신 <b>뜨는(↑)·지는(↓) 시각</b>, 그 밤 내내 없으면 <b>달 없음</b>입니다. 날짜를 누르면 그 밤 「오늘 밤」이 열립니다.</p>
+      <p class="skc-hint">칸 색·숫자는 그 밤 관측 지수(0~100)입니다. 달 밝기·<b>달이 떠 있던 시간</b>·Bortle·어두운 시간으로 계산, 앞 16일 예보 범위의 날은 구름·강수도 반영합니다. <span id="skcCeil"></span> 밤 10시에 달이 지평선 아래면 밝기 % 대신 <b>뜨는(↑)·지는(↓) 시각</b>, 그 밤 내내 없으면 <b>달 없음</b>입니다. 누르면 그 밤 「오늘 밤」이 열립니다.</p>
     </div>
 
     <div class="panel dday-panel">
@@ -1113,7 +1113,7 @@ body.red #bwSplash .bws-veil{
         <div class="krmap-card is-hint" id="krMapCard" data-cf-avoid aria-live="polite"></div>
       </div>
       <div class="krmap-list" id="krMapList"></div>
-      <p class="krmap-foot">관측 지수(<b>0~100점</b>)는 달 밝기·Bortle·어두운 시간·구름·강수로 냅니다 — 「오늘 밤」·달력·명소 카드와 같은 식. <b>60점 이상</b>은 「관측 좋음」, 구름 예보가 없으면 <b>맑은 하늘로 셈</b>해 카드에 적습니다.</p>
+      <p class="krmap-foot">관측 지수(<b>0~100점</b>)는 달 밝기·Bortle·어두운 시간·구름·강수로 냅니다 — 「오늘 밤」·달력·명소 카드와 같은 식. <b>60점 이상</b>은 「관측 좋음」, 구름 예보가 없으면 <b>맑은 하늘로 셉니다</b>.</p>
     </div>
 
     <div class="panel bortle-panel is-collapsed" id="bortlePanel">
@@ -1135,7 +1135,7 @@ body.red #bwSplash .bws-veil{
       <span class="site-count" id="siteCount" aria-live="polite"></span>
     </div>
     <p class="site-wx-note" id="siteWxNote" hidden></p>
-    <p class="site-warn-note"><b>정보 최종 확인일 2026.12.21.</b> 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림이면 취소 또는 영상·강의로 대체되며, 산길 야간 운전·결빙에 주의하세요.</p>
+    <p class="site-warn-note"><b>정보 최종 확인일 2026.12.21.</b> 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림 시 취소 또는 영상·강의로 대체, 산길 야간 운전·결빙 주의.</p>
     <div class="site-grid" id="siteGrid"></div>
   </div>
   </div>
@@ -1949,7 +1949,7 @@ body.red #bwSplash .bws-veil{
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>☀️ 지금은 낮</kbd><kbd>🌆 아직 박명</kbd></span>
-              <span class="op-txt"><b>낮·박명에는 밤하늘 기준 안내</b><span>해가 떠 있으면 「☀️ 지금은 낮」, 해가 진 뒤 천문박명까지 남아 있으면(예: 18:49까지) 「🌆 아직 박명」이 폰 라이브 하늘 맨 위에 뜹니다. 누르면 「하늘 시각」에서 밤 시각으로 바로 옮깁니다.</span></span>
+              <span class="op-txt"><b>낮·박명에는 밤하늘 기준 안내</b><span>해가 떠 있으면 「☀️ 지금은 낮」, 해 진 뒤 천문박명까지 남으면(예: 18:49까지) 「🌆 아직 박명」이 폰 라이브 하늘 맨 위에 뜹니다. 누르면 「하늘 시각」의 밤 시각으로 갑니다.</span></span>
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>▶ 앞으로</kbd><kbd>◀ 뒤로</kbd></span>
@@ -2001,11 +2001,11 @@ body.red #bwSplash .bws-veil{
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>✨ 별자리 보이기</kbd></span>
-              <span class="op-txt"><b>별자리 통째로 숨기기</b><span>⚙ 조작의 「✨ 별자리 보이기」를 누르면 <b>연결선·이름표·그림</b>이 한 번에 사라져 별·은하수·행성·달만 남습니다. 전천 지도 위 버튼과 같은 상태이고, 다시 켜면 「✨ 별자리 그림」의 켜짐/꺼짐도 그대로 돌아옵니다.</span></span>
+              <span class="op-txt"><b>별자리 통째로 숨기기</b><span>⚙ 조작의 「✨ 별자리 보이기」를 누르면 <b>연결선·이름표·그림</b>이 한 번에 사라져 별·은하수·행성·달만 남습니다. 전천 지도 버튼과 같은 상태이고, 다시 켜면 「✨ 별자리 그림」도 함께 돌아옵니다.</span></span>
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>✨ 별자리 그림</kbd></span>
-              <span class="op-txt"><b>동양 성좌에도 그림</b><span>「✨ 별자리 그림」을 켜면 서양은 IAU 88별자리, 동양은 <b>사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원</b> 그림이 시야 중앙에 가까울수록 또렷해집니다. 나머지 성좌에도 금빛 광배와 전통 문양이 은은하게 깔려 312성좌가 하나도 비지 않습니다.</span></span>
+              <span class="op-txt"><b>동양 성좌에도 그림</b><span>「✨ 별자리 그림」을 켜면 서양은 IAU 88별자리, 동양은 <b>사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원</b> 그림이 시야 중앙에 가까울수록 또렷합니다. 나머지 성좌에도 금빛 광배와 전통 문양이 깔려 312성좌가 비지 않습니다.</span></span>
             </li>
           </ul>
         </div>
@@ -2117,7 +2117,7 @@ body.red #bwSplash .bws-veil{
     <!-- v3.166 — 비상업적 포트폴리오 목적과 외부 자료 출처를 설명서 안에서도 한눈에 -->
     <div class="mn-block" id="mnLicense">
       <h3 class="mn-h"><span class="mn-h-no" aria-hidden="true">5</span>자료 출처 및 라이선스 <small>비상업적 학습·포트폴리오</small></h3>
-      <p class="mn-lic-lead">패럴랙스는 <b>비상업적 학습·포트폴리오 목적</b>의 개인 프로젝트입니다. 광고·구독·유료 판매가 없고, 외부 자료를 재판매하지 않습니다. 자료마다 <b>제공 기관·라이선스·원문 링크</b>는 한 창에 모았습니다.</p>
+      <p class="mn-lic-lead">패럴랙스는 <b>비상업적 학습·포트폴리오 목적</b>의 개인 프로젝트입니다. 광고·구독·유료 판매 없이 외부 자료를 재판매하지 않습니다. <b>제공 기관·라이선스·원문 링크</b>는 한 창에 모았습니다.</p>
       <ul class="mn-lic-list">
         <li><b>하늘</b> — HYG v4.1 (CC BY-SA 2.5) · OpenNGC (CC BY-SA 4.0) · d3-celestial (BSD-3) · ESA/Gaia DPAC DR4·DR3 (CC BY-NC 3.0 IGO) · Stellarium skycultures (그림 Free Art License 1.3 · 동양 데이터 GPL-2.0-or-later)</li>
         <li><b>천문력·날씨</b> — KASI · IMO · NASA GSFC Eclipse · NAOJ · AstroPixels · Open-Meteo (CC BY 4.0) · NOAA/NCEI WMM2025</li>

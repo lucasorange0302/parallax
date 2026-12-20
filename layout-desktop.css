@@ -6,7 +6,7 @@
 
 html[data-layout="desktop"] {
   font-size: 17px;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 86px;   /* v3.217 — 머리말 65px(44px 버튼) + 21 */
 }
 html[data-layout="desktop"] .wrap { max-width: 1200px; padding: 0 36px; }
 html[data-layout="desktop"] .site-header .header-inner { max-width: 1272px; padding: 10px 20px; min-height: 62px; gap: 18px; }
@@ -33,7 +33,7 @@ html[data-layout="desktop"] .control-row {
   grid-template-columns: minmax(210px, 1.45fr) minmax(170px, 1fr) minmax(185px, 1fr) auto;
 }
 html[data-layout="desktop"] .control-row .field { width: 100%; }
-html[data-layout="desktop"] .control-row #btnGeo { order: 4; min-height: 42px; }
+html[data-layout="desktop"] .control-row #btnGeo { order: 4; min-height: 44px; }   /* v3.217 — 42 → 44px */
 /* 시·도 → 시·군·구 2단계 + 내 위치 + 날짜 + 시각 (5칸)
    v3.178 — 1280 실측: 시·군·구 칸이 229px(글자 자리 175px)로 줄어 34곳 명소 중 가장 긴
    「서산 류방택천문기상과학관」(184px)이 잘렸습니다 → 시·군·구 몫을 늘리고 날짜·시각을 조금 줄입니다.
@@ -247,7 +247,7 @@ html[data-layout="desktop"] .site-header { grid-area: head; }
 html[data-layout="desktop"] main { grid-area: main; min-width: 0; }
 html[data-layout="desktop"] .site-footer { grid-area: foot; }
 html[data-layout="desktop"] .app-side {
-  grid-area: side; align-self: start; position: sticky; top: 63px;
+  grid-area: side; align-self: start; position: sticky; top: 65px;   /* v3.217 — 머리말 63 → 65px */
   height: calc(100dvh - 63px); overflow-y: auto;
   padding: 16px 12px 24px; border-right: 1px solid var(--border);
   background: linear-gradient(180deg, rgba(9, 14, 26, .9), rgba(5, 8, 16, .65));
@@ -368,8 +368,8 @@ html[data-layout="desktop"] .li-head h3 { font-size: 1.35rem; }
 @media (max-width: 1160px) {
   html[data-layout="desktop"] .site-header .header-inner { flex-wrap: wrap; row-gap: 4px; }
   html[data-layout="desktop"] .main-nav { order: 3; flex: 1 1 100%; justify-content: center; }
-  html[data-layout="desktop"] { scroll-padding-top: 124px; }
-  html[data-layout="desktop"] .app-side { top: 102px; height: calc(100dvh - 102px); }
+  html[data-layout="desktop"] { scroll-padding-top: 135px; }   /* v3.217 — 두 줄 머리말 113px + 22 */
+  html[data-layout="desktop"] .app-side { top: 113px; height: calc(100dvh - 113px); }   /* v3.217 — 두 줄 머리말 102 → 113px */
 }
 
 @media (max-width: 1000px) {
@@ -409,3 +409,10 @@ html[data-layout="desktop"] .li-head h3 { font-size: 1.35rem; }
 /* v3.178 — 「내 위치 · 자동」(켜졌을 때) 글자가 길어지면 시·도 칸이 185px(글자 자리 127px)로 줄어
    가장 긴 「전남광주통합특별시」(135px)가 잘렸습니다. 버튼 여백·글자를 조금 줄여 자리를 돌려줍니다. */
 html[data-layout="desktop"] #btnGeo { padding: 0 11px; font-size: .8rem; gap: 4px; }
+
+/* v3.217 — 숫자 자리 고정(tabular-nums)을 layout-*.css 의 font: 단축 뒤에서도 유지 */
+.sa-meta, .lu-num, .lu-badge, .lq-btn, .live-quick .lq-btn, .cat-tab, .cat2-badge, .bortle-chip, .chip,
+.iv-item, .tm-chip, .src-link, .lc-name, .btn, .mini-btn, .lu-fonts button,
+.krl-item, .skc-day, .top3-item, .hour-obj, .target-item, .sa-card b {
+  font-variant-numeric: tabular-nums;
+}
