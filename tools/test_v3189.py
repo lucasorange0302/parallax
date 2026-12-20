@@ -50,9 +50,9 @@ def part_source():
     idx = (ROOT / 'index.html').read_text(encoding='utf-8')
     single = (ROOT / '패럴랙스지도.html').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.198', "const APP_PATCH = '125'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '126'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.10'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-21.0'" in sw)
     # 인쇄 — 색 뒤집기·쪽 바탕(색 구성표)·쪽 나눔·화면 전용 숨김
     ok('A3 인쇄에서 색 구성표를 밝게', 'color-scheme: light !important' in css)
     ok('A4 인쇄에서 글자 검정(그라디언트 글자 포함)',
@@ -73,7 +73,7 @@ def part_source():
        'minmax(min(300px, 100%), 1fr)' in css and '.site-grid > .site-card { min-width: 0; }' in css)
     # 눈금이 그날 값을 인용
     ok('A14 「오늘 밤」 눈금이 카드의 실제 값을 인용',
-       'const dirSample = recs.map' in app and "'」는 방위·고도'" in app)
+       'const dirSample = recs.map' in app and "'」= 방위·고도'" in app)
     ok('A15 시간대별 발치 — 예시임을 밝힘', '「북동 84°」처럼 적힌 값은 방위·고도' in idx)
 
 
@@ -235,11 +235,11 @@ def part_legend(br, base):
       const whys = [...document.querySelectorAll('.top3-why')].map(e => e.innerText.trim());
       return JSON.stringify({note, whys});
     }"""))
-    m = re.match(r'「([^」]+)」는 방위·고도', d['note'])
+    m = re.match(r'「([^」]+)」= 방위·고도', d['note'])
     ok('E1 「오늘 밤」 눈금이 카드의 첫 값을 인용', m is not None and m.group(1) in d['whys'],
        {'note': d['note'][:60], 'quoted': m.group(1) if m else None, 'whys': d['whys']})
     ok('E2 눈금 나머지 조각 그대로',
-       '막대는 그 천체가 고도 20° 이상으로 보이는 시간' in d['note'] and '흰 줄은 지금' in d['note'], d['note'][-60:])
+       '막대 = 고도 20° 이상 보이는 시간' in d['note'] and '흰 줄 = 지금' in d['note'], d['note'][-60:])
     ok('E3 오늘 밤 넘침 0', json.loads(pg.evaluate("JSON.stringify(Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth))")) == 0)
     ok('E4 콘솔 오류 0', errs == [], errs[:2])
     ctx.close()

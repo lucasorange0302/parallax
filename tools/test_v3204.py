@@ -116,9 +116,9 @@ def part_a():
     idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.206 (APP_PATCH 116 · RELEASE 39)',
-       "const APP_PATCH = '125'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '126'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-20.10'" in sw)
+    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-21.0'" in sw)
     ok('A3 app.js — SkyDialog 한 곳: 보이는 aria-modal 창을 고르고 Tab 을 가둔다 · 닫힌 details 걸러냄',
        'window.SkyDialog = {' in app and "document.addEventListener('keydown', handleTab, true);" in app
        and "el.closest('details')" in app and "role=\"dialog\"][aria-modal=\"true\"" in app, '')
@@ -145,18 +145,18 @@ def part_a():
        '취소합니땀' not in board and '다시 누르면 공감을 취소합니다' in board, '')
     ok('A9 data-notices.js — v3.206 · 공지 179개 · 2026-12-20 생성',
        ntc.count('"v": "3.206"') == 1 and ntc.count('"v": "3.203"') == 1
-       and re.search(r'생성 2026-12-20 · 187개', ntc) is not None and ntc.count('"i": ') == 187,
+       and re.search(r'생성 2026-12-21 · 188개', ntc) is not None and ntc.count('"i": ') == 188,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.206' % f, '>PARALLAX v3.215</p>' in html)
+        ok('A10 %s 표기 v3.206' % f, '>PARALLAX v3.216</p>' in html)
     ok('A11 단일 파일판 — SkyDialog · 슬라이더 규칙 · 판 v3.206',
        'window.SkyDialog = {' in single and '.live-field input[type="range"] {\n    height: 26px; margin: -8px 0; background: transparent;' in single
-       and '>PARALLAX v3.215</p>' in single, '')
+       and '>PARALLAX v3.216</p>' in single, '')
     ok('A12 README 첫 절이 02시 v3.206',
-       readme.lstrip().startswith('## 2026-12-20 23시') and '「v3.215」' in readme[:3000], readme[:60])
-    ok('A13 일정·정보 최종 확인일 2026.12.20 그대로',
-       '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx, '')
+       readme.lstrip().startswith('## 2026-12-21 01시') and '「v3.216」' in readme[:3000], readme[:60])
+    ok('A13 일정·정보 최종 확인일 2026.12.21 그대로',
+       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx, '')
 
 
 # ---------------------------------------------------------------- 공통 대화상자 실측

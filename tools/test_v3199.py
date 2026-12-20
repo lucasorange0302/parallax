@@ -12,7 +12,7 @@
        큰 숫자 쪽에 붙고 단위가 아래 caption 으로).
     ③ 📐 화면의 「 ~ 」 띄어쓰기 8 → 1 (세션 범위 14:00 ~ 6회 21:00 은 유지) ·
        「1(완전히 어두움) ~ 9(도심) 로」 → 「1(완전히 어두움)~9(도심)으로」 ·
-       공지 머리 「2026.11.26 ~ 2026.12.19」 → 「2026.11.26~2026.12.20」.
+       공지 머리 「2026.11.26 ~ 2026.12.19」 → 「2026.11.26~2026.12.21」.
     ④ 🌙 「오늘 밤 22:00로 보기」 → 「오늘 밤 22:00으로 보기」 ·
        「밝기 68% · 9.9일」 → 「밝기 68% · 월령 9.9일」 (83 → 109px · 한 줄).
     ⑤ 🔤 10px 미만 글자 18(390) · 23(360) → 0 (최소 10.24px · 스카이맵 다이얼 값 8.8 →
@@ -97,9 +97,9 @@ def part_a():
     ntc = (ROOT / 'notices.js').read_text(encoding='utf-8')
     notices = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.199', "const APP_PATCH = '125'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.199', "const APP_PATCH = '126'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.4', "var VERSION = '2026-12-20.10'" in sw)
+    ok('A2 캐시 2026-12-19.4', "var VERSION = '2026-12-21.0'" in sw)
     ok('A3 명소 카드 Bortle — 정수는 .0 을 뗌 (kr-map 목록과 한 꼴 · 4.5 는 그대로)',
        "Bortle ' + nf(s.bortle, 1).replace(/\\.0$/, '') + ' 추정</span>" in app, '')
     ok('A4 기록관 「배」 5장 — 값 쪽에 「배」, 단위는 caption (옛 「태양 질량 배」 0)',
@@ -116,7 +116,7 @@ def part_a():
        '>🌙 오늘 밤 22:00으로 보기</button>' in idx and '22:00로 보기' not in idx
        and '<b>시야 1′~180°</b>' in idx and '시야 1′ ~ 180°' not in idx, '')
     ok('A7 app.js — 「오늘 밤」 요약 달 줄 「월령 N일」', "'% · 월령 ' + nf(c.phase.age, 1) + '일'" in app, '')
-    ok('A8 notices.js — 날짜 범위 「2026.11.26~2026.12.20」 (띈 ~ 0)',
+    ok('A8 notices.js — 날짜 범위 「2026.11.26~2026.12.21」 (띈 ~ 0)',
        "'~' + esc(dateText(items[0].date))" in ntc and "' ~ ' + esc(dateText" not in ntc, '')
     ok('A9 styles.css — 10px 미만 글자 7자리 한 단 크게 (.66rem)',
        '.tm-dock .tm-scale { font-size: .66rem; }' in css
@@ -142,12 +142,12 @@ def part_a():
        and '>🌙 오늘 밤 22:00으로 보기</button>' in single and '<b>시야 1′~180°</b>' in single
        and "'% · 월령 ' + nf(c.phase.age, 1) + '일'" in single
        and "font-size: .66rem; font-weight: 700; letter-spacing: .05em; color: var(--faint);" in single, '')
-    ok('A13 README 첫 절이 08시 v3.199', readme.lstrip().startswith('## 2026-12-20 23시') and '「v3.215」' in readme[:3000],
+    ok('A13 README 첫 절이 08시 v3.199', readme.lstrip().startswith('## 2026-12-21 01시') and '「v3.216」' in readme[:3000],
        readme[:60])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A14 %s 표기 v3.199' % f, '>PARALLAX v3.215</p>' in html)
-    ok('A15 단일 파일판 표기 v3.199', '>PARALLAX v3.215</p>' in single)
+        ok('A14 %s 표기 v3.199' % f, '>PARALLAX v3.216</p>' in html)
+    ok('A15 단일 파일판 표기 v3.199', '>PARALLAX v3.216</p>' in single)
     m = re.search(r'생성 2026-12-20 · (\d+)개', notices)
     ok('A16 data-notices.js — v3.199 · 공지 171개 이상', '"v": "3.199"' in notices and bool(m) and int(m.group(1)) >= 171,
        m.group(1) if m else None)
@@ -225,9 +225,9 @@ def part_390(br, base):
        and '9(도심) 로' not in per['glossary']['txt'], '')
     ok('B8 사용 설명서 — 「시야 1′~180°」 (띈 「1′ ~ 180°」 0)',
        '시야 1′~180°' in per['manual']['txt'] and '1′ ~ 180°' not in per['manual']['txt'], '')
-    ok('B9 공지사항 머리 — 「183번의 업데이트 · 2026.11.26~2026.12.20 · 지금 v3.209」',
-       ('183' in per['notices']['txt'] and '번의 업데이트 · 2026.11.26~2026.12.20 · 지금' in per['notices']['txt'])
-       and '2026.11.26 ~ 2026.12.20' not in per['notices']['txt'],
+    ok('B9 공지사항 머리 — 「183번의 업데이트 · 2026.11.26~2026.12.21 · 지금 v3.209」',
+       ('183' in per['notices']['txt'] and '번의 업데이트 · 2026.11.26~2026.12.21 · 지금' in per['notices']['txt'])
+       and '2026.11.26 ~ 2026.12.21' not in per['notices']['txt'],
        per['notices']['txt'][:120].replace('\n', ' '))
     ok('B10 390 화면 글자 10px 미만 0 (18 → 0) · 가장 작은 글자 10.24px',
        len(sub10) == 0 and minfs >= 10.2, {'sub10': sub10[:4], 'minfs': minfs})

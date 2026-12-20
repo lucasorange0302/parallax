@@ -52,7 +52,7 @@ NEW_TEXTS = [
     '제임스 웹·허블, 누리호·다누리, 로제타·유클리드, 하야부사 2, 팰컨 9·스타십 — NASA의 실제 관측·임무 사진 10,000장. 카드를 누르면 큰 사진·설명이 열립니다.',
     '천문학 용어 89개를 한 줄로. 용어·본문의 점선 낱말을 누르면 설명이 열립니다.',
     '🧩 비슷한 화면은 위쪽 탭으로 갈아 끼웁니다 — 「관측 계획」·「커뮤니티」·「천문 학습관」·「우주 소식 · 자료」. 예전 주소(#calendar·#guide·#notices …)도 그 탭으로 열립니다.',
-    '정보 최종 확인일 2026.12.20. 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림이면 취소 또는 영상·강의로 대체되며, 산길 야간 운전·결빙에 주의하세요.',
+    '정보 최종 확인일 2026.12.21. 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림이면 취소 또는 영상·강의로 대체되며, 산길 야간 운전·결빙에 주의하세요.',
 ]
 OLD_TEXTS = [
     '지금 이 자리 하늘을 실제 방위·고도로 그립니다. 드래그하거나 방향 버튼으로 360° 돌리고, 별을 누르면 그 천체 정보가 열립니다.',
@@ -79,9 +79,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.211 (APP_PATCH 121 · RELEASE 39)',
-       "const APP_PATCH = '125'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '126'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-20.10'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-21.0'" in sw)
     ok('A3 본문 조판 — p·li·dd pretty · h3·h4 balance · 기존 h1·h2 pretty/section h2 balance 유지',
        'p, li, dd { text-wrap: pretty; }' in css and 'h3, h4 { text-wrap: balance; }' in css
        and 'h1, h2, .section-head h2 { text-wrap: pretty; }' in css
@@ -110,7 +110,7 @@ def part_a():
        all(x in idx for x in [
            '<p class="section-sub">이 자리 하늘을 실제 방위·고도로 그립니다. 드래그·방향 버튼으로 360° 돌리고, 별을 누르면 정보가 열립니다.</p>',
            '<p class="panel-foot">하늘을 올려다보는 방향이라 동쪽이 왼쪽입니다. <b>별·행성·달을 누르면</b> 지금 고도·방위·출몰 시각이 열립니다.</p>',
-           '<b>정보 최종 확인일 2026.12.20.</b> 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요.',
+           '<b>정보 최종 확인일 2026.12.21.</b> 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요.',
            '숫자만으로는 잘 안 그려지는 크기를 <b>같은 축척 그림</b>으로 견줍니다. 카드를 누르면 펼쳐지고, 하늘의 천체는 🎯로 방향 안내.',
            '2026년 11월 26일 이후 변경을 <b>버전별로</b> 적었습니다. 최신이 맨 위, 카드를 누르면 그 판 변경이 열립니다.',
            '천문학 용어 89개를 한 줄로. 용어·본문의 점선 낱말을 누르면 설명이 열립니다.']), '')
@@ -124,23 +124,23 @@ def part_a():
        all(x not in idx for x in OLD_TEXTS if '전화로 확인' not in x)
        and '운영 시간·요금·예약은 수시로 바뀌니 방문 전에' not in idx
        and 'NASA 이미지 라이브러리의 실제 관측·임무 사진' not in space, '')
-    ok('A12 README 첫 절이 14시 v3.211', readme.lstrip().startswith('## 2026-12-20 23시') and '「v3.215」' in readme[:4000], readme[:60])
+    ok('A12 README 첫 절이 14시 v3.211', readme.lstrip().startswith('## 2026-12-21 01시') and '「v3.216」' in readme[:4000], readme[:60])
     ok('A13 data-notices.js — v3.211 · 공지 183개 · 2026-12-20 생성',
        ntc.count('"v": "3.211"') == 1 and ntc.count('"v": "3.210"') == 1
-       and re.search(r'생성 2026-12-20 · 187개', ntc) is not None and ntc.count('"i": ') == 187,
+       and re.search(r'생성 2026-12-21 · 188개', ntc) is not None and ntc.count('"i": ') == 188,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A14 %s 표기 v3.211' % f, '>PARALLAX v3.215</p>' in html)
-    ok('A15 일정·정보 최종 확인일 2026.12.20 · 명소 34곳 URL 그대로 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx
+        ok('A14 %s 표기 v3.211' % f, '>PARALLAX v3.216</p>' in html)
+    ok('A15 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL 그대로 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and data.count("siteUrl: 'http") == 34 and '세마동' not in data and '오산시' not in data,
        data.count("siteUrl: 'http"))
     ok('A16 단일 파일판 — 조판·손끝·툴팁 키보드·판 v3.211',
        'p, li, dd { text-wrap: pretty; }' in single
        and '.nt-more, .site-link, .nc-tr, .aim-btn,' in single
        and "tip.setAttribute('role', 'tooltip')" in single
-       and "APP_PATCH = '125'" in single and '>PARALLAX v3.215</p>' in single, '')
+       and "APP_PATCH = '126'" in single and '>PARALLAX v3.216</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 본문 조판(외톨이 줄)
@@ -371,9 +371,9 @@ def part_copy(br, base):
     ok('E1 다듬은 안내 8줄 — 합계 709 → %d자(10.4%%↓) · 각 줄이 390 화면/소스에 그대로' % tot,
        tot == 618 and all(got.get(k) for k in ('live-sub','skymap-foot','records-sub','notices-sub','spacearchive-sub','glossary-sub','manual-tip','site-warn')),
        {'total': tot, 'lens': lens})
-    ok('E2 숫자·조건·동작 보존 — 360° · 10,000장 · 2026년 11월 26일 · 2026.12.20 · 89개 · 예전 주소 · 공식 홈페이지·전화',
+    ok('E2 숫자·조건·동작 보존 — 360° · 10,000장 · 2026년 11월 26일 · 2026.12.21 · 89개 · 예전 주소 · 공식 홈페이지·전화',
        '360°' in got.get('live-sub', '') and '10,000장' in got.get('spacearchive-sub', '')
-       and '2026년 11월 26일' in got.get('notices-sub', '') and '2026.12.20' in got.get('site-warn', '')
+       and '2026년 11월 26일' in got.get('notices-sub', '') and '2026.12.21' in got.get('site-warn', '')
        and '89개' in got.get('glossary-sub', '') and '#calendar·#guide·#notices' in got.get('manual-tip', '')
        and '공식 홈페이지·전화' in got.get('site-warn', '') and '같은 축척 그림' in got.get('records-sub', ''), '')
     ok('E3 390 가로 넘침 0 · 콘솔 오류 0', pg.evaluate(OVER) == 0 and not errs, errs[:1])

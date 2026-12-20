@@ -832,8 +832,8 @@
     const dirSample = recs.map(function (r) { return r.why; })
       .filter(function (w) { return /^[가-힣]{1,3} \d+°$/.test(w); })[0] || '';
     const topNote = '<p class="top3-note">' +
-      (dirSample ? '「' + esc(dirSample) + '」는 방위·고도' : '카드의 「남 38°」처럼 적힌 값은 방위·고도') +
-      ' · 막대는 그 천체가 고도 20° 이상으로 보이는 시간(못 미치면 「지평선 위」) · 흰 줄은 지금</p>';
+      (dirSample ? '「' + esc(dirSample) + '」= 방위·고도' : '카드의 「남 38°」처럼 적힌 값 = 방위·고도') +
+      ' · 막대 = 고도 20° 이상 보이는 시간(못 미치면 「지평선 위」) · 흰 줄 = 지금</p>';
     if (!recs.length) {
       top.innerHTML = topHead +
         '<div class="top3-item">지금 이 시간대에 맨눈으로 볼 만한 대상이 없습니다. 시각을 22시로 바꿔 보세요.</div>';
@@ -4934,7 +4934,7 @@
       '<span class="badge ' + cls + '">' + verdict + '</span>' +
       '<div class="decl-meta">' + esc(state.site.name) + ' (위도 ' + nf(lat, 2) + '°) · 보이지 않는 한계 적위 ' +
       nf(horizonLimit, 1) + '° · 주극성 한계 적위 ' + nf(90 - lat, 1) + '°</div>' +
-      (never ? '<p class="small muted">프록시마·알파 센타우리·남십자자리는 한국에서 이렇게 사라집니다. 제주(33.3°N)에서도 프록시마(−62.7°)는 뜨지 않습니다.</p>' :
+      (never ? '<p class="small muted">프록시마·알파 센타우리·남십자자리는 한국에서 뜨지 않습니다. 제주(33.3°N)에서도 프록시마(−62.7°)는 못 봅니다.</p>' :
         '<p class="small muted">적위 ' + nf(dec, 1) + '°는 이 위도에서 시간당 약 ' + nf(15 * Math.cos(dec * Math.PI / 180), 1) + '°씩 움직입니다(별 궤적 노출 계산에 쓰입니다).</p>');
   }
 
@@ -10715,7 +10715,7 @@
      탭 묶음 7개(오늘 밤 장비 단계 · 도감 · 학습관 3종 · 실험실 계산기 · 마이페이지 「내가 남긴 것」)에
      ←/→ 이전·다음 · Home/End 처음·끝 · 한 묶음에 Tab 정지점 하나(roving tabindex) — 도감 탭에 Home/End 추가.
      안내 문구 5줄 428 → 370자(13.6%↓) · 학습관 탭 전환 페이드(.2s). */
-  const APP_PATCH = '125';
+  const APP_PATCH = '126';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

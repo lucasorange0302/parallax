@@ -37,7 +37,7 @@ DEVICES = [(360, 800, True), (390, 844, True), (768, 1024, False), (1024, 768, F
 
 HEAD = '오늘 밤 맨눈 추천'
 ORDER = '지금 보기 좋은 순'
-NOTE_PIECES = ['는 방위·고도', '고도 20° 이상', '못 미치면 「지평선 위」', '흰 줄은 지금']
+NOTE_PIECES = ['= 방위·고도', '고도 20° 이상', '못 미치면 「지평선 위」', '흰 줄 = 지금']
 TIERS = ['80 이상 최상', '60–79 양호', '40–59 보통', '39 이하 어려움']
 
 JS_CARD = r"""() => {
@@ -128,8 +128,8 @@ def part_a():
          '겉보기 등급(작을수록 밝음)' in home, '')
     # 단일 파일판·문서
     T.ok('A14 단일 파일판에도 같은 문구', all(x in single for x in ['오늘 밤 맨눈 추천', '지금 보기 좋은 순',
-         "'」는 방위·고도'", '「북동 84°」는 방위·고도']) and '뜨는 시각(월출)' in single, '')
-    T.ok('A15 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 23시') and '「v3.215」' in readme[:3000],
+         "'」= 방위·고도'", '「북동 84°」는 방위·고도']) and '뜨는 시각(월출)' in single, '')
+    T.ok('A15 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-21 01시') and '「v3.216」' in readme[:3000],
          readme[:60])
     T.ok('A16 공지 1번이 3.206', '\"v\": \"3.210\"' in notices[:600], notices[:120])
     n = re.search(r'생성 2026-12-20 · (\d+)개', notices)

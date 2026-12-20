@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.213 → v3.215 — 「맨 위로 버튼 · 표 머리글 scope · 안내 문구 4차 다듬기」
+"""🚀 PARALLAX v3.213 → v3.216 — 「맨 위로 버튼 · 표 머리글 scope · 안내 문구 4차 다듬기」
 
   21시 회차(실행 21:05~). 수정 전 v3.213 실서버 20화면 × 5기기는 넘침 0 · 콘솔 0 · 깨진 그림 0 ·
   잘림 0 · 대비 AA 미달 0(.grad·버튼 그라디언트 제외) · 레드라이트 0 이었고, 남은 체감 문제를 세 곳에서 찾았습니다.
@@ -12,7 +12,7 @@
     ② ♿ 표 머리글 <th> 14개에 scope 없음 → scope="col" 14/14 (행성표 10 · 실패 원인 표 4).
     ③ ✍ 안내 문구 4차 다듬기 — 라이브 보정·낮 안내·달력 지수 안내·명소 주의문·별자리 도감 머리·
        시야각 계산기·푸터·카드 저장 팁, 9줄 901 → 829자(8.0%↓). 숫자·조건 보존.
-    ④ 📅 명소 34곳 URL 200 34/34 · 최종 확인일 2026.12.20 · Supabase 대기 0/0/0 (README 기록).
+    ④ 📅 명소 34곳 URL 200 34/34 · 최종 확인일 2026.12.21 · Supabase 대기 0/0/0 (README 기록).
 
   로컬  : LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tools/test_v3214.py
   실서버: python3 tools/test_v3214.py https://parallax-kr.vercel.app
@@ -50,7 +50,7 @@ NEW_COPY = [
     ('liveDayHint', '지금은 낮입니다 — 화면은 밤하늘 기준입니다. 실제 낮 하늘에서는 별이 잘 보이지 않으니 🕒 시각에서 밤으로 바꿔 보세요.', 68),
     ('conLead', '한국 하늘 33~38°N에서 뜨는 IAU 별자리 88개를 모두 담았습니다. 카드를 누르면 설명이, 🎯를 누르면 라이브 하늘이 그 별자리로 돌아갑니다.', 83),
     ('skc-hint', '칸 색·숫자는 그 밤 관측 지수(0~100)입니다. 달 밝기·달이 떠 있던 시간·Bortle·어두운 시간으로 계산하고, 앞 16일 예보 범위 안의 날은 구름·강수도 반영합니다. 밤 10시에 달이 지평선 아래면 밝기 % 대신 뜨는(↑)·지는(↓) 시각, 그 밤 내내 없으면 달 없음입니다. 날짜를 누르면 그 밤 「오늘 밤」이 열립니다.', 186),
-    ('site-warn-note', '정보 최종 확인일 2026.12.20. 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림이면 취소 또는 영상·강의로 대체되며, 산길 야간 운전·결빙에 주의하세요.', 111),
+    ('site-warn-note', '정보 최종 확인일 2026.12.21. 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림이면 취소 또는 영상·강의로 대체되며, 산길 야간 운전·결빙에 주의하세요.', 111),
     ('calc-help', '망원경+아이피스 또는 카메라+렌즈의 실제 시야각을 계산해, 보름달(0.52°)·목성·M42(85′×60′)·M31(178′×63′)이 화면에 들어오는 크기를 그려 줍니다.', 95),
     ('footer-note', '패럴랙스지도.html은 인터넷 없이 열리는 저장용 한 파일 페이지입니다. 계산값은 근사 천문 공식의 참고값입니다. 사유지·통제구역에 출입하지 말고, 태양을 망원경·쌍안경으로 직접 보지 마세요.', 107),
     ('ncHint', '「이미지로 저장」은 내려받기 폴더에 PNG로 저장합니다. 위 카드를 길게 눌러 저장할 수도 있습니다.', 56),
@@ -87,10 +87,10 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
     nc = (ROOT / 'night-card.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.215 (APP_PATCH 125 · RELEASE 39)',
-       "const APP_PATCH = '125'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.216 (APP_PATCH 126 · RELEASE 39)',
+       "const APP_PATCH = '126'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.10', "var VERSION = '2026-12-20.10'" in sw)
+    ok('A2 캐시 2026-12-21.0', "var VERSION = '2026-12-21.0'" in sw)
     ok('A3 index.html #toTop 버튼 · styles.css .to-top (고정 44px · visibility hidden/is-shown · 데스크톱 240px · 레드 · reduced-motion)',
        idx.count('<button type="button" class="to-top" id="toTop" aria-label="맨 위로" title="맨 위로">') == 1
        and '.to-top {' in css and 'width: 44px; height: 44px;' in css
@@ -116,21 +116,21 @@ def part_a():
        and '화면은 밤하늘 기준입니다. 실제 낮 하늘에서는 별이 잘 보이지 않으니' in app
        and '실내에서는 방위가 틀어지기 쉽습니다. <b>추적 중 좌우로 드래그</b>해 맞추면' in app
        and "「이미지로 저장」은 내려받기 폴더에 PNG로 저장합니다." in nc, '')
-    ok('A8 README 첫 절이 21시 v3.215', readme.lstrip().startswith('## 2026-12-20 23시') and '「v3.215」' in readme[:4000], readme[:60])
-    ok('A9 data-notices.js — v3.215 · 공지 187개 · 2026-12-20 생성',
-       ntc.count('"v": "3.215"') == 1 and ntc.count('"v": "3.214"') == 1
-       and re.search(r'생성 2026-12-20 · 187개', ntc) is not None and ntc.count('"i": ') == 187,
+    ok('A8 README 첫 절이 21시 v3.216', readme.lstrip().startswith('## 2026-12-21 01시') and '「v3.216」' in readme[:4000], readme[:60])
+    ok('A9 data-notices.js — v3.216 · 공지 188개 · 2026-12-20 생성',
+       ntc.count('"v": "3.216"') == 1 and ntc.count('"v": "3.214"') == 1
+       and re.search(r'생성 2026-12-21 · 188개', ntc) is not None and ntc.count('"i": ') == 188,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.215' % f, '>PARALLAX v3.215</p>' in html)
-    ok('A11 일정·정보 최종 확인일 2026.12.20 · 명소 34곳 URL 그대로 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx
+        ok('A10 %s 표기 v3.216' % f, '>PARALLAX v3.216</p>' in html)
+    ok('A11 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL 그대로 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
-    ok('A12 단일 파일판 — #toTop · .to-top · th scope 14 · 새 문구 · 판 v3.215',
+    ok('A12 단일 파일판 — #toTop · .to-top · th scope 14 · 새 문구 · 판 v3.216',
        'id="toTop"' in single and '.to-top {' in single and '#toTop' in single and single.count('<th scope="col">') >= 14
-       and '88개를 모두 담았습니다' in single and "APP_PATCH = '125'" in single and '>PARALLAX v3.215</p>' in single, '')
+       and '88개를 모두 담았습니다' in single and "APP_PATCH = '126'" in single and '>PARALLAX v3.216</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 맨 위로 (390)
@@ -224,7 +224,7 @@ def part_copy(br, base):
        tot == 829 and all(lens[k] == ln for k, t, ln in NEW_COPY)
        and all(t in plain for _, t, _ in NEW_COPY), {'total': tot, 'lens': lens})
     all_txt = ' '.join(t for _, t, _ in NEW_COPY)
-    keep = ['0~11시', '33~38°N', '88개', '0~100', '앞 16일 예보 범위', '밤 10시', '뜨는(↑)·지는(↓)', '2026.12.20', 'PNG', '0.52°', '85′×60′', '178′×63′', '나침반', '자이로', '영상·강의', '결빙']
+    keep = ['0~11시', '33~38°N', '88개', '0~100', '앞 16일 예보 범위', '밤 10시', '뜨는(↑)·지는(↓)', '2026.12.21', 'PNG', '0.52°', '85′×60′', '178′×63′', '나침반', '자이로', '영상·강의', '결빙']
     ok('D2 숫자·조건 보존 — ' + '·'.join(keep[:9]),
        all(x in all_txt for x in keep), [x for x in keep if x not in all_txt])
 

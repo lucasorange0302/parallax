@@ -265,6 +265,8 @@ window.SkyMypage = (function () {
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;           // v3.208 — 한 묶음에 Tab 정지점 하나(roving)
     });
+    var list = $('#mpList');              // v3.216 — 탭–패널 이름 연결
+    if (list) list.setAttribute('aria-labelledby', 'mpTab-' + M.tab);
   }
 
   function renderMine() {
@@ -273,7 +275,7 @@ window.SkyMypage = (function () {
     tabHtml();
     if (!user()) {
       list.innerHTML = '<p class="mp-empty">로그인하면 내가 쓴 게시글 · 하늘 사진 · 댓글이 여기에 모입니다. ' +
-        '「⏳ 검토 대기 중」인 글도 내 계정에서는 볼 수 있습니다.</p>' +
+        '「⏳ 검토 대기 중」인 글도 내 계정에서는 보입니다.</p>' +
         '<div class="mp-acts"><button class="btn btn-primary btn-sm" type="button" data-au-in="1">로그인 · 회원가입</button></div>';
       return;
     }

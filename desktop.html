@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.215</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.216</p>
         </div>
       </div>
     </div>
@@ -822,7 +822,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">전천 지도</p>
       <h2>지금 하늘을 <span class="grad">한 장에</span></h2>
-      <p class="section-sub">머리 위 하늘 전체를 한 장에. 은하수·별·행성·달을 누르면 고도·방위·출몰 시각이 열리고, 아래 도크로 밤새 움직임을 재생합니다.</p>
+      <p class="section-sub">머리 위 하늘 전체를 한 장에. 은하수·별·행성·달을 누르면 고도·방위·출몰 시각, 아래 도크로 밤새 움직임을 재생합니다.</p>
     </div>
     <div class="grid-1">
       <!-- 전천 지도 -->
@@ -1018,7 +1018,7 @@ body.red #bwSplash .bws-veil{
       <p class="eyebrow">2026 ~ 2027</p>
       <h2>놓치면 아쉬운 <span class="grad">하늘의 일정</span></h2>
       <p class="section-sub">한국천문연구원(KASI)·IMO·NASA 자료로 확인한 일정. 시각은 한국 표준시(KST). <b>달력</b>에서 날짜를 누르면 그날 밤으로 갑니다.</p>
-      <p class="fresh-note">일정 최종 확인일 <b>2026.12.20</b> · 지난 일정은 숨기고, <b>다음 천문 이벤트</b>는 오늘 기준으로 자동으로 바뀝니다.</p>
+      <p class="fresh-note">일정 최종 확인일 <b>2026.12.21</b> · 지난 일정은 숨기고, <b>다음 천문 이벤트</b>는 오늘 기준으로 자동으로 바뀝니다.</p>
     </div>
 
     <div class="panel lunar-note">
@@ -1135,7 +1135,7 @@ body.red #bwSplash .bws-veil{
       <span class="site-count" id="siteCount" aria-live="polite"></span>
     </div>
     <p class="site-wx-note" id="siteWxNote" hidden></p>
-    <p class="site-warn-note"><b>정보 최종 확인일 2026.12.20.</b> 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림이면 취소 또는 영상·강의로 대체되며, 산길 야간 운전·결빙에 주의하세요.</p>
+    <p class="site-warn-note"><b>정보 최종 확인일 2026.12.21.</b> 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림이면 취소 또는 영상·강의로 대체되며, 산길 야간 운전·결빙에 주의하세요.</p>
     <div class="site-grid" id="siteGrid"></div>
   </div>
   </div>
@@ -1229,7 +1229,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">💬 공유 게시판 · 별을 보는 사람들</p>
       <h2>같은 하늘을 본 <span class="grad">사람들의 이야기</span></h2>
-      <p class="section-sub">관측 후기·장비·궁금한 점을 나눕니다. 글마다 👍 공감·댓글. 욕설·광고·개인정보(주소·전화번호)는 쓰지 마세요.</p>
+      <p class="section-sub">관측 후기·장비·질문을 나눕니다. 글마다 👍 공감·댓글. 욕설·광고·개인정보(주소·전화번호)는 금지.</p>
     </div>
     <div class="bd-bar">
       <div class="chip-row" id="bdChips" role="group" aria-label="게시판 분류"></div>
@@ -1294,33 +1294,33 @@ body.red #bwSplash .bws-veil{
       <span class="lx-go" aria-hidden="true">보러 가기 →</span>
     </a>
     <div class="learn-tabs" role="tablist" aria-label="학습관 탭">
-      <button type="button" class="learn-tab is-active" data-learn-tab="curriculum" role="tab" aria-selected="true">
+      <button type="button" class="learn-tab is-active" id="learnTab-curriculum" data-learn-tab="curriculum" role="tab" aria-selected="true" aria-controls="learnCurriculum">
         <span class="lt-ico" aria-hidden="true">📚</span>
         <span><b>교육과정 · 단계별 실험실</b><small>초등 · 중등 · 고등 · 대학 심화</small></span>
       </button>
-      <button type="button" class="learn-tab" data-learn-tab="qna" role="tab" aria-selected="false">
+      <button type="button" class="learn-tab" id="learnTab-qna" data-learn-tab="qna" role="tab" aria-selected="false" aria-controls="learnQna">
         <span class="lt-ico" aria-hidden="true">🤔</span>
         <span><b>왜 그럴까? 천문 Q&amp;A</b><small>궁금증 100개 · 한 줄 결론 · 쉬운 이유</small></span>
       </button>
-      <button type="button" class="learn-tab" data-learn-tab="history" role="tab" aria-selected="false">
+      <button type="button" class="learn-tab" id="learnTab-history" data-learn-tab="history" role="tab" aria-selected="false" aria-controls="learnHistory">
         <span class="lt-ico" aria-hidden="true">🌌</span>
         <span><b>빅뱅부터 지금까지</b><small>천문학사 타임라인 · 일반인용</small></span>
       </button>
-      <button type="button" class="learn-tab" data-learn-tab="lab" role="tab" aria-selected="false">
+      <button type="button" class="learn-tab" id="learnTab-lab" data-learn-tab="lab" role="tab" aria-selected="false" aria-controls="learnLab">
         <span class="lt-ico" aria-hidden="true">🧪</span>
         <span><b>인터랙티브 실험실</b><small>별의 일생 · 케플러 · 적색편이</small></span>
       </button>
     </div>
-    <div class="learn-panel" id="learnCurriculum" role="tabpanel">
+    <div class="learn-panel" id="learnCurriculum" role="tabpanel" aria-labelledby="learnTab-curriculum">
       <div id="learnCurriculumBody"></div>
     </div>
-    <div class="learn-panel" id="learnQna" role="tabpanel" hidden>
+    <div class="learn-panel" id="learnQna" role="tabpanel" aria-labelledby="learnTab-qna" hidden>
       <div id="learnQnaBody"></div>
     </div>
-    <div class="learn-panel" id="learnHistory" role="tabpanel" hidden>
+    <div class="learn-panel" id="learnHistory" role="tabpanel" aria-labelledby="learnTab-history" hidden>
       <div id="learnHistoryBody"></div>
     </div>
-    <div class="learn-panel" id="learnLab" role="tabpanel" hidden>
+    <div class="learn-panel" id="learnLab" role="tabpanel" aria-labelledby="learnTab-lab" hidden>
       <div id="learnLabBody"></div>
     </div>
   </div>
@@ -1384,7 +1384,7 @@ body.red #bwSplash .bws-veil{
     <div class="panel" id="twilightPanel">
       <div class="panel-head"><h2>어둠의 세 단계 — 천문박명을 알아야 합니다</h2><span class="panel-note">「해가 졌는데 왜 안 보이지」의 답</span></div>
       <div class="twilight-row" id="twilightList"></div>
-      <p class="panel-foot">해 진 뒤 완전히 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 기준 · 위도에 따라 다름). 출발은 「일몰 + 1시간 30분(여름엔 2시간)」 기준입니다.</p>
+      <p class="panel-foot">해 진 뒤 완전히 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 · 위도에 따라 다름). 출발은 「일몰 + 1시간 30분(여름엔 2시간)」 기준.</p>
     </div>
 
     <div class="panel">
@@ -1415,7 +1415,7 @@ body.red #bwSplash .bws-veil{
         </div>
         <div class="photo-col">
           <h3>3. 스태킹 (핵심)</h3>
-          <p class="small">같은 구도를 20~100장 찍어 무료 앱(Sequator·DeepSkyStacker)으로 평균하면 잡음이 1/√N로 줄어듭니다. 30장이면 약 5.5배 깨끗해집니다.</p>
+          <p class="small">같은 구도를 20~100장 찍어 무료 앱(Sequator·DeepSkyStacker)으로 평균하면 잡음이 1/√N로 줄어 30장이면 약 5.5배 깨끗해집니다.</p>
           <h3>4. 망원경 + 스마트폰 어댑터</h3>
           <ul class="tick-list">
             <li>접안렌즈에 어댑터를 물리고 <b>화면 중앙에 상을 맞춘 뒤</b> 조이세요</li>
@@ -1450,7 +1450,7 @@ body.red #bwSplash .bws-veil{
         </div>
         <div class="decl-result" id="decResult"></div>
       </div>
-      <p class="panel-foot">남중 최고 고도 = 90° − |위도 − 적위|. 적위가 위도 − 90°보다 남쪽이면 지평선 위로 오르지 않고, 지평선 위 10° 이하는 대기 소광으로 보기 어렵습니다.</p>
+      <p class="panel-foot">남중 최고 고도 = 90° − |위도 − 적위|. 적위가 위도 − 90°보다 남쪽이면 뜨지 않고, 지평선 위 10° 이하는 대기 소광으로 보기 어렵습니다.</p>
     </div>
 
     
@@ -1513,7 +1513,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">천문 뉴스</p>
       <h2>오늘 우주에서는 <span class="grad">무슨 일</span>이 있었을까요</h2>
-      <p class="section-sub">천문학 발견·천체 현상·로켓 발사·우주탐사 소식. 기사를 누르면 요약·원문 링크가 열리고, 오프라인에도 최근 소식은 남습니다.</p>
+      <p class="section-sub">천문학 발견·천체 현상·로켓 발사·우주탐사 소식. 기사를 누르면 요약·원문 링크가 열리고 오프라인에도 남습니다.</p>
     </div>
     <div id="newsApp"></div>
   </div>
@@ -1552,14 +1552,14 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <div class="lab-tabs" role="tablist" id="labTabs">
-      <button class="lab-tab is-active" role="tab" data-tab="exposure" aria-selected="true" tabindex="0">별 점상 노출</button>
-      <button class="lab-tab" role="tab" data-tab="optics" aria-selected="false" tabindex="-1">망원경 광학</button>
-      <button class="lab-tab" role="tab" data-tab="magnitude" aria-selected="false" tabindex="-1">등급 · 거리</button>
-      <button class="lab-tab" role="tab" data-tab="fov" aria-selected="false" tabindex="-1">시야 시뮬레이터</button>
+      <button class="lab-tab is-active" id="labTab-exposure" role="tab" data-tab="exposure" aria-selected="true" tabindex="0" aria-controls="tab-exposure">별 점상 노출</button>
+      <button class="lab-tab" id="labTab-optics" role="tab" data-tab="optics" aria-selected="false" tabindex="-1" aria-controls="tab-optics">망원경 광학</button>
+      <button class="lab-tab" id="labTab-magnitude" role="tab" data-tab="magnitude" aria-selected="false" tabindex="-1" aria-controls="tab-magnitude">등급 · 거리</button>
+      <button class="lab-tab" id="labTab-fov" role="tab" data-tab="fov" aria-selected="false" tabindex="-1" aria-controls="tab-fov">시야 시뮬레이터</button>
     </div>
 
     <!-- 노출 계산기 -->
-    <div class="lab-panel panel is-active" id="tab-exposure">
+    <div class="lab-panel panel is-active" id="tab-exposure" role="tabpanel" aria-labelledby="labTab-exposure">
       <div class="calc-layout">
         <div class="calc-inputs">
           <h3>카메라 · 렌즈</h3>
@@ -1634,7 +1634,7 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <!-- 광학 계산기 -->
-    <div class="lab-panel panel" id="tab-optics">
+    <div class="lab-panel panel" id="tab-optics" role="tabpanel" aria-labelledby="labTab-optics">
       <div class="calc-layout">
         <div class="calc-inputs">
           <h3>망원경 · 접안렌즈</h3>
@@ -1674,7 +1674,7 @@ body.red #bwSplash .bws-veil{
     </div>
 
 <!-- 시야(FOV) 시뮬레이터 -->
-    <div class="lab-panel panel" id="tab-fov">
+    <div class="lab-panel panel" id="tab-fov" role="tabpanel" aria-labelledby="labTab-fov">
       <div class="calc-layout">
         <div class="calc-inputs">
           <h3>내 장비로 무엇이 얼마나 크게 보일까</h3>
@@ -1726,7 +1726,7 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <!-- 등급 계산기 -->
-    <div class="lab-panel panel" id="tab-magnitude">
+    <div class="lab-panel panel" id="tab-magnitude" role="tabpanel" aria-labelledby="labTab-magnitude">
       <div class="calc-layout">
         <div class="calc-inputs">
           <h3>등급과 거리</h3>
@@ -2139,7 +2139,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">👤 마이페이지 · 내 계정과 내 기록</p>
       <h2>내 계정 · <span class="grad">즐겨찾기</span> · 내가 남긴 글</h2>
-      <p class="section-sub">로그인·닉네임·이메일, ⭐ 즐겨찾기, 내가 쓴 글·사진·댓글을 봅니다. 로그인 없이도 관측·퀴즈 기록은 이 기기에 남습니다.</p>
+      <p class="section-sub">로그인·닉네임·이메일, ⭐ 즐겨찾기, 내가 쓴 글·사진·댓글. 로그인 없이도 관측·퀴즈 기록은 이 기기에 남습니다.</p>
     </div>
     <div class="mp-grid">
       <div class="panel mp-account" id="mpAccount" aria-live="polite"></div>
@@ -2152,11 +2152,11 @@ body.red #bwSplash .bws-veil{
     <div class="panel mp-mine" id="mpMine">
       <div class="panel-head"><h2>📚 내가 남긴 것</h2><span class="panel-note" id="mpMineNote">로그인하면 내 글·사진·댓글이 모입니다</span></div>
       <div class="chip-row" id="mpTabs" role="tablist" aria-label="내가 남긴 것">
-        <button class="chip is-active" type="button" role="tab" aria-selected="true" data-mp-tab="posts" tabindex="0">📝 내 게시글</button>
-        <button class="chip" type="button" role="tab" aria-selected="false" data-mp-tab="photos" tabindex="-1">📸 내 사진</button>
-        <button class="chip" type="button" role="tab" aria-selected="false" data-mp-tab="comments" tabindex="-1">💬 내 댓글</button>
+        <button class="chip is-active" type="button" id="mpTab-posts" role="tab" aria-selected="true" aria-controls="mpList" data-mp-tab="posts" tabindex="0">📝 내 게시글</button>
+        <button class="chip" type="button" id="mpTab-photos" role="tab" aria-selected="false" aria-controls="mpList" data-mp-tab="photos" tabindex="-1">📸 내 사진</button>
+        <button class="chip" type="button" id="mpTab-comments" role="tab" aria-selected="false" aria-controls="mpList" data-mp-tab="comments" tabindex="-1">💬 내 댓글</button>
       </div>
-      <div class="mp-list" id="mpList" aria-live="polite"></div>
+      <div class="mp-list" id="mpList" role="tabpanel" aria-labelledby="mpTab-posts" aria-live="polite"></div>
     </div>
   </div>
 </section>

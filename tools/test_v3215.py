@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.214 → v3.215 — 「체크 줄 44px · 센서 민감도·지금 볼 것 aria-pressed · 요약 카드 낭독 알림 정리 · 안내 문구 5차 다듬기」
+"""🚀 PARALLAX v3.214 → v3.216 — 「체크 줄 44px · 센서 민감도·지금 볼 것 aria-pressed · 요약 카드 낭독 알림 정리 · 안내 문구 5차 다듬기」
 
   23시 회차(실행 23:05~). 수정 전 v3.214 실서버 20화면 × 5기기는 넘침 0 · 콘솔 0 · 깨진 그림 0 ·
   잘림 0 · 대비 AA 미달 0(.grad·버튼 그라디언트 제외) · 레드라이트 0 이었고, 남은 체감 문제를 네 곳에서 찾았습니다.
@@ -12,7 +12,7 @@
     ③ 📢 「오늘 밤」 요약 카드의 aria-live 가 카드 전체를 덮어 분 단위 시계(23:20→23:21) 갱신까지 알렸습니다
        → 카드 aria-live 제거, sr-only #heroLive 가 사용자가 밤(날짜·시각·관측지)을 바꿀 때만 한 줄 알림.
     ④ ✍ 안내 문구 5차 다듬기 — 10줄 1,207 → 1,132자(6.2%↓), 숫자·조건 보존.
-    ⑤ 📅 명소 34곳 URL 200 34/34 · 최종 확인일 2026.12.20 · Supabase 대기 0/0/0 (README 기록).
+    ⑤ 📅 명소 34곳 URL 200 34/34 · 최종 확인일 2026.12.21 · Supabase 대기 0/0/0 (README 기록).
 
   로컬  : LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tools/test_v3215.py
   실서버: python3 tools/test_v3215.py https://parallax-kr.vercel.app
@@ -85,10 +85,10 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.215 (APP_PATCH 125 · RELEASE 39)',
-       "const APP_PATCH = '125'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.216 (APP_PATCH 126 · RELEASE 39)',
+       "const APP_PATCH = '126'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.10', "var VERSION = '2026-12-20.10'" in sw)
+    ok('A2 캐시 2026-12-21.0', "var VERSION = '2026-12-21.0'" in sw)
     ok('A3 요약 카드 aria-live 제거 · sr-only #heroLive(role=status · polite · atomic) · app.js 밤 키가 바뀔 때만 알림',
        '<div class="sr-only" id="heroLive" role="status" aria-live="polite" aria-atomic="true"></div>' in idx
        and '<div class="summary-card" id="heroSummary">' in idx
@@ -116,22 +116,22 @@ def part_a():
     ok('A7 안내 문구 10줄 새 문장 — index.html 에 그대로 · 옛 문구 10개 사라짐',
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY if k not in ('op-low-sun', 'op-con-art')) and op_ok
        and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A8 README 첫 절이 23시 v3.215', readme.lstrip().startswith('## 2026-12-20 23시') and '「v3.215」' in readme[:4000], readme[:60])
-    ok('A9 data-notices.js — v3.215 · 공지 187개 · 2026-12-20 생성',
-       ntc.count('"v": "3.215"') == 1 and ntc.count('"v": "3.214"') == 1
-       and re.search(r'생성 2026-12-20 · 187개', ntc) is not None and ntc.count('"i": ') == 187,
+    ok('A8 README 첫 절이 01시 v3.216', readme.lstrip().startswith('## 2026-12-21 01시') and '「v3.216」' in readme[:4000], readme[:60])
+    ok('A9 data-notices.js — v3.216 · 공지 188개 · 2026-12-20 생성',
+       ntc.count('"v": "3.216"') == 1 and ntc.count('"v": "3.214"') == 1
+       and re.search(r'생성 2026-12-21 · 188개', ntc) is not None and ntc.count('"i": ') == 188,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.215' % f, '>PARALLAX v3.215</p>' in html)
-    ok('A11 일정·정보 최종 확인일 2026.12.20 · 명소 34곳 URL 그대로 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx
+        ok('A10 %s 표기 v3.216' % f, '>PARALLAX v3.216</p>' in html)
+    ok('A11 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL 그대로 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
-    ok('A12 단일 파일판 — #heroLive · sens aria-pressed · 새 문구 · 판 v3.215',
+    ok('A12 단일 파일판 — #heroLive · sens aria-pressed · 새 문구 · 판 v3.216',
        'id="heroLive"' in single and 'data-sens="1" aria-pressed="true"' in single
-       and '비슷한 화면은 위쪽 탭으로 갈아 끼웁니다' in single and "APP_PATCH = '125'" in single
-       and '>PARALLAX v3.215</p>' in single, '')
+       and '비슷한 화면은 위쪽 탭으로 갈아 끼웁니다' in single and "APP_PATCH = '126'" in single
+       and '>PARALLAX v3.216</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 체크 줄 44px
