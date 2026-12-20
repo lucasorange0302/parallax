@@ -2649,9 +2649,9 @@
       '<button class="chip is-active" type="button" data-hview="era" role="tab" aria-selected="true" tabindex="0">🕐 시대순</button>' +
       '<button class="chip" type="button" data-hview="who" role="tab" aria-selected="false" tabindex="-1">👤 천문학자별</button></div>' +
       '<div class="learn-eras chip-row" role="group" aria-label="시대 선택">' +
-      '<button class="chip is-active" data-era="">전체</button>' +
+      '<button class="chip is-active" data-era="" aria-pressed="true">전체</button>' +
       Object.keys(ERA_LABEL).map(function (k) {
-        return '<button class="chip" data-era="' + k + '">' + ERA_LABEL[k] + '</button>';
+        return '<button class="chip" data-era="' + k + '" aria-pressed="false">' + ERA_LABEL[k] + '</button>';
       }).join('') + '</div>' +
       '<div class="timeline" id="historyTimeline"></div>';
 
@@ -2724,7 +2724,7 @@
       var b = e.target.closest('[data-era]');
       if (!b) return;
       era = b.getAttribute('data-era');
-      $$('[data-era]', root).forEach(function (x) { x.classList.toggle('is-active', x === b); });
+      $$('[data-era]', root).forEach(function (x) { x.classList.toggle('is-active', x === b); if (x.classList.contains('chip')) x.setAttribute('aria-pressed', String(x === b)); });
       render(era);
     });
     render('');

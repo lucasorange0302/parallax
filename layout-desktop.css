@@ -362,6 +362,16 @@ html[data-layout="desktop"] .li-head h3 { font-size: 1.35rem; }
   html[data-layout="desktop"] .control-row-region > .field-time { grid-area: time; max-width: none; }
 }
 
+/* v3.210 — 1001~1160px 데스크톱: 주 메뉴(323px)와 도구 버튼(533px)이 한 줄에 다 들어가지 못해
+   겹치던 것(1024: 라이브 하늘↔A−·A+, 도감↔A+·딥스카이 · 1100: 도감↔A−·A+ · 1140: 도감 1곳)을
+   1000px 이하와 같이 메뉴를 한 줄 아래로 내려 풉니다. 왼쪽 바로가기 레일은 그만큼 내려 붙습니다. */
+@media (max-width: 1160px) {
+  html[data-layout="desktop"] .site-header .header-inner { flex-wrap: wrap; row-gap: 4px; }
+  html[data-layout="desktop"] .main-nav { order: 3; flex: 1 1 100%; justify-content: center; }
+  html[data-layout="desktop"] { scroll-padding-top: 124px; }
+  html[data-layout="desktop"] .app-side { top: 102px; height: calc(100dvh - 102px); }
+}
+
 @media (max-width: 1000px) {
   /* 왼쪽 바로가기 레일을 접어 본문 폭을 확보 (상단 메뉴·☰ 더보기로 모두 갈 수 있음) */
   html[data-layout="desktop"] body {

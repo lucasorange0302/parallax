@@ -577,21 +577,21 @@
     app.innerHTML =
       '<div class="news-head">' +
       '  <div class="chip-row" id="newsChips">' +
-      '    <button class="chip is-active" data-news-cat="">전체</button>' +
-      '    <button class="chip" data-news-cat="astro">🔭 천문학·관측</button>' +
-      '    <button class="chip" data-news-cat="space">🚀 로켓·우주탐사</button>' +
+      '    <button class="chip is-active" data-news-cat="" aria-pressed="true">전체</button>' +
+      '    <button class="chip" data-news-cat="astro" aria-pressed="false">🔭 천문학·관측</button>' +
+      '    <button class="chip" data-news-cat="space" aria-pressed="false">🚀 로켓·우주탐사</button>' +
       '  </div>' +
       '  <button class="mini-btn" type="button" id="newsRefresh">↻ 새로고침</button>' +
       '</div>' +
       '<p class="news-status" id="newsStatus"><span class="dot"></span>최신 소식을 불러오는 중…</p>' +
       '<div class="news-grid" id="newsGrid"></div>' +
-      '<p class="news-sub-note">기사는 <b>Spaceflight News API</b>에서 실시간으로 받아옵니다. 제목·요약·원문 링크만 보여 주며 <b>기사 저작권은 각 언론사</b>(NASASpaceflight·SpaceNews·Ars Technica 등)에 있습니다. <b>🌐 번역</b>은 Google 번역을 거친 기계 번역입니다. 카드 본문의 사이트 안내문과 NASA 학습 자료는 덜어 냈습니다. <button class="src-link" type="button" data-lic-open="guide">출처·라이선스 전체</button></p>';
+      '<p class="news-sub-note">기사는 <b>Spaceflight News API</b>에서 실시간으로 받아옵니다. 제목·요약·원문 링크만 보여 주며 <b>기사 저작권은 각 언론사</b>(NASASpaceflight·SpaceNews·Ars Technica 등). <b>🌐 번역</b>은 Google 번역을 거친 기계 번역. 사이트 안내문과 NASA 학습 자료는 덜어 냈습니다. <button class="src-link" type="button" data-lic-open="guide">출처·라이선스 전체</button></p>';
 
     var chips = $('#newsChips');
     chips.addEventListener('click', function (e) {
       var b = e.target.closest('[data-news-cat]');
       if (!b) return;
-      $$('.chip', chips).forEach(function (x) { x.classList.toggle('is-active', x === b); });
+      $$('.chip', chips).forEach(function (x) { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
       N.cat = b.getAttribute('data-news-cat');
       render();
     });

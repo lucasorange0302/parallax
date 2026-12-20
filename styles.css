@@ -5705,7 +5705,13 @@ html[data-layout] .is-hscroll.is-faded-l.is-faded-r {
 .btn, .btn-primary, .btn-ghost, .btn-sm, .mini-btn, .icon-btn, .chip, .tab-item, .nav-link,
 .more-item, .cat-tab, .lab-tab, .learn-tab, .tier-tab, .seg-btn, .ltc-chip, .tm-chip, .lq-btn,
 .qa-btn, .ws-chip, .sd-btn, .aim-btn, .obj-card, .sa-card, .c2-card, .con-card, .news-card,
-.ms-card, .ms-item, .sg-thumb, .li-thumb, .ver-btn, .link-btn {
+.ms-card, .ms-item, .sg-thumb, .li-thumb, .ver-btn, .link-btn,
+/* v3.210 — 마우스가 있는 넓은 화면에서 호버·누름이 전환 없이 툭 바뀌던 카드·줄·버튼
+   (기록관 펼침 줄·학습관 단원 줄·D-Day 카드·지역 목록·시간별 천체·라이브 도구·달력 칸·빠른 시각 등) */
+summary, .dd-card, .rec-head, .learn-unit-head, .krl-item, .top3-item, .hour-obj, .iv-item,
+.live-zbtn, .lc-name, .live-chip, .live-deep-chip, .lc-close, .lf-tick, .rec-btn, .rec-lucky,
+.src-link, .inline-link, .lf-photo-add, .mn-tab, .skc-day, .sk-top, .kr-top, .target-item,
+.rec-chip, .nt-chip, .tm-play, .lo-switch, .lu-fonts button, .font-ctrl button {
   transition-property: background-color, border-color, color, box-shadow, transform, opacity, filter;
   transition-duration: var(--t-quick), var(--t-quick), var(--t-quick), var(--t-flow), var(--t-flow), var(--t-flow), var(--t-flow);
   transition-timing-function: var(--ease-flow);
@@ -5739,7 +5745,10 @@ html[data-layout] .is-hscroll.is-faded-l.is-faded-r {
   .ms-modal:not([hidden]) .ms-modal-card,
   .modal:not([hidden]) .modal-card { animation: none; }
   .btn, .mini-btn, .icon-btn, .chip, .tab-item, .nav-link, .more-item, .obj-card, .sa-card,
-  .c2-card, .con-card, .news-card, .ms-card, a, button { transition-duration: 1ms !important; }
+  .c2-card, .con-card, .news-card, .ms-card, a, button,
+  summary, .dd-card, .rec-head, .learn-unit-head, .krl-item, .top3-item, .hour-obj, .iv-item,
+  .live-zbtn, .lc-name, .live-chip, .live-deep-chip, .lc-close, .lf-tick, .rec-btn, .rec-lucky,
+  .src-link, .inline-link, .lf-photo-add, .skc-day, .lo-switch, .lu-fonts button, .font-ctrl button { transition-duration: 1ms !important; }
 }
 
 /* =========================================================================

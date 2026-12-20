@@ -50,9 +50,9 @@ def part_source():
     single = (ROOT / '패럴랙스지도.html').read_text(encoding='utf-8')
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.198', "const APP_PATCH = '119'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '120'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.4'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.5'" in sw)
     # ① 달력 칸 「달 없음」
     ok('A3 달력 칸이 「달 없음」으로 적음', "status = '달 없음'; sCls = ' is-none';" in app
        and "status = '없음'" not in app)
@@ -69,16 +69,16 @@ def part_source():
     ok('A7 행성 표 머리글 세 낱말이 점선 낱말(.term)', idx.count('<th><span class="term" data-tip="그 행성이') == 3
        and '>출</span>' in idx and '>남중</span>' in idx and '>몰</span>' in idx)
     ok('A8 행성 패널 발치 설명', 'class="panel-foot">출 = 뜨는 시각 · 남중 = 남쪽 하늘에서 가장 높이 오는 시각 · 몰 = 지는 시각.' in idx
-       and '「초저녁·밤중·새벽」은 오늘 밤 어두운 시간 중 가장 보기 좋은 때' in idx)
+       and '「초저녁·밤중·새벽」은 오늘 밤 가장 보기 좋을 때' in idx)   # v3.210 문구 다듬기
     ok('A9 단일 파일판에도 같은 내용', "status = '달 없음'; sCls = ' is-none';" in single
        and 'class="panel-foot">출 = 뜨는 시각' in single
        and '예보 범위(앞 16일) 안의 날은 구름·강수까지 반영합니다' in single
-       and "APP_PATCH = '119'" in single)
-    ok('A10 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 10시') and '「v3.209」' in readme[:3000],
+       and "APP_PATCH = '120'" in single)
+    ok('A10 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 12시') and '「v3.210」' in readme[:3000],
        readme[:60])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.198' % f, '>PARALLAX v3.209</p>' in html)
+        ok('A11 %s 표기 v3.198' % f, '>PARALLAX v3.210</p>' in html)
 
 
 # ---------------------------------------------------------------- B. 달력 실측(390·360)
@@ -151,9 +151,9 @@ def part_planet(br, base):
     d = json.loads(pg.evaluate(PL_JS))
     ok('C1 390 행성 패널 발치 설명 보임', d['footVisible'] and '출 = 뜨는 시각' in d['foot']
        and '남중 = 남쪽 하늘에서 가장 높이 오는 시각' in d['foot'] and '몰 = 지는 시각' in d['foot'], d['foot'][:60])
-    ok('C2 관측 배지 뜻도 발치에', '「좋음·낮음」은 지금 고도' in d['foot'] and '「낮」은 지금 해가 떠 있을 때' in d['foot']
-       and '「초저녁·밤중·새벽」은 오늘 밤 어두운 시간 중 가장 보기 좋은 때' in d['foot']
-       and '「박명·어려움」은 오늘 밤 어두워진 뒤 지평선 위로 오지 않는다' in d['foot'], d['foot'][-60:])
+    ok('C2 관측 배지 뜻도 발치에', '「좋음·낮음」은 지금 고도' in d['foot'] and '「낮」은 해가 떠 있을 때' in d['foot']
+       and '「초저녁·밤중·새벽」은 오늘 밤 가장 보기 좋을 때' in d['foot']
+       and '「박명·어려움」은 어두워진 뒤에도 지평선 위로 오지 않는다' in d['foot'], d['foot'][-60:])
     ok('C3 390 넘침 0 · 콘솔 오류 0', d['over'] == 0 and errs == [], {'over': d['over'], 'errs': errs[:2]})
     errs.clear()
     ctx.close()

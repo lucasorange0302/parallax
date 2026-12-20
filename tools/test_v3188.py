@@ -56,9 +56,9 @@ def part_source():
     bd = (ROOT / 'board.js').read_text(encoding='utf-8')
     css = (ROOT / 'styles.css').read_text(encoding='utf-8')
     # v3.193 회차: 판이 올라가 이 두 검사는 「지금 판」을 봅니다(2026-12-18 18시)
-    ok('A1 앱 판 v3.198', "const APP_PATCH = '119'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '120'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.4'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.5'" in sw)
     ok('A3 날짜 도우미 둘', "window.pxDotted = dotted" in app and "window.pxDottedText = dottedText" in app)
     ok('A4 우주 자료관 카드·큰 사진에 같은 꼴',
        sp.count("window.pxDotted ? window.pxDotted(e[5]) : e[5]") == 1
@@ -72,7 +72,7 @@ def part_source():
     ok('A9 자료 문장 속 날짜 두 곳', "esc(dottedText(o.find))" in app and "esc(dottedText(o.detail))" in app)
     ok('A10 안내문 셋 — 일정·명소·설명서',
        '2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx and '최종 확인 2026.12.15 ·' in idx)
-    ok('A11 지도 발치 0~100점(붙임) 2곳', '<b>0~100점</b>입니다' in idx and '0~100점입니다' in km
+    ok('A11 지도 발치 0~100점(붙임) 2곳', '<b>0~100점</b> —' in idx and '0~100점입니다' in km
        and '0~100 점' not in idx and '0~100 점' not in km)
     ok('A12 게시판 「글 N개」', "'글 ' + shown.length + '개'" in bd)
     ok('A13 카드 긴 낱말 줄바꿈', '.sa-body strong, .sa-meta { overflow-wrap: anywhere; }' in css)

@@ -331,7 +331,7 @@ window.SkyBoard = (function () {
     var tags = allTargets();
     var chips = [['all', '전체']].concat(tags.map(function (t) { return [t, t]; }));
     box.innerHTML = chips.map(function (c) {
-      return '<button class="chip' + (B.filter === c[0] ? ' is-active' : '') + '" type="button" data-ms-tag="' + esc(c[0]) + '">' + esc(c[1]) + '</button>';
+      return '<button class="chip' + (B.filter === c[0] ? ' is-active' : '') + '" type="button" data-ms-tag="' + esc(c[0]) + '" aria-pressed="' + (B.filter === c[0] ? 'true' : 'false') + '">' + esc(c[1]) + '</button>';
     }).join('');
   }
 

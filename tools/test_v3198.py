@@ -115,9 +115,9 @@ def part_a():
     learn = (ROOT / 'learn.js').read_text(encoding='utf-8')
     notices = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.198', "const APP_PATCH = '119'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.198', "const APP_PATCH = '120'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.4'" in sw)
+    ok('A2 캐시 2026-12-19.3', "var VERSION = '2026-12-20.5'" in sw)
     ok('A3 달력 최고점 안내 — 「달 없는 맑은 밤이」 (삭밤 0)',
        "')에서 달 없는 맑은 밤이 ' + skcSiteCeil() + '점이 최고입니다.'" in app and '삭밤' not in app, '')
     ok('A4 명소 관측 지수 칩 — 「관측 NN점 · 등급」',
@@ -139,12 +139,12 @@ def part_a():
        and '곳이 맑음</b>(25% 이하) · 관측 좋음 <b>' in single and '0~100점입니다' in single
        and "nf(pitch, 2) + 'µm'" in single
        and "nf(trailPx, 1) + 'px'" in single and '36 K(약 −237°C)' in single, '')
-    ok('A10 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 10시') and '「v3.209」' in readme[:3000],
+    ok('A10 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 12시') and '「v3.210」' in readme[:3000],
        readme[:60])
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.198' % f, '>PARALLAX v3.209</p>' in html)
-    ok('A12 단일 파일판 표기 v3.198', '>PARALLAX v3.209</p>' in single)
+        ok('A11 %s 표기 v3.198' % f, '>PARALLAX v3.210</p>' in html)
+    ok('A12 단일 파일판 표기 v3.198', '>PARALLAX v3.210</p>' in single)
     m = re.search(r'생성 2026-12-20 · (\d+)개', notices)
     ok('A13 data-notices.js — v3.199 · 공지 171개 이상', '"v": "3.199"' in notices and bool(m) and int(m.group(1)) >= 171,
        m.group(1) if m else None)

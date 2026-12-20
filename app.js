@@ -2552,15 +2552,15 @@
   function buildChips() {
     const typeChips = [['all', '전체'], ['항성', '항성'], ['성운', '성운'], ['성단', '성단'], ['은하', '은하'], ['유성우', '유성우'], ['행성', '행성'], ['외계행성', '외계행성']];
     $('#typeFilters').innerHTML = typeChips.map(function (c) {
-      return '<button class="chip' + (state.filter.type === c[0] ? ' is-active' : '') + '" data-v="' + c[0] + '">' + c[1] + '</button>';
+      return '<button class="chip' + (state.filter.type === c[0] ? ' is-active' : '') + '" data-v="' + c[0] + '" aria-pressed="' + (state.filter.type === c[0] ? 'true' : 'false') + '">' + c[1] + '</button>';
     }).join('');
     const eqChips = [['all', '전체 장비'], ['1', '맨눈'], ['2', '쌍안경'], ['3', '망원경'], ['4', '사진·고급']];
     $('#equipFilters').innerHTML = eqChips.map(function (c) {
-      return '<button class="chip' + (state.filter.equip === c[0] ? ' is-active' : '') + '" data-v="' + c[0] + '">' + c[1] + '</button>';
+      return '<button class="chip' + (state.filter.equip === c[0] ? ' is-active' : '') + '" data-v="' + c[0] + '" aria-pressed="' + (state.filter.equip === c[0] ? 'true' : 'false') + '">' + c[1] + '</button>';
     }).join('');
     const seChips = [['all', '전체 계절'], ['봄', '봄'], ['여름', '여름'], ['가을', '가을'], ['겨울', '겨울'], ['사철', '사철']];
     $('#seasonFilters').innerHTML = seChips.map(function (c) {
-      return '<button class="chip' + (state.filter.season === c[0] ? ' is-active' : '') + '" data-v="' + c[0] + '">' + c[1] + '</button>';
+      return '<button class="chip' + (state.filter.season === c[0] ? ' is-active' : '') + '" data-v="' + c[0] + '" aria-pressed="' + (state.filter.season === c[0] ? 'true' : 'false') + '">' + c[1] + '</button>';
     }).join('');
 
     bindChipRow('#typeFilters', 'type');
@@ -2571,8 +2571,9 @@
     $$(sel + ' .chip').forEach(function (b) {
       b.addEventListener('click', function () {
         state.filter[key] = b.getAttribute('data-v');
-        $$(sel + ' .chip').forEach(function (x) { x.classList.remove('is-active'); });
+        $$(sel + ' .chip').forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
         b.classList.add('is-active');
+        b.setAttribute('aria-pressed', 'true');                     // v3.210 — 고른 필터를 낭독기에 알림
         UC.page = 0;                       // v3.122 — 필터를 바꾸면 첫 페이지부터
         renderCatalog(state.last);
         syncCatSearchMode();
@@ -4371,7 +4372,7 @@
   function renderEvents() {
     const types = ['전체', '유성우', '월식', '일식', '행성', '달', '계절'];
     $('#eventFilters').innerHTML = types.map(function (t) {
-      return '<button class="chip' + (state.eventType === t ? ' is-active' : '') + '" data-v="' + t + '">' + t + '</button>';
+      return '<button class="chip' + (state.eventType === t ? ' is-active' : '') + '" data-v="' + t + '" aria-pressed="' + (state.eventType === t ? 'true' : 'false') + '">' + t + '</button>';
     }).join('');
     $$('#eventFilters .chip').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -5034,7 +5035,7 @@
     ensureSiteWx();
     const regions = ['전체'].concat(Array.from(new Set(D.sites.map(function (s) { return s.region; }))));
     $('#siteRegions').innerHTML = regions.map(function (r) {
-      return '<button class="chip' + (state.siteRegion === r ? ' is-active' : '') + '" data-v="' + r + '">' + r + '</button>';
+      return '<button class="chip' + (state.siteRegion === r ? ' is-active' : '') + '" data-v="' + r + '" aria-pressed="' + (state.siteRegion === r ? 'true' : 'false') + '">' + r + '</button>';
     }).join('');
     $$('#siteRegions .chip').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -10696,7 +10697,7 @@
      탭 묶음 7개(오늘 밤 장비 단계 · 도감 · 학습관 3종 · 실험실 계산기 · 마이페이지 「내가 남긴 것」)에
      ←/→ 이전·다음 · Home/End 처음·끝 · 한 묶음에 Tab 정지점 하나(roving tabindex) — 도감 탭에 Home/End 추가.
      안내 문구 5줄 428 → 370자(13.6%↓) · 학습관 탭 전환 페이드(.2s). */
-  const APP_PATCH = '119';
+  const APP_PATCH = '120';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -13092,6 +13093,7 @@
       else if (v === 'sunset') on = Math.abs(mins - clockMinutes(nightWindow().start + 0.25 / 24)) <= 5;
       else on = Math.abs(mins - Number(v) * 60) <= 5;
       b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));               // v3.210 — 지금 고른 빠른 시각
     });
     syncLtcPlay();
   }
@@ -14182,7 +14184,9 @@
       ? (state.tmDir < 0 ? '역재생 중 · -' + tmSpeedText(state.tmSpeed) : '시간 흐르는 중 · ' + tmSpeedText(state.tmSpeed))
       : (state.tmDir < 0 ? '뒤로 감기 준비' : '시간 흐름 멈춤');
     $$('#ltcSpeeds [data-speed]').forEach(function (b) {
-      b.classList.toggle('is-active', Number(b.getAttribute('data-speed')) === Number(state.tmSpeed));
+      const on = Number(b.getAttribute('data-speed')) === Number(state.tmSpeed);
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));               // v3.210 — 지금 고른 재생 배속
     });
     paintTmDir();
   }
@@ -14416,7 +14420,9 @@
 
   function syncFovTargetChips() {
     $$('#fovTargets .seg-btn').forEach(function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-fovtarget') === state.fovTarget);
+      const on = b.getAttribute('data-fovtarget') === state.fovTarget;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));               // v3.210 — 지금 고른 비교 천체
     });
   }
 
@@ -14433,7 +14439,7 @@
     $$('.seg-btn').forEach(function (b) {
       b.addEventListener('click', function () {
         state.fovMode = b.getAttribute('data-fovmode');
-        $$('.seg-btn').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        $$('.seg-btn').forEach(function (x) { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
         $('#fovScopeFields').hidden = state.fovMode !== 'scope';
         $('#fovCameraFields').hidden = state.fovMode !== 'camera';
         calcFov();
@@ -14467,7 +14473,9 @@
 
   function syncQuickPresets(name) {
     $$('#quickActions .qa-btn').forEach(function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-preset') === name);
+      const on = b.getAttribute('data-preset') === name;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));               // v3.210 — 지금 고른 빠른 날짜
     });
   }
 
@@ -14918,14 +14926,18 @@
       const el = $('#' + id);
       if (el) el.addEventListener('change', function () {
         clearSim(true);
-        $$('#quickActions .qa-btn').forEach(function (x) { x.classList.remove('is-active'); });
+        $$('#quickActions .qa-btn').forEach(function (x) { x.classList.remove('is-active'); x.setAttribute('aria-pressed', 'false'); });
         renderAll();
       });
     });
     const nowBtn = $('#btnNow');
     if (nowBtn) nowBtn.addEventListener('click', function () {
       clearSim(true);
-      $$('#quickActions .qa-btn').forEach(function (x) { x.classList.toggle('is-active', x.getAttribute('data-preset') === 'tonight'); });
+      $$('#quickActions .qa-btn').forEach(function (x) {
+        const on = x.getAttribute('data-preset') === 'tonight';
+        x.classList.toggle('is-active', on);
+        x.setAttribute('aria-pressed', String(on));
+      });
     });
     const geoBtn = $('#btnGeo');
     if (geoBtn) geoBtn.addEventListener('click', function () { clearSim(true); });
@@ -15033,7 +15045,7 @@
     const groups = ['전체'].concat(Array.from(new Set(D.glossary.map(function (g) { return g.group; }).filter(Boolean))));
     if ($('#glossGroups')) {
       $('#glossGroups').innerHTML = groups.map(function (g) {
-        return '<button class="chip' + (state.glossGroup === g ? ' is-active' : '') + '" data-g="' + esc(g) + '" type="button">' + esc(g) + '</button>';
+        return '<button class="chip' + (state.glossGroup === g ? ' is-active' : '') + '" data-g="' + esc(g) + '" type="button" aria-pressed="' + (state.glossGroup === g ? 'true' : 'false') + '">' + esc(g) + '</button>';
       }).join('');
       $$('#glossGroups .chip').forEach(function (b) {
         b.addEventListener('click', function () {

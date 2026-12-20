@@ -182,7 +182,7 @@ window.ShareBoard = (function () {
     var box = $('#bdChips');
     if (!box) return;
     box.innerHTML = CATS.map(function (c) {
-      return '<button class="chip' + (B.cat === c[0] ? ' is-active' : '') + '" type="button" data-bd-cat="' + esc(c[0]) + '">' + esc(c[1]) + '</button>';
+      return '<button class="chip' + (B.cat === c[0] ? ' is-active' : '') + '" type="button" data-bd-cat="' + esc(c[0]) + '" aria-pressed="' + (B.cat === c[0] ? 'true' : 'false') + '">' + esc(c[1]) + '</button>';
     }).join('');
   }
 

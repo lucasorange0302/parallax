@@ -436,7 +436,7 @@
     body.innerHTML =
       '<div class="ck-list-head"><button class="mini-btn" data-ck="back">← 뽑기로</button></div>' +
       '<div class="chip-row ck-chips">' + cats.map(function (p) {
-        return '<button class="chip' + (cur === p[0] ? ' is-active' : '') + '" data-ck="cat" data-cat="' + esc(p[0]) + '">' + esc(p[1]) + '</button>';
+        return '<button class="chip' + (cur === p[0] ? ' is-active' : '') + '" data-ck="cat" data-cat="' + esc(p[0]) + '" aria-pressed="' + (cur === p[0] ? 'true' : 'false') + '">' + esc(p[1]) + '</button>';
       }).join('') + '</div>' +
       '<div class="ck-list">' + rows.map(function (x) {
         var cat = SD.CAT[x.c.c] || { label: x.c.c, icon: '🍪' };
@@ -563,7 +563,7 @@
       '  <div class="section-head">' +
       '    <p class="eyebrow">자료관 · 실제 사진 10,000장</p>' +
       '    <h2>각국 우주기관이 보낸 <span class="grad">진짜 사진</span>으로 보는 우주</h2>' +
-      '    <p class="section-sub">제임스 웹·허블, 누리호·다누리, 로제타·유클리드, 하야부사 2, 팰컨 9·스타십까지 — NASA 이미지 라이브러리에 공개된 실제 관측·임무 사진 <b>10,000장</b>. 카드를 누르면 큰 사진과 설명이 함께 열립니다.</p>' +
+      '    <p class="section-sub">제임스 웹·허블, 누리호·다누리, 로제타·유클리드, 하야부사 2, 팰컨 9·스타십 — NASA 이미지 라이브러리의 실제 관측·임무 사진 <b>10,000장</b>. 카드를 누르면 큰 사진과 설명이 함께 열립니다.</p>' +
       '  </div>' +
       '  <div class="sa-tools">' +
       '    <label class="sa-search"><span aria-hidden="true">🔍</span>' +
@@ -572,16 +572,16 @@
       '    <button class="mini-btn sa-shuffle" id="saShuffle" type="button" title="다른 사진 묶음으로 다시 섞기">🔀 새로 섞기</button>' +
       '  </div>' +
       '  <div class="chip-row" id="saChips">' + tags.map(function (t) {
-        return '<button class="chip' + (t[0] === '' ? ' is-active' : '') + '" data-sa="' + t[0] + '">' + t[1] + '</button>';
+        return '<button class="chip' + (t[0] === '' ? ' is-active' : '') + '" data-sa="' + t[0] + '" aria-pressed="' + (t[0] === '' ? 'true' : 'false') + '">' + t[1] + '</button>';
       }).join('') + '</div>' +
-      '  <p class="result-count" id="saCount">—</p>' +
+      '  <p class="result-count" id="saCount" aria-live="polite">—</p>' +
       '  <div class="sa-grid" id="saGrid"></div>' +
       '  <div class="sa-more">' +
       '    <button class="mini-btn" id="saMore" type="button">사진 더 보기</button>' +
       '    <span class="sa-more-note" id="saMoreNote"></span>' +
       '  </div>' +
       '  <div class="sa-sentinel" id="saSentinel" aria-hidden="true"></div>' +
-      '  <p class="sa-note">사진은 NASA·ESA·ESO·JAXA·KARI와 SpaceX 등이 공개한 실제 촬영본입니다. 제목·설명은 원문(영어) 그대로이며, 저작자와 이용 조건은 각 사진의 원본 링크에 표시되어 있습니다. <b>KARI 사진은 KOGL 제1유형(출처 표시)</b>, Wikimedia Commons·Flickr 사진은 원본의 <b>CC BY / CC BY-SA</b> 조건을 따릅니다. 사진 카드마다 촬영·제공 기관(credit)을 적습니다. <button class="src-link" type="button" data-lic-open="guide">출처·라이선스 전체</button></p>' +
+      '  <p class="sa-note">NASA·ESA·ESO·JAXA·KARI·SpaceX 등이 공개한 실제 촬영본. 제목·설명은 원문(영어) 그대로이고, 저작자·이용 조건은 각 사진 원본 링크에 있습니다. <b>KARI는 KOGL 제1유형(출처 표시)</b>, Wikimedia Commons·Flickr는 원본의 <b>CC BY / CC BY-SA</b> 조건. 카드마다 촬영·제공 기관(credit)을 적습니다. <button class="src-link" type="button" data-lic-open="guide">출처·라이선스 전체</button></p>' +
       '</div>';
     if (hub) hub.appendChild(sec);
     else {
@@ -593,7 +593,7 @@
     sec.addEventListener('click', function (e) {
       var chip = e.target.closest('[data-sa]');
       if (chip) {
-        $$('#saChips .chip').forEach(function (b) { b.classList.toggle('is-active', b === chip); });
+        $$('#saChips .chip').forEach(function (b) { b.classList.toggle('is-active', b === chip); b.setAttribute('aria-pressed', String(b === chip)); });
         saSetFilter(chip.getAttribute('data-sa'));
         return;
       }
@@ -748,7 +748,7 @@
     SA.filter = ''; SA.q = '';
     var q = $('#saQ');
     if (q) q.value = '';
-    $$('#saChips .chip').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-sa') === ''); });
+    $$('#saChips .chip').forEach(function (b) { var on = b.getAttribute('data-sa') === ''; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
     var grid = $('#saGrid');
     if (grid) grid.innerHTML = '<p class="cat2-empty">새 사진 묶음을 고르는 중…</p>';
     saLoadBunch(SA_INIT);
