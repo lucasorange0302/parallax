@@ -129,7 +129,7 @@ def part_a():
     # 단일 파일판·문서
     T.ok('A14 단일 파일판에도 같은 문구', all(x in single for x in ['오늘 밤 맨눈 추천', '지금 보기 좋은 순',
          "'」는 방위·고도'", '「북동 84°」는 방위·고도']) and '뜨는 시각(월출)' in single, '')
-    T.ok('A15 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 12시') and '「v3.210」' in readme[:3000],
+    T.ok('A15 README 첫 절이 v3.198', readme.lstrip().startswith('## 2026-12-20 14시') and '「v3.211」' in readme[:3000],
          readme[:60])
     T.ok('A16 공지 1번이 3.206', '\"v\": \"3.210\"' in notices[:600], notices[:120])
     n = re.search(r'생성 2026-12-20 · (\d+)개', notices)

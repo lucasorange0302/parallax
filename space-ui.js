@@ -563,7 +563,7 @@
       '  <div class="section-head">' +
       '    <p class="eyebrow">자료관 · 실제 사진 10,000장</p>' +
       '    <h2>각국 우주기관이 보낸 <span class="grad">진짜 사진</span>으로 보는 우주</h2>' +
-      '    <p class="section-sub">제임스 웹·허블, 누리호·다누리, 로제타·유클리드, 하야부사 2, 팰컨 9·스타십 — NASA 이미지 라이브러리의 실제 관측·임무 사진 <b>10,000장</b>. 카드를 누르면 큰 사진과 설명이 함께 열립니다.</p>' +
+      '    <p class="section-sub">제임스 웹·허블, 누리호·다누리, 로제타·유클리드, 하야부사 2, 팰컨 9·스타십 — NASA의 실제 관측·임무 사진 <b>10,000장</b>. 카드를 누르면 큰 사진·설명이 열립니다.</p>' +
       '  </div>' +
       '  <div class="sa-tools">' +
       '    <label class="sa-search"><span aria-hidden="true">🔍</span>' +

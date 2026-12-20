@@ -3694,7 +3694,7 @@
   }
   function stat(label, value, tip) {
     const lab = tip
-      ? '<span class="term" data-tip="' + esc(tip) + '">' + esc(label) + '</span>'
+      ? '<span class="term" tabindex="0" role="button" aria-expanded="false" data-tip="' + esc(tip) + '">' + esc(label) + '</span>'
       : esc(label);
     return '<div class="md-stat"><span>' + lab + '</span><strong>' + esc(value) + '</strong></div>';
   }
@@ -10697,7 +10697,7 @@
      탭 묶음 7개(오늘 밤 장비 단계 · 도감 · 학습관 3종 · 실험실 계산기 · 마이페이지 「내가 남긴 것」)에
      ←/→ 이전·다음 · Home/End 처음·끝 · 한 묶음에 Tab 정지점 하나(roving tabindex) — 도감 탭에 Home/End 추가.
      안내 문구 5줄 428 → 370자(13.6%↓) · 학습관 탭 전환 페이드(.2s). */
-  const APP_PATCH = '120';
+  const APP_PATCH = '121';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -15294,23 +15294,89 @@
   }
 
   /* ------------------------------------------------------------- 툴팁 */
+  /* v3.211 — 점선 낱말(.term)을 키보드로도 열고 닫습니다.
+     · 모든 .term[data-tip] 에 tabindex="0" · role="button" · aria-expanded="false"
+     · Enter/Space 로 열고 닫기, Escape 로 닫기(겹침 창 Escape 보다 먼저), 빠져나가면 닫기
+     · 열린 설명은 role="tooltip" · id 와 aria-describedby 로 연결
+     · 화면 아래·오른쪽 밖으로 나가지 않게 실제 크기를 재서 위/왼쪽으로 뒤집기 */
   function initTermTips() {
-    let tip = null;
-    document.addEventListener('click', function (ev) {
-      const t = ev.target.closest ? ev.target.closest('.term') : null;
+    let tip = null, active = null, seq = 0;
+    function decorate(root) {
+      const list = (root || document).querySelectorAll('.term[data-tip]');
+      for (let i = 0; i < list.length; i++) {
+        const t = list[i];
+        if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '0');
+        if (!t.hasAttribute('role')) t.setAttribute('role', 'button');
+        if (!t.hasAttribute('aria-expanded')) t.setAttribute('aria-expanded', 'false');
+      }
+    }
+    function closeTip() {
       if (tip) { tip.remove(); tip = null; }
-      if (!t) return;
+      if (active) {
+        active.classList.remove('tip-open');
+        active.setAttribute('aria-expanded', 'false');
+        active.removeAttribute('aria-describedby');
+        active = null;
+      }
+    }
+    function openTip(t) {
       const text = t.getAttribute('data-tip');
       if (!text) return;
+      closeTip();
       tip = document.createElement('div');
+      tip.id = 'termTip' + (++seq);
       tip.className = 'term-tip';
+      tip.setAttribute('role', 'tooltip');
       tip.textContent = text;
       document.body.appendChild(tip);
       const r = t.getBoundingClientRect();
-      tip.style.left = Math.min(window.innerWidth - 300, Math.max(8, r.left)) + 'px';
-      tip.style.top = (r.bottom + 8) + 'px';
-      ev.stopPropagation();
+      const tr = tip.getBoundingClientRect();
+      const pad = 8;
+      const left = Math.min(window.innerWidth - tr.width - pad, Math.max(pad, r.left));
+      /* v3.211 — 폰 하단 탭(#tabBar)이 보이면 그 위까지를 안전한 아래 끝으로 봅니다 */
+      let bottomLimit = window.innerHeight - pad;
+      const tabBar = document.getElementById('tabBar');
+      if (tabBar) {
+        const br = tabBar.getBoundingClientRect();
+        if (br.width > 0 && br.height > 0 && getComputedStyle(tabBar).display !== 'none' && br.top > 40) {
+          bottomLimit = Math.min(bottomLimit, br.top - pad);
+        }
+      }
+      let top = r.bottom + 8;
+      if (top + tr.height > bottomLimit) top = Math.max(pad, r.top - tr.height - 8);
+      tip.style.left = Math.round(left) + 'px';
+      tip.style.top = Math.round(top) + 'px';
+      t.classList.add('tip-open');
+      t.setAttribute('aria-expanded', 'true');
+      t.setAttribute('aria-describedby', tip.id);
+      active = t;
+    }
+    decorate();
+    document.addEventListener('click', function (ev) {
+      const t = ev.target.closest ? ev.target.closest('.term') : null;
+      if (t && t.getAttribute('data-tip')) {
+        if (active === t) closeTip(); else openTip(t);
+        if (ev.preventDefault) ev.preventDefault();
+        return;
+      }
+      if (tip) closeTip();
     });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && tip) {
+        closeTip(); ev.preventDefault(); ev.stopPropagation(); return;
+      }
+      if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.closest) {
+        const t = ev.target.closest('.term[data-tip]');
+        if (t) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (active === t) closeTip(); else openTip(t);
+        }
+      }
+    }, true);
+    document.addEventListener('focusin', function (ev) {
+      if (active && ev.target !== active) closeTip();
+    });
+    window.addEventListener('resize', closeTip);
   }
 
   /* ------------------------------------------------------------ 히어로 별 */

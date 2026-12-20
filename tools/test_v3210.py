@@ -67,9 +67,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.210 (APP_PATCH 120 · RELEASE 39)',
-       "const APP_PATCH = '120'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '121'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.5', "var VERSION = '2026-12-20.5'" in sw)
+    ok('A2 캐시 2026-12-20.6', "var VERSION = '2026-12-20.6'" in sw)
 
     ok('A3 layout-desktop.css — ≤1160 머리말 줄바꿈 · 주 메뉴 아랫줄 전폭 · 레일 top 102px · scroll-padding 124px',
        '@media (max-width: 1160px) {' in ld
@@ -119,20 +119,20 @@ def part_a():
        and '.rec-chip, .nt-chip, .tm-play, .lo-switch, .lu-fonts button, .font-ctrl button {' in css
        and '.lo-switch, .lu-fonts button, .font-ctrl button { transition-duration: 1ms !important; }' in css, '')
 
-    ok('A10 data-notices.js — v3.210 · 공지 182개 · 2026-12-20 생성',
+    ok('A10 data-notices.js — v3.210 · 공지 183개 · 2026-12-20 생성',
        ntc.count('"v": "3.210"') == 1 and ntc.count('"v": "3.209"') == 1
-       and re.search(r'생성 2026-12-20 · 182개', ntc) is not None and ntc.count('"i": ') == 182,
+       and re.search(r'생성 2026-12-20 · 183개', ntc) is not None and ntc.count('"i": ') == 183,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.210' % f, '>PARALLAX v3.210</p>' in html)
+        ok('A11 %s 표기 v3.210' % f, '>PARALLAX v3.211</p>' in html)
 
     ok('A12 단일 파일판 — aria-pressed·aria-live·전환·판 v3.210',
        'aria-pressed' in single and 'aria-live="polite"' in single
        and 'v3.210 — 마우스가 있는 넓은 화면에서' in single
-       and "APP_PATCH = '120'" in single and '>PARALLAX v3.210</p>' in single, '')
+       and "APP_PATCH = '121'" in single and '>PARALLAX v3.211</p>' in single, '')
 
-    ok('A13 README 첫 절이 12시 v3.210', readme.lstrip().startswith('## 2026-12-20 12시') and '「v3.210」' in readme[:3000], readme[:60])
+    ok('A13 README 첫 절이 12시 v3.210', readme.lstrip().startswith('## 2026-12-20 14시') and '「v3.211」' in readme[:3000], readme[:60])
 
     ok('A14 일정·정보 최종 확인일 2026.12.20 그대로 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx
@@ -146,7 +146,7 @@ def part_a():
         '📌 사진은 올릴 때 1280px·JPEG로 줄어 <b>패럴랙스 공유 게시판</b>에 올라가며, 원본은 서버로 보내지 않습니다. 서버에 닿지 않으면 이 기기에만 저장됩니다.',
         '<b>글·댓글·사진·즐겨찾기를 계정에 저장</b>하려면 로그인이 필요합니다. 나머지는 로그인 없이 그대로 씁니다. 비밀번호는 암호화해 보관하며 패럴랙스는 볼 수 없습니다.',
         '카드를 누르면 <b>그날 밤 하늘로 이동</b>합니다 · 유성우는 복사점, 월식·보름달은 달, 행성은 그 행성 쪽으로 · 점수는 <b>그 밤(17시 → 새벽)</b> 관측 지수 · 자료: KASI · IMO · NASA GSFC',
-        '제임스 웹·허블, 누리호·다누리, 로제타·유클리드, 하야부사 2, 팰컨 9·스타십 — NASA 이미지 라이브러리의 실제 관측·임무 사진 <b>10,000장</b>.',
+        '제임스 웹·허블, 누리호·다누리, 로제타·유클리드, 하야부사 2, 팰컨 9·스타십 — NASA의 실제 관측·임무 사진 <b>10,000장</b>. 카드를 누르면 큰 사진·설명이 열립니다.',
         '남중 최고 고도 = 90° − |위도 − 적위|. 적위가 (위도 − 90°)보다 남쪽이면 지평선 위로 올라오지 않습니다. 지평선 위 10° 이하는 대기 소광으로 보기 어렵습니다.',
     ]
     all_src = idx + space + news + mypage
@@ -511,8 +511,8 @@ def part_text(br, base):
     L['guide-foot'] = grab('guide', "()=>{const e=[...document.querySelectorAll('#guide .panel-foot')].find(x=>x.innerText.includes('남중 최고 고도')); return e? e.innerText.replace(/\\s+/g,' ').trim():null;}")
     n = {k: (len(v) if v else None) for k, v in L.items()}
     tot = sum(x for x in n.values() if x)
-    ok('F1 390 다듬은 문구 9줄이 화면에 그대로 보이고, 글자 수 합 1,393 → 1,266자(9.1%↓)',
-       all(n.values()) and tot == 1266, {'total': tot, 'each': n})
+    ok('F1 390 다듬은 문구 9줄이 화면에 그대로 보이고, 글자 수 합 1,393 → 1,252자(v3.211 자료관 머리말 14자↓)',
+       all(n.values()) and tot == 1252, {'total': tot, 'each': n})
     ok('F2 다듬은 문장에 숫자·조건이 남아 있음 (0~100 · 앞 16일 · 달 없음 · 17시 → 새벽 · 1280px·JPEG · 10° 이하 · KOGL 제1유형)',
        '0~100' in (L['skc-hint'] or '') and '앞 16일' in (L['skc-hint'] or '') and '달 없음' in (L['skc-hint'] or '')
        and '그 밤(17시 → 새벽)' in (L['dday-foot'] or '') and '1280px·JPEG' in (L['ms-note'] or '')
