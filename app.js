@@ -10697,7 +10697,7 @@
      탭 묶음 7개(오늘 밤 장비 단계 · 도감 · 학습관 3종 · 실험실 계산기 · 마이페이지 「내가 남긴 것」)에
      ←/→ 이전·다음 · Home/End 처음·끝 · 한 묶음에 Tab 정지점 하나(roving tabindex) — 도감 탭에 Home/End 추가.
      안내 문구 5줄 428 → 370자(13.6%↓) · 학습관 탭 전환 페이드(.2s). */
-  const APP_PATCH = '122';
+  const APP_PATCH = '123';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -15931,10 +15931,17 @@
     // 레드라이트
     const red = store.get('red', false);
     document.body.classList.toggle('red', !!red);
+    /* v3.213 — 레드라이트이면 브라우저 상단 바 색(theme-color)도 붉게 맞춥니다 */
+    const syncThemeColor = function () {
+      const m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', document.body.classList.contains('red') ? '#1a0a06' : '#070b14');
+    };
+    syncThemeColor();
     $('#btnRed').setAttribute('aria-pressed', String(!!red));
     $('#btnRed').addEventListener('click', function () {
       const on = !document.body.classList.contains('red');
       document.body.classList.toggle('red', on);
+      syncThemeColor();
       $('#btnRed').setAttribute('aria-pressed', String(on));
       store.set('red', on);
       toast(on ? '레드라이트 모드 — 암순응을 보호합니다.' : '일반 모드로 돌아왔습니다.');

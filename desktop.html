@@ -150,7 +150,7 @@ body.red #bwSplash .bws-veil{
   <div class="noscript-warn" role="alert"><b>JavaScript가 꺼져 있습니다.</b> 패럴랙스는 달 위상·행성 위치·박명 시각을 이 브라우저에서 직접 계산합니다. 브라우저 설정에서 JavaScript를 켜면 모든 기능이 동작합니다.</div>
 </noscript>
 
-<a class="skip-link" href="#today">본문으로 건너뛰기</a>
+<a class="skip-link" href="#mainContent">본문으로 건너뛰기</a>
 
 <!-- ===================== 공통 헤더 ===================== -->
 <header class="site-header" id="siteHeader">
@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.212</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.213</p>
         </div>
       </div>
     </div>
@@ -309,7 +309,7 @@ body.red #bwSplash .bws-veil{
   </div>
 </div>
 
-<main>
+<main id="mainContent" tabindex="-1">
 <!-- ===================== 1. 오늘 밤 ===================== -->
 <section class="section section-hero" id="today" data-view="today" aria-label="오늘 밤">
   <div class="hero-sky" aria-hidden="true">
@@ -1336,37 +1336,37 @@ body.red #bwSplash .bws-veil{
       <article class="step">
         <span class="step-num">1</span>
         <h3>해 진 시각부터 확인</h3>
-        <p>오늘 일몰과 천문박명이 끝나는 시각을 <a href="#today">「오늘 밤」</a>에서 확인하세요. 하늘이 완전히 어두워지기까지는 서울 기준 겨울 1시간 30분, 여름 1시간 55분쯤 걸립니다.</p>
+        <p>오늘 일몰과 천문박명이 끝나는 시각을 <a href="#today">「오늘 밤」</a>에서 확인하세요. 완전히 어두워지기까지는 서울 기준 겨울 1시간 30분, 여름 1시간 55분입니다.</p>
       </article>
       <article class="step">
         <span class="step-num">2</span>
         <h3>달부터 보세요</h3>
-        <p>달은 가장 밝고 찾기 쉬운 천체입니다. 휴대폰 손전등을 끄고 달의 크레이터와 바다를 5분만 봐도 「별 보기」가 무엇인지 감이 옵니다.</p>
+        <p>달은 가장 밝고 찾기 쉬운 천체입니다. 손전등을 끄고 크레이터와 바다를 5분만 봐도 「별 보기」의 감이 옵니다.</p>
       </article>
       <article class="step">
         <span class="step-num">3</span>
         <h3>「반짝이지 않는 점」을 찾으세요</h3>
-        <p>행성은 원반이라 별처럼 반짝이지 않습니다. 금성·목성·토성·화성은 도심에서도 보입니다. <a href="#today">「오늘 밤」</a>의 행성 표에서 방위와 고도를 확인하세요.</p>
+        <p>행성은 원반이라 반짝이지 않고, 금성·목성·토성·화성은 도심에서도 보입니다. <a href="#today">「오늘 밤」</a> 행성 표에서 방위·고도를 보세요.</p>
       </article>
       <article class="step">
         <span class="step-num">4</span>
         <h3>계절 대표 별자리 하나만 외우세요</h3>
-        <p>겨울은 오리온, 봄은 사자자리(레굴루스), 여름은 베가·데네브·알타이르 대삼각형, 가을은 페가수스 사각형. 하나를 알면 나머지가 그 주변에 보입니다.</p>
+        <p>겨울 오리온, 봄 사자자리(레굴루스), 여름 베가·데네브·알타이르 대삼각형, 가을 페가수스 사각형. 하나를 알면 나머지가 그 주변에 보입니다.</p>
       </article>
       <article class="step">
         <span class="step-num">5</span>
         <h3>눈을 20분 적응시키세요</h3>
-        <p>휴대폰 화면을 보지 말고 어둠에 눈을 적응시킵니다. 이 사이트의 <button class="inline-link" id="redModeInline">레드라이트 모드</button>를 켜면 화면을 봐도 암순응이 덜 깨집니다.</p>
+        <p>휴대폰 화면 대신 어둠에 눈을 적응시키세요. 이 사이트의 <button class="inline-link" id="redModeInline">레드라이트 모드</button>를 켜면 화면을 봐도 암순응이 덜 깨집니다.</p>
       </article>
       <article class="step">
         <span class="step-num">6</span>
         <h3>누워서 넓게 보세요</h3>
-        <p>돗자리를 깔고 누우면 하늘의 절반이 시야에 들어옵니다. 유성우는 복사점만 보지 말고 하늘 전체를 봐야 합니다.</p>
+        <p>돗자리를 깔고 누우면 하늘 절반이 시야에 들어옵니다. 유성우는 복사점만 보지 말고 하늘 전체를 보세요.</p>
       </article>
       <article class="step">
         <span class="step-num">7</span>
         <h3>기록을 남기세요</h3>
-        <p>본 날짜·장소·대상·느낌을 <a href="#plan">관측 로그</a>에 남기면, 다음에 무엇을 볼지 스스로 알게 됩니다. 그날 찍은 사진도 붙일 수 있고(이 기기에만 저장), 기록은 파일로 내려받아 보관할 수 있습니다.</p>
+        <p>본 날짜·장소·대상·느낌을 <a href="#plan">관측 로그</a>에 남기면 다음에 무엇을 볼지 스스로 알게 됩니다. 그날 찍은 사진도 붙이고(이 기기에만 저장) 파일로 내려받아 보관합니다.</p>
       </article>
     </div>
 
@@ -1414,7 +1414,7 @@ body.red #bwSplash .bws-veil{
         </div>
         <div class="photo-col">
           <h3>3. 스태킹 (핵심)</h3>
-          <p class="small">같은 구도를 20~100장 찍어 무료 앱(Sequator·DeepSkyStacker)으로 평균하면 잡음이 1/√N로 줄어 별이 살아납니다. 30장이면 약 5.5배 깨끗해집니다.</p>
+          <p class="small">같은 구도를 20~100장 찍어 무료 앱(Sequator·DeepSkyStacker)으로 평균하면 잡음이 1/√N로 줄어듭니다. 30장이면 약 5.5배 깨끗해집니다.</p>
           <h3>4. 망원경 + 스마트폰 어댑터</h3>
           <ul class="tick-list">
             <li>접안렌즈에 어댑터를 물리고 <b>화면 중앙에 상을 맞춘 뒤</b> 조이세요</li>
@@ -2116,7 +2116,7 @@ body.red #bwSplash .bws-veil{
     <!-- v3.166 — 비상업적 포트폴리오 목적과 외부 자료 출처를 설명서 안에서도 한눈에 -->
     <div class="mn-block" id="mnLicense">
       <h3 class="mn-h"><span class="mn-h-no" aria-hidden="true">5</span>자료 출처 및 라이선스 <small>비상업적 학습·포트폴리오</small></h3>
-      <p class="mn-lic-lead">패럴랙스는 <b>비상업적 학습·포트폴리오 목적</b>으로 만드는 개인 프로젝트입니다. 광고·구독·유료 판매가 없고, 어떤 외부 자료도 재판매하지 않습니다. 화면에 쓰는 외부 자료마다 <b>제공 기관·라이선스·원문 링크</b>를 한 창에 모아 두었습니다.</p>
+      <p class="mn-lic-lead">패럴랙스는 <b>비상업적 학습·포트폴리오 목적</b>의 개인 프로젝트입니다. 광고·구독·유료 판매가 없고, 외부 자료를 재판매하지 않습니다. 외부 자료마다 <b>제공 기관·라이선스·원문 링크</b>는 한 창에 모아 두었습니다.</p>
       <ul class="mn-lic-list">
         <li><b>하늘</b> — HYG v4.1 (CC BY-SA 2.5) · OpenNGC (CC BY-SA 4.0) · d3-celestial (BSD-3) · ESA/Gaia DPAC DR4·DR3 (CC BY-NC 3.0 IGO) · Stellarium skycultures (그림 Free Art License 1.3 · 동양 데이터 GPL-2.0-or-later)</li>
         <li><b>천문력·날씨</b> — KASI · IMO · NASA GSFC Eclipse · NAOJ · AstroPixels · Open-Meteo (CC BY 4.0) · NOAA/NCEI WMM2025</li>

@@ -52,6 +52,18 @@
   /* v3.157 — 남현님 「앱 첫페이지를 오늘밤으로 해줘」: 해시 없이 들어오면 「오늘 밤」부터.
      (예전에는 라이브 하늘이 첫 화면이라, 앱을 처음 연 사람이 별을 보기 전에 빈 하늘을 만났습니다) */
   var DEFAULT = 'today';
+  /* v3.213 — 화면(서브탭)마다 브라우저 탭 제목과 화면 낭독기 알림에 쓸 짧은 이름.
+     전에는 어느 화면이든 <title> 이 「PARALLAX — 모바일판」 그대로였습니다. */
+  var LABELS = {
+    today: '오늘 밤', live: '라이브 하늘', skymap: '전천 지도', catalog: '천체 도감',
+    calendar: '관측 일정', sites: '관측 명소', plan: '준비 · 기록',
+    board: '공유 게시판', mysky: '내가 찍은 하늘',
+    learn: '천문 학습관', guide: '초보자 가이드', glossary: '용어사전', science: '관측 원리', records: '우주 기록관',
+    news: '천문 뉴스', spacearchive: '우주 자료관', notices: '공지사항',
+    lab: '촬영 · 광학 계산기', manual: '사용 설명서', mypage: '마이페이지'
+  };
+  var baseTitle = null;   // 첫 화면에서 지금 판의 <title> 을 기억합니다(「PARALLAX」 앞부분만 재사용)
+  var booted = false;     // 첫 show(화면 열기)는 알리지 않습니다
 
   function sections() {
     return Array.prototype.slice.call(document.querySelectorAll('main > section[data-view]'));
@@ -251,6 +263,22 @@
     } catch (e0) { }
     setActive(r.v);
     setHubTabs(hub, r.t);
+    /* v3.213 — 브라우저 탭·방문 기록에 지금 화면 이름을 보여 주고, 화면이 바뀌면
+       화면 낭독기용 알림(#viewAnnounce)으로 한 번 읽어 줍니다. */
+    var label = LABELS[r.t] || LABELS[r.v] || '';
+    if (label) {
+      try {
+        if (baseTitle === null) baseTitle = (document.title || '').split(' — ')[0] || 'PARALLAX';
+        var nextTitle = label + ' · ' + baseTitle;
+        if (document.title !== nextTitle) document.title = nextTitle;
+      } catch (eT) { }
+      if (changed && booted) {
+        try {
+          var liveEl = document.getElementById('viewAnnounce');
+          if (liveEl) liveEl.textContent = '「' + label + '」 화면';
+        } catch (eA) { }
+      }
+    }
 
     /* 3) 앵커 이동 — 화면 안 한 절을 가리키는 해시만(서브탭 해시는 그 탭을 여는 것으로 끝) */
     var anchored = false;
@@ -350,6 +378,21 @@
     var known = !!TAB[target];
     var el = document.getElementById(target);
     if (!known && !el) return;
+    /* v3.213 — 「본문으로 건너뛰기」: 예전에는 href="#today" 라서 다른 화면(예: 관측 일정)에서
+       누르면 「오늘 밤」 화면으로 옮겨 갔습니다. 이제는 지금 화면을 그대로 두고
+       현재 화면 제목(또는 <main id="mainContent">)으로 초점만 옮깁니다. */
+    if (a.classList.contains('skip-link')) {
+      e.preventDefault();
+      e.stopPropagation();
+      var okHead = false;
+      try { okHead = focusHead(); } catch (e0) { }
+      if (!okHead) {
+        var mainEl = document.getElementById('mainContent');
+        if (mainEl) { try { mainEl.focus({ preventScroll: true }); } catch (e1) { try { mainEl.focus(); } catch (e2) { } } }
+      }
+      scrollTopNow();
+      return;
+    }
     e.preventDefault();
     e.stopPropagation();
     if (known) {
@@ -609,12 +652,23 @@
       if (!p.classList.contains('is-active')) p.hidden = true;
     });
     document.documentElement.classList.add('has-views');
+    /* v3.213 — 화면이 바뀌었을 때만 읽어 주는 조용한 알림 상자(화면에는 보이지 않음) */
+    if (!document.getElementById('viewAnnounce')) {
+      var live = document.createElement('div');
+      live.id = 'viewAnnounce';
+      live.className = 'sr-only';
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      live.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(live);
+    }
     wireLive();
     wireTabSwipe();
     wireHubTabs();
     syncHeadH();
     var key = (location.hash || '').replace('#', '');
     show(key || null, false);
+    booted = true;
     window.addEventListener('resize', function () {
       syncHeadH();
       Array.prototype.forEach.call(document.querySelectorAll('.hub'), syncTabOverflow);

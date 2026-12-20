@@ -1,3 +1,53 @@
+## 2026-12-20 19시 대규모 업데이트 (44.65) — 건너뛰기 링크·화면 이름, 검색칸 초점 통일, 데스크톱·태블릿 입력칸 44px, 안내 문구 3차 다듬기 — 건너뛰기 #calendar → today → 현재 화면 유지·제목 초점 · 문서 제목 20화면 「오늘 밤 · PARALLAX」 · 화면 알림 「관측 일정」 화면 · 검색칸 초점 8/8 · 입력칸 1280 23 → 0 · 1024 23 → 0 · 768 3 → 0 · 390 2 → 0 · 문구 9줄 782 → 705자(9.9%↓) — 캐시 `2026-12-20.8` · 검사 46개 — 「v3.213」
+
+19시 대규모 회차(실행 19:05~). **20개 화면 × 5기기**(360·390·768·1024·1280)를 실브라우저로 열어 수정 전 v3.212 실서버 **가로 넘침 0 · 콘솔 오류 0 · 깨진 이미지 0 · 잘린 글자 0 · 대비 AA 미달 0(`.grad`·버튼 그라디언트 제외) · 레드라이트 0 · `audit_v3152` 0 · `audit_flows_1213` 30/30** 을 확인했습니다. 겉이 깨끗해 남현님 요청 **① 디자인·UI**와 **② 안내·문구**를 **건너뛰기 링크·화면 이름**, **검색칸 초점 표시 통일**, **데스크톱·태블릿 입력칸·검색칸 44px**, **안내 문구 3차 다듬기**에서 찾았습니다.
+
+### ① 🧭 건너뛰기 링크 · 화면 이름 — 「관측 일정」에서 건너뛰면 「오늘 밤」으로 가던 것 → 현재 화면 유지 · 문서 제목 20화면 · 화면 알림
+
+- 실측(수정 전 v3.212 실서버, 390): `.skip-link` href **#today** → 관측 일정(`#calendar`)에서 Enter → **view today · 해시 #today**(초점 링크에 그대로) · 공지사항(`#notices`)에서도 **today** · 어느 화면이든 `document.title` 이 **「PARALLAX — 모바일판」 하나** · 화면 전환 알림 요소 없음(null).
+- → `index.html`: 건너뛰기 링크 `href="#mainContent"` · `<main id="mainContent" tabindex="-1">`. `views.js`: 건너뛰기 링크면 `focusHead()` 로 **지금 화면 제목**에 초점(tabindex -1, scrollY 0) · 화면(서브탭 20개)마다 이름표 `LABELS` 로 `document.title = 「화면 이름 · PARALLAX」` · `#viewAnnounce`(role=status · aria-live=polite · `.sr-only` 1×1 clip)에 화면이 바뀔 때만 **「화면 이름」 화면** 기록(첫 화면은 조용히).
+- 실측(수정 뒤 로컬·Vercel·Pages, 390): 관측 일정에서 건너뛰기 → **plan/calendar 유지 · 해시 #calendar · activeElement H2 「놓치면 아쉬운 하늘의 일정」(tabindex -1) · scrollY 0** · 공지사항 → **news/notices 유지 · H2 「PARALLAX는 매일 밤 조금씩 자랍니다」** · 제목 **오늘 밤 · PARALLAX / 관측 일정 · PARALLAX / 천체 도감 · PARALLAX / 공지사항 · PARALLAX … 20화면 전부 「 · PARALLAX」 꼴** · `#viewAnnounce` role=status · polite · 1×1 · clip inset(50%) · 글자 「관측 일정」 화면 · 넘침 0 · 콘솔 0.
+
+### ② 🔍 검색칸 초점 표시 통일 — .ms-search 초점 표시 0 · .nt-search/.mf-box 흐린 테두리 → 8곳 모두 강조 테두리 + 2px 초점 링
+
+- 실측(수정 전 v3.212 실서버, 390·1280): `#msSearch`(내가 찍은 하늘) 초점 → **outline none · 상자 테두리 rgba(255,255,255,.09) 그대로(초점 표시 0)** · `#ntQuery`(공지사항)·`#siteFind`(기능 찾기 `.mf-box`) → 상자 테두리 **rgba(255,255,255,.18) 흐림** 뿐 · `#bdQ`·`#saQ`·`#luSearch` 는 상자/input 테두리만 바뀌고 **초점 링 없음** · `#searchInput`·`#glossSearch` 만 2px 링+강조 테두리.
+- → `styles.css` v3.213: `.ms-search:focus-within, .nt-search:focus-within, .mf-box:focus-within { border-color: var(--accent); }` · `.ms-search, .nt-search, .mf-box, .bd-search, .sa-search, .lu-search input[type="search"]` 의 `input:focus-visible` 에 `outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px;`.
+- 실측(수정 뒤 로컬·Vercel·Pages): 390 **7/7** · 1280 **7/7** 검색칸 outline **solid 2px rgb(255,212,121)** + 테두리 강조(#ffd479) · 기능 찾기 `#siteFind` `.mf-box` 강조 테두리 + 2px 링 · 넘침 0 · 콘솔 0.
+
+### ③ 📐 데스크톱·태블릿 입력칸·검색칸·「위경도 직접 입력」 44px — 1280 23 → 0 · 1024 23 → 0 · 768 3 → 0 · 390 2 → 0
+
+- 실측(수정 전 v3.212 실서버, 20화면): 1280·1024 **23종**이 44px 미만 — `.search-box` 38 · `.search-box.search-sm` 34 · `.ms-search` 40(input 24) · `#luSearch` 36 · province/districtSelect 39 · conSelect/sortSelect 37 · dateInput/logDate 41 · logPlace·logEquip·logTarget·logResult 39 · decCheck 39 · exFocal·exAperture·exMp·exDec·exSensor 39 · `.link-btn#btnCustom`(위경도 직접 입력) **19** · 768 **3종**(위경도 19 · conSelect·sortSelect 40) · 390 **2종**(위경도 40 · 접기 30).
+- → `styles.css` v3.213 (파일 끝): 데스크톱 판 `input:where(:not(hidden·checkbox·radio·range·color·file)), select { min-height: 44px; }` · `.search-box, .search-box.search-sm, .ms-search { min-height: 44px; padding-top: 0; padding-bottom: 0; }`(안 input 44 + 좌우 여백만 → 상자 46) · `.link-btn { min-height: 44px; }` · 모바일 `.cp-collapse` 30 → 44 · `layout-mobile.css` `.link-btn` 40 → 44. 보이는 글꼴·색·자리는 그대로.
+- 실측(수정 뒤 로컬·Vercel·Pages): 390 **0종** · 768 **0종** · 1024 **0종** · 1280 **0종** · 최소 **44px** (1280 검색 상자 46 · input·셀렉트·날짜·위경도 44) · 20화면 가로 넘침 0 · 콘솔 0 · 전수 점검의 1024·1280 작은 INPUT 3종(천체·용어·사진 검색)도 사라짐.
+- 🎨 레드라이트 마감: 켜면 `meta theme-color` **#070b14 → #1a0a06**(끄면 되돌림) · 글자 선택 색 **rgba(255,212,121,.25) → rgba(255,120,80,.30)**.
+
+### ④ ✍ 안내 문구 3차 다듬기 — 초보자 가이드 8줄 + 설명서 라이선스 안내 1줄, 782 → 705자(9.9%↓)
+
+- 초보자 가이드: 박명 `89→82` · 달 `74→62` · 행성 `78→68` · 계절 별자리 `83→79` · 레드라이트 `68→64` · 돗자리 `61→57` · 관측 로그 `104→89` · 합성 `98→92` · 설명서 라이선스 안내 `127→112`. 합계 **782 → 705자(9.9%↓)**.
+- 그대로 둔 것: **1시간 30분 · 1시간 55분 · 5분 · 금성·목성·토성·화성 · 레굴루스 · 20~100장 · 1/√N · 30장 · 5.5배 · Sequator·DeepSkyStacker · 관측 로그 · 이 기기에만 저장 · 비상업적 학습·포트폴리오 목적 · 제공 기관·라이선스·원문 링크**.
+
+### ⑤ 📅 일정·정보 최종 확인일 2026.12.20 — 명소 34곳 정상 200 34/34 · Supabase 대기 0/0/0
+
+- 관측 명소 34곳 URL(오늘 HTTP 실측): **정상 200 34/34** · 404 0 · 응답 없음 0(제주별빛누리공원 포함 200) → 교체 없이 유지. 달력 「일정 최종 확인일」·명소 「정보 최종 확인일」 **2026.12.20** 그대로(오늘). 「오늘 밤」 요약 카드는 달력과 같이 22시 기준 유지(지수 일치 확인).
+- Supabase `pending_moderation_count()` **0 / 0 / 0**(sky_photos·board_posts·board_comments). 공개 게시판 시드 글 1·시험 사진 「소세지」 1·공개 댓글 0 은 그대로 두었습니다.
+
+### ⑥ 🔍 전수 점검 · ✅ 검증·배포
+
+- 수정 전 v3.212 실서버 20화면 × 5기기 **가로 넘침 0 · 콘솔 오류 0 · 깨진 이미지 0 · 잘린 글자 0 · 대비 AA 미달 0(`.grad`·버튼 그라디언트 제외) · 레드라이트 0**(남는 tiny 는 예전과 같은 점선 낱말·체크박스·문장 속 버튼) → 수정 뒤 로컬 전수 같은 수(1024·1280 문제 묶음 9 → 7) · 대비 AA 미달 0 → 배포 뒤 Vercel·GitHub Pages `audit_v3152` **0** · `audit_flows_1213` **30/30**.
+- 새 검사 `tools/test_v3213.py` **46검사**(판·소스 17 · 건너뛰기 4 · 화면 이름 4 · 검색 초점 4 · 입력 44px 5 · 문구 3 · 레드라이트 3 · 지켜진 것 6) — **로컬 46/46 · Vercel 46/46 · GitHub Pages 46/46**.
+- 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3212` 44/44 · `test_v3211` 45/45 · `test_v3210` 74/74 · `test_v3209` 42/42 · `test_v3208` 49/49 · `test_v3207` 45/45 · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 150초까지 22검사 통과·실패 0(시간 제한 중단). 기대값을 옮긴 곳: `test_v3187`~`test_v3212`(APP_PATCH 123 · 캐시 2026-12-20.8 · 표기 v3.213 · README 첫 절 19시 · 공지 185개 · 첫 공지 3.213).
+- `sw.js` **`2026-12-20.8`** · 앱 **`v3.213`** (APP_PATCH 123) · 공지 **185개** · 코드 커밋 **`CODE_HASH`** · 문서 **`DOC_HASH`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.213` + `2026-12-20.8`** · 핵심 파일 해시 세 곳 동일(HASHES) · 실서버 `test_v3213` **46/46**(Vercel) · **46/46**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
+- 스크린샷 `/workspace/screenshots/v3213/` — before(v3.212 실서버) ↔ after(v3.213 로컬) + `measure_before.json`·`measure_after.json`·`before_part_d0~d4`·`after_part_d0~d4`·`before_part_c390/c1280/red`·`after_part_c390/c1280/red`. `/workspace/screenshots/v3213_remote/` — `vercel_*` · `pages_*`.
+
+### 남긴 판단
+
+- **건너뛰기 링크는 「지금 화면의 제목」으로** — 화면을 바꾸지 않고 초점만 옮깁니다. 화면 제목에 tabindex=-1 을 주고 scrollY 0.
+- **문서 제목은 화면 이름 + PARALLAX** — 앱 판(모바일판·데스크톱판) 문구 대신 지금 보는 화면을 탭·방문 기록에 보여 줍니다. 첫 화면은 알림을 내지 않고, 화면이 바뀔 때만 「화면」 화면을 읽습니다.
+- **44px 은 데스크톱·태블릿 판 입력·검색·고르기 칸과 위경도·접기 버튼까지** — 검색 상자는 위아래 여백을 0 으로 두고 안 input 이 44px(상자 46px) — 상자 빈 곳을 눌러도 input 에 닿습니다. 폰 레이아웃(48/68px)은 그대로. `.link-btn` 은 display 를 바꾸지 않아 배치가 그대로.
+- **초점 표시는 「강조 테두리 + 2px 링」으로 통일** — 기존 도감·용어사전 검색칸(`.search-box`)의 꼴에 맞췄습니다.
+- 함께 살폈지만 그대로 둔 것: 게시판 시드 글·시험 사진 「소세지」(남현님 직접 관리) · 점선 낱말(.term)·체크박스 15px·문장 속 버튼(레드라이트 모드 21px) · 라이브 HUD 칩 30px · 11px 아래 글자(10.24px 바닥).
+
 ## 2026-12-20 16시 대규모 업데이트 (44.64) — 공지 펼침 초점 유지, 가로 표 키보드 접근, 모바일 라이브 하늘 제목, 남은 주 버튼·탭 44px, 링크 전환 마감, 안내 문구 다듬기 — 공지 초점 BODY → 카드/버튼 유지 · 가로 표 region·tabindex 0 · 390 58/62 → 0 · 360 58/62 → 0 · 1280 70/72 → 0 · 링크 전환 없음 6 → 0 · 문구 15줄 1,329 → 1,226자(7.7%↓) — 캐시 `2026-12-20.7` · 검사 44개 — 「v3.212」
 
 16시 대규모 회차(실행 16:05~). **20개 화면 × 5기기**(360·390·768·1024·1280)를 실브라우저로 열어 수정 전 v3.211 실서버 **가로 넘침 0 · 콘솔 오류 0 · 깨진 이미지 0 · 잘린 글자 0 · 대비 AA 미달 0(`.grad`·버튼 그라디언트 제외) · 레드라이트 0 · `audit_v3152` 0 · `audit_flows_1213` 30/30** 을 확인했습니다. 겉이 깨끗해 남현님 요청 **① 디자인·UI**와 **② 안내·문구**를 **공지 카드 펼침 뒤 초점 잃음**, **가로로 넘치는 표의 키보드 접근**, **모바일 라이브 하늘 제목**, **남은 주 버튼·탭 손끝 44px**, **남은 링크 전환**, **안내 문구 2차 다듬기**에서 찾았습니다.
