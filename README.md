@@ -33,11 +33,11 @@
 ### ⑥ 🔍 전수 점검 · ✅ 검증·배포
 
 - 수정 전 v3.214 실서버 20화면 × 5기기 **가로 넘침 0 · 콘솔 오류 0 · 깨진 이미지 0 · 잘린 글자 0 · 대비 AA 미달 0(`.grad`·버튼 그라디언트 제외) · 레드라이트 0** → 수정 뒤 로컬 전수 같은 수(남는 tiny 는 예전과 같은 점선 낱말·체크 상자·문장 속 버튼) · 대비 AA 미달 0 → 배포 뒤 Vercel·GitHub Pages `audit_v3152` **0** · `audit_flows_1213` **30/30**.
-- 새 검사 `tools/test_v3215.py` **39검사**(판·소스 12 · 체크 줄 44px 4 · sens·lb aria-pressed 5 · heroLive 5 · 문구 5 · 지켜진 것 5) — **로컬 39/39** · 실서버 결과는 아래에.
+- 새 검사 `tools/test_v3215.py` **39검사**(판·소스 12 · 체크 줄 44px 4 · sens·lb aria-pressed 5 · heroLive 5 · 문구 5 · 지켜진 것 5) — **로컬 39/39 · Vercel 39/39 · GitHub Pages 39/39**.
 - 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · `test_v3214` 37/37 · `test_v3213` 46/46 · `test_v3212` 44/44 · `test_v3211` 45/45 · `test_v3210` 74/74 · `test_v3209` 42/42 · `test_v3208` 49/49 · `test_v3207` 41통과·4실패(달력 「오늘」 기대값 2026-12-20 고정인데 KST 날짜가 2026-12-21 00시를 넘김 — v3.214 실서버도 같은 12-21, 이번 수정과 무관) · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 240초까지 28검사 통과·실패 0(시간 제한 중단). 기대값을 옮긴 곳: `test_v3187`~`test_v3214`(APP_PATCH 125 · 캐시 2026-12-20.10 · 표기 v3.215 · README 첫 절 23시 · 공지 187개 · 첫 공지 3.215) · `test_v3209`·`test_v3210`·`test_v3211`·`test_v3212`·`test_v3213`(문구) · `test_v3202`(체크 줄 30 → 44px).
-- `sw.js` **`2026-12-20.10`** · 앱 **`v3.215`** (APP_PATCH 125) · 공지 **187개** · 코드 커밋 `(예정)` · 문서 `(예정)`.
-- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.215` + `2026-12-20.10`** · 핵심 파일 해시 세 곳 동일(아래) · 실서버 `test_v3215` · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
-- 스크린샷 `/workspace/screenshots/v3215/` — before(v3.214 실서버) ↔ after(v3.215 로컬) + `measure_before.json`·`measure_after.json`·`before_part_d0~d4`·`after_part_d0~d4`·`before_part_c390/c1280/red`·`after_part_c390/c1280/red`·`before_plan_check_*`·`after_plan_check_*`·`before_live_sens_390`·`after_live_sens_390`. `/workspace/screenshots/v3215_remote/` — `vercel_*` · `pages_*`.
+- `sw.js` **`2026-12-20.10`** · 앱 **`v3.215`** (APP_PATCH 125) · 공지 **187개** · 코드 커밋 `797adaf` · 문서 `(예정)`.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.215` + `2026-12-20.10`** · 핵심 파일 해시 세 곳 동일 `4383d31538` app.js · `68eac6fe6a` styles.css · `810b848a34` layout-mobile.css · `953a006834` views.js · `a985aa8b9b` sw.js · `22c68737e0` index.html · `894d5e46d6` mobile.html · `459904366b` desktop.html · `2efe5b1052` data-notices.js · `41cba82a4e` night-card.js · `3185bdbefc` 패럴랙스지도.html · 실서버 `test_v3215` **39/39**(Vercel) · **39/39**(GitHub Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
+- 스크린샷 `/workspace/screenshots/v3215/` — before(v3.214 실서버) ↔ after(v3.215 로컬) + `measure_before.json`·`measure_after.json`·`before_part_d0~d4`·`after_part_d0~d4`·`before_part_c390/c1280/red`·`after_part_c390/c1280/red`·`before_plan_check_*`·`after_plan_check_*`·`before_live_sens_390`·`after_live_sens_390`. `/workspace/screenshots/v3215_remote/` — `vercel_*` 14장 · `pages_*` 14장 = **28장**(today_390 · calendar_390 · calendar_check_390 · sites_390 · plan_390 · manual_390 · manual_tip_390 · live_390 · live_sens_390 · plan_360 · today_1280 · plan_1280 · calendar_1280 · live_sens_1280).
 
 ### 남긴 판단
 
