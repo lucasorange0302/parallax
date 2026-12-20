@@ -74,9 +74,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.209 (APP_PATCH 119 · RELEASE 39)',
-       "const APP_PATCH = '121'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '122'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.6', "var VERSION = '2026-12-20.6'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-20.7'" in sw)
 
     ok('A3 auth.js — 탭 id auTabLogin/auTabSignup · aria-controls="auForm" · tabindex 0/-1 · #auForm role="tabpanel" · aria-labelledby',
        'role="tab" id="auTabLogin" aria-controls="auForm" aria-selected="' in auth
@@ -137,20 +137,20 @@ def part_a():
 
     ok('A13 data-notices.js — v3.209 · 공지 183개 · 2026-12-20 생성',
        ntc.count('"v": "3.209"') == 1 and ntc.count('"v": "3.208"') == 1
-       and re.search(r'생성 2026-12-20 · 183개', ntc) is not None and ntc.count('"i": ') == 183,
+       and re.search(r'생성 2026-12-20 · 184개', ntc) is not None and ntc.count('"i": ') == 184,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A14 %s 표기 v3.209' % f, '>PARALLAX v3.211</p>' in html)
+        ok('A14 %s 표기 v3.209' % f, '>PARALLAX v3.212</p>' in html)
 
     ok('A15 단일 파일판 — 로그인 탭·갤러리 키보드·페이드·44px · 판 v3.209',
        'id="auTabLogin" aria-controls="auForm"' in single
        and "thumbsEl.addEventListener('keydown', function (e) {" in single
        and 'height: 44px;' in single and 'img.style.animation = \'none\';' in single
-       and "APP_PATCH = '121'" in single and '>PARALLAX v3.211</p>' in single, '')
+       and "APP_PATCH = '122'" in single and '>PARALLAX v3.212</p>' in single, '')
 
     ok('A16 README 첫 절이 10시 v3.209',
-       readme.lstrip().startswith('## 2026-12-20 14시') and '「v3.211」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-20 16시') and '「v3.212」' in readme[:3000], readme[:60])
 
     ok('A17 일정·정보 최종 확인일 2026.12.20 그대로',
        '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx, '')
@@ -163,11 +163,11 @@ def part_a():
        and idx.count('관측 지수는 달 밝기·Bortle·어두운 시간·구름·강수로 내는 <b>0~100점</b> — 「오늘 밤」·달력·명소 카드와 같은 식. <b>60점 이상</b>은 「관측 좋음」. 구름 예보를 못 받으면 <b>맑은 하늘로 셈</b>하고 카드에 적습니다.') == 1
        and idx.count('<b>같은 축척 그림</b>으로 견줍니다.') == 1
        and idx.count('최신이 맨 위, 카드를 누르면 그 판 변경이 열립니다.') == 1
-       and idx.count('⭐ 즐겨찾기와 내가 쓴 글·사진·댓글을 봅니다. 로그인 없이도 관측·퀴즈 기록은 이 기기에 남습니다.') == 1
+       and idx.count('⭐ 즐겨찾기, 내가 쓴 글·사진·댓글을 봅니다. 로그인 없이도 관측·퀴즈 기록은 이 기기에 남습니다.') == 1
        and idx.count('보기·검색은 로그인 없이, 올리기는 이메일 로그인 후.') == 1
        and idx.count('운영 시간·요금·예약은 방문 전에 공식 홈페이지·전화로 확인하세요.') == 1
-       and idx.count('같은 천체가 이어지면 「이어서」 · 카드의 「북동 84°」는 방위·고도, 「+3.4등」은 겉보기 등급(작을수록 밝음).') == 1
-       and idx.count('해 진 뒤 완전히 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 기준 · 위도에 따라 다름). 출발 시각은 「일몰 + 1시간 30분(여름엔 2시간)」을 기준으로 잡으면 헛걸음이 없습니다.') == 1
+       and idx.count('잇닿은 천체는 「이어서」 · 「북동 84°」는 방위·고도, 「+3.4등」은 겉보기 등급(작을수록 밝음).') == 1
+       and idx.count('해 진 뒤 완전히 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 기준 · 위도에 따라 다름). 출발은 「일몰 + 1시간 30분(여름엔 2시간)」 기준입니다.') == 1
        and '한국천문연구원(KASI)과 IMO, NASA 자료로 확인한 일정.' not in idx
        and '밤하늘 달력</b>에서 날짜를 누르면' not in idx
        and '같은 축척으로 그린 그림' not in idx
@@ -178,9 +178,9 @@ def part_a():
        and '산길 야간 운전과 결빙에 주의하세요' not in idx
        and '계절에 따라 해 진 뒤' not in idx, '')
 
-    ok('A20 문구 9곳 글자 수 907 → 827자(8.8%↓) · 숫자·조건 그대로(60점 이상 · 0~100점 · 1시간 55분 · 30분)',
+    ok('A20 문구 9곳 글자 수 907 → 800자대(8.8%↓ 이상) · 숫자·조건 그대로(60점 이상 · 0~100점 · 1시간 55분 · 30분)',
        '60점 이상' in idx and '0~100점' in idx and '여름 1시간 55분, 겨울 1시간 30분' in idx
-       and '「일몰 + 1시간 30분(여름엔 2시간)」을' in idx and '13만 5천 종' in idx, '')
+       and '「일몰 + 1시간 30분(여름엔 2시간)」 기준' in idx and '13만 5천 종' in idx, '')
 
 
 # ---------------------------------------------------------------- B. 390 로그인 창

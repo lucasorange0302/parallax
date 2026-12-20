@@ -8434,3 +8434,29 @@ h3, h4 { text-wrap: balance; }
 .aim-btn { min-width: 44px; justify-content: center; }
 #planetTable .aim-btn { min-height: 44px; }
 .explain summary, .rec-qa summary { align-content: center; }
+
+/* ==========================================================================
+   v3.212 — 16시 대규모 업데이트: 남은 주 버튼·탭 손끝 44px · 가로 스크롤 표 키보드 접근
+   · 남은 링크 전환 마감
+   ① .mini-btn·.tier-tab·.lab-tab·.cat-tab·.rec-chip·.nt-chip·.rec-lucky·.rec-btn·.qa-btn·.tm-play
+      — 폰에서 40~42px 로 남아 있던 주 버튼과 탭을 44px 로. 칩·지도 마커·라이브 HUD 칩은
+      밀도 때문에 그대로 두고, 보이는 글꼴·색·자리는 바꾸지 않습니다.
+      「2배」처럼 좁은 .mini-btn 도 최소 너비 44px.
+   ② .table-scroll — 가로로 넘치는 표(행성표·실패 원인 14가지)를 Tab 으로 잡고 화살표 키로
+      굴릴 수 있게 초점 테두리를 줍니다(index.html 에 tabindex·role·aria-label).
+   ③ .learn-xlink 와 문단 속 링크(a:not([class])) 도 같은 흐름 전환 목록에 합류.
+   ========================================================================== */
+.mini-btn, .tier-tab, .lab-tab, .cat-tab, .rec-chip, .nt-chip, .rec-lucky, .rec-btn, .qa-btn, .tm-play { min-height: 44px; }
+.au-bar .mini-btn { min-height: 44px; }
+.mini-btn, .tm-play { min-width: 44px; }
+.table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.learn-xlink, a:not([class]) {
+  transition-property: background-color, border-color, color, box-shadow, transform, opacity, filter;
+  transition-duration: var(--t-quick), var(--t-quick), var(--t-quick), var(--t-flow), var(--t-flow), var(--t-flow), var(--t-flow);
+  transition-timing-function: var(--ease-flow);
+}
+@media (prefers-reduced-motion: reduce) { .learn-xlink, a:not([class]) { transition-duration: 1ms !important; } }
+
+/* v3.212 — 날씨 예보가 없을 때 생기는 저대비 글자 두 곳을 AA 이상으로 (실측 4.37·4.46 → 4.5+) */
+.cloud-pill.is-none { color: #a4b0c8; }
+body.red .cc-retry, body.red .cp-retry, body.red .sg-retry { color: #ffc7a8; }

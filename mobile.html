@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.211</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.212</p>
         </div>
       </div>
     </div>
@@ -462,7 +462,7 @@ body.red #bwSplash .bws-veil{
         <span class="panel-note" id="ddayNote">—</span>
       </div>
       <div class="dday-rail" id="ddayRail"></div>
-      <p class="panel-foot">카드를 누르면 <b>그날 밤 하늘로 이동</b>합니다 · 유성우는 복사점, 월식·보름달은 달, 행성은 그 행성 쪽으로 · 점수는 <b>그 밤(17시 → 새벽)</b> 관측 지수 · 자료: KASI · IMO · NASA GSFC</p>
+      <p class="panel-foot">카드를 누르면 <b>그날 밤 하늘로 이동</b> · 유성우는 복사점, 월식·보름달은 달, 행성은 그 행성 · 점수는 <b>그 밤(17시 → 새벽)</b> 관측 지수 · 자료: KASI · IMO · NASA GSFC</p>
     </div>
 
     <!-- 밤 타임라인 -->
@@ -519,7 +519,7 @@ body.red #bwSplash .bws-veil{
         <h2>오늘 밤 행성</h2>
         <span class="panel-note"><span class="term" data-tip="지구에서 본 밝기. 숫자가 작을수록 밝고, 1등급 차이는 약 2.5배 차이입니다.">겉보기 등급</span>·<span class="term" data-tip="지구에서 본 행성 원반의 각도 크기(″=각초). 클수록 망원경으로 크게 보입니다.">시지름</span>은 근사 계산값입니다</span>
       </div>
-      <div class="table-scroll planet-scroll">
+      <div class="table-scroll planet-scroll" tabindex="0" role="region" aria-label="오늘 밤 행성 표 — 가로로 스크롤">
         <table class="data-table" id="planetTable">
           <thead><tr>
             <th>행성</th><th>등급</th><th>고도</th><th>방위</th><th>시지름</th><th><span class="term" data-tip="그 행성이 지평선 위로 뜨는 시각입니다.">출</span></th><th><span class="term" data-tip="그 행성이 남쪽 하늘에서 가장 높이 오르는 시각입니다.">남중</span></th><th><span class="term" data-tip="그 행성이 지평선 아래로 지는 시각입니다.">몰</span></th><th>관측</th><th>찾기</th>
@@ -527,7 +527,7 @@ body.red #bwSplash .bws-veil{
           <tbody></tbody>
         </table>
       </div>
-      <p class="panel-foot">출 = 뜨는 시각 · 남중 = 남쪽 하늘에서 가장 높이 오는 시각 · 몰 = 지는 시각. 관측 칸의 「좋음·낮음」은 지금 고도, 「낮」은 해가 떠 있을 때, 「초저녁·밤중·새벽」은 오늘 밤 가장 보기 좋을 때, 「박명·어려움」은 어두워진 뒤에도 지평선 위로 오지 않는다는 뜻입니다.</p>
+      <p class="panel-foot">출 = 뜨는 시각 · 남중 = 가장 높이 오는 시각 · 몰 = 지는 시각. 칸의 「좋음·낮음」은 지금 고도, 「낮」은 해가 떠 있을 때, 「초저녁·밤중·새벽」은 오늘 밤 가장 보기 좋을 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때입니다.</p>
     </div>
 
     <!-- 시간대별 계획 -->
@@ -537,14 +537,14 @@ body.red #bwSplash .bws-veil{
         <span class="panel-note">정시마다 그 시각 가장 잘 보이는 천체</span>
       </div>
       <div class="hourly-plan" id="hourlyPlan"></div>
-      <p class="panel-foot">정시 기준 · 고도 20° 이상 우선 · 같은 천체가 이어지면 「이어서」 · 카드의 「북동 84°」는 방위·고도, 「+3.4등」은 겉보기 등급(작을수록 밝음).</p>
+      <p class="panel-foot">정시 기준 · 고도 20° 이상 우선 · 잇닿은 천체는 「이어서」 · 「북동 84°」는 방위·고도, 「+3.4등」은 겉보기 등급(작을수록 밝음).</p>
     </div>
 
     <!-- 앞으로 30일 별 보기 좋은 날 -->
     <div class="panel" data-dash="best">
       <div class="panel-head">
         <h2>앞으로 30일, 별 보기 좋은 날</h2>
-        <span class="panel-note">오늘부터 30일 · 같은 관측지 기준 · 달 밝기·어두운 시간·예보가 있는 날의 구름·강수로 계산</span>
+        <span class="panel-note">오늘부터 30일 · 같은 관측지 · 달 밝기·어두운 시간·예보 있는 날의 구름·강수로 계산</span>
       </div>
       <div class="best-nights" id="bestNights"></div>
     </div>
@@ -821,7 +821,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">전천 지도</p>
       <h2>지금 하늘을 <span class="grad">한 장에</span></h2>
-      <p class="section-sub">머리 위 하늘 전체를 한 장에 펼칩니다. 은하수·별·행성·달을 누르면 고도·방위·출몰 시각이 열리고, 아래 도크로 밤새 움직임을 재생합니다.</p>
+      <p class="section-sub">머리 위 하늘 전체를 한 장에. 은하수·별·행성·달을 누르면 고도·방위·출몰 시각이 열리고, 아래 도크로 밤새 움직임을 재생합니다.</p>
     </div>
     <div class="grid-1">
       <!-- 전천 지도 -->
@@ -882,7 +882,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">천체 · 별자리 도감</p>
       <h2>오늘 밤 볼 수 있는 것들, <span class="grad">전부</span> 여기 있습니다</h2>
-      <p class="section-sub"><b>검색창 하나</b>로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진, 상세, 라이브 하늘에서 찾기가 열립니다.</p>
+      <p class="section-sub"><b>검색창 하나</b>로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진·상세·라이브 찾기가 열립니다.</p>
     </div>
 
     <div class="cat-tabs" role="tablist" aria-label="도감 보기 전환">
@@ -1017,7 +1017,7 @@ body.red #bwSplash .bws-veil{
       <p class="eyebrow">2026 ~ 2027</p>
       <h2>놓치면 아쉬운 <span class="grad">하늘의 일정</span></h2>
       <p class="section-sub">한국천문연구원(KASI)·IMO·NASA 자료로 확인한 일정. 시각은 한국 표준시(KST). <b>달력</b>에서 날짜를 누르면 그날 밤으로 갑니다.</p>
-      <p class="fresh-note">일정 최종 확인일 <b>2026.12.20</b> · 지난 일정은 숨기고, 아래 <b>다음 천문 이벤트</b>는 오늘 날짜를 기준으로 자동으로 바뀝니다.</p>
+      <p class="fresh-note">일정 최종 확인일 <b>2026.12.20</b> · 지난 일정은 숨기고, <b>다음 천문 이벤트</b>는 오늘 기준으로 자동으로 바뀝니다.</p>
     </div>
 
     <div class="panel lunar-note">
@@ -1078,7 +1078,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">전국 관측 명소</p>
       <h2>집에서 30분, <span class="grad">별이 쏟아지는 곳</span>까지</h2>
-      <p class="section-sub">34곳의 Bortle, 해발, 운영시간, 요금, 예약, 주차를 공식 안내로 정리했습니다. <b>Bortle은 추정값</b>입니다.</p>
+      <p class="section-sub">34곳의 Bortle·해발·운영시간·요금·예약·주차를 공식 안내로 정리했습니다. <b>Bortle은 추정값</b>입니다.</p>
     </div>
 
     <!-- v3.143 — 🗺️ 전국 지역별 관측 지수 지도 (시·도 17 · 관측 명소 34) / v3.144 — 오늘 밤 ↔ 내일 밤 -->
@@ -1228,7 +1228,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">💬 공유 게시판 · 별을 보는 사람들</p>
       <h2>같은 하늘을 본 <span class="grad">사람들의 이야기</span></h2>
-      <p class="section-sub">관측 후기·장비·궁금한 것을 나눕니다. 글마다 👍 공감과 댓글. 욕설·광고·개인정보(주소·전화번호)는 쓰지 말아 주세요.</p>
+      <p class="section-sub">관측 후기·장비·궁금한 점을 나눕니다. 글마다 👍 공감·댓글. 욕설·광고·개인정보(주소·전화번호)는 쓰지 마세요.</p>
     </div>
     <div class="bd-bar">
       <div class="chip-row" id="bdChips" role="group" aria-label="게시판 분류"></div>
@@ -1251,7 +1251,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">📸 내가 찍은 하늘 · 사진 게시판</p>
       <h2>내가 담은 <span class="grad">밤하늘</span>을 한 장씩 모아 봅니다</h2>
-      <p class="section-sub"><b>내가 직접 찍은 사진</b>을 올리는 곳. 촬영지, 시각, 장비를 적으면 다음 사람에게 길잡이가 됩니다. 보기·검색은 로그인 없이, 올리기는 이메일 로그인 후.</p>
+      <p class="section-sub"><b>내가 직접 찍은 사진</b>을 올리는 곳. 촬영지·시각·장비가 다음 사람에게 길잡이가 됩니다. 보기·검색은 로그인 없이, 올리기는 이메일 로그인 후.</p>
     </div>
     <div class="ms-bar">
       <button class="btn btn-primary btn-sm" type="button" data-ms-new>＋ 사진 올리기</button>
@@ -1372,7 +1372,7 @@ body.red #bwSplash .bws-veil{
 
     <div class="panel" id="failurePanel">
       <div class="panel-head"><h2>별 보러 갔는데 아무것도 안 보였다 — 실패 원인 14가지</h2><span class="panel-note">대부분은 하늘 문제가 아니라 준비 문제입니다</span></div>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="실패 원인 14가지 표 — 가로로 스크롤">
         <table class="data-table failure-table">
           <thead><tr><th>#</th><th>실패 원인</th><th>실제로 일어나는 일</th><th>해결</th></tr></thead>
           <tbody id="failureTable"></tbody>
@@ -1383,7 +1383,7 @@ body.red #bwSplash .bws-veil{
     <div class="panel" id="twilightPanel">
       <div class="panel-head"><h2>어둠의 세 단계 — 천문박명을 알아야 합니다</h2><span class="panel-note">「해가 졌는데 왜 안 보이지」의 답</span></div>
       <div class="twilight-row" id="twilightList"></div>
-      <p class="panel-foot">해 진 뒤 완전히 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 기준 · 위도에 따라 다름). 출발 시각은 「일몰 + 1시간 30분(여름엔 2시간)」을 기준으로 잡으면 헛걸음이 없습니다.</p>
+      <p class="panel-foot">해 진 뒤 완전히 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 기준 · 위도에 따라 다름). 출발은 「일몰 + 1시간 30분(여름엔 2시간)」 기준입니다.</p>
     </div>
 
     <div class="panel">
@@ -1449,7 +1449,7 @@ body.red #bwSplash .bws-veil{
         </div>
         <div class="decl-result" id="decResult"></div>
       </div>
-      <p class="panel-foot">남중 최고 고도 = 90° − |위도 − 적위|. 적위가 (위도 − 90°)보다 남쪽이면 지평선 위로 올라오지 않습니다. 지평선 위 10° 이하는 대기 소광으로 보기 어렵습니다.</p>
+      <p class="panel-foot">남중 최고 고도 = 90° − |위도 − 적위|. 적위가 위도 − 90°보다 남쪽이면 지평선 위로 오르지 않고, 지평선 위 10° 이하는 대기 소광으로 보기 어렵습니다.</p>
     </div>
 
     
@@ -1512,7 +1512,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">천문 뉴스</p>
       <h2>오늘 우주에서는 <span class="grad">무슨 일</span>이 있었을까요</h2>
-      <p class="section-sub">천문학 발견·천체 현상·로켓 발사·우주탐사 소식. 기사를 누르면 요약과 원문 링크가 열리고, 인터넷이 끊겨도 최근 소식은 남습니다.</p>
+      <p class="section-sub">천문학 발견·천체 현상·로켓 발사·우주탐사 소식. 기사를 누르면 요약·원문 링크가 열리고, 오프라인에도 최근 소식은 남습니다.</p>
     </div>
     <div id="newsApp"></div>
   </div>
@@ -2138,7 +2138,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">👤 마이페이지 · 내 계정과 내 기록</p>
       <h2>내 계정 · <span class="grad">즐겨찾기</span> · 내가 남긴 글</h2>
-      <p class="section-sub">로그인, 닉네임, 이메일을 관리하고 ⭐ 즐겨찾기와 내가 쓴 글·사진·댓글을 봅니다. 로그인 없이도 관측·퀴즈 기록은 이 기기에 남습니다.</p>
+      <p class="section-sub">로그인·닉네임·이메일, ⭐ 즐겨찾기, 내가 쓴 글·사진·댓글을 봅니다. 로그인 없이도 관측·퀴즈 기록은 이 기기에 남습니다.</p>
     </div>
     <div class="mp-grid">
       <div class="panel mp-account" id="mpAccount" aria-live="polite"></div>

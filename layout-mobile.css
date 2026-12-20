@@ -474,7 +474,11 @@ html[data-layout="mobile"] .tab-txt { white-space: nowrap; font-size: .62rem; le
 /* ---------------------------------------------------- 모바일: 라이브 하늘이 메인 */
 html[data-layout="mobile"] main > section[data-view="live"] { padding: 0; border-top: 0; }
 html[data-layout="mobile"] #live > .wrap { padding: 0; max-width: none; }
-html[data-layout="mobile"] #live .section-head { display: none; }
+/* v3.212 — 폰에서도 라이브 하늘 제목·설명을 화면 낭독기에는 남깁니다. 보이는 자리는 예전처럼 0(뜨지 않음). */
+html[data-layout="mobile"] #live .section-head {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
 html[data-layout="mobile"] #live .live-panel {
   margin: 0; padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none;
 }
@@ -906,3 +910,21 @@ html[data-layout="mobile"] .score-basis { margin-top: 2px; }
   html[data-layout="mobile"] .summary-grid { gap: 12px 3px; }
   html[data-layout="mobile"] .sum-moon { gap: 3px; }
 }
+
+/* ==========================================================================
+   v3.212 — 폰에서 더 구체적인 규칙(html[data-layout="mobile"] …)에 덮여 40~42px 로 남아 있던
+   주 버튼·탭도 44px 로 맞춥니다. 보이는 글꼴·색·자리는 그대로.
+   ========================================================================== */
+html[data-layout="mobile"] .mini-btn,
+html[data-layout="mobile"] .tier-tab,
+html[data-layout="mobile"] .lab-tab,
+html[data-layout="mobile"] .cat-tab,
+html[data-layout="mobile"] .rec-chip,
+html[data-layout="mobile"] .nt-chip,
+html[data-layout="mobile"] .rec-lucky,
+html[data-layout="mobile"] .rec-btn,
+html[data-layout="mobile"] .qa-btn,
+html[data-layout="mobile"] .tm-play { min-height: 44px; }
+html[data-layout="mobile"] .mini-btn, html[data-layout="mobile"] .tm-play { min-width: 44px; }
+html[data-layout="mobile"] .live-actions .mini-btn,
+html[data-layout="mobile"] .obj-card-foot .mini-btn { min-height: 44px; }

@@ -83,18 +83,20 @@ window.SkyNotices = (function () {
     /* 검색 중에는 왜 걸렸는지 보이도록 요점을 접지 않고 다 보여 줍니다. */
     var shown = (open || ST.q.trim()) ? pts : pts.slice(0, 2);
     var more = pts.length > 2;
+    /* v3.212 — 펼침 버튼·카드와 요점 목록을 aria-controls 로 잇습니다. */
+    var ptsId = 'ntPts-' + i;
     return '<article class="nt-card' + (isNewest ? ' is-latest' : '') + (open ? ' is-open' : '') +
-      '" data-i="' + i + '">' +
+      '" data-i="' + i + '" aria-expanded="' + open + '" aria-controls="' + ptsId + '">' +
       '<div class="nt-card-head">' +
       '<span class="nt-ver">' + esc(label(it)) + '</span>' +
       (isNewest ? '<span class="nt-badge">최신</span>' : '') +
       '<time class="nt-date" datetime="' + esc(it.date) + '">' + esc(dateText(it.date)) + '</time>' +
       '</div>' +
       '<h3 class="nt-title">' + esc(it.title) + '</h3>' +
-      (shown.length ? '<ul class="nt-pts">' + shown.map(function (p) {
+      (shown.length ? '<ul class="nt-pts" id="' + ptsId + '">' + shown.map(function (p) {
         return '<li>' + esc(p) + '</li>';
       }).join('') + '</ul>' : '') +
-      (more || pts.length > 2 ? '<button class="nt-more" type="button" aria-expanded="' + open + '">' +
+      (more || pts.length > 2 ? '<button class="nt-more" type="button" aria-expanded="' + open + '" aria-controls="' + ptsId + '">' +
         (open ? '접기' : '자세히 (' + pts.length + ')') + '</button>' : '') +
       '</article>';
   }
@@ -121,10 +123,21 @@ window.SkyNotices = (function () {
       var i = Number(card.getAttribute('data-i'));
       var openBtn = card.querySelector('.nt-more');
       function toggle() {
+        /* v3.212 — 다시 그리면 초점이 BODY 로 떨어지던 것 → 누른 자리(버튼이면 같은 버튼,
+           카드면 카드)에 초점을 되돌려 키보드 사용자가 자리를 잃지 않게 합니다. */
+        var had = document.activeElement;
+        var wasIn = !!(had && (had === card || card.contains(had)));
+        var wasBtn = !!(had && had.classList && had.classList.contains('nt-more'));
         ST.open = ST.open === i ? null : i;
         render();
         var again = $('#ntList .nt-card[data-i="' + i + '"]');
-        if (again) again.scrollIntoView({ block: 'nearest' });
+        if (again) {
+          if (wasIn) {
+            var target = (wasBtn && again.querySelector('.nt-more')) || again;
+            try { target.focus({ preventScroll: true }); } catch (e1) { try { target.focus(); } catch (e2) { /* ignore */ } }
+          }
+          again.scrollIntoView({ block: 'nearest' });
+        }
       }
       card.addEventListener('click', function (ev) {
         if (ev.target.closest && ev.target.closest('a')) return;
