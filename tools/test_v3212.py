@@ -47,14 +47,14 @@ def J(x):
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
 NEW_COPY = [
-    ('planet-foot', '출 = 뜨는 시각 · 남중 = 가장 높이 오는 시각 · 몰 = 지는 시각. 칸의 「좋음·낮음」은 지금 고도, 「낮」은 해가 떠 있을 때, 「초저녁·밤중·새벽」은 오늘 밤 가장 보기 좋을 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때입니다.', 139),
+    ('planet-foot', '출 = 뜨는 시각 · 남중 = 가장 높이 오는 시각 · 몰 = 지는 시각. 「좋음·낮음」은 지금 고도, 「낮」은 해가 뜬 때, 「초저녁·밤중·새벽」은 오늘 밤 보기 좋은 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때입니다.', 130),
     ('hourly-foot', '정시 기준 · 고도 20° 이상 우선 · 잇닿은 천체는 「이어서」 · 「북동 84°」는 방위·고도, 「+3.4등」은 겉보기 등급(작을수록 밝음).', 81),
     ('best-note', '오늘부터 30일 · 같은 관측지 · 달 밝기·어두운 시간·예보 있는 날의 구름·강수로 계산', 50),
     ('calendar-dday', '카드를 누르면 그날 밤 하늘로 이동 · 유성우는 복사점, 월식·보름달은 달, 행성은 그 행성 · 점수는 그 밤(17시 → 새벽) 관측 지수 · 자료: KASI · IMO · NASA GSFC', 106),
     ('guide-twilight', '해 진 뒤 완전히 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 기준 · 위도에 따라 다름). 출발은 「일몰 + 1시간 30분(여름엔 2시간)」 기준입니다.', 97),
     ('guide-decl', '남중 최고 고도 = 90° − |위도 − 적위|. 적위가 위도 − 90°보다 남쪽이면 지평선 위로 오르지 않고, 지평선 위 10° 이하는 대기 소광으로 보기 어렵습니다.', 94),
     ('fresh-note', '일정 최종 확인일 2026.12.20 · 지난 일정은 숨기고, 다음 천문 이벤트는 오늘 기준으로 자동으로 바뀝니다.', 64),
-    ('catalog-sub', '검색창 하나로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진·상세·라이브 찾기가 열립니다.', 101),
+    ('catalog-sub', '검색창 하나로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진·상세·라이브 찾기.', 95),
     ('skymap-sub', '머리 위 하늘 전체를 한 장에. 은하수·별·행성·달을 누르면 고도·방위·출몰 시각이 열리고, 아래 도크로 밤새 움직임을 재생합니다.', 73),
     ('mysky-sub', '내가 직접 찍은 사진을 올리는 곳. 촬영지·시각·장비가 다음 사람에게 길잡이가 됩니다. 보기·검색은 로그인 없이, 올리기는 이메일 로그인 후.', 79),
     ('lab-sub', '별 점상 노출, 망원경 배율·시야·사출동공, 등급·거리 변환을 실제 공식으로 계산합니다. 노출을 바꾸면 별이 늘어나는 모습을 그림으로 보입니다.', 80),
@@ -88,9 +88,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.212 (APP_PATCH 122 · RELEASE 39)',
-       "const APP_PATCH = '124'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '125'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-20.9'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-20.10'" in sw)
     ok('A3 44px 2차 — 주 버튼·탭 10종 + .au-bar .mini-btn · .mini-btn/.tm-play 최소 너비 44 · 모바일 덮어쓰기',
        '.mini-btn, .tier-tab, .lab-tab, .cat-tab, .rec-chip, .nt-chip, .rec-lucky, .rec-btn, .qa-btn, .tm-play { min-height: 44px; }' in css
        and '.au-bar .mini-btn { min-height: 44px; }' in css and '.mini-btn, .tm-play { min-width: 44px; }' in css
@@ -117,14 +117,14 @@ def part_a():
     ok('A9 안내 문구 15줄 새 문장 — index.html 에 그대로 15개 · 옛 문구 15개 사라짐',
        all(t in plain_idx for _, t, _ in NEW_COPY)
        and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A10 README 첫 절이 16시 v3.212', readme.lstrip().startswith('## 2026-12-20 21시') and '「v3.214」' in readme[:4000], readme[:60])
+    ok('A10 README 첫 절이 16시 v3.212', readme.lstrip().startswith('## 2026-12-20 23시') and '「v3.215」' in readme[:4000], readme[:60])
     ok('A11 data-notices.js — v3.212 · 공지 184개 · 2026-12-20 생성',
-       ntc.count('"v": "3.214"') == 1 and ntc.count('"v": "3.213"') == 1
-       and re.search(r'생성 2026-12-20 · 186개', ntc) is not None and ntc.count('"i": ') == 186,
+       ntc.count('"v": "3.215"') == 1 and ntc.count('"v": "3.214"') == 1
+       and re.search(r'생성 2026-12-20 · 187개', ntc) is not None and ntc.count('"i": ') == 187,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.212' % f, '>PARALLAX v3.214</p>' in html)
+        ok('A12 %s 표기 v3.212' % f, '>PARALLAX v3.215</p>' in html)
     ok('A13 일정·정보 최종 확인일 2026.12.20 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
@@ -134,7 +134,7 @@ def part_a():
        and 'aria-label="실패 원인 14가지 표 — 가로로 스크롤"' in single
        and 'var wasIn = !!(had && (had === card || card.contains(had)));' in single
        and '.learn-xlink, a:not([class]) {' in single
-       and "APP_PATCH = '124'" in single and '>PARALLAX v3.214</p>' in single, '')
+       and "APP_PATCH = '125'" in single and '>PARALLAX v3.215</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 공지 초점
@@ -359,7 +359,7 @@ def part_copy(br, base):
     lens = {k: len(v) for k, v in got.items()}
     tot = sum(lens.values())
     ok('G1 다듬은 안내 15줄 — 1,329 → %d자(7.7%%↓) · 390 실제 글자 길이가 기대값과 모두 같음' % tot,
-       tot == 1226 and all(got.get(k) == t and lens.get(k) == ln for k, t, ln in NEW_COPY),
+       tot == 1211 and all(got.get(k) == t and lens.get(k) == ln for k, t, ln in NEW_COPY),
        {'total': tot, 'diff': {k: (lens.get(k), ln) for k, t, ln in NEW_COPY if lens.get(k) != ln}})
     all_txt = ' '.join(got.values())
     ok('G2 숫자·조건·동작 보존 — 20°·84°·+3.4등·17시 → 새벽·1시간 55분·1시간 30분·90°−|위도−적위|·10°·13만 5천 종·2026.12.20·30일·Bortle·공감·댓글·이메일 로그인 후',

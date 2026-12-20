@@ -923,7 +923,7 @@ body.red .ease { color: #ffc9b6; background: rgba(255, 150, 110, .12); border-co
 /* ------------------------------------------------ 정렬·필터 보조 UI */
 .sort-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
 .sort-row select { background: rgba(6, 10, 20, .75); color: var(--text); border: 1px solid var(--border-hi); border-radius: 9px; padding: 6px 9px; font-size: .8rem; }
-.check-inline { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--muted); cursor: pointer; padding-block: 4.5px; margin-block: -4.5px; }   /* v3.202 — 누름 면 21 → 30px (자리·줄 높이는 그대로) */
+.check-inline { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .78rem; color: var(--muted); cursor: pointer; }   /* v3.215 — 누름 면 30 → 44px (체크 줄이 이웃 칩·입력칸과 같은 높이) */
 .check-inline input { accent-color: var(--accent); width: 15px; height: 15px; }
 .site-tools, .event-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 16px 0 12px; }
 .site-tools .site-regions, .event-tools .chip-row { margin: 0; }
@@ -1071,8 +1071,8 @@ body.red .site-link-official:hover{ background: rgba(255, 106, 61, .22); border-
 .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width .4s ease; }
 .checklist { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
 .check-group h4, .check-group h3 { font-size: .78rem; color: var(--accent-2); margin: 8px 0 4px; letter-spacing: .04em; }
-.check-item { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; font-size: .85rem; cursor: pointer; }
-.check-item input { accent-color: var(--accent); width: 17px; height: 17px; margin-top: 3px; flex: 0 0 auto; }
+.check-item { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 0; font-size: .85rem; cursor: pointer; }   /* v3.215 — 누름 면 33 → 44px */
+.check-item input { accent-color: var(--accent); width: 17px; height: 17px; margin-top: 0; flex: 0 0 auto; }
 .check-item.checked span { color: var(--faint); text-decoration: line-through; }
 
 .log-form { display: flex; flex-direction: column; gap: 8px; }

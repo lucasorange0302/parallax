@@ -654,6 +654,7 @@
     if (when) when.textContent = cpShortWhen(shownDate, timeLabel);
   }
 
+  let heroLiveKey = null;
   function renderHero(c) {
     const n = c.night, site = state.site;
     const timeLabel = state.simJd != null
@@ -719,6 +720,23 @@
       tierEl.className = 'score-tier ' + tier.key;
       tierEl.title = '점수 ' + score + '점 — ' + scoreLabel +
         ' · 밤하늘 달력과 같은 네 단계(80 이상 최상 · 60–79 양호 · 40–59 보통 · 39 이하 어려움)입니다.';
+    }
+
+    /* v3.215 — 낭독기 알림은 사용자가 밤을 바꿀 때만. 분 단위 시계(지금)·타임랩스 재생은
+       요약 카드가 통째로 aria-live 였을 때 매분·매 프레임 다시 읽히던 것을 줄입니다. */
+    const heroLive = $('#heroLive');
+    if (heroLive) {
+      const simMin = state.simJd != null ? (jdToKstDateStr(state.simJd) + ' ' + Math.floor(((state.simJd % 1) + 1) % 1 * 1440)) : '';
+      const nightKey = [state.dateStr, state.timeStr || '', simMin, site.name, site.lat, site.lon].join('|');
+      if (state.playing || heroLiveKey === null) {
+        heroLiveKey = nightKey;
+      } else if (heroLiveKey !== nightKey) {
+        heroLiveKey = nightKey;
+        const whenTxt = state.simJd != null ? A.fmtClock(state.simJd)
+          : (state.timeStr || (state.dateStr === todayKST() ? '지금' : '22:00'));
+        heroLive.textContent = Number(shownDate.slice(5, 7)) + '월 ' + Number(shownDate.slice(8, 10)) + '일 (' + weekdayKR(shownDate) + ') ' +
+          whenTxt + ' 기준 · ' + site.name + ' · 관측 지수 ' + score + '점 ' + tier.name;
+      }
     }
 
     /* v3.137 — 오늘 밤 화면의 **관측 지수 · 구름 칸 · 시간별 차트 발치**가 같은 기준·같은 숫자를
@@ -10697,7 +10715,7 @@
      탭 묶음 7개(오늘 밤 장비 단계 · 도감 · 학습관 3종 · 실험실 계산기 · 마이페이지 「내가 남긴 것」)에
      ←/→ 이전·다음 · Home/End 처음·끝 · 한 묶음에 Tab 정지점 하나(roving tabindex) — 도감 탭에 Home/End 추가.
      안내 문구 5줄 428 → 370자(13.6%↓) · 학습관 탭 전환 페이드(.2s). */
-  const APP_PATCH = '124';
+  const APP_PATCH = '125';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -13566,7 +13584,7 @@
     $$('.sens-btn').forEach(function (b) {
       b.addEventListener('click', function () {
         track.sens = Number(b.getAttribute('data-sens')) || 1;
-        $$('.sens-btn').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        $$('.sens-btn').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         toast(b.textContent + ' 모드 — ' + (track.sens < 1 ? '빠르게 따라옵니다.' : track.sens > 1.2 ? '나침반 보정을 천천히 합니다.' : '기본 추적입니다.'));
       });
     });
@@ -13728,7 +13746,7 @@
       const tip = p.group === 'meteor'
         ? '유성우 복사점이 ' + dirName(p.az) + ' ' + minus(Math.round(p.alt)) + '°입니다 — 복사점만 보지 말고 하늘 전체를 넓게 보세요.'
         : p.name + ' 방향으로 라이브 하늘을 돌립니다';
-      return '<button class="lb-chip' + (cur === p.id ? ' is-on' : '') + '" type="button" data-lb="' + esc(p.id) +
+      return '<button class="lb-chip' + (cur === p.id ? ' is-on' : '') + '" aria-pressed="' + (cur === p.id ? 'true' : 'false') + '" type="button" data-lb="' + esc(p.id) +
         '" title="' + esc(tip) + '"><span class="lb-ico" aria-hidden="true">' + liveBestIcon(p) + '</span>' +
         esc(p.name) + ' <b>' + esc(when) + '</b></button>';
     }).join('');
@@ -13741,7 +13759,7 @@
         if (pick && pick.group === 'meteor') {
           toast('복사점이 ' + dirName(pick.az) + ' ' + minus(Math.round(pick.alt)) + '°입니다 — 유성은 복사점만 보지 말고 하늘 전체를 넓게 보세요.');
         }
-        $$('#liveBestRow .lb-chip').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        $$('#liveBestRow .lb-chip').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         /* 폰에서는 조작 시트가 하늘을 반쯤 덮고 있어, 고른 뒤에는 접어 하늘이 보이게 합니다. */
         const panel = document.querySelector('#live .live-panel');
         if (panel && panel.classList.contains('is-controls-open')) {

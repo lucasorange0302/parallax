@@ -119,11 +119,11 @@ def part_a():
     single = (ROOT / '패럴랙스지도.html').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.202 (APP_PATCH 112 · RELEASE 39)',
-       "const APP_PATCH = '124'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '125'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.7', "var VERSION = '2026-12-20.9'" in sw)
-    ok('A3 styles.css — .check-inline 30px · .lu-search-label 30px · .kr-hit 투명 누름 원',
-       '.check-inline {' in css and 'padding-block: 4.5px; margin-block: -4.5px;' in css
+    ok('A2 캐시 2026-12-19.7', "var VERSION = '2026-12-20.10'" in sw)
+    ok('A3 styles.css — .check-inline 44px · .lu-search-label 30px · .kr-hit 투명 누름 원',
+       '.check-inline { display: inline-flex; align-items: center; gap: 6px; min-height: 44px;' in css
        and '.lu-search-label { display: inline-flex; align-items: center; padding-block: 5px; margin-block: -5px;' in css
        and '.kr-hit { fill: transparent; stroke: none; pointer-events: all; }' in css, '')
     ok('A4 kr-map.js — 마커마다 .kr-hit (지역·명소 둘 다) · sizeHits · resize · HIT_PX 26',
@@ -135,19 +135,19 @@ def part_a():
        and "(r.s.elev >= 1000 ? r.s.elev.toLocaleString('en-US') : r.s.elev)" in km, '')
     ok('A6 data-notices.js — v3.202 · 공지 174개 · 2026-12-19 생성',
        ntc.count('"v": "3.202"') == 1 and ntc.count('"v": "3.201"') == 1
-       and re.search(r'생성 2026-12-20 · 186개', ntc) is not None and ntc.count('"i": ') == 186,
+       and re.search(r'생성 2026-12-20 · 187개', ntc) is not None and ntc.count('"i": ') == 187,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A7 %s 표기 v3.202' % f, '>PARALLAX v3.214</p>' in html)
+        ok('A7 %s 표기 v3.202' % f, '>PARALLAX v3.215</p>' in html)
     ok('A8 단일 파일판 — 같은 규칙·판 v3.202',
        'padding-block: 4.5px; margin-block: -4.5px;' in single
        and '.kr-hit { fill: transparent; stroke: none; pointer-events: all; }' in single
        and 'var HIT_PX = 26;' in single
        and "(s.elev >= 1000 ? s.elev.toLocaleString('en-US') : s.elev)" in single
-       and '>PARALLAX v3.214</p>' in single, '')
+       and '>PARALLAX v3.215</p>' in single, '')
     ok('A9 README 첫 절이 17시 v3.202',
-       readme.lstrip().startswith('## 2026-12-20 21시') and '「v3.214」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-20 23시') and '「v3.215」' in readme[:3000], readme[:60])
 
 
 # ---------------------------------------------------------------- B. 390 실측
@@ -172,7 +172,7 @@ def part_390(br, base):
     errs.clear()
     ctx.close()
 
-    # B2 .check-inline 3화면 — 누름 면 21~22 → 30px · 상자 가운데 그대로
+    # B2 .check-inline 3화면 — 누름 면 21~22 → 30 → 44px · 상자 가운데 그대로
     ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#calendar', viewport=(390, 844), mobile=True)
     pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
     pg.add_style_tag(content='html{scroll-behavior:auto!important}')
@@ -187,8 +187,8 @@ def part_390(br, base):
         b = J(pg.evaluate("""(sel) => { const e = document.querySelector(sel); const r = e.getBoundingClientRect(); return JSON.stringify({cy: r.top + r.height / 2}); }""", box))
         res[st] = {'h': h[0]['h'] if h else None, 'hitH': h[0]['hitH'] if h else None,
                    'labCy': h[0]['cy'] if h else None, 'boxCy': round(b['cy'], 1), 'n': len(h)}
-    ok('B2 390 필터 체크 상자(.check-inline) 3곳 — 누름 면 21~22 → 30px (달력·도감·명소)',
-       all(v['n'] == 1 and v['h'] == 30 and v['hitH'] >= 30 for v in res.values()) and len(res) == 3, res)
+    ok('B2 390 필터 체크 상자(.check-inline) 3곳 — 누름 면 21~22 → 44px (달력·도감·명소)',
+       all(v['n'] == 1 and v['h'] == 44 and v['hitH'] >= 44 for v in res.values()) and len(res) == 3, res)
     ok('B2b 체크 상자 줄 가운데 그대로 (라벨 가운데 = 상자 가운데, ±1px)',
        all(abs(v['labCy'] - v['boxCy']) <= 1.2 for v in res.values()), res)
     # 실제 손끝 누르기 — 위쪽 가장자리(윗여백 안)를 눌러도 체크가 바뀐다
@@ -298,8 +298,8 @@ def part_red(br, base):
     pg.evaluate("""() => { const b = document.querySelector('[data-kr-layer="site"]'); if (b) b.click(); }""")
     pg.wait_for_timeout(900)
     ds = J(pg.evaluate(MAP))
-    ok('C1 레드라이트 390 — 체크 상자 30px · 지도 마커(지역 17 · 명소 34) 누름 원 24px 이상',
-       red and h and h[0]['h'] == 30 and h[0]['hitH'] >= 30
+    ok('C1 레드라이트 390 — 체크 상자 44px · 지도 마커(지역 17 · 명소 34) 누름 원 24px 이상',
+       red and h and h[0]['h'] == 44 and h[0]['hitH'] >= 44
        and len(d['reg']) == 17 and all(min(x['dW'], x['dH']) >= 24 for x in d['reg'])
        and len(ds['site']) == 34 and all(min(x['dW'], x['dH']) >= 24 for x in ds['site']),
        {'red': red, 'h': h[0]['h'] if h else None, 'reg': d['reg'][0]['dW'], 'site': ds['site'][0]['dW']})
@@ -327,9 +327,9 @@ def part_widths(br, base):
         pg.evaluate("""() => { const b = document.querySelector('[data-kr-layer="site"]'); if (b) b.click(); }""")
         pg.wait_for_timeout(850)
         ds = J(pg.evaluate(MAP))
-        ok('D %dx%d 필터 체크 상자 30px · 지도 지역 %d개 · 명소 34개 누름 원 24px 이상' % (
+        ok('D %dx%d 필터 체크 상자 44px · 지도 지역 %d개 · 명소 34개 누름 원 24px 이상' % (
                w, h, len(d['reg'])),
-           hh and hh[0]['h'] == 30 and hh[0]['hitH'] >= 30
+           hh and hh[0]['h'] == 44 and hh[0]['hitH'] >= 44
            and len(d['reg']) == 17 and all(min(x['dW'], x['dH']) >= 24 for x in d['reg'])
            and len(ds['site']) == 34 and all(min(x['dW'], x['dH']) >= 24 for x in ds['site']),
            {'reg': min(x['dW'] for x in d['reg']), 'site': ds['site'][0]['dW'], 'hit': hh[0]['hitH'] if hh else None})

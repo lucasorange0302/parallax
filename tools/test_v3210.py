@@ -67,9 +67,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.210 (APP_PATCH 120 · RELEASE 39)',
-       "const APP_PATCH = '124'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '125'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-20.9'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-20.10'" in sw)
 
     ok('A3 layout-desktop.css — ≤1160 머리말 줄바꿈 · 주 메뉴 아랫줄 전폭 · 레일 top 102px · scroll-padding 124px',
        '@media (max-width: 1160px) {' in ld
@@ -121,18 +121,18 @@ def part_a():
 
     ok('A10 data-notices.js — v3.210 · 공지 183개 · 2026-12-20 생성',
        ntc.count('"v": "3.210"') == 1 and ntc.count('"v": "3.209"') == 1
-       and re.search(r'생성 2026-12-20 · 186개', ntc) is not None and ntc.count('"i": ') == 186,
+       and re.search(r'생성 2026-12-20 · 187개', ntc) is not None and ntc.count('"i": ') == 187,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.210' % f, '>PARALLAX v3.214</p>' in html)
+        ok('A11 %s 표기 v3.210' % f, '>PARALLAX v3.215</p>' in html)
 
     ok('A12 단일 파일판 — aria-pressed·aria-live·전환·판 v3.210',
        'aria-pressed' in single and 'aria-live="polite"' in single
        and 'v3.210 — 마우스가 있는 넓은 화면에서' in single
-       and "APP_PATCH = '124'" in single and '>PARALLAX v3.214</p>' in single, '')
+       and "APP_PATCH = '125'" in single and '>PARALLAX v3.215</p>' in single, '')
 
-    ok('A13 README 첫 절이 12시 v3.210', readme.lstrip().startswith('## 2026-12-20 21시') and '「v3.214」' in readme[:3000], readme[:60])
+    ok('A13 README 첫 절이 12시 v3.210', readme.lstrip().startswith('## 2026-12-20 23시') and '「v3.215」' in readme[:3000], readme[:60])
 
     ok('A14 일정·정보 최종 확인일 2026.12.20 그대로 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx
@@ -142,8 +142,8 @@ def part_a():
         '칸 색·숫자는 그 밤 관측 지수(0~100)입니다. 달 밝기·<b>달이 떠 있던 시간</b>·Bortle·어두운 시간으로 계산하고, 앞 16일 예보 범위 안의 날은 구름·강수도 반영합니다.',
         'NASA·ESA·ESO·JAXA·KARI·SpaceX 등이 공개한 실제 촬영본. 제목·설명은 원문(영어) 그대로이고, 저작자·이용 조건은 각 사진 원본 링크에 있습니다. <b>KARI는 KOGL 제1유형(출처 표시)</b>, Wikimedia Commons·Flickr는 원본의 <b>CC BY / CC BY-SA</b> 조건.',
         '기사는 <b>Spaceflight News API</b>에서 실시간으로 받아옵니다. 제목·요약·원문 링크만 보여 주며 <b>기사 저작권은 각 언론사</b>(NASASpaceflight·SpaceNews·Ars Technica 등). <b>🌐 번역</b>은 Google 번역을 거친 기계 번역. 사이트 안내문과 NASA 학습 자료는 덜어 냈습니다.',
-        '칸의 「좋음·낮음」은 지금 고도, 「낮」은 해가 떠 있을 때, 「초저녁·밤중·새벽」은 오늘 밤 가장 보기 좋을 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때입니다.',
-        '📌 사진은 올릴 때 1280px·JPEG로 줄어 <b>패럴랙스 공유 게시판</b>에 올라가며, 원본은 서버로 보내지 않습니다. 서버에 닿지 않으면 이 기기에만 저장됩니다.',
+        '「좋음·낮음」은 지금 고도, 「낮」은 해가 뜬 때, 「초저녁·밤중·새벽」은 오늘 밤 보기 좋은 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때입니다.',
+        '📌 사진은 올릴 때 1280px·JPEG로 줄어 <b>공유 게시판</b>에 올라가고, 원본은 서버로 보내지 않습니다. 서버에 닿지 않으면 이 기기에만 저장됩니다.',
         '<b>글·댓글·사진·즐겨찾기를 계정에 저장</b>하려면 로그인이 필요합니다. 나머지는 로그인 없이 그대로 씁니다. 비밀번호는 암호화해 보관하며 패럴랙스는 볼 수 없습니다.',
         '카드를 누르면 <b>그날 밤 하늘로 이동</b> · 유성우는 복사점, 월식·보름달은 달, 행성은 그 행성 · 점수는 <b>그 밤(17시 → 새벽)</b> 관측 지수 · 자료: KASI · IMO · NASA GSFC',
         '제임스 웹·허블, 누리호·다누리, 로제타·유클리드, 하야부사 2, 팰컨 9·스타십 — NASA의 실제 관측·임무 사진 <b>10,000장</b>. 카드를 누르면 큰 사진·설명이 열립니다.',
@@ -512,7 +512,7 @@ def part_text(br, base):
     n = {k: (len(v) if v else None) for k, v in L.items()}
     tot = sum(x for x in n.values() if x)
     ok('F1 390 다듬은 문구 9줄이 화면에 그대로 보이고, 글자 수 합 1,393 → 1,222자(v3.212 3줄 더↓)',
-       all(n.values()) and tot == 1213, {'total': tot, 'each': n})
+       all(n.values()) and tot == 1199, {'total': tot, 'each': n})
     ok('F2 다듬은 문장에 숫자·조건이 남아 있음 (0~100 · 앞 16일 · 달 없음 · 17시 → 새벽 · 1280px·JPEG · 10° 이하 · KOGL 제1유형)',
        '0~100' in (L['skc-hint'] or '') and '앞 16일' in (L['skc-hint'] or '') and '달 없음' in (L['skc-hint'] or '')
        and '그 밤(17시 → 새벽)' in (L['dday-foot'] or '') and '1280px·JPEG' in (L['ms-note'] or '')

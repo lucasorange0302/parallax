@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.213 → v3.214 — 「맨 위로 버튼 · 표 머리글 scope · 안내 문구 4차 다듬기」
+"""🚀 PARALLAX v3.213 → v3.215 — 「맨 위로 버튼 · 표 머리글 scope · 안내 문구 4차 다듬기」
 
   21시 회차(실행 21:05~). 수정 전 v3.213 실서버 20화면 × 5기기는 넘침 0 · 콘솔 0 · 깨진 그림 0 ·
   잘림 0 · 대비 AA 미달 0(.grad·버튼 그라디언트 제외) · 레드라이트 0 이었고, 남은 체감 문제를 세 곳에서 찾았습니다.
@@ -87,10 +87,10 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
     nc = (ROOT / 'night-card.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.214 (APP_PATCH 124 · RELEASE 39)',
-       "const APP_PATCH = '124'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.215 (APP_PATCH 125 · RELEASE 39)',
+       "const APP_PATCH = '125'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.9', "var VERSION = '2026-12-20.9'" in sw)
+    ok('A2 캐시 2026-12-20.10', "var VERSION = '2026-12-20.10'" in sw)
     ok('A3 index.html #toTop 버튼 · styles.css .to-top (고정 44px · visibility hidden/is-shown · 데스크톱 240px · 레드 · reduced-motion)',
        idx.count('<button type="button" class="to-top" id="toTop" aria-label="맨 위로" title="맨 위로">') == 1
        and '.to-top {' in css and 'width: 44px; height: 44px;' in css
@@ -116,21 +116,21 @@ def part_a():
        and '화면은 밤하늘 기준입니다. 실제 낮 하늘에서는 별이 잘 보이지 않으니' in app
        and '실내에서는 방위가 틀어지기 쉽습니다. <b>추적 중 좌우로 드래그</b>해 맞추면' in app
        and "「이미지로 저장」은 내려받기 폴더에 PNG로 저장합니다." in nc, '')
-    ok('A8 README 첫 절이 21시 v3.214', readme.lstrip().startswith('## 2026-12-20 21시') and '「v3.214」' in readme[:4000], readme[:60])
-    ok('A9 data-notices.js — v3.214 · 공지 186개 · 2026-12-20 생성',
-       ntc.count('"v": "3.214"') == 1 and ntc.count('"v": "3.213"') == 1
-       and re.search(r'생성 2026-12-20 · 186개', ntc) is not None and ntc.count('"i": ') == 186,
+    ok('A8 README 첫 절이 21시 v3.215', readme.lstrip().startswith('## 2026-12-20 23시') and '「v3.215」' in readme[:4000], readme[:60])
+    ok('A9 data-notices.js — v3.215 · 공지 187개 · 2026-12-20 생성',
+       ntc.count('"v": "3.215"') == 1 and ntc.count('"v": "3.214"') == 1
+       and re.search(r'생성 2026-12-20 · 187개', ntc) is not None and ntc.count('"i": ') == 187,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.214' % f, '>PARALLAX v3.214</p>' in html)
+        ok('A10 %s 표기 v3.215' % f, '>PARALLAX v3.215</p>' in html)
     ok('A11 일정·정보 최종 확인일 2026.12.20 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
-    ok('A12 단일 파일판 — #toTop · .to-top · th scope 14 · 새 문구 · 판 v3.214',
+    ok('A12 단일 파일판 — #toTop · .to-top · th scope 14 · 새 문구 · 판 v3.215',
        'id="toTop"' in single and '.to-top {' in single and '#toTop' in single and single.count('<th scope="col">') >= 14
-       and '88개를 모두 담았습니다' in single and "APP_PATCH = '124'" in single and '>PARALLAX v3.214</p>' in single, '')
+       and '88개를 모두 담았습니다' in single and "APP_PATCH = '125'" in single and '>PARALLAX v3.215</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 맨 위로 (390)

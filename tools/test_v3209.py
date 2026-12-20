@@ -74,9 +74,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.209 (APP_PATCH 119 · RELEASE 39)',
-       "const APP_PATCH = '124'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '125'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-20.9'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-20.10'" in sw)
 
     ok('A3 auth.js — 탭 id auTabLogin/auTabSignup · aria-controls="auForm" · tabindex 0/-1 · #auForm role="tabpanel" · aria-labelledby',
        'role="tab" id="auTabLogin" aria-controls="auForm" aria-selected="' in auth
@@ -137,20 +137,20 @@ def part_a():
 
     ok('A13 data-notices.js — v3.209 · 공지 183개 · 2026-12-20 생성',
        ntc.count('"v": "3.209"') == 1 and ntc.count('"v": "3.208"') == 1
-       and re.search(r'생성 2026-12-20 · 186개', ntc) is not None and ntc.count('"i": ') == 186,
+       and re.search(r'생성 2026-12-20 · 187개', ntc) is not None and ntc.count('"i": ') == 187,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A14 %s 표기 v3.209' % f, '>PARALLAX v3.214</p>' in html)
+        ok('A14 %s 표기 v3.209' % f, '>PARALLAX v3.215</p>' in html)
 
     ok('A15 단일 파일판 — 로그인 탭·갤러리 키보드·페이드·44px · 판 v3.209',
        'id="auTabLogin" aria-controls="auForm"' in single
        and "thumbsEl.addEventListener('keydown', function (e) {" in single
        and 'height: 44px;' in single and 'img.style.animation = \'none\';' in single
-       and "APP_PATCH = '124'" in single and '>PARALLAX v3.214</p>' in single, '')
+       and "APP_PATCH = '125'" in single and '>PARALLAX v3.215</p>' in single, '')
 
     ok('A16 README 첫 절이 10시 v3.209',
-       readme.lstrip().startswith('## 2026-12-20 21시') and '「v3.214」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-20 23시') and '「v3.215」' in readme[:3000], readme[:60])
 
     ok('A17 일정·정보 최종 확인일 2026.12.20 그대로',
        '일정 최종 확인일 <b>2026.12.20</b>' in idx and '정보 최종 확인일 2026.12.20.' in idx, '')
@@ -160,7 +160,7 @@ def part_a():
 
     ok('A19 안내 문구 9곳 다듬기 — 새 문장 9개 있고 옛 문장 9개 없음(숫자·조건·동작 그대로)',
        idx.count('한국천문연구원(KASI)·IMO·NASA 자료로 확인한 일정. 시각은 한국 표준시(KST). <b>달력</b>에서 날짜를 누르면 그날 밤으로 갑니다.') == 1
-       and idx.count('관측 지수는 달 밝기·Bortle·어두운 시간·구름·강수로 내는 <b>0~100점</b> — 「오늘 밤」·달력·명소 카드와 같은 식. <b>60점 이상</b>은 「관측 좋음」. 구름 예보를 못 받으면 <b>맑은 하늘로 셈</b>하고 카드에 적습니다.') == 1
+       and idx.count('관측 지수(<b>0~100점</b>)는 달 밝기·Bortle·어두운 시간·구름·강수로 냅니다 — 「오늘 밤」·달력·명소 카드와 같은 식. <b>60점 이상</b>은 「관측 좋음」, 구름 예보가 없으면 <b>맑은 하늘로 셈</b>해 카드에 적습니다.') == 1
        and idx.count('<b>같은 축척 그림</b>으로 견줍니다.') == 1
        and idx.count('최신이 맨 위, 카드를 누르면 그 판 변경이 열립니다.') == 1
        and idx.count('⭐ 즐겨찾기, 내가 쓴 글·사진·댓글을 봅니다. 로그인 없이도 관측·퀴즈 기록은 이 기기에 남습니다.') == 1
@@ -385,7 +385,7 @@ def part_keep(br, base):
     pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
     pg.wait_for_timeout(1500)
     rows = {}
-    for st, key in [('sites', '관측 지수는 달 밝기·Bortle'), ('sites', '운영 시간·요금·예약은 방문 전 공식'),
+    for st, key in [('sites', 'Bortle·어두운 시간·구름·강수'), ('sites', '운영 시간·요금·예약은 방문 전 공식'),
                     ('records', '같은 축척 그림'), ('mypage', '내가 쓴 글·사진·댓글'),
                     ('mysky', '보기·검색은 로그인 없이'), ('notices', '그 판 변경이 열립니다'),
                     ('calendar', '한국천문연구원(KASI)·IMO·NASA'), ('today', '정시 기준 · 고도 20° 이상 우선'),

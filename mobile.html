@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.214</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.215</p>
         </div>
       </div>
     </div>
@@ -396,7 +396,8 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <!-- 10초 요약 히어로 카드 -->
-    <div class="summary-card" id="heroSummary" aria-live="polite">
+    <div class="sr-only" id="heroLive" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="summary-card" id="heroSummary">
       <div class="summary-main">
         <div class="summary-head">
           <span class="summary-date" id="summaryDate">—</span>
@@ -527,7 +528,7 @@ body.red #bwSplash .bws-veil{
           <tbody></tbody>
         </table>
       </div>
-      <p class="panel-foot">출 = 뜨는 시각 · 남중 = 가장 높이 오는 시각 · 몰 = 지는 시각. 칸의 「좋음·낮음」은 지금 고도, 「낮」은 해가 떠 있을 때, 「초저녁·밤중·새벽」은 오늘 밤 가장 보기 좋을 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때입니다.</p>
+      <p class="panel-foot">출 = 뜨는 시각 · 남중 = 가장 높이 오는 시각 · 몰 = 지는 시각. 「좋음·낮음」은 지금 고도, 「낮」은 해가 뜬 때, 「초저녁·밤중·새벽」은 오늘 밤 보기 좋은 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때입니다.</p>
     </div>
 
     <!-- 시간대별 계획 -->
@@ -567,7 +568,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">스텔라리움 모드</p>
       <h2>폰을 하늘로 향하면, <span class="grad">그 방향의 별</span>이 보입니다</h2>
-      <p class="section-sub">지금 이 자리 하늘을 실제 방위·고도로 그립니다. 드래그·방향 버튼으로 360° 돌리고, 별을 누르면 정보가 열립니다.</p>
+      <p class="section-sub">이 자리 하늘을 실제 방위·고도로 그립니다. 드래그·방향 버튼으로 360° 돌리고, 별을 누르면 정보가 열립니다.</p>
     </div>
 
     <div class="panel live-panel">
@@ -799,9 +800,9 @@ body.red #bwSplash .bws-veil{
           <button class="mini-btn" id="liveResetBtn" type="button">↺ 처음 시선</button>
           <button class="mini-btn" id="liveCalBtn" type="button" title="폰이 지금 향한 쪽을 진짜 방위로 잡습니다 — 나침반이 흔들릴 때 · 방위가 40°쯤 틀어질 때">🧭 나침반 맞추기</button>
           <div class="live-sens" role="group" aria-label="센서 따라오는 정도">
-            <button class="sens-btn" type="button" data-sens="0.6">민감</button>
-            <button class="sens-btn is-on" type="button" data-sens="1">보통</button>
-            <button class="sens-btn" type="button" data-sens="1.6">부드럽게</button>
+            <button class="sens-btn" type="button" data-sens="0.6" aria-pressed="false">민감</button>
+            <button class="sens-btn is-on" type="button" data-sens="1" aria-pressed="true">보통</button>
+            <button class="sens-btn" type="button" data-sens="1.6" aria-pressed="false">부드럽게</button>
           </div>
         </div>
       </div>
@@ -882,7 +883,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">천체 · 별자리 도감</p>
       <h2>오늘 밤 볼 수 있는 것들, <span class="grad">전부</span> 여기 있습니다</h2>
-      <p class="section-sub"><b>검색창 하나</b>로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진·상세·라이브 찾기가 열립니다.</p>
+      <p class="section-sub"><b>검색창 하나</b>로 13만 5천 종(대표 52 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88)을 찾습니다. 카드를 누르면 사진·상세·라이브 찾기.</p>
     </div>
 
     <div class="cat-tabs" role="tablist" aria-label="도감 보기 전환">
@@ -1112,7 +1113,7 @@ body.red #bwSplash .bws-veil{
         <div class="krmap-card is-hint" id="krMapCard" data-cf-avoid aria-live="polite"></div>
       </div>
       <div class="krmap-list" id="krMapList"></div>
-      <p class="krmap-foot">관측 지수는 달 밝기·Bortle·어두운 시간·구름·강수로 내는 <b>0~100점</b> — 「오늘 밤」·달력·명소 카드와 같은 식. <b>60점 이상</b>은 「관측 좋음」. 구름 예보를 못 받으면 <b>맑은 하늘로 셈</b>하고 카드에 적습니다.</p>
+      <p class="krmap-foot">관측 지수(<b>0~100점</b>)는 달 밝기·Bortle·어두운 시간·구름·강수로 냅니다 — 「오늘 밤」·달력·명소 카드와 같은 식. <b>60점 이상</b>은 「관측 좋음」, 구름 예보가 없으면 <b>맑은 하늘로 셈</b>해 카드에 적습니다.</p>
     </div>
 
     <div class="panel bortle-panel is-collapsed" id="bortlePanel">
@@ -1262,7 +1263,7 @@ body.red #bwSplash .bws-veil{
     </div>
     <div class="chip-row" id="msChips" role="group" aria-label="관측 대상으로 거르기"></div>
     <div class="ms-grid" id="msGrid"></div>
-    <p class="ms-note">📌 사진은 올릴 때 1280px·JPEG로 줄어 <b>패럴랙스 공유 게시판</b>에 올라가며, 원본은 서버로 보내지 않습니다. 서버에 닿지 않으면 이 기기에만 저장됩니다.</p>
+    <p class="ms-note">📌 사진은 올릴 때 1280px·JPEG로 줄어 <b>공유 게시판</b>에 올라가고, 원본은 서버로 보내지 않습니다. 서버에 닿지 않으면 이 기기에만 저장됩니다.</p>
   </div>
   <div class="ms-modal" id="msModal" hidden></div>
   <div class="ms-modal" id="msForm" hidden></div>
@@ -1828,8 +1829,8 @@ body.red #bwSplash .bws-veil{
 
     <div class="mn-block">
       <h3 class="mn-h"><span class="mn-h-no" aria-hidden="true">3</span>더보기 주요 기능 <small>4묶음 · 14줄</small></h3>
-      <p class="mn-find-tip"><span aria-hidden="true">🧩</span><span>비슷한 화면끼리 묶었습니다 — 「관측 계획」·「커뮤니티」·「천문 학습관」·「우주 소식 · 자료」는 위쪽 탭으로 갈아 끼웁니다. 예전 주소(#calendar·#guide·#notices …)도 그 탭으로 열립니다.</span></p>
-      <p class="mn-find-tip"><span aria-hidden="true">🔎</span><span><b>☰ 더보기 맨 위 「기능 찾기」</b>에 낱말을 넣으면 바로 찾습니다 — 예: 구름 · 유성우 · 퀴즈. 맨 위 <b>「📘 패럴랙스 사용 설명서」</b>와 맨 아래 <b>「📲 앱으로 설치」</b>(설치할 때만)를 빼면 아래 네 묶음이 ☰ 더보기와 한 줄씩 같습니다.</span></p>
+      <p class="mn-find-tip"><span aria-hidden="true">🧩</span><span>비슷한 화면은 위쪽 탭으로 갈아 끼웁니다 — 「관측 계획」·「커뮤니티」·「천문 학습관」·「우주 소식 · 자료」. 예전 주소(#calendar·#guide·#notices …)도 그 탭으로 열립니다.</span></p>
+      <p class="mn-find-tip"><span aria-hidden="true">🔎</span><span><b>☰ 더보기 맨 위 「기능 찾기」</b>에 낱말을 넣으면 바로 찾습니다 — 예: 구름 · 유성우 · 퀴즈. <b>「📘 패럴랙스 사용 설명서」</b>와 <b>「📲 앱으로 설치」</b>(설치할 때만)를 빼면 아래 네 묶음은 ☰ 더보기와 한 줄씩 같습니다.</span></p>
       <a class="mn-row mn-row-lead" href="#manual">
         <span class="mn-row-ico" aria-hidden="true">📘</span>
         <span class="mn-row-txt"><b>패럴랙스 사용 설명서</b><small>한눈에 보는 기능 안내 · 30초 시작 — 지금 보고 있는 이 화면</small></span>
@@ -1948,7 +1949,7 @@ body.red #bwSplash .bws-veil{
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>☀️ 지금은 낮</kbd><kbd>🌆 아직 박명</kbd></span>
-              <span class="op-txt"><b>낮·박명에는 밤하늘 기준 안내</b><span>해가 떠 있으면 「☀️ 지금은 낮」, 해가 진 뒤에도 천문박명이 남아 있으면(예: 18:49까지) 「🌆 아직 박명」이 폰 라이브 하늘 맨 위에 뜹니다. 누르면 「하늘 시각」이 열려 밤 시각으로 바로 옮길 수 있습니다.</span></span>
+              <span class="op-txt"><b>낮·박명에는 밤하늘 기준 안내</b><span>해가 떠 있으면 「☀️ 지금은 낮」, 해가 진 뒤 천문박명까지 남아 있으면(예: 18:49까지) 「🌆 아직 박명」이 폰 라이브 하늘 맨 위에 뜹니다. 누르면 「하늘 시각」에서 밤 시각으로 바로 옮깁니다.</span></span>
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>▶ 앞으로</kbd><kbd>◀ 뒤로</kbd></span>
@@ -2004,7 +2005,7 @@ body.red #bwSplash .bws-veil{
             </li>
             <li class="op-item">
               <span class="op-keys"><kbd>✨ 별자리 그림</kbd></span>
-              <span class="op-txt"><b>동양 성좌에도 그림</b><span>「✨ 별자리 그림」을 켜면 서양 모드에서는 IAU 88별자리 그림이, 동양 모드에서는 <b>사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원</b> 그림이 시야 정중앙에 가까울수록 또렷하게 떠오릅니다. 나머지 성좌에도 금빛 광배와 전통 문양이 은은하게 깔려 312성좌가 하나도 비지 않습니다.</span></span>
+              <span class="op-txt"><b>동양 성좌에도 그림</b><span>「✨ 별자리 그림」을 켜면 서양은 IAU 88별자리, 동양은 <b>사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원</b> 그림이 시야 중앙에 가까울수록 또렷해집니다. 나머지 성좌에도 금빛 광배와 전통 문양이 은은하게 깔려 312성좌가 하나도 비지 않습니다.</span></span>
             </li>
           </ul>
         </div>
@@ -2116,7 +2117,7 @@ body.red #bwSplash .bws-veil{
     <!-- v3.166 — 비상업적 포트폴리오 목적과 외부 자료 출처를 설명서 안에서도 한눈에 -->
     <div class="mn-block" id="mnLicense">
       <h3 class="mn-h"><span class="mn-h-no" aria-hidden="true">5</span>자료 출처 및 라이선스 <small>비상업적 학습·포트폴리오</small></h3>
-      <p class="mn-lic-lead">패럴랙스는 <b>비상업적 학습·포트폴리오 목적</b>의 개인 프로젝트입니다. 광고·구독·유료 판매가 없고, 외부 자료를 재판매하지 않습니다. 외부 자료마다 <b>제공 기관·라이선스·원문 링크</b>는 한 창에 모아 두었습니다.</p>
+      <p class="mn-lic-lead">패럴랙스는 <b>비상업적 학습·포트폴리오 목적</b>의 개인 프로젝트입니다. 광고·구독·유료 판매가 없고, 외부 자료를 재판매하지 않습니다. 자료마다 <b>제공 기관·라이선스·원문 링크</b>는 한 창에 모았습니다.</p>
       <ul class="mn-lic-list">
         <li><b>하늘</b> — HYG v4.1 (CC BY-SA 2.5) · OpenNGC (CC BY-SA 4.0) · d3-celestial (BSD-3) · ESA/Gaia DPAC DR4·DR3 (CC BY-NC 3.0 IGO) · Stellarium skycultures (그림 Free Art License 1.3 · 동양 데이터 GPL-2.0-or-later)</li>
         <li><b>천문력·날씨</b> — KASI · IMO · NASA GSFC Eclipse · NAOJ · AstroPixels · Open-Meteo (CC BY 4.0) · NOAA/NCEI WMM2025</li>
