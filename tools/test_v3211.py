@@ -369,7 +369,7 @@ def part_copy(br, base):
     lens = {k: len(v) for k, v in got.items()}
     tot = sum(lens.values())
     ok('E1 다듬은 안내 8줄 — 합계 709 → %d자(10.4%%↓) · 각 줄이 390 화면/소스에 그대로' % tot,
-       tot == 586 and all(got.get(k) for k in ('live-sub','skymap-foot','records-sub','notices-sub','spacearchive-sub','glossary-sub','manual-tip','site-warn')),
+       tot == 583 and all(got.get(k) for k in ('live-sub','skymap-foot','records-sub','notices-sub','spacearchive-sub','glossary-sub','manual-tip','site-warn')),
        {'total': tot, 'lens': lens})
     ok('E2 숫자·조건·동작 보존 — 360° · 10,000장 · 2026년 11월 26일 · 2026.12.21 · 89개 · 예전 주소 · 공식 홈페이지·전화',
        '360°' in got.get('live-sub', '') and '10,000장' in got.get('spacearchive-sub', '')

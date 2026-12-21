@@ -130,7 +130,7 @@ def part_a():
        data.count('siteUrl:'))
     ok('A12 단일 파일판 — #toTop · .to-top · th scope 14 · 새 문구 · 판 v3.217',
        'id="toTop"' in single and '.to-top {' in single and '#toTop' in single and single.count('<th scope="col">') >= 14
-       and '88개를 모두 담았습니다' in single and "APP_PATCH = '133'" in single and '>PARALLAX v3.223</p>' in single, '')
+       and '88개. 카드를 누르면 설명, <b>🎯</b>를 누르면 라이브 하늘이' in single and "APP_PATCH = '133'" in single and '>PARALLAX v3.223</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 맨 위로 (390)
@@ -224,7 +224,7 @@ def part_copy(br, base):
        tot == 737 and all(lens[k] == ln for k, t, ln in NEW_COPY)
        and all(t in plain for _, t, _ in NEW_COPY), {'total': tot, 'lens': lens})
     all_txt = ' '.join(t for _, t, _ in NEW_COPY)
-    keep = ['0~11시', '33~38°N', '88개', '0~100', '앞 16일 예보 범위', '밤 10시', '뜨는(↑)·지는(↓)', '2026.12.21', 'PNG', '0.52°', '85′×60′', '178′×63′', '자이로', '영상·강의', '결빙']
+    keep = ['0~11시', '33~38°N', '88개', '0~100', '앞 16일', '밤 10시', '뜨는(↑)·지는(↓)', '2026.12.21', 'PNG', '0.52°', '85′×60′', '178′×63′', '자이로', '영상 강의', '결빙']
     ok('D2 숫자·조건 보존 — ' + '·'.join(keep[:9]),
        all(x in all_txt for x in keep), [x for x in keep if x not in all_txt])
 

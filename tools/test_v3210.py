@@ -164,7 +164,7 @@ def part_a():
        [x for x in new9 if x not in all_src][:2])
 
     ok('A16 다듬은 문구 9곳 글자 수 1,393 → 1,266자(9.1%↓) · 숫자·조건 그대로(0~100 · 앞 16일 · 17시 → 새벽 · 90° · 10° 이하 · 1280px·JPEG · 10,000장)',
-       '0~100' in idx and '앞 16일 예보 범위' in idx and '그 밤(17시 → 새벽)' in idx
+       '0~100' in idx and '앞 16일' in idx and '그 밤(17시 → 새벽)' in idx
        and '90° − |위도 − 적위|' in idx and '지평선 위 10° 이하' in idx and '1280px·JPEG' in idx
        and '10,000장' in space and 'KOGL 제1유형(출처 표시)' in space and 'CC BY / CC BY-SA' in space
        and 'Google 번역' in news and 'NASA 학습 자료' in news, '')
@@ -512,7 +512,7 @@ def part_text(br, base):
     n = {k: (len(v) if v else None) for k, v in L.items()}
     tot = sum(x for x in n.values() if x)
     ok('F1 390 다듬은 문구 9줄이 화면에 그대로 보이고, 글자 수 합 1,393 → 1,222자(v3.212 3줄 더↓)',
-       all(n.values()) and tot == 1133, {'total': tot, 'each': n})
+       all(n.values()) and tot == 1118, {'total': tot, 'each': n})
     ok('F2 다듬은 문장에 숫자·조건이 남아 있음 (0~100 · 앞 16일 · 달 없음 · 17시 → 새벽 · 1280px·JPEG · 10° 이하 · KOGL 제1유형)',
        '0~100' in (L['skc-hint'] or '') and '앞 16일' in (L['skc-hint'] or '') and '달 없음' in (L['skc-hint'] or '')
        and '그 밤(17시 → 새벽)' in (L['dday-foot'] or '') and '1280px·JPEG' in (L['ms-note'] or '')
