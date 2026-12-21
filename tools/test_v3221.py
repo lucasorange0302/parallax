@@ -347,9 +347,16 @@ def part_today(br, base):
     pg.wait_for_timeout(1500)
     c = J(pg.evaluate("""()=>{ const cur=document.querySelector('.skc-day.is-today'); return JSON.stringify({label:cur?cur.getAttribute('aria-label'):'', txt:cur?cur.innerText.replace(/\\s+/g,' '):''}); }"""))
     lab = c['label']
-    ok('F1 「오늘 밤」 요약 카드 = 달력 오늘 칸(22시 기준) — 지수 %s점 · 달 %s%% · 구름 %s%% · 달 없는 시간 %s' % (t['num'], re.search(r'(\d+)%', t['pct']).group(1) if re.search(r'(\d+)%', t['pct']) else '?', t['cloud'].split('%')[0], t['dark'].split('·')[-1].strip()),
-       ('관측 지수 %s점' % t['num']) in lab and ('달 %s' % re.search(r'(\d+)%', t['pct']).group(1)) in lab
-       and ('구름 %s' % t['cloud'].split('%')[0]) in lab and not errs,
+    mpct = re.search(r'(\d+)%', t['pct']).group(1)
+    mmin = re.search(r'달 없는 시간 (\d+)분', t['dark']).group(1)
+    # 구름: 예보가 왔으면 카드·달력 같은 %, 예보 연결 실패(이 환경에서 Open-Meteo 차단)면 달력은 「맑은 하늘 가정」으로 같은 기준
+    if '%' in t['cloud']:
+        cloud_ok = ('구름 %s%%' % t['cloud'].split('%')[0]) in lab
+    else:
+        cloud_ok = ('예보 연결 실패' in t['cloud']) and ('맑은 하늘 가정' in lab)
+    ok('F1 「오늘 밤」 요약 카드 = 달력 오늘 칸(22시 기준) — 지수 %s점 · 달 %s%% · 달 없는 시간 %s분 · 구름 %s' % (t['num'], mpct, mmin, t['cloud']),
+       ('관측 지수 %s점' % t['num']) in lab and ('달 %s%%' % mpct) in lab and ('달 없는 시간 %s분' % mmin) in lab
+       and cloud_ok and not errs,
        {'today': t, 'cal': lab})
     ctx.close()
 
