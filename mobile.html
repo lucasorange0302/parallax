@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.218</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.219</p>
         </div>
       </div>
     </div>
@@ -375,7 +375,7 @@ body.red #bwSplash .bws-veil{
         </label>
       </div>
       <div class="control-row control-row-sub">
-        <button class="link-btn" id="btnCustom" aria-expanded="false">위경도 직접 입력</button>
+        <button class="link-btn" id="btnCustom" aria-expanded="false" aria-controls="customCoords">위경도 직접 입력</button>
         <!-- v3.143 — 전국 지역별 관측 지수 지도로 바로 (관측지 고르는 자리 옆) -->
         <a class="mini-btn krmap-jump" id="krMapJump" href="#sites" title="시·도 17곳과 관측 명소 34곳의 오늘 밤 관측 지수를 지도에서 한눈에 보고, 눌러서 관측지를 바꿉니다"><span aria-hidden="true">🗺️</span> 전국 관측 지수 지도</a>
         <span class="coord-note" id="coordNote">37.5665°N · 126.9780°E · Bortle 8</span>
@@ -757,7 +757,7 @@ body.red #bwSplash .bws-veil{
             </button>
             <span class="lo-state" id="liveMagDeclState">-8.9° 적용</span>
           </div>
-          <p class="lo-note" id="liveMagDeclNote">이 지역 자북은 진북에서 <b>9.0° 서쪽</b>입니다. 아이폰 나침반(자북) 값을 진북 기준 성도에 맞춰 줍니다.</p>
+          <p class="lo-note" id="liveMagDeclNote">이 지역 자북은 진북에서 <b>9.0° 서쪽</b>. 아이폰 나침반(자북) 값을 진북 기준 성도에 맞춥니다.</p>
           <div class="lo-raw" id="liveRawRow">
             <span class="lo-raw-tag">센서 원시값</span>
             <span class="lo-raw-line" id="liveRawLine">나침반 — · α — β — γ — · 자이로 꺼짐</span>
@@ -810,7 +810,7 @@ body.red #bwSplash .bws-veil{
       <div class="live-foot">
         <div class="live-day-hint" id="liveDayHint" hidden>지금은 낮입니다 — 화면은 밤하늘 기준입니다. 실제 낮 하늘에서는 별이 잘 보이지 않으니 <b class="ldh-key">🕒 시각</b>에서 밤으로 바꿔 보세요.</div>
         <div class="live-inview" id="liveInView"></div>
-        <p class="live-help" id="liveHelp">드래그하거나 <b>북·동·남·서·천정</b> 버튼으로 돌려 보세요. 센서는 보안 연결에서만 동작합니다(iOS는 권한 허용 필요).</p>
+        <p class="live-help" id="liveHelp">끌거나 <b>북·동·남·서·천정</b> 버튼으로 돌려 보세요. 센서는 보안 연결에서만 동작합니다(iOS는 권한 허용 필요).</p>
       </div>
     </div>
   </div>
@@ -842,7 +842,7 @@ body.red #bwSplash .bws-veil{
           <svg id="skyMap" viewBox="0 0 420 420" role="img" aria-label="현재 시각 전천 지도 — 별을 누르면 그 별의 정보가 열립니다"></svg>
           <button class="skymap-zoom-reset" id="skyMapReset" type="button" hidden aria-label="지도 확대를 원래대로 되돌립니다">1× · 원래대로</button>
         </div>
-        <p class="skymap-hint">두 손가락 확대 · 한 손가락 이동 · 가운데가 천정, 테두리가 지평선</p>
+        <p class="skymap-hint">두 손가락 확대 · 한 손가락 이동 · 가운데 천정, 테두리 지평선</p>
         <div class="tm-dock" data-tm>
           <button class="tm-play" data-tm-play type="button" aria-pressed="false" aria-label="밤하늘 타임랩스 재생">▶</button>
           <div class="tm-readout">
@@ -962,7 +962,7 @@ body.red #bwSplash .bws-veil{
           <div class="con-tools">
             <input type="search" id="conSearch" class="con-search" placeholder="별자리 이름 · 영문 · 약자로 찾기" aria-label="별자리 검색">
             <div class="chip-row con-season" id="conSeason" role="group" aria-label="별자리 계절"></div>
-            <span class="con-count" id="conCount">88개</span>
+            <span class="con-count" id="conCount" aria-live="polite">88개</span>
           </div>
           <div class="con-grid" id="conGrid"></div>
           <p class="panel-foot" id="conFoot">연결선은 Stellarium 현대 IAU 별자리 그림, 좌표·등급은 J2000 카탈로그입니다. ‘가장 밝은 별’은 그 별자리에서 겉보기 등급이 가장 낮은 별입니다.</p>
@@ -1018,7 +1018,7 @@ body.red #bwSplash .bws-veil{
       <p class="eyebrow">2026 ~ 2027</p>
       <h2>놓치면 아쉬운 <span class="grad">하늘의 일정</span></h2>
       <p class="section-sub">한국천문연구원(KASI)·IMO·NASA 자료로 확인한 일정. 시각은 한국 표준시(KST). <b>달력</b>에서 날짜를 누르면 그날 밤으로 갑니다.</p>
-      <p class="fresh-note">일정 최종 확인일 <b>2026.12.21</b> · 지난 일정은 숨기고, <b>다음 천문 이벤트</b>는 오늘 기준으로 자동으로 바뀝니다.</p>
+      <p class="fresh-note">일정 최종 확인일 <b>2026.12.21</b> · 지난 일정은 숨기고, <b>다음 천문 이벤트</b>는 오늘 기준 자동으로 바뀝니다.</p>
     </div>
 
     <div class="panel lunar-note">
@@ -1201,7 +1201,7 @@ body.red #bwSplash .bws-veil{
             <div class="lf-photos-head"><span class="field-label">사진 <span class="lf-photos-count" id="logPhotoCount">0 / 4</span></span><span class="lf-photos-hint">이 기기에만 저장</span></div>
             <input type="file" id="logPhotoInput" accept="image/*" multiple hidden>
             <div class="lf-photos" id="logPhotoList"></div>
-            <p class="lf-photo-note">붙인 사진은 긴 변 1000px · JPEG로 줄여 이 기기에만 저장합니다 · 기록당 4장</p>
+            <p class="lf-photo-note">붙인 사진은 긴 변 1000px · JPEG로 줄여 이 기기에만 저장 · 기록당 4장</p>
           </div>
           <label class="field"><span class="field-label">메모</span><textarea id="logMemo" rows="2" placeholder="무엇이 보였나요?"></textarea></label>
           <div class="log-actions">
@@ -1384,7 +1384,7 @@ body.red #bwSplash .bws-veil{
     <div class="panel" id="twilightPanel">
       <div class="panel-head"><h2>어둠의 세 단계 — 천문박명을 알아야 합니다</h2><span class="panel-note">「해가 졌는데 왜 안 보이지」의 답</span></div>
       <div class="twilight-row" id="twilightList"></div>
-      <p class="panel-foot">해 진 뒤 완전히 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 · 위도에 따라 다름). 출발은 「일몰 + 1시간 30분(여름엔 2시간)」 기준.</p>
+      <p class="panel-foot">해 진 뒤 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 · 위도에 따라 다름). 출발은 「일몰 + 1시간 30분(여름 2시간)」 기준.</p>
     </div>
 
     <div class="panel">
@@ -1461,7 +1461,7 @@ body.red #bwSplash .bws-veil{
       <div class="section-head">
         <p class="eyebrow">용어사전</p>
         <h2>모르는 말이 나오면 <span class="grad">여기서</span> 찾으세요</h2>
-        <p class="section-sub">천문학 용어 89개를 한 줄로. 용어·본문의 점선 낱말을 누르면 설명이 열립니다.</p>
+        <p class="section-sub">천문학 용어 89개를 한 줄로. 점선 낱말을 누르면 설명이 열립니다.</p>
       </div>
       <div class="panel" id="glossaryPanel">
             <div class="panel-head"><h2>용어사전 <span class="count-pill" id="glossCount" aria-live="polite">89</span></h2><span class="panel-note">용어를 누르면 설명이 열립니다 · 본문의 점선 용어도 눌러 보세요</span></div>
@@ -1537,7 +1537,7 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <div class="nt-list" id="ntList" aria-live="polite"></div>
-    <p class="nt-foot">이 기록은 사이트의 업데이트 문서(README.md)에서 자동으로 만듭니다 — 새 판이 나올 때마다 함께 늘어납니다.</p>
+    <p class="nt-foot">이 기록은 업데이트 문서(README.md)에서 자동으로 만듭니다 — 새 판이 나올 때마다 늘어납니다.</p>
   </div>
   </div>
 </section>
@@ -1551,7 +1551,7 @@ body.red #bwSplash .bws-veil{
       <p class="section-sub">별 점상 노출, 망원경 배율·시야·사출동공, 등급·거리 변환을 실제 공식으로 계산합니다. 노출을 바꾸면 <b>별이 늘어나는 모습을 그림</b>으로 보입니다.</p>
     </div>
 
-    <div class="lab-tabs" role="tablist" id="labTabs">
+    <div class="lab-tabs" role="tablist" id="labTabs" aria-label="계산기 탭">
       <button class="lab-tab is-active" id="labTab-exposure" role="tab" data-tab="exposure" aria-selected="true" tabindex="0" aria-controls="tab-exposure">별 점상 노출</button>
       <button class="lab-tab" id="labTab-optics" role="tab" data-tab="optics" aria-selected="false" tabindex="-1" aria-controls="tab-optics">망원경 광학</button>
       <button class="lab-tab" id="labTab-magnitude" role="tab" data-tab="magnitude" aria-selected="false" tabindex="-1" aria-controls="tab-magnitude">등급 · 거리</button>
@@ -1678,7 +1678,7 @@ body.red #bwSplash .bws-veil{
       <div class="calc-layout">
         <div class="calc-inputs">
           <h3>내 장비로 무엇이 얼마나 크게 보일까</h3>
-          <p class="calc-help">망원경+아이피스 또는 카메라+렌즈의 실제 시야각을 계산해, 보름달(0.52°)·목성·M42(85′×60′)·M31(178′×63′)이 화면에 들어오는 크기를 그려 줍니다.</p>
+          <p class="calc-help">망원경+아이피스·카메라+렌즈의 실제 시야각을 계산해, 보름달(0.52°)·목성·M42(85′×60′)·M31(178′×63′)이 화면에 들어오는 크기를 그립니다.</p>
           <div class="seg-row" role="group" aria-label="장비 종류">
             <button class="seg-btn is-active" data-fovmode="scope" type="button" aria-pressed="true">망원경 + 아이피스</button>
             <button class="seg-btn" data-fovmode="camera" type="button" aria-pressed="false">카메라 + 렌즈</button>
@@ -1768,7 +1768,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head mn-head">
       <p class="eyebrow">📘 패럴랙스 사용 설명서</p>
       <h2>기능이 많아도, <span class="grad">30초</span>면 시작합니다</h2>
-      <p class="section-sub">세 단계로 오늘 밤 하늘을 엽니다. 카드를 누르면 그 화면으로 바로 가고, 버튼·제스처는 맨 아래 <b>조작 사전</b>에 한 줄씩 있습니다.</p>
+      <p class="section-sub">세 단계로 오늘 밤 하늘을 엽니다. 카드를 누르면 그 화면으로 가고, 버튼·제스처는 맨 아래 <b>조작 사전</b>에 한 줄씩 있습니다.</p>
     </div>
 
     <div class="mn-block">
@@ -2127,7 +2127,7 @@ body.red #bwSplash .bws-veil{
       </ul>
       <p class="mn-lic-actions">
         <button class="btn btn-primary btn-sm" type="button" data-lic-open="guide">📜 자료 출처 및 라이선스 전체 보기</button>
-        <span class="mn-lic-note">최종 확인 2026.12.15 · 잘못된 표기는 「사용자 피드백」으로 알려 주시면 바로 고치거나 내립니다.</span>
+        <span class="mn-lic-note">최종 확인 2026.12.21 · 잘못된 표기는 「사용자 피드백」으로 알려 주시면 바로 고치거나 내립니다.</span>
       </p>
     </div>
   </div>
@@ -2175,7 +2175,7 @@ body.red #bwSplash .bws-veil{
       <a href="https://www.imo.net/" target="_blank" rel="noopener">IMO 유성우 자료</a>
       <a href="https://eclipse.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA Eclipse</a>
     </div>
-    <p class="footer-note"><b>패럴랙스지도.html</b>은 인터넷 없이 열리는 저장용 한 파일 페이지입니다. 계산값은 근사 천문 공식의 참고값입니다. 사유지·통제구역에 출입하지 말고, 태양을 망원경·쌍안경으로 직접 보지 마세요.</p>
+    <p class="footer-note"><b>패럴랙스지도.html</b>은 인터넷 없이 열리는 한 파일 페이지입니다. 계산값은 근사 천문 공식의 참고값입니다. 사유지·통제구역에 출입하지 말고, 태양을 망원경·쌍안경으로 직접 보지 마세요.</p>
   </div>
 </footer>
 

@@ -2395,12 +2395,12 @@
           }).join('') + '</div>';
         }
         card.innerHTML =
-          '<button type="button" class="learn-unit-head" aria-expanded="false">' +
+          '<button type="button" class="learn-unit-head" id="' + card.id + '-head" aria-controls="' + card.id + '-body" aria-expanded="false">' +
           '<span class="lu-num">' + (i + 1) + '</span>' +
           '<span class="lu-tit"><span class="lu-title">' + esc(u.title) + '</span>' +
           (u.badge ? '<span class="lu-badge">' + esc(u.badge) + '</span>' : '') + '</span>' +
           '<span class="lu-chev" aria-hidden="true">⌄</span></button>' +
-          '<div class="learn-unit-body" hidden>' +
+          '<div class="learn-unit-body" id="' + card.id + '-body" role="region" aria-labelledby="' + card.id + '-head" hidden>' +
           (u.oneliner ? '<p class="lu-oneliner">' + esc(u.oneliner) + '</p>' : '') +
           figs +
           '<div class="lu-block"><h5>원리</h5><p>' + esc(u.principle) + '</p></div>' +

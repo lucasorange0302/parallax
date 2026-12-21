@@ -8564,3 +8564,12 @@ body.red .site-header.is-scrolled {
   box-shadow: 0 16px 36px -24px rgba(0, 0, 0, .95);
 }
 @media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
+
+/* ==========================================================================
+   v3.219 — 스크롤바 마감
+   · 데스크톱·태블릿 판의 브라우저 스크롤바를 가늘고 어두운 색으로 — 야간 화면 가장자리에서
+     밝은 막대가 눈을 찌르지 않게 합니다. 레드라이트에서는 붉은 막대.
+   · scrollbar-width·scrollbar-color 를 모르는 브라우저에서는 그대로(무시)입니다.
+   ========================================================================== */
+html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; }
+html:has(body.red) { scrollbar-color: rgba(255, 110, 80, .38) transparent; }

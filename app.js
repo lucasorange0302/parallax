@@ -10719,7 +10719,7 @@
      안내 문구 5줄 428 → 370자(13.6%↓) · 학습관 탭 전환 페이드(.2s). */
   /* v3.218 — 07시 대규모 업데이트: 필터 칩 묶음 10곳 role="group" + 이름표 · 안내 문구 8차 다듬기(10줄 1,186 → 1,113자, 6.2%↓)
      · 스크롤 내린 머리말 옅은 그림자(층 나눔) · 데스크톱 레일 높이 63 → 65px(머리말 65px 와 정합). */
-  const APP_PATCH = '128';
+  const APP_PATCH = '129';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -11865,7 +11865,7 @@
     if (note) {
       const west = d < 0 ? '서' : '동';
       note.innerHTML = on
-        ? '이 지역 자북은 진북에서 <b>' + Math.abs(d).toFixed(1) + '° ' + west + '쪽</b>입니다. 아이폰 나침반(자북) 값을 진북 기준 성도에 맞춰 줍니다.'
+        ? '이 지역 자북은 진북에서 <b>' + Math.abs(d).toFixed(1) + '° ' + west + '쪽</b>. 아이폰 나침반(자북) 값을 진북 기준 성도에 맞춥니다.'
         : '편각 보정이 <b>꺼져</b> 있습니다 — 나침반 값이 진북에서 ' + Math.abs(d).toFixed(1) + '° ' + west + '쪽으로 어긋난 채 쓰입니다.';
     }
   }
@@ -16461,7 +16461,7 @@
     grid.innerHTML = list.length ? list.map(function (c) {
       const mag = c.brightMag == null ? '' : ' ' + (c.brightMag > 0 ? '+' : '') + nf(c.brightMag, 2) + '등';
       const aliasTxt = conAliasNames(c.abbr).filter(function (v) { return v !== c.name && v !== c.en && v !== c.abbr; }).slice(0, 3).join(' · ');
-      return '<article class="con-card" data-con="' + esc(c.abbr) + '" tabindex="0" role="button" aria-expanded="false">' +
+      return '<article class="con-card" data-con="' + esc(c.abbr) + '" tabindex="0" role="button" aria-haspopup="dialog">' +
         '<div class="con-head"><b>' + esc(c.name) + '</b><span class="con-abbr">' + esc(c.abbr) + '</span>' +
         '<span class="con-aim" role="button" tabindex="0" data-aim="' + esc(c.abbr) + '" title="라이브 하늘에서 보기" aria-label="' + esc(c.name) + ' 라이브 하늘에서 보기">🎯</span></div>' +
         '<span class="con-meta">' + esc(c.season) + ' · ' + (c.bestMonth || '—') + '월 · ' + esc(c.bright || '—') + mag + '</span>' +
@@ -16571,7 +16571,7 @@
 
   function easternCard(c) {
     const desc = Eastern.describe(c);
-    return '<article class="con-card east-card" data-east="' + esc(c.id) + '" tabindex="0" role="button" aria-expanded="false" aria-label="' + esc(c.name) + ' 동양 성좌 상세">' +
+    return '<article class="con-card east-card" data-east="' + esc(c.id) + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(c.name) + ' 동양 성좌 상세">' +
       '<div class="con-head"><b>' + esc(c.name) + '</b>' +
       (c.hanja ? '<span class="east-hanja">' + esc(c.hanja) + '</span>' : '') +
       '<span class="con-abbr">' + esc(c.id) + '</span>' +

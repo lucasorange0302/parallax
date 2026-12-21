@@ -1654,7 +1654,7 @@
       '  <header class="sd-head">' +
       '    <div><p class="sd-eyebrow">이 사이트의 하늘 정보로 답합니다</p><h3 id="aiTitle">🤖 AI 천문 도우미</h3></div>' +
       '    <div class="ai-head-actions"><span class="ai-badge" id="aiBadge">기본 도우미</span>' +
-      '    <button class="sd-icon" id="aiGear" aria-label="AI 연결 설정" aria-expanded="false">⚙️</button>' +
+      '    <button class="sd-icon" id="aiGear" aria-label="AI 연결 설정" aria-expanded="false" aria-controls="aiSettings">⚙️</button>' +
       '    <button class="sd-close" data-close="1" aria-label="닫기">×</button></div>' +
       '  </header>' +
       '  <div class="ai-settings" id="aiSettings" hidden>' +

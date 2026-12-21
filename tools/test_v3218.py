@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.217 → v3.218 — 「필터 칩 묶음 이름표 · 안내 문구 8차 다듬기 · 스크롤 머리말 그림자 · 레일 높이 정합」
+"""🚀 PARALLAX v3.217 → v3.219 — 「필터 칩 묶음 이름표 · 안내 문구 8차 다듬기 · 스크롤 머리말 그림자 · 레일 높이 정합」
 
   07시 회차(2026-12-21). 수정 전 v3.217 실서버 20화면 × 5기기는 넘침 0 · 콘솔 0 · 깨진 그림 0 ·
   잘림 0 · 대비 AA 미달 0 · 레드라이트 0 이었고, 남은 체감 문제를 네 곳에서 찾았습니다.
@@ -42,7 +42,7 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# ---------------------------------------------------------------- v3.218 문구 10줄 (평문 기준 글자 수)
+# ---------------------------------------------------------------- v3.219 문구 10줄 (평문 기준 글자 수)
 NEW_COPY = [
     ('skc-hint', '칸 색·숫자는 그 밤 관측 지수(0~100). 달 밝기·달이 떠 있던 시간·Bortle·어두운 시간으로 계산하고, 앞 16일 예보 범위는 구름·강수도 반영합니다. 밤 10시에 달이 지평선 아래면 밝기 % 대신 뜨는(↑)·지는(↓) 시각, 밤 내내 없으면 달 없음. 누르면 그 밤 「오늘 밤」이 열립니다.', 169),
     ('events-foot', '카드를 누르면 그날 밤 하늘로 이동 — 유성우는 복사점, 월식·보름달은 달, 행성은 그 행성 · 점수는 그 밤(17시 → 새벽) 관측 지수 · 자료: KASI·IMO·NASA GSFC', 102),
@@ -94,10 +94,10 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.218 (APP_PATCH 128 · RELEASE 39)',
-       "const APP_PATCH = '128'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.219 (APP_PATCH 128 · RELEASE 39)',
+       "const APP_PATCH = '129'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.2', "var VERSION = '2026-12-21.2'" in sw)
+    ok('A2 캐시 2026-12-21.3', "var VERSION = '2026-12-21.3'" in sw)
     ok('A3 styles.css — 머리말 스크롤 그림자(.is-scrolled) · 0.22s 전환 · 레드라이트 붉은 테두리 · 모션 줄이기 none',
        '.site-header.is-scrolled {' in css
        and 'box-shadow: 0 16px 36px -24px rgba(0, 0, 0, .9);' in css
@@ -130,18 +130,18 @@ def part_a():
        all(re.sub(r'\s+', '', t) in (plain_ns if k != 'archive-sub' else plain_suns) for k, t, _ in NEW_COPY)
        and all(x not in (idx + '\n' + su) for x in OLD_PHRASES),
        [x for x in OLD_PHRASES if x in (idx + '\n' + su)][:4])
-    ok('A7 README 첫 절이 2026-12-21 07시 v3.218', readme.lstrip().startswith('## 2026-12-21 07시') and '「v3.218」' in readme[:5000], readme[:60])
-    ok('A8 data-notices.js — v3.218 · 공지 190개 · 2026-12-21 생성',
+    ok('A7 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-21 09시') and '「v3.219」' in readme[:5000], readme[:60])
+    ok('A8 data-notices.js — v3.219 · 공지 191개 · 2026-12-21 생성',
        ntc.count('"v": "3.218"') == 1 and ntc.count('"v": "3.217"') == 1
-       and re.search(r'생성 2026-12-21 · 190개', ntc) is not None and ntc.count('"i": ') == 190,
+       and re.search(r'생성 2026-12-21 · 191개', ntc) is not None and ntc.count('"i": ') == 191,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.218' % f, '>PARALLAX v3.218</p>' in html)
-    ok('A10 단일 파일판 — 스크롤 그림자 · 칩 묶음 이름표 · 새 문구 · 판 v3.218 · APP_PATCH 128',
+        ok('A9 %s 표기 v3.219' % f, '>PARALLAX v3.219</p>' in html)
+    ok('A10 단일 파일판 — 스크롤 그림자 · 칩 묶음 이름표 · 새 문구 · 판 v3.219 · APP_PATCH 128',
        '.site-header.is-scrolled' in single and 'role="group" aria-label="천체 갈래"' in single
        and 'id="saChips" role="group" aria-label="자료 갈래"' in single and '카탈로그입니다' in single
-       and '출·남중·몰 = 뜨는' in single and "APP_PATCH = '128'" in single and '>PARALLAX v3.218</p>' in single, '')
+       and '출·남중·몰 = 뜨는' in single and "APP_PATCH = '129'" in single and '>PARALLAX v3.219</p>' in single, '')
     ok('A11 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,

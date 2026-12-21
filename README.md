@@ -1,3 +1,45 @@
+## 2026-12-21 09시 대규모 업데이트 (44.71) — ARIA 연결·이름표 마무리, 안내 문구 9차 다듬기, 스크롤바 마감, 최종 확인일 — 이름 없는 tablist 1 → 0 · 학습관 단원 aria-controls 0/5 → 5/5 · 별자리 카드 aria-haspopup="dialog" 0/400 → 400/400 · 문구 11줄 751 → 704자(6.3%↓) · 스크롤바 auto → thin · 최종 확인일 2026.12.15 → 2026.12.21 — 캐시 `2026-12-21.3` · 검사 42개 — 「v3.219」
+
+09시 대규모 회차(실행 09:05~). **20개 화면 × 5기기**(360·390·768·1024·1280)를 실브라우저로 열어 수정 전 v3.218 실서버 **가로 넘침 0 · 콘솔 오류 0 · 깨진 이미지 0 · 잘린 글자 0 · 대비 AA 미달 0(`.grad`·버튼 그라디언트 제외) · 레드라이트 0** 을 확인했습니다. 겉이 깨끗해 남현님 요청 **① 디자인·UI**와 **② 안내·문구**를 **ARIA 연결·이름표 마무리**, **안내 문구 9차 다듬기**, **스크롤바 마감**, **최종 확인일**에서 찾았습니다.
+
+### ① ♿ ARIA 연결·이름표 마무리 — 이름 없는 tablist 1 → 0 · 학습관 단원 aria-controls 0/5 → 5/5 · 별자리 카드 aria-haspopup 0/400 → 400/400
+
+- 실측(수정 전 v3.218 실서버, 390): 20화면에서 **이름 없는 tablist·group 1** — 계산기 `#labTabs`(role=tablist · aria-label 없음). **펼침 버튼인데 `aria-controls` 없는 곳**: 학습관 단원 `.learn-unit-head` **5/5** · `#btnCustom`(위경도 직접 입력) · `#aiGear`(AI 도우미 ⚙). 도감 별자리 카드 **400장**(서양 88 + 동양 312)은 상세 창을 여는데 `aria-expanded="false"` 만 있고 `aria-controls` 도 없었습니다. 별자리 개수 `#conCount` 는 다른 결과 개수(`#siteCount`·`#catalogCount`)와 달리 `aria-live` 가 없었습니다.
+- → `index.html`: `#labTabs` `aria-label="계산기 탭"` · `#btnCustom` `aria-controls="customCoords"` · `#conCount` `aria-live="polite"`. `learn.js`: 단원마다 head `id="…-head"` · `aria-controls="…-body"` → 본문 `id="…-body"` · `role="region"` · `aria-labelledby="…-head"` (5단원). `space-ui.js`: `#aiGear` `aria-controls="aiSettings"`. `app.js`: 별자리 카드 400장 `aria-expanded="false"` → `aria-haspopup="dialog"`(`aria-expanded` 없음).
+- 실측(수정 뒤 로컬·Vercel·Pages): 이름 없는 tablist·group **0**(20화면) · `#labTabs` role=tablist · aria-label "계산기 탭" · 탭 4개 · 학습관 단원 **5/5** head id · aria-controls · body id · role=region · aria-labelledby · 펼침 → `aria-expanded true` · 본문 열림 · `#btnCustom` → `#customCoords` 열림 · `#aiGear` → `#aiSettings` 열림 · 서양 **88/88** · 동양 **312/312** `aria-haspopup="dialog"` · `aria-expanded` 0 · 카드를 누르면 `#modal` 대화상자(role=dialog · aria-modal · aria-labelledby=modalTitle) · `#conCount` aria-live=polite · 기본 "88개" · 넘침 0 · 콘솔 0.
+
+### ② ✍ 안내 문구 9차 다듬기 — 11줄 751 → 704자(6.3%↓), 숫자·조건·동작은 그대로
+
+- 공지 발치 65→57 · 용어사전 머리 45→38 · 자북 안내 58→53 · 계산기 시야 안내 95→90 · 가이드 박명 발치 91→86 · 하단 발치 107→103 · 라이브 도움말 65→62 · 설명서 머리 72→69 · 기록 사진 안내 50→47 · 전천 지도 힌트 39→37 · 일정 확인 안내 64→62. 합계 **751 → 704자(6.3%↓)**.
+- 그대로 둔 것: **9.0° · 0.52° · M42(85′×60′) · M31(178′×63′) · 여름 1시간 55분 · 겨울 1시간 30분 · 「일몰 + 1시간 30분(여름 2시간)」 · 1000px · JPEG · 기록당 4장 · HYG 별 · 별자리 88 · 89개 · 2026.12.21 · iOS는 권한 허용 필요 · 북·동·남·서·천정**.
+
+### ③ 🎨 스크롤바 마감 — auto → thin · 레드라이트 붉은 스크롤바
+
+- 실측(수정 전 v3.218 실서버, 1280): `html` scrollbar-width **auto** · scrollbar-color **auto** — 야간 화면 가장자리에 기본 밝은 막대.
+- → `styles.css` v3.219: `html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; }` · `html:has(body.red) { scrollbar-color: rgba(255, 110, 80, .38) transparent; }`.
+- 실측(수정 뒤 로컬·Vercel·Pages): 1280 scrollbar-width **thin** · scrollbar-color **rgba(255, 255, 255, 0.18) transparent** · 레드라이트 **rgba(255, 110, 80, 0.38) transparent** · 390 동일 규칙 · 넘침 0 · 콘솔 0.
+
+### ④ 📅 최종 확인일·명소·게시판
+
+- 명소 34곳 URL HTTP 실측 **정상 200 34/34** · 404 0 · 응답 없음 0 → 교체 없음. 「일정 최종 확인일」·「정보 최종 확인일」 **2026.12.21** 그대로. 설명서 라이선스 「최종 확인」 **2026.12.15 → 2026.12.21** · `licenses.js` `CHECKED` **2026-12-21**(라이선스 링크 53개 중 48개 200 · 5개는 카카오맵·KARI·KOGL·NASAspaceflight·Spaceflight News API 의 봇 차단). 「오늘 밤」 카드 = 달력 22시 지수 일치(19=19 · 91%=91%).
+- Supabase `pending_moderation_count()` **0 / 0 / 0**(sky_photos·board_posts·board_comments). 공개 게시판 시드 글 1 · 공개 댓글 0 · sky_photos 0행 그대로 두었습니다.
+
+### ⑤ ✅ 검증·배포
+
+- 새 검사 `tools/test_v3219.py` **42검사**(판·소스 15 · ARIA 9 · 스크롤바 4 · 문구 4 · 지켜진 것 10) — **로컬 42/42 · Vercel 42/42 · GitHub Pages 42/42**.
+- 회귀(로컬): `audit_v3152` **0** · `audit_flows_1213` **30/30** · ``test_v3218` 39/39 · `test_v3217` 46/47 · `test_v3216` 40/43 · `test_v3215` 37/39 · `test_v3214` 37/37 · `test_v3213` 46/46 · `test_v3212` 44/44 · `test_v3211` 45/45 · `test_v3210` 74/74 · `test_v3209` 42/42 · `test_v3208` 49/49 · `test_v3207` 41/45 · `test_v3206` 39/39 · `test_v3205` 39/39 · `test_v3204` 33/33 · `test_v3203` 48/48. 시간대 실패(수정 무관): `test_v3217` F9 · `test_v3216` C1·C2·F8 · `test_v3215` C3·C4 — 09~10시 KST 대낮이라 라이브 「지금 볼 수 있는 것」 `.lb-chip` 0개 → `.lb-empty`로 바뀌어 생긴 기대값 차이. 기존 실패: `test_v3207`(날짜 기대값 2026-12-20) · `test_v3202` · `test_v3194`.`
+- 기대값을 옮긴 곳: `test_v3187`~`test_v3218`(APP_PATCH 129 · 캐시 2026-12-21.3 · 표기 v3.219 · README 09시 · 공지 191개 · 공지 제목 3.219) · 문구 9차로 바뀐 줄: ``test_v3216` guide-twilight 91→86(합 715→710) · `test_v3214` calc-help 95→90 · footer-note 107→103(합 806→797) · `test_v3212` guide-twilight 91→86 · fresh-note 64→62(합 1,145→1,138) · `test_v3211` glossary-sub 45→38(합 602→595) · `test_v3209` guide-twilight · `test_v3208` 설명서 머리 · `test_v3218` A4 CSS 주석 표기.`
+- `sw.js` **`2026-12-21.3`** · 앱 **`v3.219`**(APP_PATCH 129) · 공지 **191개** · 코드 커밋 **`PLACEHOLDER_CODE`** · 문서 **`PLACEHOLDER_DOC`**.
+- 실서버: Vercel·GitHub Pages **HTTP 200 + `v3.219` + `2026-12-21.3`** · 핵심 파일 해시 세 곳 동일(`PLACEHOLDER_HASH`) · 실서버 `test_v3219` **42/42**(Vercel)·**42/42**(Pages) · `audit_v3152` **0** · `audit_flows_1213` **30/30**(두 주소).
+- 스크린샷 `/workspace/screenshots/v3219/` — before(v3.218 실서버) ↔ after(v3.219 로컬) 20화면 보기 40+40 + 부위 24+24 + 5기기 스윕·대비·레드라이트 실측 JSON + `measure_before.json`·`measure_after.json`. `/workspace/screenshots/v3219_remote/` — `vercel_*` 24장 · `pages_*` 24장 = **48장**.
+
+### 남긴 판단
+
+- **별자리 카드는 `aria-haspopup="dialog"`** — 펼쳐지는 카드가 아니라 상세 대화상자를 여는 카드라 `aria-expanded` 대신 대화상자 있음으로.
+- **문구는 숫자·조건·동작을 지키고 설명만** — 9.0° · 0.52° · M42(85′×60′) · M31(178′×63′) · 1시간 55분 · 1시간 30분 · 1000px · 기록당 4장 · 별자리 88 · 89개 · 2026.12.21.
+- **스크롤바는 가늘고 어둡게** — 야간 화면 가장자리 눈부심을 줄이고 레드라이트에서는 붉은 막대. 모르는 브라우저에서는 그대로.
+- **최종 확인일은 실제로 다시 확인한 날** — 명소 34곳 HTTP 200 · 라이선스 링크 53개 확인 뒤 2026.12.21 로.
+
 ## 2026-12-21 07시 대규모 업데이트 (44.70) — 필터 칩 묶음 이름표, 안내 문구 8차 다듬기, 스크롤 머리말 그림자, 데스크톱 레일 높이 정합 — 칩 묶음 8/17 → 17/17 · 문구 10줄 1,186 → 1,113자(6.2%↓) · 머리말 스크롤 그림자 none → 16px 36px -24px · 레일 높이 737 → 735px(아래 802 → 800) — 캐시 `2026-12-21.2` · 검사 39개 — 「v3.218」
 
 07시 대규모 회차(실행 07:05~). **20개 화면 × 5기기**(360·390·768·1024·1280)를 실브라우저로 열어 수정 전 v3.217 실서버 **가로 넘침 0 · 콘솔 오류 0 · 깨진 이미지 0 · 잘린 글자 0 · 대비 AA 미달 0(`.grad`·버튼 그라디언트 제외) · 레드라이트 0** 을 확인했습니다. 겉이 깨끗해 남현님 요청 **① 디자인·UI**와 **② 안내·문구**를 **필터 칩 묶음 이름표**, **안내 문구 8차 다듬기**, **스크롤 머리말 그림자**, **레일 높이 정합**에서 찾았습니다.
