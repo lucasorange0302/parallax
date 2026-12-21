@@ -1143,6 +1143,12 @@
       '은하 회전곡선과 암흑물질': ['은하 바깥에서도 회전 속도가 줄지 않는 것은 보이지 않는 질량 때문입니다.', '베라 루빈의 회전곡선 측정이 암흑물질의 결정적 증거가 되었습니다.', '대학 · 심화'],
       'ΛCDM 우주 모형': ['차가운 암흑물질과 우주 상수로 우주를 설명하는 표준 모형입니다.', 'Planck 위성의 우주배경복사 관측이 매개변수를 가장 정밀하게 정했습니다.', '대학 · 심화']
     };
+    /* v3.221 — 묶음 배지 「N단원」을 실제 단원 수에서 다시 셉니다.
+       (고등 공통과학 묶음은 7단원이라 적힌 채 11단원이 되어 있었습니다.) */
+    LEVELS.forEach(function (lv) {
+      if (!lv || !lv.groups) return;
+      lv.groups.forEach(function (g) { g.badge = (g.units || []).length + '단원'; });
+    });
     LEVELS.forEach(function (lv) {
       if (!lv) return;
       var all = (lv.units || []).slice();

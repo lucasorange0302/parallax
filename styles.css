@@ -1265,9 +1265,13 @@ body.red .modal-card { background: linear-gradient(170deg, #1f0603, #0c0100); }
 .md-head h2 { font-size: 1.5rem; margin-bottom: 2px; }
 .md-head .md-sub { font-size: .78rem; color: var(--faint); font-family: var(--mono); }
 .md-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 14px 0; }
-.md-stat { background: rgba(255, 255, 255, .04); border: 1px solid var(--border); border-radius: 11px; padding: 8px 11px; }
+.md-stat { background: rgba(255, 255, 255, .04); border: 1px solid var(--border); border-radius: 11px; padding: 8px 11px; min-width: 0; }
 .md-stat span { display: block; font-size: .68rem; color: var(--faint); }
-.md-stat strong { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.md-stat strong { font-size: .9rem; font-variant-numeric: tabular-nums; text-wrap: balance; overflow-wrap: anywhere; }
+/* v3.221 — 외계행성 상세 14칸: 줄 높이를 고르게 맞추고 값이 어색하게 끊기지 않게 */
+.md-stats-exo { grid-auto-rows: 1fr; }
+.md-stats-exo .md-stat { display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; }
+.md-stats-exo .md-stat strong { line-height: 1.35; }
 .md-section { margin-top: 14px; }
 .md-section h3 { font-size: .82rem; color: var(--accent-2); letter-spacing: .04em; margin-bottom: 4px; }
 .md-section p { font-size: .86rem; color: var(--muted); margin: 0; }

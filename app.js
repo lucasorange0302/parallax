@@ -3313,7 +3313,7 @@
     else geo = ni.neverUp ? '한국에서 안 보임' : (ni.maxAlt > 8 ? '최고 ' + Math.round(ni.maxAlt) + '°' : '낮음');
     const moonRisk = c.phase.illum > 0.55 && c.moonHor.alt > 0 && isDeepSky(o) && o.mag > 5;
     if (moonRisk) geo = '달빛 주의 · ' + geo;
-    return '<div class="obj-card" role="button" tabindex="0" data-tone="' + toneOfKo(o.type) + '" data-obj="' + esc(o.id) + '">' +
+    return '<div class="obj-card' + (o.group === 'exo' ? ' is-exo' : '') + '" role="button" tabindex="0" data-tone="' + toneOfKo(o.type) + '" data-obj="' + esc(o.id) + '">' +
       '<div class="obj-card-top"><div><div class="obj-name">' + esc(o.name) + '</div>' +
       '<div class="obj-sub">' + esc(o.sub) + '</div></div>' +
       '<span class="type-tag t-' + esc(o.type.replace(/ /g, '-')) + '">' + esc(o.type) + '</span></div>' +
@@ -3611,7 +3611,7 @@
       '<div class="md-head"><h2 id="modalTitle">' + esc(o.name) + '</h2>' +
       '<div class="md-sub">' + esc(o.sub) + ' · ' + esc(o.type) +
         (o.con && o.con !== '—' ? ' · ' + esc(o.con) : '') + '</div></div>' +
-      '<div class="md-stats">' +
+      '<div class="md-stats' + (o.group === 'exo' && o.exo ? ' md-stats-exo' : '') + '">' +
       (o.group === 'meteor' ? (
         stat('ZHR', o.meteor.zhr + '개/시간', '완벽한 조건에서 시간당 유성 수(이론값). 실제는 훨씬 적습니다.') +
         stat('활성 기간', o.meteor.from[0] + '/' + o.meteor.from[1] + ' ~ ' + o.meteor.to[0] + '/' + o.meteor.to[1]) +
@@ -3635,7 +3635,7 @@
         stat('적경(모항성)', fmtRA(pos.raH), '하늘의 가로 좌표(경도 같은 것). 24시간이 360°입니다.') +
         stat('적위(모항성)', fmtDec(pos.decD), '하늘의 세로 좌표(위도 같은 것). +90°가 북극성 방향입니다.') +
         stat('관측 난이도', '★'.repeat(o.diff) + '☆'.repeat(Math.max(0, 5 - o.diff)), '외계행성은 어떤 망원경으로도 직접 볼 수 없습니다.') +
-        stat('필요 장비', '관측 불가 (사진 · 연구 대상)', '외계행성은 어떤 망원경으로도 직접 볼 수 없습니다.') +
+        stat('필요 장비', '관측 불가', '외계행성은 어떤 망원경으로도 직접 볼 수 없습니다. 모항성 주변의 실제 하늘만 사진으로 보입니다.') +
         stat('모항성이 보이는 시기', o.months.length ? o.months.map(function (m) { return m + '월'; }).join(' ') : '—', '모항성이 저녁 하늘에서 남중하는 달입니다.')
       ) : (
         stat('겉보기 등급', (pos.mag > 0 ? '+' : '') + nf(pos.mag, 1) + '등', '지구에서 본 밝기. 숫자가 작을수록 밝습니다.') +
@@ -10775,7 +10775,7 @@
      안내 문구 5줄 428 → 370자(13.6%↓) · 학습관 탭 전환 페이드(.2s). */
   /* v3.218 — 07시 대규모 업데이트: 필터 칩 묶음 10곳 role="group" + 이름표 · 안내 문구 8차 다듬기(10줄 1,186 → 1,113자, 6.2%↓)
      · 스크롤 내린 머리말 옅은 그림자(층 나눔) · 데스크톱 레일 높이 63 → 65px(머리말 65px 와 정합). */
-  const APP_PATCH = '130';
+  const APP_PATCH = '131';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

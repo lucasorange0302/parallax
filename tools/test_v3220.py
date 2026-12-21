@@ -56,10 +56,10 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.220 (APP_PATCH 130 · RELEASE 39)',
-       "const APP_PATCH = '130'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.221 (APP_PATCH 131 · RELEASE 39)',
+       "const APP_PATCH = '131'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-21.4'" in sw)
+    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-21.5'" in sw)
     ok('A3 data-extra.js — 외계행성 도감 블록: 76종(케플러 31 · 트라피스트 7) · NASA Exoplanet Archive 출처 표기',
        extra.count('"type": "외계행성"') == 76 and extra.count('"name": "케플러-') == 31 and extra.count('"name": "트라피스트-1 ') == 7
        and 'NASA Exoplanet Archive pscomppars' in extra and '"name": "케플러-186 f"' in extra and '"name": "51 페가시 b"' in extra
@@ -74,7 +74,7 @@ def part_a():
     ok('A5 app.js — alias 검색 인덱스 · 확장 모항성 한국어 별칭(ucExoAliases) · exoRank 정렬 · 외계행성 상세 항목',
        "(o.alias || []).join(' ')" in app and 'function ucExoAliases(it)' in app and "out.push('케플러-' + m[1]" in app
        and 'a.o.exoRank' in app and "stat('모항성 겉보기 등급'" in app and "stat('발견'" in app and "stat('평형 온도'" in app
-       and "'관측 불가 (사진 · 연구 대상)'" in app, '')
+       and "stat('필요 장비', '관측 불가'," in app and '관측 불가 (사진 · 연구 대상)' not in app, '')
     ok('A6 app.js — 확장 도감 모항성 이름 한국어(케플러-·트라피스트-1) · ucNote 외계행성 76 · 동적 총수 제목',
        "return '케플러-' + m0[1]" in app and "return '트라피스트-1' + (m0[1]" in app
        and '대표 천체·외계행성 76·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개' in app
@@ -87,17 +87,17 @@ def part_a():
                              "title: '별의 물리량 — 분광형·광도계급·거리지수'", "title: '방사성 동위원소와 우주 나이 — 우주의 시계'",
                              "title: '외계행성 대기 분광 — 트랜짓과 직접 촬영'", "title: '표준 광원과 허블 상수 불일치 — 우주 거리 사다리 2단계'"])
        and lp.count("title: '별의 색과 밝기") == 1 and 'H.groups[0].badge = \'7단원\'' in lp and 'U.groups[0].badge = \'16단원\'' in lp, '')
-    ok('A9 README 첫 절이 2026-12-21 12시 v3.220', readme.lstrip().startswith('## 2026-12-21 12시') and '「v3.220」' in readme[:5000], readme[:60])
-    ok('A10 data-notices.js — v3.220 · 공지 192개 · 2026-12-21 생성',
-       ntc.count('"v": "3.220"') == 1 and ntc.count('"v": "3.219"') == 1
-       and re.search(r'생성 2026-12-21 · 192개', ntc) is not None and ntc.count('"i": ') == 192,
+    ok('A9 README 첫 절이 2026-12-21 12시 v3.220', readme.lstrip().startswith('## 2026-12-21 14시') and '「v3.221」' in readme[:5000], readme[:60])
+    ok('A10 data-notices.js — v3.220 · 공지 193개 · 2026-12-21 생성',
+       ntc.count('"v": "3.221"') == 1 and ntc.count('"v": "3.220"') == 1
+       and re.search(r'생성 2026-12-21 · 193개', ntc) is not None and ntc.count('"i": ') == 193,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.220' % f, '>PARALLAX v3.220</p>' in html)
-    ok('A12 단일 파일판 — 외계행성 도감(케플러-186 f·트라피스트-1 e) · 교육과정 신규 단원 · 판 v3.220 · APP_PATCH 130',
+        ok('A11 %s 표기 v3.220' % f, '>PARALLAX v3.221</p>' in html)
+    ok('A12 단일 파일판 — 외계행성 도감(케플러-186 f·트라피스트-1 e) · 교육과정 신규 단원 · 판 v3.221 · APP_PATCH 131',
        '케플러-186 f' in single and '트라피스트-1 e' in single and '별의 색과 밝기 — 하늘의 무지개' in single
-       and '방사성 동위원소와 우주 나이' in single and "APP_PATCH = '130'" in single and '>PARALLAX v3.220</p>' in single, '')
+       and '방사성 동위원소와 우주 나이' in single and "APP_PATCH = '131'" in single and '>PARALLAX v3.221</p>' in single, '')
     ok('A13 최종 확인일 2026.12.21 · licenses CHECKED · 명소 34곳 · 개인 위치 없음 · 외계행성 자료에 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and "var CHECKED = '2026-12-21';" in lic and data.count('siteUrl:') == 34
@@ -167,7 +167,7 @@ def part_exo(br, base):
     st = ' | '.join(md['stats'])
     need = ['모항성=케플러-186', '모항성 겉보기 등급=+15.14등', '거리=579광년', '발견=2014년 · 트랜짓', '공전 주기=129.9일',
             '반지름=지구 반지름의 1.17배', '질량=지구 질량의 1.71배 (모형 추정)', '평형 온도=177 K (−96°C)', '궤도 반지름=0.432 AU',
-            '적경(모항성)=19h 54m', '적위(모항성)=+43° 57′', '필요 장비=관측 불가 (사진 · 연구 대상)']
+            '적경(모항성)=19h 54m', '적위(모항성)=+43° 57′', '필요 장비=관측 불가']
     ok('B8 상세 모달 — 케플러-186 f: 발견·모항성·공전 주기·반지름·질량·평형 온도·궤도·좌표·「관측 불가」 12항목',
        md['open'] and md['dialog'] and md['title'] == '케플러-186 f' and all(x in st for x in need) and md['over'] == 0 and md['len'] > 1200,
        [x for x in need if x not in st] or md['len'])

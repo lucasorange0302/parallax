@@ -88,9 +88,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.212 (APP_PATCH 122 · RELEASE 39)',
-       "const APP_PATCH = '130'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '131'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-21.4'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-21.5'" in sw)
     ok('A3 44px 2차 — 주 버튼·탭 10종 + .au-bar .mini-btn · .mini-btn/.tm-play 최소 너비 44 · 모바일 덮어쓰기',
        '.mini-btn, .tier-tab, .lab-tab, .cat-tab, .rec-chip, .nt-chip, .rec-lucky, .rec-btn, .qa-btn, .tm-play { min-height: 44px; }' in css
        and '.au-bar .mini-btn { min-height: 44px; }' in css and '.mini-btn, .tm-play { min-width: 44px; }' in css
@@ -117,14 +117,14 @@ def part_a():
     ok('A9 안내 문구 15줄 새 문장 — index.html 에 그대로 15개 · 옛 문구 15개 사라짐',
        all(t in plain_idx for _, t, _ in NEW_COPY)
        and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A10 README 첫 절이 16시 v3.212', readme.lstrip().startswith('## 2026-12-21 12시') and '「v3.220」' in readme[:4000], readme[:60])
+    ok('A10 README 첫 절이 16시 v3.212', readme.lstrip().startswith('## 2026-12-21 14시') and '「v3.221」' in readme[:4000], readme[:60])
     ok('A11 data-notices.js — v3.212 · 공지 184개 · 2026-12-20 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-21 · 192개', ntc) is not None and ntc.count('"i": ') == 192,
+       and re.search(r'생성 2026-12-21 · 193개', ntc) is not None and ntc.count('"i": ') == 193,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.212' % f, '>PARALLAX v3.220</p>' in html)
+        ok('A12 %s 표기 v3.212' % f, '>PARALLAX v3.221</p>' in html)
     ok('A13 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
@@ -134,7 +134,7 @@ def part_a():
        and 'aria-label="실패 원인 14가지 표 — 가로로 스크롤"' in single
        and 'var wasIn = !!(had && (had === card || card.contains(had)));' in single
        and '.learn-xlink, a:not([class]) {' in single
-       and "APP_PATCH = '130'" in single and '>PARALLAX v3.220</p>' in single, '')
+       and "APP_PATCH = '131'" in single and '>PARALLAX v3.221</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 공지 초점

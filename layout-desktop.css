@@ -211,6 +211,10 @@ html[data-layout="desktop"] #modalBody > .catphoto .cp-media { aspect-ratio: 4 /
 html[data-layout="desktop"] #modalBody > * { grid-column: 2; }
 html[data-layout="desktop"] .md-head h2 { font-size: 1.7rem; }
 html[data-layout="desktop"] .md-stats { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 9px; }
+/* v3.221 — 외계행성 14칸은 넉넉한 칸(170px)으로: 1280에서는 3열, 1024에서는 2열로 값 줄바꿈을 줄임 */
+html[data-layout="desktop"] .md-stats-exo { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+/* v3.221 — 외계행성 카드 메타 4칸: 별자리만 홀로 다음 줄로 떨어지지 않게 2×2 로 정렬 */
+html[data-layout="desktop"] .obj-card.is-exo .obj-meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 10px; }
 html[data-layout="desktop"] .md-section p { font-size: .9rem; line-height: 1.7; }
 html[data-layout="desktop"] .md-section h3 { font-size: .84rem; }
 html[data-layout="desktop"] .modal-close { width: 38px; height: 38px; }

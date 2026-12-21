@@ -142,8 +142,10 @@
       if (!setKey && k && SETS[k]) setKey = k;
     });
     // 항성 여부 — type 이 비어 있는 라이브 하늘 객체(kind:'star')까지 잡습니다.
-    var isStar = !!(o.kind === 'star' || o.group === 'star') || isStarType(type) ||
-      starNameHit(keys) || starNameHit([base.name, base.ko, base.en, base.sub, base.id]);
+    // v3.221 — 외계행성은 이름이 HD 209458 b·HR 8799 b 처럼 항성 번호로 시작해도 항성이 아닙니다.
+    var isExo = !!(o.group === 'exo' || base.group === 'exo' || /외계행성/.test(String(type)));
+    var isStar = !isExo && (!!(o.kind === 'star' || o.group === 'star') || isStarType(type) ||
+      starNameHit(keys) || starNameHit([base.name, base.ko, base.en, base.sub, base.id]));
     // 별자리(kind:'con')는 별자리 자체를 NASA 텍스트 검색하지 않습니다.
     // 'Orion'→오리온 우주선, 'Cygnus'→시그너스 화물선처럼 이름이 겹치는 자료가 섞입니다.
     // 대신 별자리 안 대표 천체(members)의 사진과 중심 좌표의 SkyView 실제 하늘 사진을 씁니다.
@@ -151,6 +153,7 @@
     return {
       ko: ko, en: en, M: M, id: id, type: type, setKey: setKey,
       ra: ra, dec: dec, sizeArcmin: sizeArcmin, mag: mag, isStar: isStar, kind: o.kind || '',
+      exo: isExo, host: (base.exo && base.exo.host) || (o.exo && o.exo.host) || '',
       con: o.kind === 'con',
       fovDeg: typeof o.fovDeg === 'number' ? o.fovDeg : null,
       members: Array.isArray(o.members) ? o.members : [],
@@ -286,8 +289,10 @@
       if (!u) return;
       out.push({
         src: u, thumb: u,
-        title: d.label + ' · 실제 하늘 (' + h[1] + ')',
-        credit: 'CDS HiPS · ' + h[2] + ' · 좌표 기반 실제 촬영',
+        title: d.exo ? (d.label + ' · 모항성 주변 실제 하늘 (' + h[1] + ')') : (d.label + ' · 실제 하늘 (' + h[1] + ')'),
+        credit: d.exo
+          ? ('CDS HiPS · ' + h[2] + ' · 모항성 좌표 기반 실제 촬영 — 행성 자체는 보이지 않습니다')
+          : ('CDS HiPS · ' + h[2] + ' · 좌표 기반 실제 촬영'),
         link: hipsUrl(d, h[0], size, 1024, 1024, h[5]),
         rank: 150 + out.length, hips: true, color: true, to: 16000
       });
@@ -304,8 +309,10 @@
       if (!u) return;
       out.push({
         src: u, thumb: u,
-        title: d.label + ' · 실제 하늘 (' + s[1] + ')',
-        credit: 'NASA SkyView · ' + s[0] + ' · 좌표 기반 실제 관측 사진',
+        title: d.exo ? (d.label + ' · 모항성 주변 실제 하늘 (' + s[1] + ')') : (d.label + ' · 실제 하늘 (' + s[1] + ')'),
+        credit: d.exo
+          ? ('NASA SkyView · ' + s[0] + ' · 모항성 좌표 기반 실제 관측 — 행성 자체는 보이지 않습니다')
+          : ('NASA SkyView · ' + s[0] + ' · 좌표 기반 실제 관측 사진'),
         link: u.replace('&Return=JPEG', ''),
         rank: 200, slow: s[2], survey: true, to: s[2] ? 50000 : 30000
       });
@@ -598,7 +605,7 @@
     fig.setAttribute('aria-label', d.label + ' 사진 갤러리');
     fig.innerHTML =
       '<div class="sg-shot" id="' + shotId + '" role="tabpanel" aria-label="사진 보기" tabindex="0">' +
-      '  <div class="sg-skel" aria-hidden="true"><span class="sg-shimmer"></span><span class="sg-skel-txt">사진 불러오는 중…</span></div>' +
+      '  <div class="sg-skel" aria-hidden="true"><span class="sg-shimmer"></span><span class="sg-skel-txt">' + (d.exo ? '모항성 주변 하늘 사진 불러오는 중…' : '사진 불러오는 중…') + '</span></div>' +
       '  <img class="sg-img" alt="' + esc(d.label) + ' 사진" decoding="async" draggable="false" hidden>' +
       '  <div class="sg-fallback" hidden></div>' +
       '  <span class="sg-count" hidden>0/0</span>' +
@@ -606,7 +613,8 @@
       '  <button class="sg-arrow sg-next" type="button" aria-label="다음 사진" hidden>›</button>' +
       '</div>' +
       '<figcaption class="sg-cap">' +
-      '  <b class="sg-title">—</b><span class="sg-credit">—</span>' +
+      '  <b class="sg-title">' + (d.exo ? esc(d.label + ' · 모항성 주변 실제 하늘') : '—') + '</b>' +
+      '  <span class="sg-credit">' + (d.exo ? '외계행성 자체는 보이지 않아 모항성 주변 별밭 사진을 불러옵니다' : '—') + '</span>' +
       '  <a class="sg-link" target="_blank" rel="noopener noreferrer" hidden>원본 보기 ↗</a>' +
       '</figcaption>' +
       '<div class="sg-thumbs" role="tablist" aria-label="사진 목록"></div>';
@@ -743,7 +751,7 @@
       img.hidden = true;
       fb.hidden = false;
       var svg = (window.SkyPhoto && window.SkyPhoto.chartSvg) ? window.SkyPhoto.chartSvg(d) : '';
-      fb.innerHTML = svg + '<small>' + esc(note || '사진을 불러오지 못해 성도로 대신 표시합니다.') + '</small>' +
+      fb.innerHTML = svg + '<small>' + esc(note || (d.exo ? '모항성 주변 사진을 불러오지 못해 성도로 대신 표시합니다.' : '사진을 불러오지 못해 성도로 대신 표시합니다.')) + '</small>' +
         '<button type="button" class="mini-btn sg-retry">↻ 사진 다시 시도</button>';
       var rb = fb.querySelector('.sg-retry');
       if (rb) rb.addEventListener('click', function (ev) {
@@ -820,6 +828,9 @@
         // 'Sirius' → 위성, 'Orion' → 오리온 우주선처럼 이름이 겹치는 자료가
         // 섞여 들어오기 때문입니다. 별은 실제 하늘 탐사 사진으로만 채웁니다.
         if (d.isStar) return null;
+        /* v3.221 — 외계행성은 직접 촬영한 사진이 없어 NASA 텍스트 검색을 건너뛰고,
+           모항성 좌표의 실제 하늘 탐사 사진(CDS HiPS 컬러·SkyView)만 받습니다. */
+        if (d.exo) return null;
         var qs = nasaQueries(d);
         if (!qs.length) return null;
         return nasaSearch(qs[0], 8, d).then(function (list) {
