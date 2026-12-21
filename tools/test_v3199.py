@@ -126,8 +126,8 @@ def part_a():
        and '.ms-badge {\n  position: absolute; left: 8px; top: 8px; font-size: .66rem;' in css
        and '.nt-badge {\n  font-size: .66rem;' in css
        and 'font-size: .66rem; font-weight: 700; letter-spacing: .05em; color: var(--faint);' in css, '')
-    ok('A10 layout-mobile.css — 밤 띠 라벨·360 라이브 퀵 버튼 .66rem',
-       '.night-seg span,\nhtml[data-layout="mobile"] .night-marker::after { font-size: .66rem; }' in lmo
+    ok('A10 layout-mobile.css — 밤 띠 라벨·360 라이브 퀵 버튼 .66rem (밤 띠 라벨은 v3.224 에 .70rem)',
+       '.night-seg span,\nhtml[data-layout="mobile"] .night-marker::after { font-size: .70rem; }' in lmo
        and '#live .live-quick .lq-btn { padding: 5px 7px; font-size: .66rem; }' in lmo, '')
     ok('A11 styles.css — 손끝 크기 (로그 눈금 32 · 시간대 천체 30 · 시야 중앙 이름 30)',
        '.lf-scale-ticks { position: relative; height: 32px; margin: 0; overflow: visible; }' in css

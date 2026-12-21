@@ -84,8 +84,8 @@ def part_source():
        and "return (d > 0 ? '+' : '') + minus(d.toFixed(1)) + '°';" in app
        and '적위는 −90°~+90° 사이로 입력하세요.' in app and '위도(−90~90)와 경도(−180~180)' in app, '')
     ok('A5 styles.css — 시각별 관측 지수 칸 높이 28px (기본·820·560 미디어 모두) · 글자 .66rem',
-       '.cc-sc {\n  display: grid; place-items: center; height: 32px;' in css
-       and css.count('.cc-sc { height: 32px; font-size: .66rem; }') == 2
+       '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in css
+       and css.count('.cc-sc { height: 44px; font-size: .70rem; }') == 2
        and '.cc-sc { height: 19px' not in css and '.cc-sc { height: 18px' not in css, '')
     ok('A6 styles.css — 스카이맵 방향 칩 좌우 여백 8px(폭 27px) · 설명서 리드 줄 「→」 --muted',
        '.tm-chip.tm-dir { padding: 1px 8px; min-width: 30px; }' in css
@@ -106,7 +106,7 @@ def part_source():
        and '오리온 성운 −5°' in (ROOT / 'index.html').read_text(encoding='utf-8'), '')
     ok('A9 단일 파일판에도 같은 내용',
        "const minus = function (s)" in single and "APP_PATCH = '128'" in single
-       and '.cc-sc {\n  display: grid; place-items: center; height: 32px;' in single
+       and '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in single
        and '.mn-row-lead .mn-row-go { color: var(--muted); }' in single
        and '라이브 하늘에서 찾기</b>를 누르면' in single and 'rec-guide">카드를 누르면 펼쳐져요' not in single
        and '오리온 성운 −5°' in single, '')

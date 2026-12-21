@@ -200,11 +200,11 @@ def main():
                                        'body.red .krl-key.kr-t0')),
            {'cards': 'body.red .news-card {' in _css, 'nc': 'body.red .nc-img,' in _css})
         ok('A7 문구 — 내 하늘 107자 · 지도 발치 111자 · 자료관 124자',
-           '사진은 올릴 때 1280px·JPEG로 줄어' in _index
+           '사진은 1280px·JPEG로 줄어' in _index
            and '지도는 좌표로 직접 그립니다' not in _index
            and '열 때마다 순서가 바뀌고' not in _space
            and '1280px·JPEG' in _index and '10,000장' in _space,
-           {'ms': '사진은 올릴 때 1280px·JPEG로 줄어' in _index,
+           {'ms': '사진은 1280px·JPEG로 줄어' in _index,
             'krmap_trim': '지도는 좌표로 직접 그립니다' not in _index})
 
         with sync_playwright() as pw:

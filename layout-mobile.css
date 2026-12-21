@@ -118,8 +118,8 @@ html[data-layout="mobile"] .field input[type="date"],
 html[data-layout="mobile"] .field input[type="time"] { min-width: 0; }
 html[data-layout="mobile"] #btnGeo { min-height: 44px; padding: 0 11px; font-size: .8rem; gap: 5px; }
 html[data-layout="mobile"] .field-time .mini-btn {
-  top: auto; bottom: 6px; right: 5px; height: 32px; min-height: 0;
-  padding: 0 9px; font-size: .68rem; line-height: 1;
+  top: auto; bottom: 0; right: 5px; height: 44px; min-height: 0;   /* v3.224 — 32 → 44px(입력칸과 같은 높이) */
+  padding: 0 9px; font-size: .70rem; line-height: 1;
 }
 html[data-layout="mobile"] .field-time input { padding-right: 54px; }
 html[data-layout="mobile"] .control-row-sub { margin-top: 8px; gap: 6px 10px; }
@@ -458,7 +458,7 @@ html[data-layout="mobile"] .field-time { grid-area: time; }
    눌려 「좁혀집니 / 다」처럼 낱말 중간에서 끊기고 좌표 줄과 한 줄에 섞였습니다. 안내문은
    제 줄을 다 쓰게(flex 0 0 100%) 하고, 낱말 안에서는 끊지 않습니다(keep-all). */
 html[data-layout="mobile"] .region-hint {
-  grid-column: 1 / -1; font-size: .66rem; line-height: 1.45; word-break: keep-all;
+  grid-column: 1 / -1; font-size: .70rem; line-height: 1.45; word-break: keep-all;   /* v3.224 — .66 → .70rem */
 }
 html[data-layout="mobile"] .control-row-sub > .coord-note { grid-column: 1 / -1; }
 /* v3.149 — 위경도를 펼치면 163px 한 칸에 갇혀 위도·경도·적용이 세로로 쌓이던 것 → 제 줄을 다 씁니다. */
@@ -899,12 +899,12 @@ html[data-layout="mobile"] .side-hint,
 html[data-layout="mobile"] .sum-label,
 html[data-layout="mobile"] .score-basis { font-size: .7rem; }
 html[data-layout="mobile"] .ws-badge { font-size: .66rem; }
-html[data-layout="mobile"] .data-table th { font-size: .66rem; }
+html[data-layout="mobile"] .data-table th { font-size: .70rem; }   /* v3.224 — .66 → .70rem */
 html[data-layout="mobile"] .cc-val,
 html[data-layout="mobile"] .cc-h { font-size: .70rem; }   /* v3.223 — 10.56 → 11.2px */
-html[data-layout="mobile"] .night-seg { font-size: .66rem; }
+html[data-layout="mobile"] .night-seg { font-size: .70rem; }   /* v3.224 — .66 → .70rem */
 html[data-layout="mobile"] .night-seg span,
-html[data-layout="mobile"] .night-marker::after { font-size: .66rem; }   /* v3.199 — .62rem(9.92px) → .66rem(10.56px) */
+html[data-layout="mobile"] .night-marker::after { font-size: .70rem; }   /* v3.224 — .66 → .70rem */
 /* v3.163 — 오늘 밤 카드 발치 사실 칸(일몰·달 출/몰·구름…) 라벨도 한 단 (10.88 → 11.2) */
 html[data-layout="mobile"] .sum-side-row { font-size: .7rem; }
 /* v3.163 — 「관측 지수」 라벨과 근거 줄 사이 2px → 4px (글자가 커지며 붙어 보이던 자리) */
@@ -923,7 +923,7 @@ html[data-layout="mobile"] .score-basis { margin-top: 2px; }
    열 폭 117px 에서 두 줄(33px)로 접히던 것 → 한 줄(14px)로.
    글자 바닥(v3.199 10.2px)은 지키고 근거 줄 10.56px · 달 줄 11.2px · 간격만 줄입니다. 달 그림 54px 그대로. */
 @media (max-width: 380px) {
-  html[data-layout="mobile"] .score-basis { font-size: .66rem; gap: 2px 2px; letter-spacing: -.03em; }
+  html[data-layout="mobile"] .score-basis { font-size: .70rem; gap: 2px 2px; letter-spacing: -.03em; }   /* v3.224 — .66 → .70rem */
   html[data-layout="mobile"] .summary-grid { gap: 12px 3px; }
   html[data-layout="mobile"] .sum-moon { gap: 3px; }
 }

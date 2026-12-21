@@ -111,9 +111,9 @@ def part_a():
     rec = (ROOT / 'records.js').read_text(encoding='utf-8')
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.200', "const APP_PATCH = '133'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.200', "const APP_PATCH = '134'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.5', "var VERSION = '2026-12-21.7'" in sw)
+    ok('A2 캐시 2026-12-19.5', "var VERSION = '2026-12-21.8'" in sw)
     ui_files = ('app.js', 'live-fav.js', 'live-find.js', 'quiz.js', 'records.js', 'sitefind.js',
                 'space-ui.js', 'index.html', 'desktop.html', 'mobile.html')
     left = {f: (ROOT / f).read_text(encoding='utf-8').count('라이브뷰') for f in ui_files}
@@ -156,8 +156,8 @@ def part_a():
        and '.gloss-item .gloss-warn {' in css and '.gloss-item .gloss-li {' in css
        and 'body.red .gloss-item .gloss-warn {' in css and 'body.red .gloss-item code {' in css, '')
     ok('A10 styles.css — 손끝 30px 아래 누름 줄 정리 (cc-sc 32 · 펼침 32 · 접기 30 · 인쇄 30 · 칩 30 · 센서 30 · 출처 30)',
-       'display: grid; place-items: center; height: 32px;' in css
-       and css.count('.cc-sc { height: 32px; font-size: .66rem; }') == 2
+       'display: grid; place-items: center; height: 44px;' in css
+       and css.count('.cc-sc { height: 44px; font-size: .70rem; }') == 2
        and re.search(r'\.explain summary \{[^}]*min-height: 32px', css, re.S) is not None
        and re.search(r'\.rec-qa summary \{[^}]*min-height: 32px', css, re.S) is not None
        and 'min-height: 30px; color: var(--accent-3); font-size: .74rem;' in css
@@ -171,14 +171,14 @@ def part_a():
        'function glossDetail(s)' in single and '🎯 라이브 하늘에서 찾기' in single
        and '다우스 한계 = 116 ÷ 구경(mm) 초각. 100mm 망원경은' in single
        and '1시간 = 15°.' in single and '시민박명 태양 고도 0°~−6°.' in single
-       and 'display: grid; place-items: center; height: 32px;' in single
+       and 'display: grid; place-items: center; height: 44px;' in single
        and 'button.src-link { min-height: 30px; display: inline-flex; align-items: center; }' in single, '')
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.200' % f, '>PARALLAX v3.223</p>' in html)
-    ok('A13 단일 파일판 표기 v3.200', '>PARALLAX v3.223</p>' in single)
+        ok('A12 %s 표기 v3.200' % f, '>PARALLAX v3.224</p>' in html)
+    ok('A13 단일 파일판 표기 v3.200', '>PARALLAX v3.224</p>' in single)
     ok('A14 README 첫 절이 11시 v3.200',
-       readme.lstrip().startswith('## 2026-12-21 19시') and '「v3.223」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-21 21시') and '「v3.224」' in readme[:3000], readme[:60])
     m = re.search(r'생성 2026-12-20 · (\d+)개', ntc)
     ok('A15 data-notices.js — v3.202 · 공지 174개',
        '"v": "3.210"' in ntc[:600] and bool(m) and int(m.group(1)) == 183, m.group(1) if m else None)
@@ -280,7 +280,7 @@ def part_390(br, base):
     pg.wait_for_timeout(1600)
     cc = dims(pg, '.cc-sc'); cpb = dims(pg, '#cpCollapseBtn'); prn = dims(pg, '#btnPrintPlan')
     ok('B12 시각별 관측 지수 13칸 높이 28 → 32 · 「⌃ 접기」 37×24 → 37×30 · 「플랜 인쇄 · PDF」 96×26 → 96×30',
-       len(cc) == 13 and all(x[1] == 32 for x in cc) and cpb == [[37, 30]] and prn == [[96, 30]],
+       len(cc) == 13 and all(x[1] == 44 for x in cc) and cpb == [[37, 30]] and prn == [[96, 30]],
        {'cc': cc[:2], 'cpb': cpb, 'prn': prn})
     pg.evaluate("location.hash = '#lab'"); pg.wait_for_timeout(900)
     lab = dims(pg, '.explain summary')
@@ -343,7 +343,7 @@ def part_red(br, base):
         cc: [...new Set([...document.querySelectorAll('.cc-sc')].map(e=>Math.round(e.getBoundingClientRect().height)))]})""")
     tb = J(tb)
     ok('C3 레드라이트 · 「🎯 라이브 하늘에서 찾기」 · 관측 지수 칸 높이 32',
-       tb.get('aim') == ['🎯 라이브 하늘에서 찾기'] and tb.get('cc') == [32], tb)
+       tb.get('aim') == ['🎯 라이브 하늘에서 찾기'] and tb.get('cc') == [44], tb)
     bad, sub = [], []
     for st in STATES:
         pg.evaluate("(s) => { location.hash = '#' + s; }", st)
@@ -386,7 +386,7 @@ def part_widths(br, base):
         pg.wait_for_timeout(1300)
         cc = J(pg.evaluate("""() => JSON.stringify({hs:[...new Set([...document.querySelectorAll('.cc-sc')].map(e=>Math.round(e.getBoundingClientRect().height)))],
             over: Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)})"""))
-        ok('D %dx%d 관측 지수 13칸 높이 32 · 넘침 0' % (w, h), cc.get('hs') == [32] and cc.get('over') == 0, cc)
+        ok('D %dx%d 관측 지수 13칸 높이 44 · 넘침 0' % (w, h), cc.get('hs') == [44] and cc.get('over') == 0, cc)
 
         over, sub = [], []
         for st in STATES:
