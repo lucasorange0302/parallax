@@ -833,7 +833,7 @@
       .filter(function (w) { return /^[가-힣]{1,3} \d+°$/.test(w); })[0] || '';
     const topNote = '<p class="top3-note">' +
       (dirSample ? '「' + esc(dirSample) + '」= 방위·고도' : '카드의 「남 38°」처럼 적힌 값 = 방위·고도') +
-      ' · 막대 = 고도 20° 이상 보이는 시간(못 미치면 「지평선 위」) · 흰 줄 = 지금</p>';
+      ' · 막대 = 고도 20° 이상 보이는 시간 · 흰 줄 = 지금</p>';
     if (!recs.length) {
       top.innerHTML = topHead +
         '<div class="top3-item">지금 이 시간대에 맨눈으로 볼 만한 대상이 없습니다. 시각을 22시로 바꿔 보세요.</div>';
@@ -1130,7 +1130,7 @@
         : '강수 정보 없음';
       // 손가락 화면에는 마우스 호버가 없으니 안내 문구를 화면에 맞춥니다.
       const hintTxt = document.documentElement.getAttribute('data-layout') === 'mobile'
-        ? (showScore ? '위 숫자 = 그 시각 구름양(%), 아래 띠 = 관측 지수, 파란 기둥 = 강수량. 칸을 눌러 그 시각으로.'
+        ? (showScore ? '위 = 구름양(%), 아래 띠 = 관측 지수, 파란 기둥 = 강수량. 칸을 눌러 그 시각으로.'
           : '위 숫자가 그 시각 구름양(%), 파란 기둥이 강수량입니다.')
         : '칸을 누르면 그 시각 기준으로 바뀝니다. 막대에 올리면 구름·강수·관측 지수, 파란 기둥은 강수량입니다.';
       /* v3.138 — 한 줄에 다 넣다 보니 넓은 화면에서 안내와 버튼이 겹쳤습니다(1024·1280 감사).
@@ -2339,7 +2339,7 @@
       }).join('');
       const band = nightBandHtml(c, o, false);
       return '<div class="target-item" data-obj="' + esc(o.id) + '" role="button" tabindex="0">' +
-        '<div><strong>' + esc(o.name) + '</strong> <span class="type-tag t-' + esc(o.type.replace(/ /g, '-')) + '">' + esc(o.type) + '</span>' +
+        '<div><strong>' + esc(o.name) + '</strong> <span class="type-tag t-' + esc(o.type.replace(/ /g, '-')) + '">' + esc(o.type) + '</span> ' +
         '<span class="state-tag">' + esc(r.state) + '</span>' +
         '<div class="t-sub">' + esc(o.brief) + '</div>' +
         (flags ? '<div class="t-flags">' + flags + '</div>' : '') + '</div>' +
@@ -10777,7 +10777,10 @@
      · 스크롤 내린 머리말 옅은 그림자(층 나눔) · 데스크톱 레일 높이 63 → 65px(머리말 65px 와 정합). */
   /* v3.222 — 16시 대규모 업데이트: 도감 서브탭 768·1024에서 「🎯 퀴즈」 숨김 해소(4열 격자)
      · 모바일 판 라이브 슬라이더(방위·고도·시야) 누름 높이 8 → 30px · 안내 문구 11차 다듬기(12줄 776 → 701자, 9.7%↓). */
-  const APP_PATCH = '136';
+  /* v3.227 — 04시 대규모 업데이트: 「오늘 밤」 추천 천체 카드가 내용 최소 너비에 밀려 잘리던 것
+     (360 49px · 390 19px · 768 41px · 1024 65px) 해소 · 라이브 센서 버튼 「부드럽게」 3px 넘침 0
+     · 안내 문구 16차 다듬기(8줄 577 → 505자, 12.5%↓). */
+  const APP_PATCH = '137';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

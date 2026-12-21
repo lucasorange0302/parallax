@@ -130,7 +130,7 @@ html[data-layout="desktop"] .best-nights { grid-template-columns: 1fr; gap: 9px;
 html[data-layout="desktop"] .best-night { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px; padding: 13px 16px; }
 html[data-layout="desktop"] .best-night .bn-btn { grid-column: 2; grid-row: 1 / 4; width: auto; padding: 9px 16px; align-self: center; }
 html[data-layout="desktop"] .bn-score { font-size: 1.6rem; }
-html[data-layout="desktop"] .target-list { grid-template-columns: 1fr 1fr; gap: 9px; }
+html[data-layout="desktop"] .target-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }   /* v3.227 — 1fr 1fr 는 내용 최소 너비로 768·1024 에서 카드가 패널 밖에서 잘렸음 */
 html[data-layout="desktop"] .target-item { padding: 12px 15px; }
 
 /* ------------------------------------------------------- 라이브 하늘 뷰 */

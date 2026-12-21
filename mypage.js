@@ -274,8 +274,8 @@ window.SkyMypage = (function () {
     if (!list) return;
     tabHtml();
     if (!user()) {
-      list.innerHTML = '<p class="mp-empty">로그인하면 내가 쓴 게시글 · 하늘 사진 · 댓글이 여기에 모입니다. ' +
-        '「⏳ 검토 대기 중」인 글도 내 계정에서는 보입니다.</p>' +
+      list.innerHTML = '<p class="mp-empty">로그인하면 내 게시글·하늘 사진·댓글이 여기에 모입니다. ' +
+        '「⏳ 검토 대기 중」인 글도 내 계정에서 보입니다.</p>' +
         '<div class="mp-acts"><button class="btn btn-primary btn-sm" type="button" data-au-in="1">로그인 · 회원가입</button></div>';
       return;
     }

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.221 → v3.226 — 「도감 서브탭 768·1024 퀴즈 탭 숨김 해소 · 모바일 라이브 슬라이더 손끝 30px · 안내 문구 11차」
+"""🚀 PARALLAX v3.221 → v3.227 — 「도감 서브탭 768·1024 퀴즈 탭 숨김 해소 · 모바일 라이브 슬라이더 손끝 30px · 안내 문구 11차」
 
   16시 회차(2026-12-21). 20화면 × 5기기 실측에서 찾은 태블릿 도감 탭 가림과 폰 라이브 슬라이더 손끝 문제를 고쳤습니다.
     ① 📚 도감 서브탭(621~1179px 데스크톱 판): `.cat-tabs` 가 한 줄 가로 스크롤(854px)이라 768(726)·1024(702)에서
@@ -40,7 +40,7 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.226 안내 문구 11차 (평문 기준 글자 수)
+# v3.227 안내 문구 11차 (평문 기준 글자 수)
 NEW_COPY = [
     ('liveHelp', '끌거나 북·동·남·서·천정 버튼으로 돌려 보세요. 센서는 HTTPS에서만, iOS는 권한 허용 필요.', 56),
     ('ltc-note', '0~11시는 그 밤의 다음 날 새벽입니다. 다이얼 한 바퀴로 자정을 지나 다음 날로 이어집니다.', 53),
@@ -82,10 +82,10 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.226 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.227 (APP_PATCH 135 · RELEASE 39)',
+       "const APP_PATCH = '137'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.0', "var VERSION = '2026-12-22.0'" in sw)
+    ok('A2 캐시 2026-12-22.1', "var VERSION = '2026-12-22.1'" in sw)
     ok('A3 layout-desktop.css — 1179px 이하 4열 격자 · cat-tab 44px·가운데·두 줄 · cat-tab-num 숨김',
        '@media (max-width: 1179px)' in ld
        and 'html[data-layout="desktop"] .cat-tabs {\n    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr;\n    gap: 6px; width: 100%; overflow: visible;\n  }' in ld
@@ -108,19 +108,19 @@ def part_a():
        and '연결선은 Stellarium 현대 IAU 그림, 좌표·등급은 J2000 카탈로그. ‘가장 밝은 별’은 겉보기 등급이 가장 낮은 별입니다.' in app
        and '나침반이 흔들려도 자이로가' not in app and '아이폰 나침반(자북) 값' not in app
        and 'IAU 별자리 그림, 좌표·등급은 J2000 카탈로그입니다' not in app, '')
-    ok('A7 README 첫 절이 2026-12-21 16시 v3.226',
-       readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:8000], readme[:60])
-    ok('A8 data-notices.js — v3.226 · 공지 197개 · 2026-12-21 생성',
+    ok('A7 README 첫 절이 2026-12-21 16시 v3.227',
+       readme.lstrip().startswith('## 2026-12-22 04시') and '「v3.227」' in readme[:8000], readme[:60])
+    ok('A8 data-notices.js — v3.227 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
+       and re.search(r'생성 2026-12-22 · 199개', ntc) is not None and ntc.count('"i": ') == 199,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.226' % f, '>PARALLAX v3.226</p>' in html)
-    ok('A10 단일 파일판 — 새 문구(정적·동적) · 판 v3.226 · APP_PATCH 135 (layout-*.css 는 단일 파일에 안 들어감 — styles.css 만 인라인)',
+        ok('A9 %s 표기 v3.227' % f, '>PARALLAX v3.227</p>' in html)
+    ok('A10 단일 파일판 — 새 문구(정적·동적) · 판 v3.227 · APP_PATCH 135 (layout-*.css 는 단일 파일에 안 들어감 — styles.css 만 인라인)',
        '센서는 HTTPS에서만, iOS는 권한 허용 필요.' in single and '새 판마다 늘어납니다.' in single
        and '대표·외계행성 76·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.' in single
-       and "APP_PATCH = '136'" in single and '>PARALLAX v3.226</p>' in single, '')
+       and "APP_PATCH = '137'" in single and '>PARALLAX v3.227</p>' in single, '')
     ok('A11 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic

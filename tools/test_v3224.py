@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.223 → v3.226 — 「오늘 밤 남은 11px 미만 글자 33 → 0개 · 시각별 관측 지수 13칸·「지금」 버튼 44px 손끝 · 안내 문구 13차 다듬기」
+"""🚀 PARALLAX v3.223 → v3.227 — 「오늘 밤 남은 11px 미만 글자 33 → 0개 · 시각별 관측 지수 13칸·「지금」 버튼 44px 손끝 · 안내 문구 13차 다듬기」
 
   21시 회차(2026-12-21). 20화면 × 5기기 실측에서 남아 있던 「오늘 밤」 화면의 11px 미만 글자 33개(390)와
   시각별 관측 지수 13칸(.cc-sc)의 32px 높이를 올렸습니다.
@@ -39,14 +39,14 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.226 안내 문구 13차 (평문 기준 글자 수) — DOM·소스에서 읽는 키와 기대 문장·길이
+# v3.227 안내 문구 13차 (평문 기준 글자 수) — DOM·소스에서 읽는 키와 기대 문장·길이
 NEW_COPY = [
-    ('calendar-sub', '한국천문연구원(KASI)·IMO·NASA 일정. 시각은 한국 표준시(KST). 달력에서 날짜를 누르면 그날 밤으로 갑니다.', 68),
+    ('calendar-sub', '한국천문연구원(KASI)·IMO·NASA 일정. 시각은 한국 표준시(KST). 날짜를 누르면 그날 밤으로 갑니다.', 63),
     ('records-sub', '크기를 같은 축척 그림으로 견줍니다. 카드를 누르면 펼쳐지고, 하늘의 천체는 🎯로 방향 안내.', 52),
     ('notices-sub', '2026년 11월 26일 이후 변경을 버전별로. 최신이 맨 위, 카드를 누르면 변경이 열립니다.', 53),
     ('mn-foot', '설명이 부족하면 더보기 → 💬 사용자 피드백으로 알려 주세요. 바로 고칩니다.', 43),
     ('mn-lic-note', '최종 확인 2026.12.22 · 잘못된 표기는 「사용자 피드백」으로 알려 주시면 바로 고칩니다.', 54),
-    ('cloud-hover', '위 숫자 = 그 시각 구름양(%), 아래 띠 = 관측 지수, 파란 기둥 = 강수량. 칸을 눌러 그 시각으로.', 60),
+    ('cloud-hover', '위 = 구름양(%), 아래 띠 = 관측 지수, 파란 기둥 = 강수량. 칸을 눌러 그 시각으로.', 52),
     ('cloud-desk', '칸을 누르면 그 시각 기준으로 바뀝니다. 막대에 올리면 구름·강수·관측 지수, 파란 기둥은 강수량입니다.', 58),
     ('site-wx-title', '관측 지수는 그 명소의 Bortle(광공해)·달·어두운 시간·구름을 세는 0~100점입니다(60점 이상 「관측 좋음」).', 67),
     ('moon-note', '달은 가장 밝은 대상이라 암순응을 크게 방해합니다. 달이 뜬 밤에는 은하수·성운 대신 달 크레이터와 행성에 집중하세요.', 66),
@@ -80,10 +80,10 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
     nc = (ROOT / 'night-card.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.226 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.227 (APP_PATCH 135 · RELEASE 39)',
+       "const APP_PATCH = '137'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.0', "var VERSION = '2026-12-22.0'" in sw)
+    ok('A2 캐시 2026-12-22.1', "var VERSION = '2026-12-22.1'" in sw)
     ok('A3 styles.css — .cc-sc 높이 44px·.70rem · .cc-score-note·.hour-now·.flag·.top3-order·top3-note·score-basis .70rem · 820·560 미디어 44px/.70rem',
        '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in css
        and css.count('.cc-sc { height: 44px; font-size: .70rem; }') == 2
@@ -107,16 +107,16 @@ def part_a():
     miss_new = [t for _, t, _ in NEW_COPY if t not in plain_src]
     old_hit = [x for x in OLD_PHRASES if x in plain_src]
     ok('A5 안내 문구 13차 — 12줄 새 문장(index·app·night-card) · 옛 문구 12개 사라짐', not miss_new and not old_hit, {'miss': miss_new[:3], 'old': old_hit[:3]})
-    ok('A6 README 첫 절이 2026-12-21 21시 v3.226',
-       readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:8000], readme[:60])
-    ok('A7 data-notices.js — v3.226 · 공지 197개 · 2026-12-21 생성',
+    ok('A6 README 첫 절이 2026-12-21 21시 v3.227',
+       readme.lstrip().startswith('## 2026-12-22 04시') and '「v3.227」' in readme[:8000], readme[:60])
+    ok('A7 data-notices.js — v3.227 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.224"') == 1 and ntc.count('"v": "3.223"') == 1
-       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
+       and re.search(r'생성 2026-12-22 · 199개', ntc) is not None and ntc.count('"i": ') == 199,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A8 %s 표기 v3.226' % f, '>PARALLAX v3.226</p>' in html)
-    ok('A9 단일 파일판 — 새 문구(정적·동적) · .cc-sc 44px/.70rem · 「지금」 44px · 판 v3.226 · APP_PATCH 135',
+        ok('A8 %s 표기 v3.227' % f, '>PARALLAX v3.227</p>' in html)
+    ok('A9 단일 파일판 — 새 문구(정적·동적) · .cc-sc 44px/.70rem · 「지금」 44px · 판 v3.227 · APP_PATCH 135',
        '한국천문연구원(KASI)·IMO·NASA 일정.' in single and '크기를 <b>같은 축척 그림</b>으로 견줍니다.' in single
        and '카드를 누르면 변경이 열립니다.' in single and '설명이 부족하면' in single
        and '달은 가장 밝은 대상이라 암순응을 크게 방해합니다.' in single
@@ -124,7 +124,7 @@ def part_a():
        and '고르면 사진 앱에 들어갑니다.' in single and '길게 눌러도 저장됩니다.' in single
        and '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in single
        and '.cc-sc { height: 44px; font-size: .70rem; }' in single
-       and "APP_PATCH = '136'" in single and '>PARALLAX v3.226</p>' in single, '')
+       and "APP_PATCH = '137'" in single and '>PARALLAX v3.227</p>' in single, '')
     ok('A11 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic
@@ -223,7 +223,8 @@ def part_today_fonts(br, base):
                btn)
             fonts = J(pg.evaluate(FONT_JS, ['.data-table th', '.flag', '.hour-now', '.term', '.top3-order', '.top3-note', '.region-hint', '.cc-score-note', '.night-seg span']))
             bad = {k: v for k, v in fonts.items() if not v or v[0] < 11.2 - 0.01}
-            if fonts.get('.cc-score-note') is None: bad.pop('.cc-score-note', None)   # v3.226 — 예보 429면 지수 안내 줄 없음
+            if fonts.get('.cc-score-note') is None: bad.pop('.cc-score-note', None)   # v3.227 — 예보 429면 지수 안내 줄 없음
+            if fonts.get('.hour-now') is None: bad.pop('.hour-now', None)   # v3.227 — 05시처럼 밤 시각 칸 밖이면 「지금」 배지 없음
             ok('B4 390 남은 작은 라벨 — 표 머리·달빛 주의·「지금」 배지·용어·추천 순서·안내·밤 띠 모두 11.2px 이상',
                not bad, {'fonts': fonts, 'bad': bad})
         if w == 1280:
@@ -277,7 +278,7 @@ def part_copy(br, base):
     lens = {k: len(got.get(k, '')) for k, _, _ in NEW_COPY}
     # 390(모바일)에는 cloud-desk 가 없으므로 그 줄은 1280 데스크톱에서 확인한다
     mobile_keys = ['calendar-sub', 'records-sub', 'notices-sub', 'mn-foot', 'mn-lic-note', 'cloud-hover']
-    cloud_missing = not got.get('cloud-hover')   # v3.226 — Open-Meteo 429(일일 한도)이면 구름 안내가 없을 수 있음
+    cloud_missing = not got.get('cloud-hover')   # v3.227 — Open-Meteo 429(일일 한도)이면 구름 안내가 없을 수 있음
     bad = [(k, lens[k], w) for k, t, w in NEW_COPY if k in mobile_keys and not (k == 'cloud-hover' and cloud_missing) and (got.get(k) != t or lens[k] != w)]
     ok('C1 390 안내 문구 13차 — 소스·모바일 화면 6줄이 새 문장·글자 수 그대로(달력·기록관·공지·더보기 발치·라이선스 발치·구름 안내; 예보 429면 구름 안내 생략)',
        not bad and all(got.get(k) for k in mobile_keys if not (k == 'cloud-hover' and cloud_missing)), bad[:4] or {k: lens[k] for k in mobile_keys})

@@ -637,13 +637,14 @@ body.red .culture-mini[aria-pressed="true"] {
 
 .tier-tab.is-active { background: var(--accent); color: #1a1408; border-color: var(--accent); }
 .tier-tab svg { width: 15px; height: 15px; }
-.target-list { display: grid; gap: 8px; }
+.target-list { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 8px; }   /* v3.227 — 1fr 는 내용 최소 너비에 밀려 카드가 패널 밖에서 잘렸음(360 49 · 390 19 · 768 41 · 1024 65px) */
 .target-item {
-  display: grid; grid-template-columns: 1fr auto; gap: 4px 12px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; min-width: 0;   /* v3.227 — minmax(0,1fr) · min-width 0 으로 내용 최소 너비가 칸을 넓히지 않게 */
   padding: 11px 13px; border-radius: 12px;
   background: rgba(255, 255, 255, .035); border: 1px solid var(--border);
   cursor: pointer; transition: background .16s, border-color .16s;
 }
+.target-item .state-tag { margin-left: 0; }   /* v3.227 — 타입 배지와 상태 배지 사이 공백으로 줄바꿈 허용(좁은 칸에서 배지가 옆 칸을 밀지 않게) */
 @media (hover: hover) and (pointer: fine) {
 .target-item:hover{ background: rgba(255, 255, 255, .065); border-color: var(--border-hi); }
 }
@@ -3258,7 +3259,7 @@ body.red .ver-now { color: #1a0402; }
   background: rgba(255, 255, 255, .05); border: 1px solid var(--border);
 }
 .sens-btn {
-  flex: 1 1 0; min-height: 44px; min-width: 44px; padding: 3px 8px; border-radius: 99px;   /* v3.216 — 30 → 44px · v3.217 min-width */
+  flex: 1 1 auto; min-height: 44px; min-width: 44px; padding: 3px 6px; border-radius: 99px;   /* v3.216 — 30 → 44px · v3.217 min-width · v3.227 — flex-basis 0 → auto · 좌우 8 → 6px(「부드럽게」 글자 넘침 0) */
   border: 0; background: none; color: var(--muted); cursor: pointer;
   font: 700 .70rem var(--font); white-space: nowrap; transition: all .16s;
 }

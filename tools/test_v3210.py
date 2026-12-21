@@ -67,9 +67,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.210 (APP_PATCH 120 · RELEASE 39)',
-       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '137'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-22.0'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-22.1'" in sw)
 
     ok('A3 layout-desktop.css — ≤1160 머리말 줄바꿈 · 주 메뉴 아랫줄 전폭 · 레일 top 113px · scroll-padding 135px',
        '@media (max-width: 1160px) {' in ld
@@ -121,18 +121,18 @@ def part_a():
 
     ok('A10 data-notices.js — v3.210 · 공지 183개 · 2026-12-20 생성',
        ntc.count('"v": "3.210"') == 1 and ntc.count('"v": "3.209"') == 1
-       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
+       and re.search(r'생성 2026-12-22 · 199개', ntc) is not None and ntc.count('"i": ') == 199,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.210' % f, '>PARALLAX v3.226</p>' in html)
+        ok('A11 %s 표기 v3.210' % f, '>PARALLAX v3.227</p>' in html)
 
     ok('A12 단일 파일판 — aria-pressed·aria-live·전환·판 v3.210',
        'aria-pressed' in single and 'aria-live="polite"' in single
        and 'v3.210 — 마우스가 있는 넓은 화면에서' in single
-       and "APP_PATCH = '136'" in single and '>PARALLAX v3.226</p>' in single, '')
+       and "APP_PATCH = '137'" in single and '>PARALLAX v3.227</p>' in single, '')
 
-    ok('A13 README 첫 절이 12시 v3.210', readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:3000], readme[:60])
+    ok('A13 README 첫 절이 12시 v3.210', readme.lstrip().startswith('## 2026-12-22 04시') and '「v3.227」' in readme[:3000], readme[:60])
 
     ok('A14 일정·정보 최종 확인일 2026.12.22 그대로 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
