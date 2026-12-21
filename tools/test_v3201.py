@@ -131,16 +131,16 @@ def part_a():
     spc = (ROOT / 'space-ui.js').read_text(encoding='utf-8')
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.201', "const APP_PATCH = '134'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.201', "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.6', "var VERSION = '2026-12-21.8'" in sw)
+    ok('A2 캐시 2026-12-19.6', "var VERSION = '2026-12-21.9'" in sw)
     ok('A3 styles.css — v3.201 문장 속 링크 밑줄·손끝 30px 규칙',
        '.step p a, .source-list a, .explain p a {' in css
-       and 'padding: 8.5px 2px; margin: -8.5px -2px;' in css
+       and 'padding: 15.5px 9px; margin: -15.5px -9px;' in css
        and 'text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px;' in css
        and '.inline-link::after, .link-btn::after {' in css
-       and "content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 30px;" in css
-       and 'a.src-link { padding: 9.5px 3px; margin: -9.5px -3px; }' in css, '')
+       and "content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px;" in css
+       and 'a.src-link { position: relative; z-index: 1; padding: 16.5px 3px; margin: -16.5px -3px; }' in css, '')
     ok('A4 styles.css — v3.201 13칸 지수 격자 폭 24px 규칙',
        '.cc-cols, .cc-scores { gap: 2px; }' in css
        and 'html[data-layout="mobile"] .panel.cloud-panel { padding-left: 11px; padding-right: 11px; }' in css
@@ -174,22 +174,22 @@ def part_a():
     ok("A9 소스 — 동적 단위 문자열( + ' km' · ' km/s' · ' 광년') 0", dyn == [], dyn[:4])
     ok('A10 data-notices.js — 역사 기록은 그대로 (v3.202 · 공지 174개)',
        ntc.count('"v": "3.201"') == 1 and ntc.count('"v": "3.200"') == 1
-       and re.search(r'생성 2026-12-21 · 196개', ntc) is not None
-       and ntc.count('"i": ') == 196, ntc.count('"i": '))
+       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None
+       and ntc.count('"i": ') == 197, ntc.count('"i": '))
     ok('A11 단일 파일판 — 같은 규칙·문구',
        '.step p a, .source-list a, .explain p a {' in single
        and '.inline-link::after, .link-btn::after {' in single
-       and 'a.src-link { padding: 9.5px 3px; margin: -9.5px -3px; }' in single
+       and 'a.src-link { position: relative; z-index: 1; padding: 16.5px 3px; margin: -16.5px -3px; }' in single
        and '.cc-cols, .cc-scores { gap: 2px; }' in single
        and "t.closest('.search-box')" in single
        and '<span>관측 지수</span><strong>' in single
        and "formula: '500 법칙: t = 500 / f · NPF: t = (35N + 30p) / (f·cos δ)'" in single, '')
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.201' % f, '>PARALLAX v3.224</p>' in html)
-    ok('A13 단일 파일판 표기 v3.201', '>PARALLAX v3.224</p>' in single)
+        ok('A12 %s 표기 v3.201' % f, '>PARALLAX v3.225</p>' in html)
+    ok('A13 단일 파일판 표기 v3.201', '>PARALLAX v3.225</p>' in single)
     ok('A14 README 첫 절이 14시 v3.201',
-       readme.lstrip().startswith('## 2026-12-21 21시') and '「v3.224」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:3000], readme[:60])
 
 
 # ---------------------------------------------------------------- B. 390 실측
@@ -225,12 +225,12 @@ def part_390(br, base):
     gh = J(pg.evaluate(LINKHIT, '#beginnerSteps .step p a'))
     gih = J(pg.evaluate(LINKHIT, '#beginnerSteps .step .inline-link'))
     ok('B2 가이드 문장 속 링크 「오늘 밤」·「관측 로그」 — 밑줄 · 높이 13 → 30px',
-       len(ga) == 3 and all(x['h'] == 30 and x['deco'] == 'underline' for x in ga)
-       and all(x['hitH'] >= 30 for x in gh), {'ga': ga, 'hit': [x['hitH'] for x in gh]})
+       len(ga) == 3 and all(x['h'] == 44 and x['deco'] == 'underline' for x in ga)
+       and all(x['hitH'] >= 44 for x in gh), {'ga': ga, 'hit': [x['hitH'] for x in gh]})
     ok('B2b 가이드 「레드라이트 모드」(.inline-link) — 밑줄 · 보이는 21px 그대로, 누름 면 21 → 30px',
        len(gi) == 1 and gi[0]['h'] == 21 and gi[0]['deco'] == 'underline'
-       and gi[0]['afterH'] == '30px' and gi[0]['afterPos'] == 'absolute'
-       and gih and gih[0]['hitH'] >= 30, {'gi': gi, 'hit': gih})
+       and gi[0]['afterH'] == '44px' and gi[0]['afterPos'] == 'absolute'
+       and gih and gih[0]['hitH'] >= 44, {'gi': gi, 'hit': gih})
     errs.clear()
     ctx.close()
 
@@ -242,7 +242,7 @@ def part_390(br, base):
     ca = J(pg.evaluate(LINKINFO, '#calendar .source-list a'))
     ch = J(pg.evaluate(LINKHIT, '#calendar .source-list a'))
     ok('B3 달력 자료 출처 「Open-Meteo」 — 밑줄 · 13 → 30px',
-       len(ca) == 1 and ca[0]['h'] == 30 and ca[0]['deco'] == 'underline' and ch and ch[0]['hitH'] >= 30,
+       len(ca) == 1 and ca[0]['h'] == 44 and ca[0]['deco'] == 'underline' and ch and ch[0]['hitH'] >= 44,
        {'ca': ca, 'hit': ch})
     errs.clear()
     pg.evaluate("location.hash = '#lab'"); pg.wait_for_timeout(900)
@@ -250,7 +250,7 @@ def part_390(br, base):
     la = J(pg.evaluate(LINKINFO, '#lab .explain p a'))
     lh = J(pg.evaluate(LINKHIT, '#lab .explain p a'))
     ok('B3b 촬영·광학 계산기 「원리」 링크 — 밑줄 · 13 → 30px',
-       len(la) >= 1 and all(x['h'] == 30 and x['deco'] == 'underline' for x in la) and lh and all(x['hitH'] >= 30 for x in lh),
+       len(la) >= 1 and all(x['h'] == 44 and x['deco'] == 'underline' for x in la) and lh and all(x['hitH'] >= 44 for x in lh),
        {'la': la, 'hit': lh})
     errs.clear()
     ctx.close()
@@ -263,7 +263,7 @@ def part_390(br, base):
     sl = J(pg.evaluate(LINKINFO, '#cloudPanel .src-link'))
     sh = J(pg.evaluate(LINKHIT, '#cloudPanel .src-link'))
     ok('B4a 오늘 밤 구름 예보 출처 「Open-Meteo」 — 21 → 30px',
-       len(sl) == 1 and sl[0]['h'] == 30 and sh and sh[0]['hitH'] >= 30, {'sl': sl, 'hit': sh})
+       len(sl) == 1 and sl[0]['h'] == 44 and sh and sh[0]['hitH'] >= 44, {'sl': sl, 'hit': sh})
     try:
         pg.wait_for_selector('#cloudChart .cc-sc', timeout=8000)
     except Exception:
@@ -352,8 +352,8 @@ def part_red(br, base):
     ga = J(pg.evaluate(LINKINFO, '#beginnerSteps .step p a'))
     gi = J(pg.evaluate(LINKINFO, '#beginnerSteps .step .inline-link'))
     ok('C1 레드라이트 · 가이드 문장 속 링크 — 밑줄 · 30px (「레드라이트 모드」 누름 면 30)',
-       red and len(ga) == 3 and all(x['h'] == 30 and x['deco'] == 'underline' for x in ga)
-       and gi and gi[0]['h'] == 21 and gi[0]['deco'] == 'underline' and gi[0]['afterH'] == '30px', {'red': red})
+       red and len(ga) == 3 and all(x['h'] == 44 and x['deco'] == 'underline' for x in ga)
+       and gi and gi[0]['h'] == 21 and gi[0]['deco'] == 'underline' and gi[0]['afterH'] == '44px', {'red': red})
     errs.clear()
     pg.evaluate("location.hash = '#today'"); pg.wait_for_timeout(1400)
     try:
@@ -409,13 +409,13 @@ def part_widths(br, base):
             lb = J(pg.evaluate(LINKINFO, '#controlPanel .link-btn'))
             lbh = J(pg.evaluate(LINKHIT, '#controlPanel .link-btn'))
             ok('D %dx%d 「위경도 직접 입력」 — 보이는 19px 그대로, 누름 면 19 → 30px (::after)' % (w, h),
-               len(lb) == 1 and lb[0]['h'] == 19 and lb[0]['afterH'] == '30px' and lb[0]['afterPos'] == 'absolute'
-               and lbh and lbh[0]['hitH'] >= 30, {'lb': lb, 'hit': lbh})
+               len(lb) == 1 and lb[0]['h'] == 19 and lb[0]['afterH'] == '44px' and lb[0]['afterPos'] == 'absolute'
+               and lbh and lbh[0]['hitH'] >= 44, {'lb': lb, 'hit': lbh})
             pg.evaluate("location.hash = '#guide'"); pg.wait_for_timeout(800)
             gi = J(pg.evaluate(LINKINFO, '#beginnerSteps .step .inline-link'))
             gih = J(pg.evaluate(LINKHIT, '#beginnerSteps .step .inline-link'))
             ok('D %dx%d 「레드라이트 모드」 — 보이는 21px 그대로, 누름 면 30px' % (w, h),
-               len(gi) == 1 and abs(gi[0]['h'] - 21.3) < 0.6 and gi[0]['afterH'] == '30px' and gih and gih[0]['hitH'] >= 30,
+               len(gi) == 1 and abs(gi[0]['h'] - 21.3) < 0.6 and gi[0]['afterH'] == '44px' and gih and gih[0]['hitH'] >= 44,
                {'gi': gi, 'hit': gih})
             pg.evaluate("location.hash = '#catalog'"); pg.wait_for_timeout(700)
             f1 = click_searchbox_top(pg, '#catalog .search-box')

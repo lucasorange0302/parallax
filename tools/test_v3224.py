@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.223 → v3.224 — 「오늘 밤 남은 11px 미만 글자 33 → 0개 · 시각별 관측 지수 13칸·「지금」 버튼 44px 손끝 · 안내 문구 13차 다듬기」
+"""🚀 PARALLAX v3.223 → v3.225 — 「오늘 밤 남은 11px 미만 글자 33 → 0개 · 시각별 관측 지수 13칸·「지금」 버튼 44px 손끝 · 안내 문구 13차 다듬기」
 
   21시 회차(2026-12-21). 20화면 × 5기기 실측에서 남아 있던 「오늘 밤」 화면의 11px 미만 글자 33개(390)와
   시각별 관측 지수 13칸(.cc-sc)의 32px 높이를 올렸습니다.
@@ -39,7 +39,7 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.224 안내 문구 13차 (평문 기준 글자 수) — DOM·소스에서 읽는 키와 기대 문장·길이
+# v3.225 안내 문구 13차 (평문 기준 글자 수) — DOM·소스에서 읽는 키와 기대 문장·길이
 NEW_COPY = [
     ('calendar-sub', '한국천문연구원(KASI)·IMO·NASA 일정. 시각은 한국 표준시(KST). 달력에서 날짜를 누르면 그날 밤으로 갑니다.', 68),
     ('records-sub', '크기를 같은 축척 그림으로 견줍니다. 카드를 누르면 펼쳐지고, 하늘의 천체는 🎯로 방향 안내.', 52),
@@ -80,10 +80,10 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
     nc = (ROOT / 'night-card.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.224 (APP_PATCH 134 · RELEASE 39)',
-       "const APP_PATCH = '134'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.225 (APP_PATCH 135 · RELEASE 39)',
+       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.8', "var VERSION = '2026-12-21.8'" in sw)
+    ok('A2 캐시 2026-12-21.9', "var VERSION = '2026-12-21.9'" in sw)
     ok('A3 styles.css — .cc-sc 높이 44px·.70rem · .cc-score-note·.hour-now·.flag·.top3-order·top3-note·score-basis .70rem · 820·560 미디어 44px/.70rem',
        '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in css
        and css.count('.cc-sc { height: 44px; font-size: .70rem; }') == 2
@@ -107,16 +107,16 @@ def part_a():
     miss_new = [t for _, t, _ in NEW_COPY if t not in plain_src]
     old_hit = [x for x in OLD_PHRASES if x in plain_src]
     ok('A5 안내 문구 13차 — 12줄 새 문장(index·app·night-card) · 옛 문구 12개 사라짐', not miss_new and not old_hit, {'miss': miss_new[:3], 'old': old_hit[:3]})
-    ok('A6 README 첫 절이 2026-12-21 21시 v3.224',
-       readme.lstrip().startswith('## 2026-12-21 21시') and '「v3.224」' in readme[:8000], readme[:60])
-    ok('A7 data-notices.js — v3.224 · 공지 196개 · 2026-12-21 생성',
+    ok('A6 README 첫 절이 2026-12-21 21시 v3.225',
+       readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:8000], readme[:60])
+    ok('A7 data-notices.js — v3.225 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.224"') == 1 and ntc.count('"v": "3.223"') == 1
-       and re.search(r'생성 2026-12-21 · 196개', ntc) is not None and ntc.count('"i": ') == 196,
+       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A8 %s 표기 v3.224' % f, '>PARALLAX v3.224</p>' in html)
-    ok('A9 단일 파일판 — 새 문구(정적·동적) · .cc-sc 44px/.70rem · 「지금」 44px · 판 v3.224 · APP_PATCH 134',
+        ok('A8 %s 표기 v3.225' % f, '>PARALLAX v3.225</p>' in html)
+    ok('A9 단일 파일판 — 새 문구(정적·동적) · .cc-sc 44px/.70rem · 「지금」 44px · 판 v3.225 · APP_PATCH 135',
        '한국천문연구원(KASI)·IMO·NASA 일정.' in single and '크기를 <b>같은 축척 그림</b>으로 견줍니다.' in single
        and '카드를 누르면 변경이 열립니다.' in single and '설명이 부족하면' in single
        and '달은 가장 밝은 대상이라 암순응을 크게 방해합니다.' in single
@@ -124,7 +124,7 @@ def part_a():
        and '고르면 사진 앱에 들어갑니다.' in single and '길게 눌러도 저장됩니다.' in single
        and '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in single
        and '.cc-sc { height: 44px; font-size: .70rem; }' in single
-       and "APP_PATCH = '134'" in single and '>PARALLAX v3.224</p>' in single, '')
+       and "APP_PATCH = '135'" in single and '>PARALLAX v3.225</p>' in single, '')
     ok('A11 최종 확인일 2026.12.21 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and '최종 확인 2026.12.21 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-21';" in lic

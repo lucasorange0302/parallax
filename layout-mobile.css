@@ -242,7 +242,7 @@ html[data-layout="mobile"] .target-item strong { font-size: .88rem; }
 html[data-layout="mobile"] .live-panel { padding: 10px; }
 html[data-layout="mobile"] .live-stage { aspect-ratio: 3 / 4; max-height: 58vh; max-height: 58dvh; border-radius: 14px; }
 html[data-layout="mobile"] .live-hud-top { top: 8px; left: 8px; right: 8px; gap: 4px; }
-html[data-layout="mobile"] .live-chip { font-size: .66rem; padding: 3px 8px; }
+html[data-layout="mobile"] .live-chip { font-size: .70rem; padding: 3px 8px; }
 html[data-layout="mobile"] .live-controls {
   grid-template-columns: 1fr; gap: 10px; padding: 10px; margin-top: 10px;
 }
@@ -388,7 +388,7 @@ html[data-layout="mobile"] .space-toast { bottom: 92px; }
 html[data-layout="mobile"] .toast { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); font-size: .8rem; }
 html[data-layout="mobile"] .site-footer { padding: 26px 0 18px; margin-top: 20px; }
 html[data-layout="mobile"] .footer-links { gap: 10px 14px; font-size: .74rem; }
-html[data-layout="mobile"] .footer-note { font-size: .68rem; line-height: 1.6; }
+html[data-layout="mobile"] .footer-note { font-size: .70rem; line-height: 1.6; }
 
 /* 레드라이트 모드에서 경계가 사라지지 않게 */
 html[data-layout="mobile"] body.red .sum-side-row { background: rgba(255, 100, 70, .05); }
@@ -486,7 +486,7 @@ html[data-layout="mobile"] .field-time input { padding-right: 54px; }
 }
 html[data-layout="mobile"] #btnGeo { min-height: 44px; padding: 0 12px; }
 html[data-layout="mobile"] .tab-ico svg { width: 21px; height: 21px; display: block; }
-html[data-layout="mobile"] .tab-txt { white-space: nowrap; font-size: .62rem; letter-spacing: -0.01em; }
+html[data-layout="mobile"] .tab-txt { white-space: nowrap; font-size: .70rem; letter-spacing: -0.01em; }
 
 /* ---------------------------------------------------- 모바일: 라이브 하늘이 메인 */
 html[data-layout="mobile"] main > section[data-view="live"] { padding: 0; border-top: 0; }
@@ -521,7 +521,7 @@ html[data-layout="mobile"] #live .live-quick .lq-btn { min-height: 44px; padding
 /* 320px 처럼 좁은 화면 — 「⚙ 조작 · 🕒 시각 · 🎯 방향 맞추기 · 🧭 추적」 네 개가 여유있게 한 줄에 앉도록 */
 @media (max-width: 400px) {
   html[data-layout="mobile"] #live .live-quick { gap: 6px; max-width: calc(100% - 46px); }
-  html[data-layout="mobile"] #live .live-quick .lq-btn { min-height: 44px; padding: 5px 9px; font-size: .66rem; gap: 3px; }   /* v3.216 — 32 → 44px */
+  html[data-layout="mobile"] #live .live-quick .lq-btn { min-height: 44px; padding: 5px 9px; font-size: .70rem; gap: 3px; }   /* v3.225 — .66rem → .70rem */
 }
 @media (max-width: 360px) {
 html[data-layout="mobile"] #live .live-quick .lq-btn { padding: 5px 7px; font-size: .66rem; }   /* v3.199 — .62rem(9.92px) → .66rem(10.56px) */
@@ -668,7 +668,7 @@ html[data-layout="mobile"] .site-bortles {
   -webkit-mask-image: none; mask-image: none;
 }
 html[data-layout="mobile"] .site-bortles .chip { flex: 0 0 auto; padding: 6px 10px; font-size: .72rem; }
-html[data-layout="mobile"] .site-count { flex: 1 0 100%; margin-left: 0; text-align: right; font-size: .68rem; }
+html[data-layout="mobile"] .site-count { flex: 1 0 100%; margin-left: 0; text-align: right; font-size: .70rem; }
 
 /* ---------------------------------------------- 모바일: 라이브 시간 카드 */
 html[data-layout="mobile"] #live .live-time-card {

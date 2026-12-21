@@ -82,9 +82,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.219 (APP_PATCH 131 · RELEASE 39)',
-       "const APP_PATCH = '134'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-21.8'" in sw)
+    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-21.9'" in sw)
     ok('A3 styles.css — 스크롤바 마감 html scrollbar-width thin · scrollbar-color rgba(255,255,255,.18) transparent · 레드라이트 rgba(255,110,80,.38)',
        'html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; }' in css
        and 'html:has(body.red) { scrollbar-color: rgba(255, 110, 80, .38) transparent; }' in css, '')
@@ -107,20 +107,20 @@ def part_a():
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY)
        and all(x not in idx for x in OLD_PHRASES),
        [x for x in OLD_PHRASES if x in idx][:4])
-    ok('A8 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-21 21시') and '「v3.224」' in readme[:6000], readme[:60])
+    ok('A8 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:6000], readme[:60])
     ok('A9 data-notices.js — v3.220 · 공지 191개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.218"') == 1
-       and re.search(r'생성 2026-12-21 · 196개', ntc) is not None and ntc.count('"i": ') == 196,
+       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.219' % f, '>PARALLAX v3.224</p>' in html)
-    ok('A11 단일 파일판 — 스크롤바 규칙 · labTabs 이름표 · aria-haspopup dialog · 새 문구 · 판 v3.224 · APP_PATCH 131',
+        ok('A10 %s 표기 v3.219' % f, '>PARALLAX v3.225</p>' in html)
+    ok('A11 단일 파일판 — 스크롤바 규칙 · labTabs 이름표 · aria-haspopup dialog · 새 문구 · 판 v3.225 · APP_PATCH 131',
        'scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent' in single
        and 'role="tablist" id="labTabs" aria-label="계산기 탭"' in single
        and 'aria-haspopup="dialog"' in single and 'html:has(body.red)' in single
        and '이 기록은 업데이트 문서(README.md)에서' in single and '끌거나' in single
-       and "APP_PATCH = '134'" in single and '>PARALLAX v3.224</p>' in single, '')
+       and "APP_PATCH = '135'" in single and '>PARALLAX v3.225</p>' in single, '')
     ok('A12 최종 확인일 2026.12.21 — 일정·정보·설명서 라이선스(mn-lic-note) · licenses.js CHECKED 2026-12-21 · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and '최종 확인 2026.12.21 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-21';" in lic

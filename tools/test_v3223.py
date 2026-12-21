@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.222 → v3.224 — 「달력·오늘 밤 칸 숫자 가독성(10.2 → 11.2px · 넓은 화면 12px) · 광량 1~5 눈금·검색 지우기 44px 손끝 · 안내 문구 12차」
+"""🚀 PARALLAX v3.222 → v3.225 — 「달력·오늘 밤 칸 숫자 가독성(10.2 → 11.2px · 넓은 화면 12px) · 광량 1~5 눈금·검색 지우기 44px 손끝 · 안내 문구 12차」
 
   19시 회차(2026-12-21). 20화면 × 5기기 실측에서 찾은 가장 작은 글자(10.24px 달력 칸 숫자)와 남은 작은 누름 표적을 올렸습니다.
     ① 🔎 달력 칸 `.skc-sc`/`.skc-pct` 10.24 → 11.2px · `.skc-d` 11.52 → 12.16px · `.skc-dow` 10.56 → 11.52px ·
@@ -38,7 +38,7 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.224 안내 문구 12차 (평문 기준 글자 수) — DOM 에서 읽는 키와 기대 문장·길이
+# v3.225 안내 문구 12차 (평문 기준 글자 수) — DOM 에서 읽는 키와 기대 문장·길이
 NEW_COPY = [
     ('skc-hint', '칸 색·숫자는 그 밤 관측 지수(0~100). 달 밝기·달이 떠 있던 시간·Bortle·어두운 시간에, 앞 16일은 구름·강수도 반영합니다. 밤 10시에 달이 지평선 아래면 % 대신 뜨는(↑)·지는(↓) 시각, 밤 내내 없으면 달 없음. 누르면 그 밤 「오늘 밤」이 열립니다.', 154),
     ('conLead', '한국 하늘 33~38°N에서 뜨는 IAU 별자리 88개. 카드를 누르면 설명, 🎯를 누르면 라이브 하늘이 그 별자리로 돌아갑니다.', 72),
@@ -81,10 +81,10 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
     nc = (ROOT / 'night-card.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.224 (APP_PATCH 134 · RELEASE 39)',
-       "const APP_PATCH = '134'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.225 (APP_PATCH 135 · RELEASE 39)',
+       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.8', "var VERSION = '2026-12-21.8'" in sw)
+    ok('A2 캐시 2026-12-21.9', "var VERSION = '2026-12-21.9'" in sw)
     ok('A3 styles.css — 달력·오늘 밤 숫자 .70rem · 날짜 .76 · 요일 .72 · 700px 이상 .75·.8·달 26px · 광량 눈금 44 · clear-btn ::after -9px',
        '.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .70rem; }' in css
        and '.skc-d { font-size: .76rem; }' in css and '.skc-dow { font-size: .72rem; }' in css
@@ -111,21 +111,21 @@ def part_a():
        and '88개를 모두 담았습니다' not in app
        and '위 카드를 길게 눌러도 저장됩니다.' in nc
        and '길게 눌러 저장할 수도 있습니다' not in nc, '')
-    ok('A7 README 첫 절이 2026-12-21 21시 v3.224',
-       readme.lstrip().startswith('## 2026-12-21 21시') and '「v3.224」' in readme[:8000], readme[:60])
-    ok('A8 data-notices.js — v3.224 · 공지 196개 · 2026-12-21 생성',
+    ok('A7 README 첫 절이 2026-12-21 21시 v3.225',
+       readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:8000], readme[:60])
+    ok('A8 data-notices.js — v3.225 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-21 · 196개', ntc) is not None and ntc.count('"i": ') == 196,
+       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.224' % f, '>PARALLAX v3.224</p>' in html)
-    ok('A10 단일 파일판 — 새 문구(정적·동적) · .70rem 달력 숫자 · 판 v3.224 · APP_PATCH 134',
+        ok('A9 %s 표기 v3.225' % f, '>PARALLAX v3.225</p>' in html)
+    ok('A10 단일 파일판 — 새 문구(정적·동적) · .70rem 달력 숫자 · 판 v3.225 · APP_PATCH 135',
        '어두운 시간에, 앞 16일은 구름·강수도 반영합니다.' in single and '위 카드를 길게 눌러도 저장됩니다.' in single
        and '88개. 카드를 누르면 설명, <b>🎯</b>를 누르면 라이브 하늘이' in single
        and '.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .70rem; }' in single
        and '.clear-btn::after { content: \'\'; position: absolute; inset: -9px; }' in single
-       and "APP_PATCH = '134'" in single and '>PARALLAX v3.224</p>' in single, '')
+       and "APP_PATCH = '135'" in single and '>PARALLAX v3.225</p>' in single, '')
     ok('A11 최종 확인일 2026.12.21 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and '최종 확인 2026.12.21 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-21';" in lic
