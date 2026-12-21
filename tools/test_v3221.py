@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.220 → v3.222 — 「외계행성 모달·카드 정돈 · 외계행성 갤러리 모항성 주변 안내 · 학습관 단원 수 정합 · 안내 문구 10차」
+"""🚀 PARALLAX v3.220 → v3.223 — 「외계행성 모달·카드 정돈 · 외계행성 갤러리 모항성 주변 안내 · 학습관 단원 수 정합 · 안내 문구 10차」
 
   14시 회차(2026-12-21). 20화면 × 5기기 실측에서 찾은 외계행성·학습관 문제를 고쳤습니다.
     ① 🪐 외계행성 상세 14칸: 줄 높이 86/60 들쭉날쭉 → 모두 같음(360·390 74px · 1280 77px).
@@ -43,7 +43,7 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.222 안내 문구 10차 (평문 기준 글자 수)
+# v3.223 안내 문구 10차 (평문 기준 글자 수)
 NEW_COPY = [
     ('hero-sub', '지역·날짜를 고르면 달 위상·어두운 시간·촬영 설정을 계산합니다.', 36),
     ('fv-note', '다른 지역이면 지역을 고르세요. 고른 지역은 이 기기에만 남습니다.', 37),
@@ -80,10 +80,10 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.222 (APP_PATCH 131 · RELEASE 39)',
-       "const APP_PATCH = '132'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.223 (APP_PATCH 131 · RELEASE 39)',
+       "const APP_PATCH = '133'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.6', "var VERSION = '2026-12-21.6'" in sw)
+    ok('A2 캐시 2026-12-21.7', "var VERSION = '2026-12-21.7'" in sw)
     ok('A3 styles.css — .md-stat min-width:0 · strong text-wrap:balance · .md-stats-exo grid-auto-rows:1fr · line-height 1.35',
        'padding: 8px 11px; min-width: 0; }' in css
        and 'text-wrap: balance; overflow-wrap: anywhere;' in css
@@ -120,20 +120,20 @@ def part_a():
        [x for x in OLD_PHRASES if x in idx][:4])
     ok('A9 index.html — 학습관 머리 「80단원 · 천문 Q&A 100문항 · 실험실 3종」',
        '초등부터 대학 심화까지 80단원, <b>천문 Q&amp;A 100문항</b>, 실험실 3종.' in idx, '')
-    ok('A10 README 첫 절이 2026-12-21 14시 v3.222',
-       readme.lstrip().startswith('## 2026-12-21 16시') and '「v3.222」' in readme[:8000], readme[:60])
-    ok('A11 data-notices.js — v3.222 · 공지 194개 · 2026-12-21 생성',
-       ntc.count('"v": "3.222"') == 1 and ntc.count('"v": "3.221"') == 1
-       and re.search(r'생성 2026-12-21 · 194개', ntc) is not None and ntc.count('"i": ') == 194,
+    ok('A10 README 첫 절이 2026-12-21 14시 v3.223',
+       readme.lstrip().startswith('## 2026-12-21 19시') and '「v3.223」' in readme[:8000], readme[:60])
+    ok('A11 data-notices.js — v3.223 · 공지 195개 · 2026-12-21 생성',
+       ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
+       and re.search(r'생성 2026-12-21 · 195개', ntc) is not None and ntc.count('"i": ') == 195,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.222' % f, '>PARALLAX v3.222</p>' in html)
-    ok('A13 단일 파일판 — md-stats-exo · obj-card.is-exo · 모항성 주변 하늘 사진 · 80단원 · 판 v3.222 · APP_PATCH 131',
+        ok('A12 %s 표기 v3.223' % f, '>PARALLAX v3.223</p>' in html)
+    ok('A13 단일 파일판 — md-stats-exo · obj-card.is-exo · 모항성 주변 하늘 사진 · 80단원 · 판 v3.223 · APP_PATCH 131',
        'md-stats-exo' in single and "' is-exo' : ''" in single
        and '모항성 주변 하늘 사진 불러오는 중…' in single and '행성 자체는 보이지 않습니다' in single
        and '초등부터 대학 심화까지 80단원' in single
-       and "APP_PATCH = '132'" in single and '>PARALLAX v3.222</p>' in single, '')
+       and "APP_PATCH = '133'" in single and '>PARALLAX v3.223</p>' in single, '')
     ok('A14 최종 확인일 2026.12.21 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and '최종 확인 2026.12.21 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-21';" in lic

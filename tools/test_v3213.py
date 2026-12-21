@@ -54,7 +54,7 @@ NEW_COPY = [
     ('g-mat', '돗자리를 깔고 누우면 하늘 절반이 시야에 들어옵니다. 유성우는 복사점만 보지 말고 하늘 전체를 보세요.', 57),
     ('g-log', '본 날짜·장소·대상·느낌을 관측 로그에 남기면 다음에 무엇을 볼지 스스로 알게 됩니다. 그날 찍은 사진도 붙이고(이 기기에만 저장) 파일로 내려받아 보관합니다.', 89),
     ('g-stack', '같은 구도를 20~100장 찍어 무료 앱(Sequator·DeepSkyStacker)으로 평균하면 잡음이 1/√N로 줄어 30장이면 약 5.5배 깨끗해집니다.', 88),
-    ('m-lic-lead', '패럴랙스는 비상업적 학습·포트폴리오 목적의 개인 프로젝트입니다. 광고·구독·유료 판매 없이 외부 자료를 재판매하지 않습니다. 제공 기관·라이선스·원문 링크는 한 창에 모았습니다.', 99),
+    ('m-lic-lead', '패럴랙스는 비상업적 학습·포트폴리오 목적의 개인 프로젝트입니다. 광고·구독·유료 판매 없이 외부 자료를 재판매하지 않습니다. 기관·라이선스·원문 링크는 한 창에 모았습니다.', 96),
 ]
 OLD_PHRASES = [
     '하늘이 완전히 어두워지기까지는 서울 기준 겨울 1시간 30분, 여름 1시간 55분쯤 걸립니다',
@@ -83,9 +83,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.217 (APP_PATCH 123 · RELEASE 39)',
-       "const APP_PATCH = '132'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '133'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-21.6'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-21.7'" in sw)
     ok('A3 views.js — 화면 이름표 20 · document.title 갱신 · #viewAnnounce 알림(첫 show 제외) · 건너뛰기 링크 처리',
        "var LABELS = {" in views and "today: '오늘 밤'" in views and "notices: '공지사항'" in views
        and "var nextTitle = label + ' · ' + baseTitle;" in views and "document.title = nextTitle;" in views
@@ -116,14 +116,14 @@ def part_a():
     plain_idx = re.sub('<[^>]+>', '', idx)
     ok('A9 안내 문구 9줄 새 문장 — index.html 에 그대로 9개 · 옛 문구 9개 사라짐',
        all(t in plain_idx for _, t, _ in NEW_COPY) and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A10 README 첫 절이 19시 v3.217', readme.lstrip().startswith('## 2026-12-21 16시') and '「v3.222」' in readme[:4000], readme[:60])
+    ok('A10 README 첫 절이 19시 v3.217', readme.lstrip().startswith('## 2026-12-21 19시') and '「v3.223」' in readme[:4000], readme[:60])
     ok('A11 data-notices.js — v3.220 · 공지 191개 · 2026-12-20 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-21 · 194개', ntc) is not None and ntc.count('"i": ') == 194,
+       and re.search(r'생성 2026-12-21 · 195개', ntc) is not None and ntc.count('"i": ') == 195,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.217' % f, '>PARALLAX v3.222</p>' in html)
+        ok('A12 %s 표기 v3.217' % f, '>PARALLAX v3.223</p>' in html)
     ok('A13 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
@@ -133,7 +133,7 @@ def part_a():
        and '.ms-search:focus-within, .nt-search:focus-within, .mf-box:focus-within { border-color: var(--accent); }' in single
        and 'html[data-layout="desktop"] select { min-height: 44px; }' in single
        and '<main id="mainContent" tabindex="-1">' in single
-       and "APP_PATCH = '132'" in single and '>PARALLAX v3.222</p>' in single, '')
+       and "APP_PATCH = '133'" in single and '>PARALLAX v3.223</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 건너뛰기 링크
@@ -307,7 +307,7 @@ def part_copy(br, base):
     lens = {k: len(v) for k, v in got.items()}
     tot = sum(lens.values())
     ok('F1 다듬은 안내 9줄 — 782 → %d자(9.9%%↓) · 390 실제 글자 길이가 기대값과 모두 같음' % tot,
-       tot == 688 and all(got.get(k) == t and lens.get(k) == ln for k, t, ln in NEW_COPY),
+       tot == 685 and all(got.get(k) == t and lens.get(k) == ln for k, t, ln in NEW_COPY),
        {'total': tot, 'diff': {k: (lens.get(k), ln) for k, t, ln in NEW_COPY if lens.get(k) != ln}})
     all_txt = ' '.join(got.values())
     ok('F2 숫자·조건·동작 보존 — 1시간 30분·1시간 55분·5분·금성·목성·토성·화성·레굴루스·20~100장·1/√N·30장·5.5배·관측 로그·이 기기에만 저장·비상업적 학습·포트폴리오·라이선스',

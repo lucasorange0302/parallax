@@ -1126,11 +1126,11 @@ body.red .site-link-official:hover{ background: rgba(255, 106, 61, .22); border-
 }
 .lf-scale input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 99px; }
 body.red .lf-scale input[type="range"] { filter: none; }
-.lf-scale-ticks { position: relative; height: 32px; margin: 0; overflow: visible; }   /* v3.199 — 24 → 32 (손끝 크기) */
+.lf-scale-ticks { position: relative; height: 44px; margin: 0; overflow: visible; }   /* v3.199 — 24 → 32 · v3.223 — 32 → 44 (손끝 크기) */
 .lf-tick {
   position: absolute; top: 0; left: calc(10px + (100% - 20px) * var(--t, 0)); transform: translateX(-50%);
   display: inline-flex; align-items: center; justify-content: center;
-  width: 32px; height: 32px; padding: 0; border: 0; background: none;   /* v3.199 — 24 → 32 */
+  width: 44px; height: 44px; padding: 0; border: 0; background: none;   /* v3.199 — 24 → 32 · v3.223 — 32 → 44 */
   color: var(--faint); font-family: inherit; font-size: .68rem; font-weight: 700; line-height: 1;
   font-variant-numeric: tabular-nums; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
@@ -1439,10 +1439,13 @@ h2 { letter-spacing: -0.025em; }
 .chip { min-height: 44px; min-width: 44px; padding: 6px 13px; }   /* v3.216 — 32 → 44px · v3.217 min-width 44 */
 .tier-tab, .lab-tab { min-height: 36px; }
 .clear-btn {
+  position: relative;
   flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; border: none; cursor: pointer;
   background: rgba(255, 255, 255, .09); color: var(--muted); font-size: .95rem; line-height: 1;
   display: grid; place-items: center;
 }
+/* v3.223 — 보이는 원은 26px 그대로, 누름 면만 44×44px 로 넓힙니다(검색 지우기 ×) */
+.clear-btn::after { content: ''; position: absolute; inset: -9px; }
 @media (hover: hover) and (pointer: fine) {
 .clear-btn:hover{ background: rgba(255, 255, 255, .18); color: var(--text); }
 }
@@ -6970,7 +6973,7 @@ body.red .mn-find-tip { border-left-color: #ff8a5c; background: rgba(255, 106, 6
 .skc-dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .skc-dow span {
   text-align: center; padding-bottom: 5px;
-  font-size: .66rem; font-weight: 700; letter-spacing: .05em; color: var(--faint);   /* v3.199 — .62rem(9.92px) → .66rem(10.56px) */
+  font-size: .72rem; font-weight: 700; letter-spacing: .05em; color: var(--faint);   /* v3.199 — .62rem(9.92px) → .66rem(10.56px) · v3.223 — .72rem(11.52px) */
 }
 .skc-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .skc-day {
@@ -7023,7 +7026,7 @@ body.red .mn-find-tip { border-left-color: #ff8a5c; background: rgba(255, 106, 6
 .skc-lg.lg-t1 { background: rgba(122, 134, 156, .3); border: 1px solid rgba(150, 161, 180, .38); }
 .skc-lg.lg-ev { width: 3px; height: 10px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 5px rgba(255, 212, 121, .5); }
 .skc-lg.lg-today { background: none; border: 1.5px solid rgba(255, 212, 121, .6); }
-.skc-hint { margin: 6px 0 0; font-size: .68rem; color: var(--faint); }
+.skc-hint { margin: 6px 0 0; font-size: .70rem; color: var(--faint); }   /* v3.223 — 10.88 → 11.2px */
 /* 레드라이트 — 색상환을 붉은 계열로 좁히되, 네 단계는 밝기·진하기로 구별되게 */
 body.red .skc-day.t4 { --skc-bg: rgba(255, 150, 105, .32); --skc-fg: #ffcbaa; border-color: rgba(255, 168, 130, .30); }
 body.red .skc-day.t3 { --skc-bg: rgba(255, 122, 82, .26); --skc-fg: #ffb794; border-color: rgba(255, 140, 105, .26); }
@@ -7574,11 +7577,23 @@ body.red .mf-hub { color: #ffb59a; }
 .hour-moon { font-size: .7rem; }
 .sa-tag, .sa-tag.is-inst { font-size: .72rem; }
 .sa-meta { font-size: .72rem; }
-/* 달력 칸·표 안 숫자 — 폭이 정해진 자리라 한 단만 (8 → 10.24 · 8.64 → 10.24) */
-.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .64rem; }
-.skc-dow { font-size: .66rem; }
-.ms-date, .ms-pct { font-size: .66rem; }
-.cc-val, .cc-h { font-size: .66rem; }
+/* 달력 칸·표 안 숫자 — 폭이 정해진 자리라 한 단만 (8 → 10.24 · 8.64 → 10.24)
+   v3.223 — 실측(360·390)에서 11.2px 도 칸을 넘지 않아 한 단 더: 10.24 → 11.2px · 날짜 11.52 → 12.16px */
+.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .70rem; }
+.skc-d { font-size: .76rem; }
+.skc-dow { font-size: .72rem; }
+.ms-date, .ms-pct { font-size: .70rem; }
+.cc-val, .cc-h { font-size: .70rem; }
+/* v3.223 — 태블릿·데스크톱(700px 이상)은 달력 칸이 91px 로 넓어 숫자를 12px 로 더 키웁니다 */
+@media (min-width: 700px) {
+  .skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .75rem; }
+  .skc-d { font-size: .8rem; }
+  .skc-dow { font-size: .75rem; }
+  .skc-dow span { font-size: .75rem; }
+  .skc-moon { width: 26px; height: 26px; }
+  .ms-date, .ms-pct { font-size: .74rem; }
+  .cc-val, .cc-h { font-size: .74rem; }
+}
 /* v3.163 — 점수 근거 조각(.sb-it): 가운뎃점과 앞말을 한 덩어리로 묶어 줄 끝에 「·」만 남지 않게 */
 .score-basis .sb-it { display: inline-flex; align-items: baseline; gap: .22em; }
 /* v3.163 — 한 단 더: 관측 지수 등급 알약(.score-tier) · 쉬움 표시(.ease) · 구름 칸(.cc-sc) */

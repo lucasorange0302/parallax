@@ -106,8 +106,8 @@ html[data-layout="desktop"] .night-bar { height: 62px; }
 html[data-layout="desktop"] .night-seg { font-size: .72rem; }
 html[data-layout="desktop"] .night-legend { font-size: .76rem; gap: 10px 14px; }
 html[data-layout="desktop"] .cc-bar { height: 118px; }
-html[data-layout="desktop"] .cc-val { font-size: .7rem; }
-html[data-layout="desktop"] .cc-h { font-size: .68rem; }
+html[data-layout="desktop"] .cc-val { font-size: .74rem; }   /* v3.223 — 11.2 → 11.84px */
+html[data-layout="desktop"] .cc-h { font-size: .74rem; }
 html[data-layout="desktop"] .cloud-legend { font-size: .74rem; }
 
 /* 전천 지도 · 달 */
