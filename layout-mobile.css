@@ -253,7 +253,24 @@ html[data-layout="mobile"] .live-pad {
 html[data-layout="mobile"] .pad-btn { min-height: 44px; font-size: .84rem; }
 html[data-layout="mobile"] .live-sliders { gap: 10px; }
 html[data-layout="mobile"] .live-field { font-size: .74rem; }
-html[data-layout="mobile"] .live-field input[type="range"] { height: 8px; }
+/* v3.222 — 모바일판 라이브 슬라이더(방위·고도·시야) 누름 높이 8 → 30px.
+   (v3.204 의 "손가락이 닿는 높이 30px" 규칙을 이 한 줄의 height:8px 가 덮어 폰에서는 8px 로 남았습니다)
+   보이는 트랙은 6px 그대로, thumb 26px — styles.css 의 굵은 포인터 규칙과 같은 값입니다. */
+html[data-layout="mobile"] .live-field input[type="range"] {
+  height: 30px; margin: 0; background: transparent;
+}
+html[data-layout="mobile"] .live-field input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .1);
+}
+html[data-layout="mobile"] .live-field input[type="range"]::-webkit-slider-thumb {
+  width: 26px; height: 26px; margin-top: -10px;
+}
+html[data-layout="mobile"] .live-field input[type="range"]::-moz-range-track {
+  height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .1);
+}
+html[data-layout="mobile"] .live-field input[type="range"]::-moz-range-thumb {
+  width: 24px; height: 24px;
+}
 html[data-layout="mobile"] .live-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; gap: 6px; }
 html[data-layout="mobile"] .live-actions .btn { flex: 1 1 100%; min-height: 44px; }
 html[data-layout="mobile"] .live-actions .mini-btn { flex: 1 1 auto; min-height: 38px; font-size: .74rem; }

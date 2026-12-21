@@ -420,3 +420,19 @@ html[data-layout="desktop"] #btnGeo { padding: 0 11px; font-size: .8rem; gap: 4p
 .krl-item, .skc-day, .top3-item, .hour-obj, .target-item, .sa-card b {
   font-variant-numeric: tabular-nums;
 }
+
+/* v3.222 — 도감 서브탭 4개가 768·1024 등 621~1179px 데스크톱 판에서 한 줄에 다 들어가지 못해
+   「🎯 퀴즈」 탭이 가로 스크롤 밖으로 밀려 안 보이던 것(768: 854 vs 726 · 1024: 854 vs 702)을
+   4열 고른 격자로 바꿔 네 탭이 모두 보이게 합니다. 숫자 배지는 모바일 판처럼 숨기고 높이는 44px 유지. */
+@media (max-width: 1179px) {
+  html[data-layout="desktop"] .cat-tabs {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr;
+    gap: 6px; width: 100%; overflow: visible;
+  }
+  html[data-layout="desktop"] .cat-tab {
+    justify-content: center; min-width: 0; min-height: 44px; padding: 9px 6px;
+    font-size: .8rem; gap: 4px; white-space: normal; line-height: 1.18; text-align: center;
+    overflow-wrap: anywhere;
+  }
+  html[data-layout="desktop"] .cat-tab-num { display: none; }
+}

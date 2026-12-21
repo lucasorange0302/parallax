@@ -47,17 +47,17 @@ OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.docume
 
 # ---------------------------------------------------------------- v3.219 문구 12줄 (평문 기준 글자 수)
 NEW_COPY = [
-    ('nt-foot', '이 기록은 업데이트 문서(README.md)에서 자동으로 만듭니다 — 새 판이 나올 때마다 늘어납니다.', 57),
-    ('glossary-sub', '천문학 용어 89개를 한 줄로. 점선 낱말을 누르면 설명이 열립니다.', 38),
-    ('liveMagDeclNote', '이 지역 자북은 진북에서 9.0° 서쪽. 아이폰 나침반(자북) 값을 진북 기준 성도에 맞춥니다.', 53),
-    ('calc-help', '망원경+아이피스·카메라+렌즈의 실제 시야각을 계산해, 보름달(0.52°)·목성·M42(85′×60′)·M31(178′×63′)이 화면에 들어오는 크기를 그립니다.', 90),
+    ('nt-foot', '이 기록은 업데이트 문서(README.md)에서 자동으로 만듭니다 — 새 판마다 늘어납니다.', 51),
+    ('glossary-sub', '천문학 용어 89개. 점선 낱말을 누르면 설명이 열립니다.', 32),
+    ('liveMagDeclNote', '이 지역 자북은 진북에서 9.0° 서쪽. 아이폰 나침반 값을 진북 기준 성도에 맞춥니다.', 49),
+    ('calc-help', '망원경+아이피스·카메라+렌즈의 실제 시야각을 계산해, 보름달(0.52°)·목성·M42(85′×60′)·M31(178′×63′)이 들어오는 크기를 그립니다.', 86),
     ('guide-foot', '해 진 뒤 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 · 위도에 따라 다름). 출발은 「일몰 + 1시간 30분(여름 2시간)」 기준.', 86),
     ('footer-note', '패럴랙스지도.html은 인터넷 없이 열리는 한 파일 페이지입니다. 계산값은 근사 천문 공식의 참고값입니다. 사유지·통제구역에 출입하지 말고, 태양을 망원경·쌍안경으로 직접 보지 마세요.', 103),
-    ('liveHelp', '끌거나 북·동·남·서·천정 버튼으로 돌려 보세요. 센서는 보안 연결에서만 동작합니다(iOS는 권한 허용 필요).', 62),
-    ('manual-sub', '세 단계로 오늘 밤 하늘을 엽니다. 카드를 누르면 그 화면으로 가고, 버튼·제스처는 맨 아래 조작 사전에 한 줄씩 있습니다.', 69),
+    ('liveHelp', '끌거나 북·동·남·서·천정 버튼으로 돌려 보세요. 센서는 HTTPS에서만, iOS는 권한 허용 필요.', 56),
+    ('manual-sub', '세 단계로 오늘 밤 하늘을 엽니다. 카드로 그 화면에 가고, 버튼·제스처는 맨 아래 조작 사전에 한 줄씩 있습니다.', 64),
     ('lf-photo-note', '붙인 사진은 긴 변 1000px · JPEG로 줄여 이 기기에만 저장 · 기록당 4장', 47),
     ('skymap-hint', '두 손가락 확대 · 한 손가락 이동 · 가운데 천정, 테두리 지평선', 37),
-    ('fresh-note', '일정 최종 확인일 2026.12.21 · 지난 일정은 숨기고, 다음 천문 이벤트는 오늘 기준 자동으로 바뀝니다.', 62),
+    ('fresh-note', '일정 최종 확인일 2026.12.21 · 지난 일정은 숨기고, 다음 천문 이벤트는 오늘 기준으로 바뀝니다.', 59),
 ]
 OLD_PHRASES = [
     '사이트의 업데이트 문서', '용어·본문의 점선 낱말', '서쪽</b>입니다', '맞춰 줍니다', '또는 카메라+렌즈',
@@ -82,9 +82,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.219 (APP_PATCH 131 · RELEASE 39)',
-       "const APP_PATCH = '131'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '132'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-21.5'" in sw)
+    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-21.6'" in sw)
     ok('A3 styles.css — 스크롤바 마감 html scrollbar-width thin · scrollbar-color rgba(255,255,255,.18) transparent · 레드라이트 rgba(255,110,80,.38)',
        'html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; }' in css
        and 'html:has(body.red) { scrollbar-color: rgba(255, 110, 80, .38) transparent; }' in css, '')
@@ -107,20 +107,20 @@ def part_a():
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY)
        and all(x not in idx for x in OLD_PHRASES),
        [x for x in OLD_PHRASES if x in idx][:4])
-    ok('A8 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-21 14시') and '「v3.221」' in readme[:6000], readme[:60])
+    ok('A8 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-21 16시') and '「v3.222」' in readme[:6000], readme[:60])
     ok('A9 data-notices.js — v3.220 · 공지 191개 · 2026-12-21 생성',
-       ntc.count('"v": "3.221"') == 1 and ntc.count('"v": "3.218"') == 1
-       and re.search(r'생성 2026-12-21 · 193개', ntc) is not None and ntc.count('"i": ') == 193,
+       ntc.count('"v": "3.222"') == 1 and ntc.count('"v": "3.218"') == 1
+       and re.search(r'생성 2026-12-21 · 194개', ntc) is not None and ntc.count('"i": ') == 194,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.219' % f, '>PARALLAX v3.221</p>' in html)
-    ok('A11 단일 파일판 — 스크롤바 규칙 · labTabs 이름표 · aria-haspopup dialog · 새 문구 · 판 v3.221 · APP_PATCH 131',
+        ok('A10 %s 표기 v3.219' % f, '>PARALLAX v3.222</p>' in html)
+    ok('A11 단일 파일판 — 스크롤바 규칙 · labTabs 이름표 · aria-haspopup dialog · 새 문구 · 판 v3.222 · APP_PATCH 131',
        'scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent' in single
        and 'role="tablist" id="labTabs" aria-label="계산기 탭"' in single
        and 'aria-haspopup="dialog"' in single and 'html:has(body.red)' in single
        and '이 기록은 업데이트 문서(README.md)에서' in single and '끌거나' in single
-       and "APP_PATCH = '131'" in single and '>PARALLAX v3.221</p>' in single, '')
+       and "APP_PATCH = '132'" in single and '>PARALLAX v3.222</p>' in single, '')
     ok('A12 최종 확인일 2026.12.21 — 일정·정보·설명서 라이선스(mn-lic-note) · licenses.js CHECKED 2026-12-21 · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and '최종 확인 2026.12.21 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-21';" in lic
@@ -249,8 +249,8 @@ def part_scrollbar(br, base):
 def part_copy(br, base):
     lens = {k: len(t) for k, t, _ in NEW_COPY}
     tot = sum(lens.values())
-    ok('D1 안내 문구 11줄 — 751 → %d자(6.3%%↓) · 줄마다 기대 글자 수와 같음' % tot,
-       tot == 704 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
+    ok('D1 안내 문구 11줄 — 751 → %d자(10.8%%↓) · 줄마다 기대 글자 수와 같음' % tot,
+       tot == 670 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
     all_txt = ' '.join(t for _, t, _ in NEW_COPY)
     keep = ['9.0°', '0.52°', 'M42(85′×60′)', 'M31(178′×63′)', '여름 1시간 55분', '겨울 1시간 30분', '「일몰 + 1시간 30분(여름 2시간)」',
             '1000px', 'JPEG', '기록당 4장', '89개', '2026.12.21', 'iOS는 권한 허용 필요', '북·동·남·서·천정']

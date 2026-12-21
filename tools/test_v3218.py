@@ -48,7 +48,7 @@ NEW_COPY = [
     ('events-foot', '카드를 누르면 그날 밤 하늘로 이동 — 유성우는 복사점, 월식·보름달은 달, 행성은 그 행성 · 점수는 그 밤(17시 → 새벽) 관측 지수 · 자료: KASI·IMO·NASA GSFC', 102),
     ('planet-foot', '출·남중·몰 = 뜨는·가장 높이 오는·지는 시각. 「좋음·낮음」은 지금 고도, 「낮」은 해가 뜬 때, 「초저녁·밤중·새벽」은 오늘 밤 보기 좋은 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때.', 113),
     ('catalog-sub', '검색창 하나로 13만 5천 종(대표 127 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88). 카드를 누르면 사진·상세·라이브 찾기.', 90),
-    ('con-foot', '연결선은 Stellarium 현대 IAU 별자리 그림, 좌표·등급은 J2000 카탈로그입니다. ‘가장 밝은 별’은 그 별자리에서 겉보기 등급이 가장 낮은 별입니다.', 91),
+    ('con-foot', '연결선은 Stellarium 현대 IAU 그림, 좌표·등급은 J2000 카탈로그. ‘가장 밝은 별’은 겉보기 등급이 가장 낮은 별입니다.', 76),
     ('lunar1', '2027년 월식 3회는 모두 반영식입니다. 2027.02.21 08:13(한국 일출 이후·달 진 뒤), 2027.07.19 01:03(식분 0.002로 사실상 없음), 2027.08.17 16:14(한낮). 부분식·개기식은 없습니다.', 130),
     ('lunar2', '다음 기회: 2028.07.06 부분식(한국 2028.07.07 03:20 최대) → 2028.12.31 개기월식(16:53 UT = 2029.01.01 01:53 KST, 개기 1시간 11분).', 109),
     ('find-tip1', '🧩화면 갈아 끼우기는 위쪽 탭 — 「관측 계획」·「커뮤니티」·「천문 학습관」·「우주 소식 · 자료」. 예전 주소(#calendar·#guide·#notices …)도 그 탭으로 열립니다.', 104),
@@ -95,9 +95,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.219 (APP_PATCH 131 · RELEASE 39)',
-       "const APP_PATCH = '131'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '132'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-21.5'" in sw)
+    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-21.6'" in sw)
     ok('A3 styles.css — 머리말 스크롤 그림자(.is-scrolled) · 0.22s 전환 · 레드라이트 붉은 테두리 · 모션 줄이기 none',
        '.site-header.is-scrolled {' in css
        and 'box-shadow: 0 16px 36px -24px rgba(0, 0, 0, .9);' in css
@@ -130,18 +130,18 @@ def part_a():
        all(re.sub(r'\s+', '', t) in (plain_ns if k != 'archive-sub' else plain_suns) for k, t, _ in NEW_COPY)
        and all(x not in (idx + '\n' + su) for x in OLD_PHRASES),
        [x for x in OLD_PHRASES if x in (idx + '\n' + su)][:4])
-    ok('A7 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-21 14시') and '「v3.221」' in readme[:5000], readme[:60])
+    ok('A7 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-21 16시') and '「v3.222」' in readme[:5000], readme[:60])
     ok('A8 data-notices.js — v3.220 · 공지 191개 · 2026-12-21 생성',
        ntc.count('"v": "3.218"') == 1 and ntc.count('"v": "3.217"') == 1
-       and re.search(r'생성 2026-12-21 · 193개', ntc) is not None and ntc.count('"i": ') == 193,
+       and re.search(r'생성 2026-12-21 · 194개', ntc) is not None and ntc.count('"i": ') == 194,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.219' % f, '>PARALLAX v3.221</p>' in html)
-    ok('A10 단일 파일판 — 스크롤 그림자 · 칩 묶음 이름표 · 새 문구 · 판 v3.221 · APP_PATCH 131',
+        ok('A9 %s 표기 v3.219' % f, '>PARALLAX v3.222</p>' in html)
+    ok('A10 단일 파일판 — 스크롤 그림자 · 칩 묶음 이름표 · 새 문구 · 판 v3.222 · APP_PATCH 131',
        '.site-header.is-scrolled' in single and 'role="group" aria-label="천체 갈래"' in single
-       and 'id="saChips" role="group" aria-label="자료 갈래"' in single and '카탈로그입니다' in single
-       and '출·남중·몰 = 뜨는' in single and "APP_PATCH = '131'" in single and '>PARALLAX v3.221</p>' in single, '')
+       and 'id="saChips" role="group" aria-label="자료 갈래"' in single and 'J2000 카탈로그.' in single
+       and '출·남중·몰 = 뜨는' in single and "APP_PATCH = '132'" in single and '>PARALLAX v3.222</p>' in single, '')
     ok('A11 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
@@ -247,11 +247,11 @@ def part_copy(br, base):
     lens = {k: len(t) for k, t, _ in NEW_COPY}
     tot = sum(lens.values())
     ok('D1 안내 문구 10줄 — 1,186 → %d자(6.2%%↓) · 줄마다 기대 글자 수와 같음' % tot,
-       tot == 1114 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
+       tot == 1099 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
     all_txt = ' '.join(t for _, t, _ in NEW_COPY)
     keep = ['0~100', '16일', '밤 10시', '뜨는(↑)·지는(↓)', '달 없음', '17시 → 새벽', 'KASI·IMO·NASA GSFC',
             '7시 → 새벽'.replace('7시 → 새벽', '17시 → 새벽'), '90°' if False else '출·남중·몰', '13만 5천 종', '대표 127', '내장 2,589', 'HYG 별 11만 6천', '별자리 88',
-            'Stellarium 현대 IAU 별자리 그림', 'J2000', '2027.02.21 08:13', '2027.07.19 01:03', '2027.08.17 16:14',
+            'Stellarium 현대 IAU 그림', 'J2000', '2027.02.21 08:13', '2027.07.19 01:03', '2027.08.17 16:14',
             '2028.07.06', '2028.12.31 개기월식', '16:53 UT = 2029.01.01 01:53 KST', '개기 1시간 11분',
             '#calendar·#guide·#notices', '10,000장', '「📲 앱으로 설치」(설치할 때만)', '「📘 패럴랙스 사용 설명서」']
     ok('D2 숫자·조건·동작 보존 — 0~100 · 16일 · 밤 10시 · 17시 → 새벽 · 13만 5천 종 · 2027.02.21 08:13 · 16:53 UT = 2029.01.01 01:53 KST · 10,000장',
@@ -301,8 +301,8 @@ def part_copy(br, base):
     pg.evaluate("()=>{ location.hash='#catalog'; window.scrollTo(0,0); }"); pg.wait_for_timeout(950)
     pg.evaluate("()=>{ const b=document.getElementById('tabConst'); if(b) b.click(); }"); pg.wait_for_timeout(750)
     cf = pg.evaluate("()=>{ const e=document.getElementById('conFoot'); return e ? (e.innerText||'').replace(/\\s+/g,' ').trim() : ''; }")
-    ok('D5 390 도감 「별자리 88」 탭 — 연결선 안내 #conFoot 새 문장(카탈로그입니다 · 그 별자리에서)',
-       cf.startswith('연결선은 Stellarium 현대 IAU 별자리 그림, 좌표·등급은 J2000 카탈로그입니다.') and '그 별자리에서 겉보기 등급이 가장 낮은 별입니다.' in cf, cf[:100])
+    ok('D5 390 도감 「별자리 88」 탭 — 연결선 안내 #conFoot 새 문장(카탈로그 · 겉보기 등급)',
+       cf.startswith('연결선은 Stellarium 현대 IAU 그림, 좌표·등급은 J2000 카탈로그.') and '겉보기 등급이 가장 낮은 별입니다.' in cf, cf[:100])
     ok('D6 390 가로 넘침 0 · 콘솔 오류 0', pg.evaluate(OVER) == 0 and not errs, errs[:1])
     ctx.close()
 
