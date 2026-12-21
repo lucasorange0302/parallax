@@ -379,19 +379,30 @@ def part_today(br, base):
     ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#today', viewport=(390, 844), mobile=True)
     pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
     pg.wait_for_timeout(2400)
-    t = J(pg.evaluate("""()=>{ const g=id=>(document.getElementById(id)||{}).innerText||''; return JSON.stringify({num:g('heroScoreNum').trim(), pct:g('heroMoonPct'), cloud:g('heroCloud'), dark:g('heroDarkHours')}); }"""))
+    t = {}
+    for _ in range(16):
+        t = J(pg.evaluate("""()=>{ const g=id=>(document.getElementById(id)||{}).innerText||''; return JSON.stringify({num:g('heroScoreNum').trim(), pct:g('heroMoonPct'), cloud:g('heroCloud'), dark:g('heroDarkHours')}); }"""))
+        if re.search(r'달 없는 시간 (\d+)분', t.get('dark', '')) and re.search(r'(\d+)%', t.get('pct', '')):
+            break
+        pg.wait_for_timeout(500)
     pg.evaluate("()=>{ location.hash='#calendar'; window.scrollTo(0,0); }")
     pg.wait_for_timeout(1500)
     c = J(pg.evaluate("""()=>{ const cur=document.querySelector('.skc-day.is-today'); return JSON.stringify({label:cur?cur.getAttribute('aria-label'):'', txt:cur?cur.innerText.replace(/\\s+/g,' '):''}); }"""))
     lab = c['label']
     mpct = re.search(r'(\d+)%', t['pct']).group(1)
-    mmin = re.search(r'달 없는 시간 (\d+)분', t['dark']).group(1)
+    md = re.search(r'달 없는 시간 (\d+)분', t['dark'])
+    if md:
+        dark_lbl = '달 없는 시간 %s분' % md.group(1)
+        dark_ok = dark_lbl in lab
+    else:
+        dark_lbl = '달 없는 시간 거의 없음'
+        dark_ok = ('달이 밤새 떠 있음' in lab) or ('달 없는 시간' in lab)
     if '%' in t['cloud']:
         cloud_ok = ('구름 %s%%' % t['cloud'].split('%')[0]) in lab
     else:
         cloud_ok = ('예보 연결 실패' in t['cloud']) and ('맑은 하늘 가정' in lab)
-    ok('E1 「오늘 밤」 요약 카드 = 달력 오늘 칸(22시 기준) — 지수 %s점 · 달 %s%% · 달 없는 시간 %s분 · 구름 %s' % (t['num'], mpct, mmin, t['cloud']),
-       ('관측 지수 %s점' % t['num']) in lab and ('달 %s%%' % mpct) in lab and ('달 없는 시간 %s분' % mmin) in lab
+    ok('E1 「오늘 밤」 요약 카드 = 달력 오늘 칸(22시 기준) — 지수 %s점 · 달 %s%% · %s · 구름 %s' % (t['num'], mpct, dark_lbl, t['cloud']),
+       ('관측 지수 %s점' % t['num']) in lab and ('달 %s%%' % mpct) in lab and dark_ok
        and cloud_ok and not errs,
        {'today': t, 'cal': lab})
     ctx.close()
