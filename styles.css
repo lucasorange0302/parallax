@@ -1541,17 +1541,24 @@ body.red .ws-chip.is-active .ws-badge { background: #ff6a3d; color: #180502; bor
 .con-card {
   border: 1px solid var(--border); background: rgba(255, 255, 255, .028);
   border-radius: 12px; padding: 9px 11px; cursor: pointer; outline: none;
+  min-width: 0;   /* v3.226 — 2열 격자에서 내용 최소 너비가 칸을 넓혀 옆으로 넘치지 않게 */
   transition: border-color .15s ease, background .15s ease, transform .12s ease;
 }
 .con-card:hover, .con-card:focus-visible { border-color: var(--border-hi); background: rgba(255, 255, 255, .06); }
 .con-card.is-open { border-color: rgba(126, 224, 192, .45); background: rgba(126, 224, 192, .07); }
-.con-head { display: flex; align-items: center; gap: 6px; }
+.con-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; row-gap: 2px; }   /* v3.226 — 좁은 2열 카드에서 이름이 길면 🎯 가 다음 줄로 내려가게 */
 .con-head b { font-size: .88rem; font-weight: 800; }
 .con-abbr { font-size: .70rem; font-weight: 700; color: var(--faint); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 .con-aim {
   margin-left: auto; width: 26px; height: 26px; border-radius: 50%;
   display: grid; place-items: center; font-size: .72rem;
   border: 1px solid var(--border); color: var(--muted);
+  position: relative; z-index: 1;   /* v3.226 — 누름 면 ::after 의 기준 */
+}
+/* v3.226 — 별자리 카드 88+312장의 🎯 누름 면 26×26 → 44×44px (보이는 원은 26px 그대로) */
+.con-aim::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px;
+  transform: translate(-50%, -50%);
 }
 .con-aim:hover, .con-aim:focus-visible { border-color: var(--accent); color: var(--accent); }
 .con-meta { display: block; font-size: .70rem; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
@@ -1609,7 +1616,7 @@ body.red .myth-switch[aria-pressed="true"] .myth-opt[data-myth-opt="east"] { bac
   .myth-switch { margin-left: auto; }
 }
 @media (max-width: 560px) {
-  .con-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .con-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }   /* v3.226 — 1fr 1fr 는 내용 최소 너비 때문에 21~37px 넘쳤음 */
   .con-head b { font-size: .8rem; }
   .con-card { padding: 8px 9px; }
   .con-tools .con-season { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; }
@@ -4996,6 +5003,12 @@ body.red .rec-fig { background: rgba(20, 3, 2, .5); }
 }
 .live-deep-chip[aria-pressed="false"] { color: #b9c2d4; border-color: rgba(150, 165, 190, .3); }
 .live-deep-chip:active { transform: scale(.97); }
+/* v3.226 — 라이브 하늘 위 칩(딥스카이·별자리 그림·지금은 낮) 누름 높이 30 → 44px (보이는 칩 그대로) */
+.live-chip.live-daychip { position: relative; }
+.live-deep-chip::after, .live-chip.live-daychip::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px;
+  transform: translateY(-50%);
+}
 
 /* 확장 도감 탭 */
 .deep-shell { display: flex; flex-direction: column; gap: 12px; }
@@ -5377,9 +5390,12 @@ body.red .lf-aim { color: #ffb59a; border-color: rgba(255, 106, 61, .4); }
 }
 .dd-badge[data-days="0"] { background: var(--accent-2); }
 .dd-kind { font-size: .68rem; color: var(--muted); font-weight: 700; }
+/* v3.226 — D-Day 카드 보조 글자 대비 AA: 메타·이유 3.8 → 5.5:1 · 레드라이트 4.0~4.4 → 5.3:1 */
+body.red .dd-kind { color: #dd825b; }
 .dd-hide { font-size: .62rem; color: var(--danger); font-weight: 800; }
 .dd-title { font-size: .82rem; line-height: 1.35; color: var(--text); text-wrap: balance; }
-.dd-meta { font-size: .68rem; color: var(--faint); line-height: 1.4; }
+.dd-meta { font-size: .68rem; color: #9aa6c0; line-height: 1.4; }
+body.red .dd-meta { color: #dd825b; }
 .dd-go { margin-top: auto; font-size: .68rem; font-weight: 800; color: var(--accent-2); }
 .dd-empty { font-size: .78rem; color: var(--muted); }
 body.red .dd-badge { color: #1a0805; }
@@ -5390,7 +5406,8 @@ body.red .dd-badge { color: #1a0805; }
   font-size: .68rem; line-height: 1.3; color: var(--muted);
 }
 .dd-rating b { font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-.dd-rating em { font-style: normal; color: var(--faint); }
+.dd-rating em { font-style: normal; color: #9aa6c0; }
+body.red .dd-rating em { color: #dd825b; }
 .dd-rating.is-none { color: var(--faint); }
 .dd-rating .score-tier { margin-left: 0; }
 

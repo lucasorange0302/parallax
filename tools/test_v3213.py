@@ -83,9 +83,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.217 (APP_PATCH 123 · RELEASE 39)',
-       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-21.9'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-22.0'" in sw)
     ok('A3 views.js — 화면 이름표 20 · document.title 갱신 · #viewAnnounce 알림(첫 show 제외) · 건너뛰기 링크 처리',
        "var LABELS = {" in views and "today: '오늘 밤'" in views and "notices: '공지사항'" in views
        and "var nextTitle = label + ' · ' + baseTitle;" in views and "document.title = nextTitle;" in views
@@ -116,16 +116,16 @@ def part_a():
     plain_idx = re.sub('<[^>]+>', '', idx)
     ok('A9 안내 문구 9줄 새 문장 — index.html 에 그대로 9개 · 옛 문구 9개 사라짐',
        all(t in plain_idx for _, t, _ in NEW_COPY) and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A10 README 첫 절이 19시 v3.217', readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:4000], readme[:60])
+    ok('A10 README 첫 절이 19시 v3.217', readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:4000], readme[:60])
     ok('A11 data-notices.js — v3.220 · 공지 191개 · 2026-12-20 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
+       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.217' % f, '>PARALLAX v3.225</p>' in html)
-    ok('A13 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL 그대로 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
+        ok('A12 %s 표기 v3.217' % f, '>PARALLAX v3.226</p>' in html)
+    ok('A13 일정·정보 최종 확인일 2026.12.22 · 명소 34곳 URL 그대로 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
     ok('A14 단일 파일판 — 건너뛰기·화면 이름·검색 초점·44px·판 v3.217',
@@ -133,7 +133,7 @@ def part_a():
        and '.ms-search:focus-within, .nt-search:focus-within, .mf-box:focus-within { border-color: var(--accent); }' in single
        and 'html[data-layout="desktop"] select { min-height: 44px; }' in single
        and '<main id="mainContent" tabindex="-1">' in single
-       and "APP_PATCH = '135'" in single and '>PARALLAX v3.225</p>' in single, '')
+       and "APP_PATCH = '136'" in single and '>PARALLAX v3.226</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 건너뛰기 링크

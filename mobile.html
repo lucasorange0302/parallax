@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.225</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.226</p>
         </div>
       </div>
     </div>
@@ -321,7 +321,7 @@ body.red #bwSplash .bws-veil{
     <div class="hero-head">
       <p class="eyebrow">오늘 밤, 어디서 무엇을 볼까</p>
       <h1>대한민국 어디서든,<br><span class="grad">오늘 밤 하늘</span>을 10초 만에.</h1>
-      <p class="hero-sub">지역·날짜를 고르면 달 위상·어두운 시간·촬영 설정을 계산합니다.</p>
+      <p class="hero-sub">지역·날짜별 달 위상·어두운 시간·촬영 설정.</p>
       <p class="boot-note" id="bootNote" role="status" aria-live="polite"><span class="bn-dot" aria-hidden="true"></span>오늘 밤 하늘을 계산하고 있어요…</p>
 
       <!-- v3.168 — 마지막 두 칩은 app.js 가 **오늘 날짜 기준**으로 채웁니다
@@ -545,7 +545,7 @@ body.red #bwSplash .bws-veil{
     <div class="panel" data-dash="best">
       <div class="panel-head">
         <h2>앞으로 30일, 별 보기 좋은 날</h2>
-        <span class="panel-note">오늘부터 30일 · 같은 관측지 · 달 밝기·어두운 시간·예보 있는 날의 구름·강수로 계산</span>
+        <span class="panel-note">오늘부터 30일 · 같은 관측지 · 달·어둠·구름·강수로 계산</span>
       </div>
       <div class="best-nights" id="bestNights"></div>
     </div>
@@ -568,7 +568,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">스텔라리움 모드</p>
       <h2>폰을 하늘로 향하면, <span class="grad">그 방향의 별</span>이 보입니다</h2>
-      <p class="section-sub">이 자리 하늘을 실제 방위·고도로 그립니다. 드래그·방향 버튼으로 360° 돌리고, 별을 누르면 정보가 열립니다.</p>
+      <p class="section-sub">이 자리 하늘을 실제 방위·고도로. 360° 돌리고 별을 누르면 정보가 열립니다.</p>
     </div>
 
     <div class="panel live-panel">
@@ -822,7 +822,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">전천 지도</p>
       <h2>지금 하늘을 <span class="grad">한 장에</span></h2>
-      <p class="section-sub">머리 위 하늘 전체를 한 장에. 은하수·별·행성·달을 누르면 고도·방위·출몰 시각, 아래 도크로 밤새 움직임을 재생합니다.</p>
+      <p class="section-sub">머리 위 하늘을 한 장에. 천체를 누르면 고도·방위·출몰 시각, 아래 도크로 밤새 움직임을 재생합니다.</p>
     </div>
     <div class="grid-1">
       <!-- 전천 지도 -->
@@ -1018,7 +1018,7 @@ body.red #bwSplash .bws-veil{
       <p class="eyebrow">2026 ~ 2027</p>
       <h2>놓치면 아쉬운 <span class="grad">하늘의 일정</span></h2>
       <p class="section-sub">한국천문연구원(KASI)·IMO·NASA 일정. 시각은 한국 표준시(KST). <b>달력</b>에서 날짜를 누르면 그날 밤으로 갑니다.</p>
-      <p class="fresh-note">일정 최종 확인일 <b>2026.12.21</b> · 지난 일정은 숨기고, <b>다음 천문 이벤트</b>는 오늘 기준으로 바뀝니다.</p>
+      <p class="fresh-note">일정 최종 확인일 <b>2026.12.22</b> · 지난 일정은 숨기고, <b>다음 천문 이벤트</b>는 오늘 기준으로 바뀝니다.</p>
     </div>
 
     <div class="panel lunar-note">
@@ -1079,7 +1079,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">전국 관측 명소</p>
       <h2>집에서 30분, <span class="grad">별이 쏟아지는 곳</span>까지</h2>
-      <p class="section-sub">34곳의 Bortle·해발·운영시간·요금·예약·주차를 공식 안내로 정리했습니다. <b>Bortle은 추정값</b>입니다.</p>
+      <p class="section-sub">34곳의 Bortle·해발·운영시간·요금·예약·주차를 정리했습니다. <b>Bortle은 추정값</b>.</p>
     </div>
 
     <!-- v3.143 — 🗺️ 전국 지역별 관측 지수 지도 (시·도 17 · 관측 명소 34) / v3.144 — 오늘 밤 ↔ 내일 밤 -->
@@ -1135,7 +1135,7 @@ body.red #bwSplash .bws-veil{
       <span class="site-count" id="siteCount" aria-live="polite"></span>
     </div>
     <p class="site-wx-note" id="siteWxNote" hidden></p>
-    <p class="site-warn-note"><b>정보 최종 확인일 2026.12.21.</b> 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림 시 취소·영상 강의로 대체, 산길 야간 운전·결빙 주의.</p>
+    <p class="site-warn-note"><b>정보 최종 확인일 2026.12.22.</b> 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림 시 취소·영상 강의로 대체, 산길 야간 운전·결빙 주의.</p>
     <div class="site-grid" id="siteGrid"></div>
   </div>
   </div>
@@ -1252,7 +1252,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">📸 내가 찍은 하늘 · 사진 게시판</p>
       <h2>내가 담은 <span class="grad">밤하늘</span>을 한 장씩 모아 봅니다</h2>
-      <p class="section-sub"><b>직접 찍은 사진</b>을 올리는 곳. 촬영지·시각·장비가 다음 사람에게 길잡이가 됩니다. 보기·검색은 로그인 없이, 올리기는 이메일 로그인 후.</p>
+      <p class="section-sub"><b>직접 찍은 사진</b>을 올리는 곳. 촬영지·시각·장비가 길잡이. 보기·검색은 로그인 없이, 올리기는 이메일 로그인 후.</p>
     </div>
     <div class="ms-bar">
       <button class="btn btn-primary btn-sm" type="button" data-ms-new>＋ 사진 올리기</button>
@@ -1263,7 +1263,7 @@ body.red #bwSplash .bws-veil{
     </div>
     <div class="chip-row" id="msChips" role="group" aria-label="관측 대상으로 거르기"></div>
     <div class="ms-grid" id="msGrid"></div>
-    <p class="ms-note">📌 사진은 1280px·JPEG로 줄어 <b>공유 게시판</b>에 올라가고, 원본은 서버로 보내지 않습니다. 서버에 닿지 않으면 이 기기에만 저장됩니다.</p>
+    <p class="ms-note">📌 사진은 1280px·JPEG로 줄어 <b>공유 게시판</b>에 올라갑니다. 원본은 서버로 보내지 않고, 서버에 닿지 않으면 이 기기에만 저장됩니다.</p>
   </div>
   <div class="ms-modal" id="msModal" hidden></div>
   <div class="ms-modal" id="msForm" hidden></div>
@@ -1513,7 +1513,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head">
       <p class="eyebrow">천문 뉴스</p>
       <h2>오늘 우주에서는 <span class="grad">무슨 일</span>이 있었을까요</h2>
-      <p class="section-sub">천문학 발견·천체 현상·로켓 발사·우주탐사 소식. 기사를 누르면 요약·원문 링크가 열리고 오프라인에도 남습니다.</p>
+      <p class="section-sub">천문학 발견·천체 현상·로켓 발사·우주탐사 뉴스. 기사를 누르면 요약과 원문 링크가 열립니다.</p>
     </div>
     <div id="newsApp"></div>
   </div>
@@ -1523,7 +1523,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head nt-hero">
       <p class="eyebrow">📢 공지사항</p>
       <h2>PARALLAX는 <span class="grad">매일 밤</span> 조금씩 자랍니다</h2>
-      <p class="section-sub">2026년 11월 26일 이후 변경을 <b>버전별로</b> 적었습니다. 최신이 맨 위, 카드를 누르면 변경이 열립니다.</p>
+      <p class="section-sub">2026년 11월 26일 이후 변경을 <b>버전별로</b>. 최신이 맨 위, 카드를 누르면 변경이 열립니다.</p>
       <p class="nt-stats" id="ntStats" aria-live="polite">불러오는 중…</p>
     </div>
 
@@ -1768,7 +1768,7 @@ body.red #bwSplash .bws-veil{
     <div class="section-head mn-head">
       <p class="eyebrow">📘 패럴랙스 사용 설명서</p>
       <h2>기능이 많아도, <span class="grad">30초</span>면 시작합니다</h2>
-      <p class="section-sub">세 단계로 오늘 밤 하늘을 엽니다. 카드로 그 화면에 가고, 버튼·제스처는 맨 아래 <b>조작 사전</b>에 한 줄씩 있습니다.</p>
+      <p class="section-sub">세 단계로 오늘 밤 하늘을 엽니다. 카드로 그 화면에 가고, 버튼·제스처는 맨 아래 <b>조작 사전</b>에 있습니다.</p>
     </div>
 
     <div class="mn-block">
@@ -2127,7 +2127,7 @@ body.red #bwSplash .bws-veil{
       </ul>
       <p class="mn-lic-actions">
         <button class="btn btn-primary btn-sm" type="button" data-lic-open="guide">📜 자료 출처 및 라이선스 전체 보기</button>
-        <span class="mn-lic-note">최종 확인 2026.12.21 · 잘못된 표기는 「사용자 피드백」으로 알려 주시면 바로 고칩니다.</span>
+        <span class="mn-lic-note">최종 확인 2026.12.22 · 잘못된 표기는 「사용자 피드백」으로 알려 주시면 바로 고칩니다.</span>
       </p>
     </div>
   </div>
@@ -2175,7 +2175,7 @@ body.red #bwSplash .bws-veil{
       <a href="https://www.imo.net/" target="_blank" rel="noopener">IMO 유성우 자료</a>
       <a href="https://eclipse.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA Eclipse</a>
     </div>
-    <p class="footer-note"><b>패럴랙스지도.html</b>은 인터넷 없이 열리는 한 파일입니다. 계산값은 근사 천문 공식의 참고값입니다. 사유지·통제구역 출입 금지, 태양을 망원경·쌍안경으로 직접 보지 마세요.</p>
+    <p class="footer-note"><b>패럴랙스지도.html</b>은 인터넷 없이 열리는 한 파일. 계산값은 근사 천문 공식의 참고값. 사유지·통제구역 출입 금지, 태양을 망원경·쌍안경으로 직접 보지 마세요.</p>
   </div>
 </footer>
 

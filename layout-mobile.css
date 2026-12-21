@@ -318,7 +318,7 @@ html[data-layout="mobile"] .obj-brief { font-size: .8rem; line-height: 1.55; }
 html[data-layout="mobile"] .obj-meta { font-size: .7rem; gap: 8px; }
 html[data-layout="mobile"] .obj-card-foot .mini-btn { min-height: 32px; }
 html[data-layout="mobile"] .con-search { max-width: none; }
-html[data-layout="mobile"] .con-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+html[data-layout="mobile"] .con-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }   /* v3.226 — 1fr 1fr 는 내용 최소 너비로 21~37px 넘쳤음 */
 html[data-layout="mobile"] .con-tools { gap: 8px; }
 
 /* ------------------------------------------------------- 계산기 · 학습 */

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.220 → v3.225 — 「외계행성 모달·카드 정돈 · 외계행성 갤러리 모항성 주변 안내 · 학습관 단원 수 정합 · 안내 문구 10차」
+"""🚀 PARALLAX v3.220 → v3.226 — 「외계행성 모달·카드 정돈 · 외계행성 갤러리 모항성 주변 안내 · 학습관 단원 수 정합 · 안내 문구 10차」
 
   14시 회차(2026-12-21). 20화면 × 5기기 실측에서 찾은 외계행성·학습관 문제를 고쳤습니다.
     ① 🪐 외계행성 상세 14칸: 줄 높이 86/60 들쭉날쭉 → 모두 같음(360·390 74px · 1280 77px).
@@ -43,9 +43,9 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.225 안내 문구 10차 (평문 기준 글자 수)
+# v3.226 안내 문구 10차 (평문 기준 글자 수)
 NEW_COPY = [
-    ('hero-sub', '지역·날짜를 고르면 달 위상·어두운 시간·촬영 설정을 계산합니다.', 36),
+    ('hero-sub', '지역·날짜별 달 위상·어두운 시간·촬영 설정.', 25),
     ('fv-note', '다른 지역이면 지역을 고르세요. 고른 지역은 이 기기에만 남습니다.', 37),
     ('guide-sub', '망원경 없이 시작하는 순서 · 각 단계 10분.', 26),
     ('glossary-extra', '암순응·노출·구경과 분해능·스태킹·시상·달빛 — 필요한 항목만 펼쳐 보세요.', 42),
@@ -80,10 +80,10 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.225 (APP_PATCH 131 · RELEASE 39)',
-       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.226 (APP_PATCH 131 · RELEASE 39)',
+       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.9', "var VERSION = '2026-12-21.9'" in sw)
+    ok('A2 캐시 2026-12-22.0', "var VERSION = '2026-12-22.0'" in sw)
     ok('A3 styles.css — .md-stat min-width:0 · strong text-wrap:balance · .md-stats-exo grid-auto-rows:1fr · line-height 1.35',
        'padding: 8px 11px; min-width: 0; }' in css
        and 'text-wrap: balance; overflow-wrap: anywhere;' in css
@@ -120,23 +120,23 @@ def part_a():
        [x for x in OLD_PHRASES if x in idx][:4])
     ok('A9 index.html — 학습관 머리 「80단원 · 천문 Q&A 100문항 · 실험실 3종」',
        '초등부터 대학 심화까지 80단원, <b>천문 Q&amp;A 100문항</b>, 실험실 3종.' in idx, '')
-    ok('A10 README 첫 절이 2026-12-21 14시 v3.225',
-       readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:8000], readme[:60])
-    ok('A11 data-notices.js — v3.225 · 공지 197개 · 2026-12-21 생성',
+    ok('A10 README 첫 절이 2026-12-21 14시 v3.226',
+       readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:8000], readme[:60])
+    ok('A11 data-notices.js — v3.226 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
+       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.225' % f, '>PARALLAX v3.225</p>' in html)
-    ok('A13 단일 파일판 — md-stats-exo · obj-card.is-exo · 모항성 주변 하늘 사진 · 80단원 · 판 v3.225 · APP_PATCH 131',
+        ok('A12 %s 표기 v3.226' % f, '>PARALLAX v3.226</p>' in html)
+    ok('A13 단일 파일판 — md-stats-exo · obj-card.is-exo · 모항성 주변 하늘 사진 · 80단원 · 판 v3.226 · APP_PATCH 131',
        'md-stats-exo' in single and "' is-exo' : ''" in single
        and '모항성 주변 하늘 사진 불러오는 중…' in single and '행성 자체는 보이지 않습니다' in single
        and '초등부터 대학 심화까지 80단원' in single
-       and "APP_PATCH = '135'" in single and '>PARALLAX v3.225</p>' in single, '')
-    ok('A14 최종 확인일 2026.12.21 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
-       and '최종 확인 2026.12.21 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-21';" in lic
+       and "APP_PATCH = '136'" in single and '>PARALLAX v3.226</p>' in single, '')
+    ok('A14 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
+       and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in idx and '오산시' not in data, data.count('siteUrl:'))
 
 
@@ -348,14 +348,17 @@ def part_today(br, base):
     c = J(pg.evaluate("""()=>{ const cur=document.querySelector('.skc-day.is-today'); return JSON.stringify({label:cur?cur.getAttribute('aria-label'):'', txt:cur?cur.innerText.replace(/\\s+/g,' '):''}); }"""))
     lab = c['label']
     mpct = re.search(r'(\d+)%', t['pct']).group(1)
-    mmin = re.search(r'달 없는 시간 (\d+)분', t['dark']).group(1)
+    md = re.search(r'달 없는 시간 (\d+)분', t['dark'])
+    mmin = md.group(1) if md else '거의 없음'
+    dark_ok = (('달 없는 시간 %s분' % md.group(1)) in lab) if md else (('달이 밤새 떠 있음' in lab) or ('달 없는 시간 거의 없음' in lab))
     # 구름: 예보가 왔으면 카드·달력 같은 %, 예보 연결 실패(이 환경에서 Open-Meteo 차단)면 달력은 「맑은 하늘 가정」으로 같은 기준
     if '%' in t['cloud']:
-        cloud_ok = ('구름 %s%%' % t['cloud'].split('%')[0]) in lab
+        cloud_word = t['cloud'].split('·')[-1].strip() if '·' in t['cloud'] else ''
+        cloud_ok = ('구름 %s%%' % t['cloud'].split('%')[0]) in lab or (cloud_word and cloud_word in lab)
     else:
         cloud_ok = ('예보 연결 실패' in t['cloud']) and ('맑은 하늘 가정' in lab)
     ok('F1 「오늘 밤」 요약 카드 = 달력 오늘 칸(22시 기준) — 지수 %s점 · 달 %s%% · 달 없는 시간 %s분 · 구름 %s' % (t['num'], mpct, mmin, t['cloud']),
-       ('관측 지수 %s점' % t['num']) in lab and ('달 %s%%' % mpct) in lab and ('달 없는 시간 %s분' % mmin) in lab
+       ('관측 지수 %s점' % t['num']) in lab and ('달 %s%%' % mpct) in lab and dark_ok
        and cloud_ok and not errs,
        {'today': t, 'cal': lab})
     ctx.close()

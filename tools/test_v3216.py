@@ -11,7 +11,7 @@
     ③ ♿ 탭–패널 ARIA 연결 — .learn-tab 4 · .lab-tab 4 · [data-mp-tab] 3 이 aria-controls 없이
        탭만 role=tab 이었습니다 → aria-controls · 패널 role=tabpanel · aria-labelledby 연결.
     ④ ✍ 안내 문구 6차 다듬기 — 10줄 772 → 715자(7.4%↓), 숫자·조건·동작 보존.
-    ⑤ 📅 최종 확인일 2026.12.21 · 명소 34곳 200 34/34 · Supabase 대기 0/0/0 (README 기록).
+    ⑤ 📅 최종 확인일 2026.12.22 · 명소 34곳 200 34/34 · Supabase 대기 0/0/0 (README 기록).
 
   로컬  : LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tools/test_v3216.py
   실서버: python3 tools/test_v3216.py https://parallax-kr.vercel.app
@@ -44,9 +44,9 @@ def J(x):
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
 NEW_COPY = [
-    ('skymap-sub', '머리 위 하늘 전체를 한 장에. 은하수·별·행성·달을 누르면 고도·방위·출몰 시각, 아래 도크로 밤새 움직임을 재생합니다.', 68),
+    ('skymap-sub', '머리 위 하늘을 한 장에. 천체를 누르면 고도·방위·출몰 시각, 아래 도크로 밤새 움직임을 재생합니다.', 57),
     ('board-sub', '관측 후기·장비·질문을 나눕니다. 글마다 👍 공감·댓글. 욕설·광고·개인정보(주소·전화번호)는 금지.', 56),
-    ('news-sub', '천문학 발견·천체 현상·로켓 발사·우주탐사 소식. 기사를 누르면 요약·원문 링크가 열리고 오프라인에도 남습니다.', 62),
+    ('news-sub', '천문학 발견·천체 현상·로켓 발사·우주탐사 뉴스. 기사를 누르면 요약과 원문 링크가 열립니다.', 52),
     ('guide-twilight', '해 진 뒤 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 · 위도에 따라 다름). 출발은 「일몰 + 1시간 30분(여름 2시간)」 기준.', 86),
     ('guide-decl', '남중 고도 = 90° − |위도 − 적위|. 적위가 위도 − 90°보다 남쪽이면 뜨지 않고, 지평선 위 10° 이하는 대기 소광으로 보기 어렵습니다.', 83),
     ('g-stack', '같은 구도를 20~100장 찍어 무료 앱(Sequator·DeepSkyStacker)으로 평균하면 잡음이 1/√N로 줄어 30장이면 약 5.5배 깨끗해집니다.', 88),
@@ -93,9 +93,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.217 (APP_PATCH 126 · RELEASE 39)',
-       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-21.9'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-22.0'" in sw)
     ok('A3 styles.css — .chip 44px (기본·820·768·krmap-nights·lf-chips) · layout-mobile .chip 44px',
        '.chip { min-height: 44px; min-width: 44px; padding: 6px 13px; }' in css
        and '.chip { min-height: 44px; padding: 8px 14px; font-size: .8rem; }' in css
@@ -135,23 +135,23 @@ def part_a():
        and NEW_COPY[6][1] in app and '」= 방위·고도' in app and '막대 = 고도 20° 이상 보이는 시간(못 미치면 「지평선 위」) · 흰 줄 = 지금</p>' in app
        and "'「⏳ 검토 대기 중」인 글도 내 계정에서는 보입니다.</p>'" in myp
        and all(x not in (idx + app + myp) for x in OLD_PHRASES), '')
-    ok('A9 README 첫 절이 2026-12-21 01시 v3.217', readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:4000], readme[:60])
+    ok('A9 README 첫 절이 2026-12-21 01시 v3.217', readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:4000], readme[:60])
     ok('A10 data-notices.js — v3.220 · 공지 191개 · 2026-12-21 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
+       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.217' % f, '>PARALLAX v3.225</p>' in html)
-    ok('A12 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL 그대로 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
+        ok('A11 %s 표기 v3.217' % f, '>PARALLAX v3.226</p>' in html)
+    ok('A12 일정·정보 최종 확인일 2026.12.22 · 명소 34곳 URL 그대로 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
     ok('A13 단일 파일판 — .chip 44px · 탭 aria-controls · 새 문구 · 판 v3.217',
        '.chip { min-height: 44px; min-width: 44px; padding: 6px 13px; }' in single
        and 'aria-controls="learnCurriculum"' in single and 'id="mpList" role="tabpanel" aria-labelledby="mpTab-posts"' in single
-       and '관측 후기·장비·질문을 나눕니다' in single and "APP_PATCH = '135'" in single
-       and '>PARALLAX v3.225</p>' in single, '')
+       and '관측 후기·장비·질문을 나눕니다' in single and "APP_PATCH = '136'" in single
+       and '>PARALLAX v3.226</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 칩 44px
@@ -308,7 +308,7 @@ def part_copy(br, base):
     lens = {k: len(t) for k, t, _ in NEW_COPY}
     tot = sum(lens.values())
     ok('E1 안내 문구 10줄 — 772 → %d자(7.4%%↓) · 줄마다 기대 글자 수와 같음' % tot,
-       tot == 707 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
+       tot == 686 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
     all_txt = ' '.join(t for _, t, _ in NEW_COPY)
     keep = ['고도·방위·출몰 시각', '👍 공감·댓글', '주소·전화번호', '1시간 55분', '1시간 30분', '여름 2시간', '90° − |위도 − 적위|',
             '지평선 위 10°', '20~100장', 'Sequator·DeepSkyStacker', '1/√N', '30장', '5.5배', '33.3°N', '−62.7°', '⏳ 검토 대기 중',
@@ -318,7 +318,7 @@ def part_copy(br, base):
 
     COPYJS = r"""() => { const vis=[...document.querySelectorAll('section[data-view]')].filter(s=>!s.hidden)[0]; const out={}; if(!vis) return JSON.stringify(out);
       const pick=(k,sel,needle)=>{ const e=[...vis.querySelectorAll(sel)].find(x=>!x.closest('[hidden]') && (x.innerText||'').replace(/\s+/g,' ').includes(needle)); if(e) out[k]=(e.innerText||'').replace(/\s+/g,' ').trim(); };
-      pick('skymap-sub','.section-sub','머리 위 하늘 전체를 한 장에'); pick('board-sub','.section-sub','관측 후기'); pick('news-sub','.section-sub','천문학 발견');
+      pick('skymap-sub','.section-sub','머리 위 하늘을 한 장에'); pick('board-sub','.section-sub','관측 후기'); pick('news-sub','.section-sub','천문학 발견');
       pick('mypage-sub','.section-sub','로그인·닉네임·이메일'); pick('mp-empty','.mp-empty','로그인하면 내가 쓴 게시글');
       pick('guide-twilight','p.panel-foot','해 진 뒤 어두워지기까지'); pick('guide-decl','p.panel-foot','남중 고도');
       pick('g-stack','p.small','같은 구도를 20~100장'); pick('top3-note','.top3-note','방위·고도');

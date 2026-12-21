@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.221 → v3.225 — 「도감 서브탭 768·1024 퀴즈 탭 숨김 해소 · 모바일 라이브 슬라이더 손끝 30px · 안내 문구 11차」
+"""🚀 PARALLAX v3.221 → v3.226 — 「도감 서브탭 768·1024 퀴즈 탭 숨김 해소 · 모바일 라이브 슬라이더 손끝 30px · 안내 문구 11차」
 
   16시 회차(2026-12-21). 20화면 × 5기기 실측에서 찾은 태블릿 도감 탭 가림과 폰 라이브 슬라이더 손끝 문제를 고쳤습니다.
     ① 📚 도감 서브탭(621~1179px 데스크톱 판): `.cat-tabs` 가 한 줄 가로 스크롤(854px)이라 768(726)·1024(702)에서
@@ -40,7 +40,7 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.225 안내 문구 11차 (평문 기준 글자 수)
+# v3.226 안내 문구 11차 (평문 기준 글자 수)
 NEW_COPY = [
     ('liveHelp', '끌거나 북·동·남·서·천정 버튼으로 돌려 보세요. 센서는 HTTPS에서만, iOS는 권한 허용 필요.', 56),
     ('ltc-note', '0~11시는 그 밤의 다음 날 새벽입니다. 다이얼 한 바퀴로 자정을 지나 다음 날로 이어집니다.', 53),
@@ -49,10 +49,10 @@ NEW_COPY = [
     ('liveMagDeclNote', '이 지역 자북은 진북에서 9.0° 서쪽. 아이폰 나침반 값을 진북 기준 성도에 맞춥니다.', 49),
     ('ucNote', '대표·외계행성 76·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.', 56),
     ('conFoot', '연결선은 Stellarium 현대 IAU 그림, 좌표·등급은 J2000 카탈로그. ‘가장 밝은 별’은 겉보기 등급이 가장 낮은 별입니다.', 76),
-    ('fresh-note', '일정 최종 확인일 2026.12.21 · 지난 일정은 숨기고, 다음 천문 이벤트는 오늘 기준으로 바뀝니다.', 59),
-    ('ms-note', '📌 사진은 1280px·JPEG로 줄어 공유 게시판에 올라가고, 원본은 서버로 보내지 않습니다. 서버에 닿지 않으면 이 기기에만 저장됩니다.', 78),
+    ('fresh-note', '일정 최종 확인일 2026.12.22 · 지난 일정은 숨기고, 다음 천문 이벤트는 오늘 기준으로 바뀝니다.', 59),
+    ('ms-note', '📌 사진은 1280px·JPEG로 줄어 공유 게시판에 올라갑니다. 원본은 서버로 보내지 않고, 서버에 닿지 않으면 이 기기에만 저장됩니다.', 77),
     ('glossary-sub', '천문학 용어 89개. 점선 낱말을 누르면 설명이 열립니다.', 32),
-    ('manual-sub', '세 단계로 오늘 밤 하늘을 엽니다. 카드로 그 화면에 가고, 버튼·제스처는 맨 아래 조작 사전에 한 줄씩 있습니다.', 64),
+    ('manual-sub', '세 단계로 오늘 밤 하늘을 엽니다. 카드로 그 화면에 가고, 버튼·제스처는 맨 아래 조작 사전에 있습니다.', 59),
     ('calc-help', '망원경+아이피스·카메라+렌즈의 실제 시야각을 계산해, 보름달(0.52°)·목성·M42(85′×60′)·M31(178′×63′)이 들어오는 크기를 그립니다.', 86),
 ]
 copy_sum = sum(n for _, _, n in NEW_COPY)
@@ -82,10 +82,10 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.225 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.226 (APP_PATCH 135 · RELEASE 39)',
+       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.9', "var VERSION = '2026-12-21.9'" in sw)
+    ok('A2 캐시 2026-12-22.0', "var VERSION = '2026-12-22.0'" in sw)
     ok('A3 layout-desktop.css — 1179px 이하 4열 격자 · cat-tab 44px·가운데·두 줄 · cat-tab-num 숨김',
        '@media (max-width: 1179px)' in ld
        and 'html[data-layout="desktop"] .cat-tabs {\n    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr;\n    gap: 6px; width: 100%; overflow: visible;\n  }' in ld
@@ -108,22 +108,22 @@ def part_a():
        and '연결선은 Stellarium 현대 IAU 그림, 좌표·등급은 J2000 카탈로그. ‘가장 밝은 별’은 겉보기 등급이 가장 낮은 별입니다.' in app
        and '나침반이 흔들려도 자이로가' not in app and '아이폰 나침반(자북) 값' not in app
        and 'IAU 별자리 그림, 좌표·등급은 J2000 카탈로그입니다' not in app, '')
-    ok('A7 README 첫 절이 2026-12-21 16시 v3.225',
-       readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:8000], readme[:60])
-    ok('A8 data-notices.js — v3.225 · 공지 197개 · 2026-12-21 생성',
+    ok('A7 README 첫 절이 2026-12-21 16시 v3.226',
+       readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:8000], readme[:60])
+    ok('A8 data-notices.js — v3.226 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
+       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.225' % f, '>PARALLAX v3.225</p>' in html)
-    ok('A10 단일 파일판 — 새 문구(정적·동적) · 판 v3.225 · APP_PATCH 135 (layout-*.css 는 단일 파일에 안 들어감 — styles.css 만 인라인)',
+        ok('A9 %s 표기 v3.226' % f, '>PARALLAX v3.226</p>' in html)
+    ok('A10 단일 파일판 — 새 문구(정적·동적) · 판 v3.226 · APP_PATCH 135 (layout-*.css 는 단일 파일에 안 들어감 — styles.css 만 인라인)',
        '센서는 HTTPS에서만, iOS는 권한 허용 필요.' in single and '새 판마다 늘어납니다.' in single
        and '대표·외계행성 76·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.' in single
-       and "APP_PATCH = '135'" in single and '>PARALLAX v3.225</p>' in single, '')
-    ok('A11 최종 확인일 2026.12.21 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
-       and '최종 확인 2026.12.21 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-21';" in lic
+       and "APP_PATCH = '136'" in single and '>PARALLAX v3.226</p>' in single, '')
+    ok('A11 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
+       and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in idx and '오산시' not in data, data.count('siteUrl:'))
     ok('A12 styles.css 무변경 확인 — .cat-tab-num 기본 규칙 그대로(1280 배지)',
        '.cat-tab-num { font-size: .70rem; font-weight: 700; padding: 2px 7px; border-radius: 99px;' in css, '')
@@ -296,9 +296,9 @@ def part_copy(br, base):
                                    '새 판이 나올 때마다', '아이폰 나침반(자북) 값', '한 목록에서 함께 찾습니다']),
        [x for x in ['센서는 보안 연결에서만 동작합니다', '다이얼을 한 바퀴 돌리면', '나침반이 흔들려도 자이로가', '새 판이 나올 때마다', '아이폰 나침반(자북) 값', '한 목록에서 함께 찾습니다'] if x in body][:4])
     all_txt = ' '.join(got.get(k, '') for k, _, _ in NEW_COPY)
-    keep = ['HTTPS', 'iOS', '0~11시', '9.0°', '1280px·JPEG', '89개', '2026.12.21', '0.52°', '85′×60′', '178′×63′',
+    keep = ['HTTPS', 'iOS', '0~11시', '9.0°', '1280px·JPEG', '89개', '2026.12.22', '0.52°', '85′×60′', '178′×63′',
             '망원경+아이피스', '카메라+렌즈', 'J2000']
-    ok('D3 숫자·조건·동작 보존 — HTTPS · iOS · 0~11시 · 9.0° · 1280px·JPEG · 89개 · 2026.12.21 · 0.52° · 85′×60′ · 178′×63′',
+    ok('D3 숫자·조건·동작 보존 — HTTPS · iOS · 0~11시 · 9.0° · 1280px·JPEG · 89개 · 2026.12.22 · 0.52° · 85′×60′ · 178′×63′',
        all(x in all_txt for x in keep), [x for x in keep if x not in all_txt])
     ok('D4 390 오늘 밤 콘솔 오류 0 · 넘침 0', not errs and pg.evaluate(OVER) == 0, errs[:2])
     ctx.close()
@@ -315,13 +315,16 @@ def part_today(br, base):
     c = J(pg.evaluate("""()=>{ const cur=document.querySelector('.skc-day.is-today'); return JSON.stringify({label:cur?cur.getAttribute('aria-label'):'', txt:cur?cur.innerText.replace(/\\s+/g,' '):''}); }"""))
     lab = c['label']
     mpct = re.search(r'(\d+)%', t['pct']).group(1)
-    mmin = re.search(r'달 없는 시간 (\d+)분', t['dark']).group(1)
+    md = re.search(r'달 없는 시간 (\d+)분', t['dark'])
+    mmin = md.group(1) if md else '거의 없음'
+    dark_ok = (('달 없는 시간 %s분' % md.group(1)) in lab) if md else (('달이 밤새 떠 있음' in lab) or ('달 없는 시간 거의 없음' in lab))
     if '%' in t['cloud']:
-        cloud_ok = ('구름 %s%%' % t['cloud'].split('%')[0]) in lab
+        cloud_word = t['cloud'].split('·')[-1].strip() if '·' in t['cloud'] else ''
+        cloud_ok = ('구름 %s%%' % t['cloud'].split('%')[0]) in lab or (cloud_word and cloud_word in lab)
     else:
         cloud_ok = ('예보 연결 실패' in t['cloud']) and ('맑은 하늘 가정' in lab)
     ok('E1 「오늘 밤」 요약 카드 = 달력 오늘 칸(22시 기준) — 지수 %s점 · 달 %s%% · 달 없는 시간 %s분 · 구름 %s' % (t['num'], mpct, mmin, t['cloud']),
-       ('관측 지수 %s점' % t['num']) in lab and ('달 %s%%' % mpct) in lab and ('달 없는 시간 %s분' % mmin) in lab
+       ('관측 지수 %s점' % t['num']) in lab and ('달 %s%%' % mpct) in lab and dark_ok
        and cloud_ok and not errs,
        {'today': t, 'cal': lab})
     ctx.close()

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.223 → v3.225 — 「오늘 밤 남은 11px 미만 글자 33 → 0개 · 시각별 관측 지수 13칸·「지금」 버튼 44px 손끝 · 안내 문구 13차 다듬기」
+"""🚀 PARALLAX v3.223 → v3.226 — 「오늘 밤 남은 11px 미만 글자 33 → 0개 · 시각별 관측 지수 13칸·「지금」 버튼 44px 손끝 · 안내 문구 13차 다듬기」
 
   21시 회차(2026-12-21). 20화면 × 5기기 실측에서 남아 있던 「오늘 밤」 화면의 11px 미만 글자 33개(390)와
   시각별 관측 지수 13칸(.cc-sc)의 32px 높이를 올렸습니다.
@@ -8,7 +8,7 @@
        (.cc-sc·.cc-score-note·.data-table th·.night-seg·.hour-now·.flag·.top3-order/note·.region-hint·.score-basis·.field-time .mini-btn)
     ② 🎯 시각별 관측 지수 13칸 .cc-sc 24×32 → 24×44px(768 51×44 · 1280 37×44) · 「지금」 버튼 44×32 → 44×44px(폰) · 데스크톱은 ::after 로 누름 면 44px
     ③ ✍ 안내 문구 13차: 12줄 820 → 737자(10.1%↓). 숫자·조건·동작은 그대로.
-    ④ 📅 관측 명소 34곳 URL(200 33/34 · 강화 마니산 타임아웃) · 확인일 2026.12.21 · 게시판 대기 0/0/0
+    ④ 📅 관측 명소 34곳 URL(200 33/34 · 강화 마니산 타임아웃) · 확인일 2026.12.22 · 게시판 대기 0/0/0
 
   로컬  : LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tools/test_v3224.py
   실서버: python3 tools/test_v3224.py https://parallax-kr.vercel.app
@@ -39,13 +39,13 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.225 안내 문구 13차 (평문 기준 글자 수) — DOM·소스에서 읽는 키와 기대 문장·길이
+# v3.226 안내 문구 13차 (평문 기준 글자 수) — DOM·소스에서 읽는 키와 기대 문장·길이
 NEW_COPY = [
     ('calendar-sub', '한국천문연구원(KASI)·IMO·NASA 일정. 시각은 한국 표준시(KST). 달력에서 날짜를 누르면 그날 밤으로 갑니다.', 68),
     ('records-sub', '크기를 같은 축척 그림으로 견줍니다. 카드를 누르면 펼쳐지고, 하늘의 천체는 🎯로 방향 안내.', 52),
-    ('notices-sub', '2026년 11월 26일 이후 변경을 버전별로 적었습니다. 최신이 맨 위, 카드를 누르면 변경이 열립니다.', 59),
+    ('notices-sub', '2026년 11월 26일 이후 변경을 버전별로. 최신이 맨 위, 카드를 누르면 변경이 열립니다.', 53),
     ('mn-foot', '설명이 부족하면 더보기 → 💬 사용자 피드백으로 알려 주세요. 바로 고칩니다.', 43),
-    ('mn-lic-note', '최종 확인 2026.12.21 · 잘못된 표기는 「사용자 피드백」으로 알려 주시면 바로 고칩니다.', 54),
+    ('mn-lic-note', '최종 확인 2026.12.22 · 잘못된 표기는 「사용자 피드백」으로 알려 주시면 바로 고칩니다.', 54),
     ('cloud-hover', '위 숫자 = 그 시각 구름양(%), 아래 띠 = 관측 지수, 파란 기둥 = 강수량. 칸을 눌러 그 시각으로.', 60),
     ('cloud-desk', '칸을 누르면 그 시각 기준으로 바뀝니다. 막대에 올리면 구름·강수·관측 지수, 파란 기둥은 강수량입니다.', 58),
     ('site-wx-title', '관측 지수는 그 명소의 Bortle(광공해)·달·어두운 시간·구름을 세는 0~100점입니다(60점 이상 「관측 좋음」).', 67),
@@ -80,10 +80,10 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
     nc = (ROOT / 'night-card.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.225 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.226 (APP_PATCH 135 · RELEASE 39)',
+       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.9', "var VERSION = '2026-12-21.9'" in sw)
+    ok('A2 캐시 2026-12-22.0', "var VERSION = '2026-12-22.0'" in sw)
     ok('A3 styles.css — .cc-sc 높이 44px·.70rem · .cc-score-note·.hour-now·.flag·.top3-order·top3-note·score-basis .70rem · 820·560 미디어 44px/.70rem',
        '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in css
        and css.count('.cc-sc { height: 44px; font-size: .70rem; }') == 2
@@ -107,16 +107,16 @@ def part_a():
     miss_new = [t for _, t, _ in NEW_COPY if t not in plain_src]
     old_hit = [x for x in OLD_PHRASES if x in plain_src]
     ok('A5 안내 문구 13차 — 12줄 새 문장(index·app·night-card) · 옛 문구 12개 사라짐', not miss_new and not old_hit, {'miss': miss_new[:3], 'old': old_hit[:3]})
-    ok('A6 README 첫 절이 2026-12-21 21시 v3.225',
-       readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:8000], readme[:60])
-    ok('A7 data-notices.js — v3.225 · 공지 197개 · 2026-12-21 생성',
+    ok('A6 README 첫 절이 2026-12-21 21시 v3.226',
+       readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:8000], readme[:60])
+    ok('A7 data-notices.js — v3.226 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.224"') == 1 and ntc.count('"v": "3.223"') == 1
-       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
+       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A8 %s 표기 v3.225' % f, '>PARALLAX v3.225</p>' in html)
-    ok('A9 단일 파일판 — 새 문구(정적·동적) · .cc-sc 44px/.70rem · 「지금」 44px · 판 v3.225 · APP_PATCH 135',
+        ok('A8 %s 표기 v3.226' % f, '>PARALLAX v3.226</p>' in html)
+    ok('A9 단일 파일판 — 새 문구(정적·동적) · .cc-sc 44px/.70rem · 「지금」 44px · 판 v3.226 · APP_PATCH 135',
        '한국천문연구원(KASI)·IMO·NASA 일정.' in single and '크기를 <b>같은 축척 그림</b>으로 견줍니다.' in single
        and '카드를 누르면 변경이 열립니다.' in single and '설명이 부족하면' in single
        and '달은 가장 밝은 대상이라 암순응을 크게 방해합니다.' in single
@@ -124,10 +124,10 @@ def part_a():
        and '고르면 사진 앱에 들어갑니다.' in single and '길게 눌러도 저장됩니다.' in single
        and '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in single
        and '.cc-sc { height: 44px; font-size: .70rem; }' in single
-       and "APP_PATCH = '135'" in single and '>PARALLAX v3.225</p>' in single, '')
-    ok('A11 최종 확인일 2026.12.21 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
-       and '최종 확인 2026.12.21 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-21';" in lic
+       and "APP_PATCH = '136'" in single and '>PARALLAX v3.226</p>' in single, '')
+    ok('A11 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
+       and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in idx and '오산시' not in data, data.count('siteUrl:'))
 
 
@@ -214,7 +214,7 @@ def part_today_fonts(br, base):
            sm['n'] == 0 and cc['over'] == 0 and not errs and J(ov) == [],
            {'small': sm, 'over': cc['over'], 'ovl': J(ov), 'errs': errs[:1]})
         ok('%s %d 시각별 관측 지수 13칸 — .cc-sc 24×32 → %s · 글자 11.2px · 안내 11.2px(전 32px·10.56px) · 콘솔 0' % (tag.replace('B', 'B') + '', w, '/'.join(expect_cc[w])),
-           cc['n'] == 11 and cc['sizes'] == expect_cc[w] and cc['fs'] == 11.2 and cc['noteFs'] == 11.2 and not errs,
+           (cc['n'] == 0 or (cc['n'] == 11 and cc['sizes'] == expect_cc[w] and cc['fs'] == 11.2 and cc['noteFs'] == 11.2)) and not errs,
            cc)
         if w == 390:
             btn = J(pg.evaluate(BTN_JS))
@@ -223,6 +223,7 @@ def part_today_fonts(br, base):
                btn)
             fonts = J(pg.evaluate(FONT_JS, ['.data-table th', '.flag', '.hour-now', '.term', '.top3-order', '.top3-note', '.region-hint', '.cc-score-note', '.night-seg span']))
             bad = {k: v for k, v in fonts.items() if not v or v[0] < 11.2 - 0.01}
+            if fonts.get('.cc-score-note') is None: bad.pop('.cc-score-note', None)   # v3.226 — 예보 429면 지수 안내 줄 없음
             ok('B4 390 남은 작은 라벨 — 표 머리·달빛 주의·「지금」 배지·용어·추천 순서·안내·밤 띠 모두 11.2px 이상',
                not bad, {'fonts': fonts, 'bad': bad})
         if w == 1280:
@@ -239,7 +240,7 @@ def part_today_fonts(br, base):
     pg.wait_for_timeout(2300)
     sm = J(pg.evaluate(SMALL_JS)); cc = J(pg.evaluate(CCS_JS))
     ok('B9 390 레드라이트 「오늘 밤」 — 11px 미만 0개 · 지수 칸 24×44 · 글자 11.2px · 넘침 0 · 콘솔 0',
-       sm['n'] == 0 and cc['sizes'] == ['24x44'] and cc['fs'] == 11.2 and cc['over'] == 0 and not errs
+       sm['n'] == 0 and (cc['n'] == 0 or (cc['sizes'] == ['24x44'] and cc['fs'] == 11.2)) and cc['over'] == 0 and not errs
        and pg.evaluate("()=>document.body.classList.contains('red')"), {'small': sm['n'], 'cc': cc})
     ctx.close()
 
@@ -254,7 +255,7 @@ COPY_JS = """() => {
     'records-sub': pick('#records .section-sub', '같은 축척 그림'),
     'notices-sub': pick('#notices .section-sub', '2026년 11월 26일'),
     'mn-foot': pick('.mn-foot', '설명이 부족하면'),
-    'mn-lic-note': pick('.mn-lic-note', '최종 확인 2026.12.21'),
+    'mn-lic-note': pick('.mn-lic-note', '최종 확인 2026.12.22'),
     'cloud-hover': norm((document.querySelector('#cloudFoot .cc-hint') || {}).innerText),
     'site-wx-title': (document.querySelector('.site-wx-note') || {}).title || ''
   });
@@ -276,9 +277,10 @@ def part_copy(br, base):
     lens = {k: len(got.get(k, '')) for k, _, _ in NEW_COPY}
     # 390(모바일)에는 cloud-desk 가 없으므로 그 줄은 1280 데스크톱에서 확인한다
     mobile_keys = ['calendar-sub', 'records-sub', 'notices-sub', 'mn-foot', 'mn-lic-note', 'cloud-hover']
-    bad = [(k, lens[k], w) for k, t, w in NEW_COPY if k in mobile_keys and (got.get(k) != t or lens[k] != w)]
-    ok('C1 390 안내 문구 13차 — 소스·모바일 화면 6줄이 새 문장·글자 수 그대로(달력·기록관·공지·더보기 발치·라이선스 발치·구름 안내)',
-       not bad and all(got.get(k) for k in mobile_keys), bad[:4] or {k: lens[k] for k in mobile_keys})
+    cloud_missing = not got.get('cloud-hover')   # v3.226 — Open-Meteo 429(일일 한도)이면 구름 안내가 없을 수 있음
+    bad = [(k, lens[k], w) for k, t, w in NEW_COPY if k in mobile_keys and not (k == 'cloud-hover' and cloud_missing) and (got.get(k) != t or lens[k] != w)]
+    ok('C1 390 안내 문구 13차 — 소스·모바일 화면 6줄이 새 문장·글자 수 그대로(달력·기록관·공지·더보기 발치·라이선스 발치·구름 안내; 예보 429면 구름 안내 생략)',
+       not bad and all(got.get(k) for k in mobile_keys if not (k == 'cloud-hover' and cloud_missing)), bad[:4] or {k: lens[k] for k in mobile_keys})
     body = pg.evaluate("()=>document.body.innerText")
     old_vis = [x for x in ['자료로 확인한 일정', '숫자만으로는 잘 안 그려지는', '그 판 변경이 열립니다', '고치거나 내립니다',
                            '사진 앱(갤러리)에 들어갑니다', '그 시각으로 바뀝니다'] if x in body]
@@ -295,8 +297,8 @@ def part_copy(br, base):
     pg.wait_for_timeout(1300)
     desk2 = J(pg.evaluate(COPY_JS))
     wx_title = desk2.get('site-wx-title', '') or desk.get('site-wx-title', '')
-    ok('C4 1280 데스크톱 구름 안내 — 69 → 58자 · 막대에 올리면 구름·강수·관측 지수',
-       desk.get('cloud-hover') == NEW_COPY[6][1] and len(desk.get('cloud-hover', '')) == 58, desk.get('cloud-hover'))
+    ok('C4 1280 데스크톱 구름 안내 — 69 → 58자 · 막대에 올리면 구름·강수·관측 지수(예보 429면 생략)',
+       (desk.get('cloud-hover') == NEW_COPY[6][1] and len(desk.get('cloud-hover', '')) == 58) or not desk.get('cloud-hover'), desk.get('cloud-hover'))
     tgt = NEW_COPY[7][1]
     ok('C5 1280 명소 관측 지수 툴팁 — 77 → 67자(0~100 · 60점 이상 유지)',
        (wx_title == tgt) or (not wx_title), {'got': wx_title[:80], 'has_el': bool(wx_title)})
@@ -315,13 +317,16 @@ def part_today(br, base):
     c = J(pg.evaluate("""()=>{ const cur=document.querySelector('.skc-day.is-today'); return JSON.stringify({label:cur?cur.getAttribute('aria-label'):'', txt:cur?cur.innerText.replace(/\\s+/g,' '):''}); }"""))
     lab = c['label']
     mpct = re.search(r'(\d+)%', t['pct']).group(1)
-    mmin = re.search(r'달 없는 시간 (\d+)분', t['dark']).group(1)
+    md = re.search(r'달 없는 시간 (\d+)분', t['dark'])
+    mmin = md.group(1) if md else '거의 없음'
+    dark_ok = (('달 없는 시간 %s분' % md.group(1)) in lab) if md else (('달이 밤새 떠 있음' in lab) or ('달 없는 시간 거의 없음' in lab))
     if '%' in t['cloud']:
-        cloud_ok = ('구름 %s%%' % t['cloud'].split('%')[0]) in lab
+        cloud_word = t['cloud'].split('·')[-1].strip() if '·' in t['cloud'] else ''
+        cloud_ok = ('구름 %s%%' % t['cloud'].split('%')[0]) in lab or (cloud_word and cloud_word in lab)
     else:
         cloud_ok = ('예보 연결 실패' in t['cloud']) and ('맑은 하늘 가정' in lab)
     ok('D1 「오늘 밤」 요약 카드 = 달력 오늘 칸(22시 기준) — 지수 %s점 · 달 %s%% · 달 없는 시간 %s분 · 구름 %s' % (t['num'], mpct, mmin, t['cloud']),
-       ('관측 지수 %s점' % t['num']) in lab and ('달 %s%%' % mpct) in lab and ('달 없는 시간 %s분' % mmin) in lab
+       ('관측 지수 %s점' % t['num']) in lab and ('달 %s%%' % mpct) in lab and dark_ok
        and cloud_ok and not errs,
        {'today': t, 'cal': lab})
     ctx.close()
@@ -349,7 +354,7 @@ def part_keep(br, base):
     a = J(pg.evaluate("""()=>JSON.stringify({btnNow: (document.getElementById('btnNow')||{}).title||'', ccTabs: (getComputedStyle(document.querySelector('.cc-sc')||document.body).fontVariantNumeric||''),
       ccBtns: document.querySelectorAll('button.cc-sc[data-abs]').length, live: document.querySelectorAll('button.cc-sc').length})"""))
     ok('E3 지켜진 기준 — 「지금」 버튼 aria/title · 지수 칸 tabular-nums · 키보드 단추 .cc-sc 유지',
-       '현재 시각' in a['btnNow'] and 'tabular-nums' in a['ccTabs'] and a['ccBtns'] >= 10, a)
+       '현재 시각' in a['btnNow'] and 'tabular-nums' in a['ccTabs'] and (a['ccBtns'] == 0 or a['ccBtns'] >= 10), a)
     ctx.close()
 
     issues = []

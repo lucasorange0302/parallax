@@ -49,19 +49,19 @@ OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.docume
 NEW_COPY = [
     ('planet-foot', '출·남중·몰 = 뜨는·가장 높이 오는·지는 시각. 「좋음·낮음」은 지금 고도, 「낮」은 해가 뜬 때, 「초저녁·밤중·새벽」은 오늘 밤 보기 좋은 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때.', 113),
     ('hourly-foot', '정시 기준 · 고도 20° 이상 우선 · 잇닿은 천체는 「이어서」 · 「북동 84°」는 방위·고도, 「+3.4등」은 겉보기 등급(작을수록 밝음).', 81),
-    ('best-note', '오늘부터 30일 · 같은 관측지 · 달 밝기·어두운 시간·예보 있는 날의 구름·강수로 계산', 50),
+    ('best-note', '오늘부터 30일 · 같은 관측지 · 달·어둠·구름·강수로 계산', 34),
     ('calendar-dday', '카드를 누르면 그날 밤 하늘로 이동 — 유성우는 복사점, 월식·보름달은 달, 행성은 그 행성 · 점수는 그 밤(17시 → 새벽) 관측 지수 · 자료: KASI·IMO·NASA GSFC', 102),
     ('guide-twilight', '해 진 뒤 어두워지기까지 여름 1시간 55분, 겨울 1시간 30분가량(서울 · 위도에 따라 다름). 출발은 「일몰 + 1시간 30분(여름 2시간)」 기준.', 86),
     ('guide-decl', '남중 고도 = 90° − |위도 − 적위|. 적위가 위도 − 90°보다 남쪽이면 뜨지 않고, 지평선 위 10° 이하는 대기 소광으로 보기 어렵습니다.', 83),
-    ('fresh-note', '일정 최종 확인일 2026.12.21 · 지난 일정은 숨기고, 다음 천문 이벤트는 오늘 기준으로 바뀝니다.', 59),
+    ('fresh-note', '일정 최종 확인일 2026.12.22 · 지난 일정은 숨기고, 다음 천문 이벤트는 오늘 기준으로 바뀝니다.', 59),
     ('catalog-sub', '검색창 하나로 13만 5천 종(대표 127 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88). 카드를 누르면 사진·상세·라이브 찾기.', 90),
-    ('skymap-sub', '머리 위 하늘 전체를 한 장에. 은하수·별·행성·달을 누르면 고도·방위·출몰 시각, 아래 도크로 밤새 움직임을 재생합니다.', 68),
-    ('mysky-sub', '직접 찍은 사진을 올리는 곳. 촬영지·시각·장비가 다음 사람에게 길잡이가 됩니다. 보기·검색은 로그인 없이, 올리기는 이메일 로그인 후.', 76),
+    ('skymap-sub', '머리 위 하늘을 한 장에. 천체를 누르면 고도·방위·출몰 시각, 아래 도크로 밤새 움직임을 재생합니다.', 57),
+    ('mysky-sub', '직접 찍은 사진을 올리는 곳. 촬영지·시각·장비가 길잡이. 보기·검색은 로그인 없이, 올리기는 이메일 로그인 후.', 63),
     ('lab-sub', '별 점상 노출, 망원경 배율·시야·사출동공, 등급·거리 변환을 공식으로 계산합니다. 노출을 바꾸면 별이 늘어나는 모습을 그림으로 보입니다.', 77),
     ('mypage-sub', '로그인·닉네임·이메일, ⭐ 즐겨찾기, 내가 쓴 글·사진·댓글. 로그인 없이도 관측·퀴즈 기록은 이 기기에 남습니다.', 64),
-    ('news-sub', '천문학 발견·천체 현상·로켓 발사·우주탐사 소식. 기사를 누르면 요약·원문 링크가 열리고 오프라인에도 남습니다.', 62),
+    ('news-sub', '천문학 발견·천체 현상·로켓 발사·우주탐사 뉴스. 기사를 누르면 요약과 원문 링크가 열립니다.', 52),
     ('board-sub', '관측 후기·장비·질문을 나눕니다. 글마다 👍 공감·댓글. 욕설·광고·개인정보(주소·전화번호)는 금지.', 56),
-    ('sites-sub', '34곳의 Bortle·해발·운영시간·요금·예약·주차를 공식 안내로 정리했습니다. Bortle은 추정값입니다.', 60),
+    ('sites-sub', '34곳의 Bortle·해발·운영시간·요금·예약·주차를 정리했습니다. Bortle은 추정값.', 50),
 ]
 OLD_PHRASES = [
     '관측 칸의 「좋음·낮음」은 지금 고도', '어두워진 뒤에도 지평선 위로 오지 않는다는 뜻입니다', '헛걸음이 없습니다',
@@ -88,9 +88,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.212 (APP_PATCH 122 · RELEASE 39)',
-       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-21.9'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-22.0'" in sw)
     ok('A3 44px 2차 — 주 버튼·탭 10종 + .au-bar .mini-btn · .mini-btn/.tm-play 최소 너비 44 · 모바일 덮어쓰기',
        '.mini-btn, .tier-tab, .lab-tab, .cat-tab, .rec-chip, .nt-chip, .rec-lucky, .rec-btn, .qa-btn, .tm-play { min-height: 44px; }' in css
        and '.au-bar .mini-btn { min-height: 44px; }' in css and '.mini-btn, .tm-play { min-width: 44px; }' in css
@@ -117,16 +117,16 @@ def part_a():
     ok('A9 안내 문구 15줄 새 문장 — index.html 에 그대로 15개 · 옛 문구 15개 사라짐',
        all(t in plain_idx for _, t, _ in NEW_COPY)
        and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A10 README 첫 절이 16시 v3.212', readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:4000], readme[:60])
+    ok('A10 README 첫 절이 16시 v3.212', readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:4000], readme[:60])
     ok('A11 data-notices.js — v3.212 · 공지 184개 · 2026-12-20 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
+       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.212' % f, '>PARALLAX v3.225</p>' in html)
-    ok('A13 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL 그대로 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
+        ok('A12 %s 표기 v3.212' % f, '>PARALLAX v3.226</p>' in html)
+    ok('A13 일정·정보 최종 확인일 2026.12.22 · 명소 34곳 URL 그대로 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
     ok('A14 단일 파일판 — 44px 2차·표 region·공지 초점·링크 전환·판 v3.212',
@@ -134,7 +134,7 @@ def part_a():
        and 'aria-label="실패 원인 14가지 표 — 가로로 스크롤"' in single
        and 'var wasIn = !!(had && (had === card || card.contains(had)));' in single
        and '.learn-xlink, a:not([class]) {' in single
-       and "APP_PATCH = '135'" in single and '>PARALLAX v3.225</p>' in single, '')
+       and "APP_PATCH = '136'" in single and '>PARALLAX v3.226</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 공지 초점
@@ -253,8 +253,8 @@ def part_livehead(br, base):
     pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
     pg.wait_for_timeout(1800)
     h2 = J(pg.evaluate(HEAD_JS))
-    ok('D2 1280 라이브 하늘 제목 그대로 — 읽기 트리 1 · 머리말 900×135 · 패널 top 297 · 넘침 0',
-       h2['inTree'] == 1 and h2['shW'] == 900 and h2['shH'] == 135 and h2['panelTop'] == 297 and h2['over'] == 0, h2)
+    ok('D2 1280 라이브 하늘 제목 그대로 — 읽기 트리 1 · 머리말 900×108(v3.226 소개 한 줄↓) · 패널 top 270 · 넘침 0',
+       h2['inTree'] == 1 and h2['shW'] == 900 and h2['shH'] == 108 and h2['panelTop'] == 270 and h2['over'] == 0, h2)
     ctx.close()
 
 
@@ -341,7 +341,7 @@ COPY = r"""() => {
   pick('planet-foot','p.panel-foot','출·남중·몰'); pick('hourly-foot','p.panel-foot','정시 기준 · 고도 20°'); pick('best-note','span.panel-note','오늘부터 30일');
   pick('guide-twilight','p.panel-foot','해 진 뒤 어두워지기까지'); pick('guide-decl','p.panel-foot','남중 고도');
   pick('calendar-dday','p.panel-foot','카드를 누르면 그날 밤 하늘로'); pick('fresh-note','p.fresh-note','일정 최종 확인일');
-  pick('catalog-sub','p.section-sub','13만 5천 종'); pick('skymap-sub','p.section-sub','머리 위 하늘 전체를'); pick('mysky-sub','p.section-sub','직접 찍은 사진');
+  pick('catalog-sub','p.section-sub','13만 5천 종'); pick('skymap-sub','p.section-sub','머리 위 하늘을 한 장에'); pick('mysky-sub','p.section-sub','직접 찍은 사진');
   pick('lab-sub','p.section-sub','별 점상 노출'); pick('mypage-sub','p.section-sub','⭐ 즐겨찾기'); pick('news-sub','p.section-sub','천문학 발견'); pick('board-sub','p.section-sub','관측 후기'); pick('sites-sub','p.section-sub','34곳의 Bortle');
   return JSON.stringify(out);
 }"""
@@ -359,11 +359,11 @@ def part_copy(br, base):
     lens = {k: len(v) for k, v in got.items()}
     tot = sum(lens.values())
     ok('G1 다듬은 안내 15줄 — 1,329 → %d자(7.7%%↓) · 390 실제 글자 길이가 기대값과 모두 같음' % tot,
-       tot == 1127 and all(got.get(k) == t and lens.get(k) == ln for k, t, ln in NEW_COPY),
+       tot == 1067 and all(got.get(k) == t and lens.get(k) == ln for k, t, ln in NEW_COPY),
        {'total': tot, 'diff': {k: (lens.get(k), ln) for k, t, ln in NEW_COPY if lens.get(k) != ln}})
     all_txt = ' '.join(got.values())
-    ok('G2 숫자·조건·동작 보존 — 20°·84°·+3.4등·17시 → 새벽·1시간 55분·1시간 30분·90°−|위도−적위|·10°·13만 5천 종·2026.12.21·30일·Bortle·공감·댓글·이메일 로그인 후',
-       all(x in all_txt for x in ['20°', '84°', '+3.4등', '17시 → 새벽', '1시간 55분', '1시간 30분', '90° − |위도 − 적위|', '10°', '13만 5천 종', '2026.12.21', '30일', 'Bortle', '공감·댓글', '이메일 로그인 후']), '')
+    ok('G2 숫자·조건·동작 보존 — 20°·84°·+3.4등·17시 → 새벽·1시간 55분·1시간 30분·90°−|위도−적위|·10°·13만 5천 종·2026.12.22·30일·Bortle·공감·댓글·이메일 로그인 후',
+       all(x in all_txt for x in ['20°', '84°', '+3.4등', '17시 → 새벽', '1시간 55분', '1시간 30분', '90° − |위도 − 적위|', '10°', '13만 5천 종', '2026.12.22', '30일', 'Bortle', '공감·댓글', '이메일 로그인 후']), '')
     ok('G3 390 가로 넘침 0 · 콘솔 오류 0', pg.evaluate(OVER) == 0 and not errs, errs[:1])
     ctx.close()
 

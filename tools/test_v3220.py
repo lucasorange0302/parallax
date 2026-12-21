@@ -56,10 +56,10 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.225 (APP_PATCH 131 · RELEASE 39)',
-       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.226 (APP_PATCH 131 · RELEASE 39)',
+       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-21.9'" in sw)
+    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-22.0'" in sw)
     ok('A3 data-extra.js — 외계행성 도감 블록: 76종(케플러 31 · 트라피스트 7) · NASA Exoplanet Archive 출처 표기',
        extra.count('"type": "외계행성"') == 76 and extra.count('"name": "케플러-') == 31 and extra.count('"name": "트라피스트-1 ') == 7
        and 'NASA Exoplanet Archive pscomppars' in extra and '"name": "케플러-186 f"' in extra and '"name": "51 페가시 b"' in extra
@@ -87,20 +87,20 @@ def part_a():
                              "title: '별의 물리량 — 분광형·광도계급·거리지수'", "title: '방사성 동위원소와 우주 나이 — 우주의 시계'",
                              "title: '외계행성 대기 분광 — 트랜짓과 직접 촬영'", "title: '표준 광원과 허블 상수 불일치 — 우주 거리 사다리 2단계'"])
        and lp.count("title: '별의 색과 밝기") == 1 and 'H.groups[0].badge = \'7단원\'' in lp and 'U.groups[0].badge = \'16단원\'' in lp, '')
-    ok('A9 README 첫 절이 2026-12-21 12시 v3.220', readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:5000], readme[:60])
+    ok('A9 README 첫 절이 2026-12-21 12시 v3.220', readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:5000], readme[:60])
     ok('A10 data-notices.js — v3.220 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
+       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.220' % f, '>PARALLAX v3.225</p>' in html)
-    ok('A12 단일 파일판 — 외계행성 도감(케플러-186 f·트라피스트-1 e) · 교육과정 신규 단원 · 판 v3.225 · APP_PATCH 131',
+        ok('A11 %s 표기 v3.220' % f, '>PARALLAX v3.226</p>' in html)
+    ok('A12 단일 파일판 — 외계행성 도감(케플러-186 f·트라피스트-1 e) · 교육과정 신규 단원 · 판 v3.226 · APP_PATCH 131',
        '케플러-186 f' in single and '트라피스트-1 e' in single and '별의 색과 밝기 — 하늘의 무지개' in single
-       and '방사성 동위원소와 우주 나이' in single and "APP_PATCH = '135'" in single and '>PARALLAX v3.225</p>' in single, '')
-    ok('A13 최종 확인일 2026.12.21 · licenses CHECKED · 명소 34곳 · 개인 위치 없음 · 외계행성 자료에 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
-       and "var CHECKED = '2026-12-21';" in lic and data.count('siteUrl:') == 34
+       and '방사성 동위원소와 우주 나이' in single and "APP_PATCH = '136'" in single and '>PARALLAX v3.226</p>' in single, '')
+    ok('A13 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음 · 외계행성 자료에 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
+       and "var CHECKED = '2026-12-22';" in lic and data.count('siteUrl:') == 34
        and '세마동' not in extra and '오산시' not in extra and '오산' not in extra[:extra.find('🪐 외계행성 도감')], '')
 
 

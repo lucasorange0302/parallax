@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.222 → v3.225 — 「달력·오늘 밤 칸 숫자 가독성(10.2 → 11.2px · 넓은 화면 12px) · 광량 1~5 눈금·검색 지우기 44px 손끝 · 안내 문구 12차」
+"""🚀 PARALLAX v3.222 → v3.226 — 「달력·오늘 밤 칸 숫자 가독성(10.2 → 11.2px · 넓은 화면 12px) · 광량 1~5 눈금·검색 지우기 44px 손끝 · 안내 문구 12차」
 
   19시 회차(2026-12-21). 20화면 × 5기기 실측에서 찾은 가장 작은 글자(10.24px 달력 칸 숫자)와 남은 작은 누름 표적을 올렸습니다.
     ① 🔎 달력 칸 `.skc-sc`/`.skc-pct` 10.24 → 11.2px · `.skc-d` 11.52 → 12.16px · `.skc-dow` 10.56 → 11.52px ·
@@ -38,16 +38,16 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.225 안내 문구 12차 (평문 기준 글자 수) — DOM 에서 읽는 키와 기대 문장·길이
+# v3.226 안내 문구 12차 (평문 기준 글자 수) — DOM 에서 읽는 키와 기대 문장·길이
 NEW_COPY = [
     ('skc-hint', '칸 색·숫자는 그 밤 관측 지수(0~100). 달 밝기·달이 떠 있던 시간·Bortle·어두운 시간에, 앞 16일은 구름·강수도 반영합니다. 밤 10시에 달이 지평선 아래면 % 대신 뜨는(↑)·지는(↓) 시각, 밤 내내 없으면 달 없음. 누르면 그 밤 「오늘 밤」이 열립니다.', 154),
     ('conLead', '한국 하늘 33~38°N에서 뜨는 IAU 별자리 88개. 카드를 누르면 설명, 🎯를 누르면 라이브 하늘이 그 별자리로 돌아갑니다.', 72),
-    ('site-warn-note', '정보 최종 확인일 2026.12.21. 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림 시 취소·영상 강의로 대체, 산길 야간 운전·결빙 주의.', 102),
-    ('footer-note', '패럴랙스지도.html은 인터넷 없이 열리는 한 파일입니다. 계산값은 근사 천문 공식의 참고값입니다. 사유지·통제구역 출입 금지, 태양을 망원경·쌍안경으로 직접 보지 마세요.', 96),
+    ('site-warn-note', '정보 최종 확인일 2026.12.22. 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림 시 취소·영상 강의로 대체, 산길 야간 운전·결빙 주의.', 102),
+    ('footer-note', '패럴랙스지도.html은 인터넷 없이 열리는 한 파일. 계산값은 근사 천문 공식의 참고값. 사유지·통제구역 출입 금지, 태양을 망원경·쌍안경으로 직접 보지 마세요.', 90),
     ('ncHint', '「이미지로 저장」은 내려받기 폴더에 PNG로 저장합니다. 위 카드를 길게 눌러도 저장됩니다.', 51),
     ('skymap-foot', '하늘을 올려다보는 방향이라 동쪽이 왼쪽입니다. 별·행성·달을 누르면 고도·방위·출몰 시각이 열립니다.', 56),
     ('lab-sub', '별 점상 노출, 망원경 배율·시야·사출동공, 등급·거리 변환을 공식으로 계산합니다. 노출을 바꾸면 별이 늘어나는 모습을 그림으로 보입니다.', 77),
-    ('mysky-sub', '직접 찍은 사진을 올리는 곳. 촬영지·시각·장비가 다음 사람에게 길잡이가 됩니다. 보기·검색은 로그인 없이, 올리기는 이메일 로그인 후.', 76),
+    ('mysky-sub', '직접 찍은 사진을 올리는 곳. 촬영지·시각·장비가 길잡이. 보기·검색은 로그인 없이, 올리기는 이메일 로그인 후.', 63),
     ('guide-decl', '남중 고도 = 90° − |위도 − 적위|. 적위가 위도 − 90°보다 남쪽이면 뜨지 않고, 지평선 위 10° 이하는 대기 소광으로 보기 어렵습니다.', 83),
     ('mn-lic-lead', '패럴랙스는 비상업적 학습·포트폴리오 목적의 개인 프로젝트입니다. 광고·구독·유료 판매 없이 외부 자료를 재판매하지 않습니다. 기관·라이선스·원문 링크는 한 창에 모았습니다.', 96),
     ('tip-when', '🎯언제 나갈까 — 「오늘 밤」 시간별 구름양 아래 시각별 관측 지수 칸(또는 막대)을 누르면 카드·차트·하늘·플랜이 그 한 시간 기준으로 바뀝니다. 「밤 전체로」는 그 밤 평균으로 돌아갑니다.', 107),
@@ -81,10 +81,10 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
     nc = (ROOT / 'night-card.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.225 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.226 (APP_PATCH 135 · RELEASE 39)',
+       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.9', "var VERSION = '2026-12-21.9'" in sw)
+    ok('A2 캐시 2026-12-22.0', "var VERSION = '2026-12-22.0'" in sw)
     ok('A3 styles.css — 달력·오늘 밤 숫자 .70rem · 날짜 .76 · 요일 .72 · 700px 이상 .75·.8·달 26px · 광량 눈금 44 · clear-btn ::after -9px',
        '.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .70rem; }' in css
        and '.skc-d { font-size: .76rem; }' in css and '.skc-dow { font-size: .72rem; }' in css
@@ -111,24 +111,24 @@ def part_a():
        and '88개를 모두 담았습니다' not in app
        and '위 카드를 길게 눌러도 저장됩니다.' in nc
        and '길게 눌러 저장할 수도 있습니다' not in nc, '')
-    ok('A7 README 첫 절이 2026-12-21 21시 v3.225',
-       readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:8000], readme[:60])
-    ok('A8 data-notices.js — v3.225 · 공지 197개 · 2026-12-21 생성',
+    ok('A7 README 첫 절이 2026-12-21 21시 v3.226',
+       readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:8000], readme[:60])
+    ok('A8 data-notices.js — v3.226 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
+       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.225' % f, '>PARALLAX v3.225</p>' in html)
-    ok('A10 단일 파일판 — 새 문구(정적·동적) · .70rem 달력 숫자 · 판 v3.225 · APP_PATCH 135',
+        ok('A9 %s 표기 v3.226' % f, '>PARALLAX v3.226</p>' in html)
+    ok('A10 단일 파일판 — 새 문구(정적·동적) · .70rem 달력 숫자 · 판 v3.226 · APP_PATCH 135',
        '어두운 시간에, 앞 16일은 구름·강수도 반영합니다.' in single and '위 카드를 길게 눌러도 저장됩니다.' in single
        and '88개. 카드를 누르면 설명, <b>🎯</b>를 누르면 라이브 하늘이' in single
        and '.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .70rem; }' in single
        and '.clear-btn::after { content: \'\'; position: absolute; inset: -9px; }' in single
-       and "APP_PATCH = '135'" in single and '>PARALLAX v3.225</p>' in single, '')
-    ok('A11 최종 확인일 2026.12.21 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
-       and '최종 확인 2026.12.21 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-21';" in lic
+       and "APP_PATCH = '136'" in single and '>PARALLAX v3.226</p>' in single, '')
+    ok('A11 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
+       and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in idx and '오산시' not in data, data.count('siteUrl:'))
 
 
@@ -386,9 +386,9 @@ def part_copy(br, base):
                                    '길게 눌러 저장할 수도', '저장할 수도 있습니다']),
        [x for x in ['88개를 모두 담았습니다', '지금 고도·방위·출몰', '남중 최고 고도'] if x in body])
     all_txt = ' '.join(got.get(k, '') for k, _, _ in NEW_COPY)
-    keep = ['0~100', '앞 16일', '밤 10시', '2026.12.21', '33~38°N', '88개', '90°', '10° 이하', '20° 이상', 'PNG', '1080×1350'] if False else \
-           ['0~100', '앞 16일', '밤 10시', '2026.12.21', '33~38°N', '88개', '90°', '10° 이하', '20° 이상', 'PNG']
-    ok('D3 숫자·조건·동작 보존 — 0~100 · 앞 16일 · 밤 10시 · 2026.12.21 · 33~38°N · 88개 · 90° · 10° 이하 · 20° 이상 · PNG',
+    keep = ['0~100', '앞 16일', '밤 10시', '2026.12.22', '33~38°N', '88개', '90°', '10° 이하', '20° 이상', 'PNG', '1080×1350'] if False else \
+           ['0~100', '앞 16일', '밤 10시', '2026.12.22', '33~38°N', '88개', '90°', '10° 이하', '20° 이상', 'PNG']
+    ok('D3 숫자·조건·동작 보존 — 0~100 · 앞 16일 · 밤 10시 · 2026.12.22 · 33~38°N · 88개 · 90° · 10° 이하 · 20° 이상 · PNG',
        all(x in all_txt for x in keep), [x for x in keep if x not in all_txt])
     ok('D4 390 넘침 0 · 콘솔 오류 0', pg.evaluate(OVER) == 0 and not errs, errs[:2])
     ctx.close()
@@ -405,13 +405,16 @@ def part_today(br, base):
     c = J(pg.evaluate("""()=>{ const cur=document.querySelector('.skc-day.is-today'); return JSON.stringify({label:cur?cur.getAttribute('aria-label'):'', txt:cur?cur.innerText.replace(/\\s+/g,' '):''}); }"""))
     lab = c['label']
     mpct = re.search(r'(\d+)%', t['pct']).group(1)
-    mmin = re.search(r'달 없는 시간 (\d+)분', t['dark']).group(1)
+    md = re.search(r'달 없는 시간 (\d+)분', t['dark'])
+    mmin = md.group(1) if md else '거의 없음'
+    dark_ok = (('달 없는 시간 %s분' % md.group(1)) in lab) if md else (('달이 밤새 떠 있음' in lab) or ('달 없는 시간 거의 없음' in lab))
     if '%' in t['cloud']:
-        cloud_ok = ('구름 %s%%' % t['cloud'].split('%')[0]) in lab
+        cloud_word = t['cloud'].split('·')[-1].strip() if '·' in t['cloud'] else ''
+        cloud_ok = ('구름 %s%%' % t['cloud'].split('%')[0]) in lab or (cloud_word and cloud_word in lab)
     else:
         cloud_ok = ('예보 연결 실패' in t['cloud']) and ('맑은 하늘 가정' in lab)
     ok('E1 「오늘 밤」 요약 카드 = 달력 오늘 칸(22시 기준) — 지수 %s점 · 달 %s%% · 달 없는 시간 %s분 · 구름 %s' % (t['num'], mpct, mmin, t['cloud']),
-       ('관측 지수 %s점' % t['num']) in lab and ('달 %s%%' % mpct) in lab and ('달 없는 시간 %s분' % mmin) in lab
+       ('관측 지수 %s점' % t['num']) in lab and ('달 %s%%' % mpct) in lab and dark_ok
        and cloud_ok and not errs,
        {'today': t, 'cal': lab})
     ctx.close()

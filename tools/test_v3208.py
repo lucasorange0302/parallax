@@ -68,9 +68,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.208 (APP_PATCH 118 · RELEASE 39)',
-       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-21.9'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-22.0'" in sw)
 
     ok('A3 index.html — #siteFind role="combobox" · aria-autocomplete · aria-expanded · aria-controls="#siteFindList" · 목록 role="listbox"',
        'id="siteFind"' in idx and 'role="combobox"' in idx and 'aria-autocomplete="list"' in idx
@@ -143,28 +143,28 @@ def part_a():
 
     ok('A14 data-notices.js — v3.208 · 공지 180개 · 2026-12-20 생성',
        ntc.count('"v": "3.208"') == 1 and ntc.count('"v": "3.207"') == 1
-       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
+       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A15 %s 표기 v3.208' % f, '>PARALLAX v3.225</p>' in html)
+        ok('A15 %s 표기 v3.208' % f, '>PARALLAX v3.226</p>' in html)
     ok('A16 단일 파일판 — 콤보박스 ARIA · 탭 키보드 · 페이드 · 판 v3.208',
        'role="combobox"' in single and 'id="siteFindList" role="listbox"' in single
        and 'const nb = $$(\'#tierTabs .tier-tab\').filter' in single
        and 'b.tabIndex = on ? 0 : -1;' in single and '.learn-panel:not([hidden]) { animation: learnIn .2s' in single
-       and '>PARALLAX v3.225</p>' in single, '')
+       and '>PARALLAX v3.226</p>' in single, '')
     ok('A17 README 첫 절이 08시 v3.208',
-       readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:3000], readme[:60])
-    ok('A18 일정·정보 최종 확인일 2026.12.21 그대로',
-       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx, '')
+       readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:3000], readme[:60])
+    ok('A18 일정·정보 최종 확인일 2026.12.22 그대로',
+       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx, '')
     ok('A19 관측 명소 34곳 URL 그대로 · 개인 위치(세마동) 없음',
        data.count("siteUrl: 'http") == 34 and '세마동' not in data, data.count("siteUrl: 'http"))
     ok('A20 안내 문구 5줄 다듬기 — 새 문장 있고 옛 문장 없음(숫자·조건·동작 그대로)',
-       idx.count('머리 위 하늘 전체를 한 장에. 은하수·별·행성·달을 누르면 고도·방위·출몰 시각, 아래 도크로 밤새 움직임을 재생합니다.') == 1
+       idx.count('머리 위 하늘을 한 장에. 천체를 누르면 고도·방위·출몰 시각, 아래 도크로 밤새 움직임을 재생합니다.') == 1
        and idx.count('관측 후기·장비·질문을 나눕니다. 글마다 👍 공감·댓글. 욕설·광고·개인정보(주소·전화번호)는 금지.') == 1
-       and idx.count('천문학 발견·천체 현상·로켓 발사·우주탐사 소식. 기사를 누르면 요약·원문 링크가 열리고 오프라인에도 남습니다.') == 1
+       and idx.count('천문학 발견·천체 현상·로켓 발사·우주탐사 뉴스. 기사를 누르면 요약과 원문 링크가 열립니다.') == 1
        and idx.count('별 점상 노출, 망원경 배율·시야·사출동공, 등급·거리 변환을 공식으로 계산합니다. 노출을 바꾸면 <b>별이 늘어나는 모습을 그림</b>으로 보입니다.') == 1
-       and idx.count('세 단계로 오늘 밤 하늘을 엽니다. 카드로 그 화면에 가고, 버튼·제스처는 맨 아래 <b>조작 사전</b>에 한 줄씩 있습니다.') == 1
+       and idx.count('세 단계로 오늘 밤 하늘을 엽니다. 카드로 그 화면에 가고, 버튼·제스처는 맨 아래 <b>조작 사전</b>에 있습니다.') == 1
        and '은하수, 별, 행성, 달을 누르면 고도와 방위, 출몰 시각이' not in idx
        and '관측 후기, 장비와 요령,' not in idx
        and '천문학 발견, 천체 현상, 로켓 발사, 우주탐사 소식을 모았습니다.' not in idx
@@ -442,7 +442,7 @@ def part_keep(br, base):
     pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
     pg.wait_for_timeout(1500)
     rows = {}
-    for st, sel_key in [('skymap', '머리 위 하늘 전체를'), ('board', '관측 후기·장비'), ('news', '천문학 발견·천체'), ('lab', '별 점상 노출, 망원경'), ('manual', '세 단계로 오늘 밤')]:
+    for st, sel_key in [('skymap', '머리 위 하늘을 한 장에'), ('board', '관측 후기·장비'), ('news', '천문학 발견·천체'), ('lab', '별 점상 노출, 망원경'), ('manual', '세 단계로 오늘 밤')]:
         pg.evaluate("(s) => { location.hash = '#' + s; }", st); pg.wait_for_timeout(850)
         r = J(pg.evaluate("""(k) => { const subs=[...document.querySelectorAll('.section-sub')].filter(e=>e.getClientRects().length);
           const el=subs.find(e=>e.innerText.replace(/\\s+/g,' ').includes(k));

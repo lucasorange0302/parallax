@@ -12,7 +12,7 @@
     ③ 📢 「오늘 밤」 요약 카드의 aria-live 가 카드 전체를 덮어 분 단위 시계(23:20→23:21) 갱신까지 알렸습니다
        → 카드 aria-live 제거, sr-only #heroLive 가 사용자가 밤(날짜·시각·관측지)을 바꿀 때만 한 줄 알림.
     ④ ✍ 안내 문구 5차 다듬기 — 10줄 1,207 → 1,132자(6.2%↓), 숫자·조건 보존.
-    ⑤ 📅 명소 34곳 URL 200 34/34 · 최종 확인일 2026.12.21 · Supabase 대기 0/0/0 (README 기록).
+    ⑤ 📅 명소 34곳 URL 200 34/34 · 최종 확인일 2026.12.22 · Supabase 대기 0/0/0 (README 기록).
 
   로컬  : LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tools/test_v3215.py
   실서버: python3 tools/test_v3215.py https://parallax-kr.vercel.app
@@ -48,12 +48,12 @@ NEW_COPY = [
     ('planet-foot', '출·남중·몰 = 뜨는·가장 높이 오는·지는 시각. 「좋음·낮음」은 지금 고도, 「낮」은 해가 뜬 때, 「초저녁·밤중·새벽」은 오늘 밤 보기 좋은 때, 「박명·어려움」은 밤에도 지평선 위로 오지 않을 때.', 113),
     ('catalog-sub', '검색창 하나로 13만 5천 종(대표 127 · 내장 2,589 · 확장 성도 · HYG 별 11만 6천 · 별자리 88). 카드를 누르면 사진·상세·라이브 찾기.', 90),
     ('krmap-foot', '관측 지수(0~100점)는 달 밝기·Bortle·어두운 시간·구름·강수로 냅니다 — 「오늘 밤」·달력·명소 카드와 같은 식. 60점 이상은 「관측 좋음」, 구름 예보가 없으면 맑은 하늘로 셉니다.', 109),
-    ('ms-note', '📌 사진은 1280px·JPEG로 줄어 공유 게시판에 올라가고, 원본은 서버로 보내지 않습니다. 서버에 닿지 않으면 이 기기에만 저장됩니다.', 78),
+    ('ms-note', '📌 사진은 1280px·JPEG로 줄어 공유 게시판에 올라갑니다. 원본은 서버로 보내지 않고, 서버에 닿지 않으면 이 기기에만 저장됩니다.', 77),
     ('find-tip-1', '🧩 화면 갈아 끼우기는 위쪽 탭 — 「관측 계획」·「커뮤니티」·「천문 학습관」·「우주 소식 · 자료」. 예전 주소(#calendar·#guide·#notices …)도 그 탭으로 열립니다.', 105),
     ('find-tip-2', '🔎 ☰ 더보기 맨 위 「기능 찾기」에 낱말을 넣으면 바로 찾습니다 — 예: 구름·유성우·퀴즈. 「📘 패럴랙스 사용 설명서」·「📲 앱으로 설치」(설치할 때만)를 빼면 아래 네 묶음은 ☰ 더보기와 같은 줄.', 113),
     ('op-low-sun', '☀️ 지금은 낮🌆 아직 박명 낮·박명에는 밤하늘 기준 안내해가 떠 있으면 「☀️ 지금은 낮」, 해 진 뒤 천문박명까지 남으면(예: 18:49까지) 「🌆 아직 박명」이 폰 라이브 하늘 맨 위에 뜹니다. 누르면 「하늘 시각」의 밤 시각으로 갑니다.', 136),
     ('op-con-art', '✨ 별자리 그림 동양 성좌에도 그림「✨ 별자리 그림」을 켜면 서양은 IAU 88별자리, 동양은 사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원 그림이 시야 중앙에 가까울수록 또렷합니다. 나머지 성좌에도 금빛 광배와 전통 문양이 깔려 312성좌가 비지 않습니다.', 148),
-    ('live-sub', '이 자리 하늘을 실제 방위·고도로 그립니다. 드래그·방향 버튼으로 360° 돌리고, 별을 누르면 정보가 열립니다.', 63),
+    ('live-sub', '이 자리 하늘을 실제 방위·고도로. 360° 돌리고 별을 누르면 정보가 열립니다.', 45),
     ('m-lic-lead', '패럴랙스는 비상업적 학습·포트폴리오 목적의 개인 프로젝트입니다. 광고·구독·유료 판매 없이 외부 자료를 재판매하지 않습니다. 기관·라이선스·원문 링크는 한 창에 모았습니다.', 96),
 ]
 OLD_PHRASES = [
@@ -86,9 +86,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.217 (APP_PATCH 126 · RELEASE 39)',
-       "const APP_PATCH = '135'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '136'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-21.9'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-22.0'" in sw)
     ok('A3 요약 카드 aria-live 제거 · sr-only #heroLive(role=status · polite · atomic) · app.js 밤 키가 바뀔 때만 알림',
        '<div class="sr-only" id="heroLive" role="status" aria-live="polite" aria-atomic="true"></div>' in idx
        and '<div class="summary-card" id="heroSummary">' in idx
@@ -116,22 +116,22 @@ def part_a():
     ok('A7 안내 문구 10줄 새 문장 — index.html 에 그대로 · 옛 문구 10개 사라짐',
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY if k not in ('op-low-sun', 'op-con-art')) and op_ok
        and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A8 README 첫 절이 01시 v3.217', readme.lstrip().startswith('## 2026-12-21 23시') and '「v3.225」' in readme[:4000], readme[:60])
+    ok('A8 README 첫 절이 01시 v3.217', readme.lstrip().startswith('## 2026-12-22 02시') and '「v3.226」' in readme[:4000], readme[:60])
     ok('A9 data-notices.js — v3.220 · 공지 191개 · 2026-12-20 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-21 · 197개', ntc) is not None and ntc.count('"i": ') == 197,
+       and re.search(r'생성 2026-12-22 · 198개', ntc) is not None and ntc.count('"i": ') == 198,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.225</p>' in html)
-    ok('A11 일정·정보 최종 확인일 2026.12.21 · 명소 34곳 URL 그대로 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
+        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.226</p>' in html)
+    ok('A11 일정·정보 최종 확인일 2026.12.22 · 명소 34곳 URL 그대로 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
     ok('A12 단일 파일판 — #heroLive · sens aria-pressed · 새 문구 · 판 v3.217',
        'id="heroLive"' in single and 'data-sens="1" aria-pressed="true"' in single
-       and '화면 갈아 끼우기는 위쪽 탭' in single and "APP_PATCH = '135'" in single
-       and '>PARALLAX v3.225</p>' in single, '')
+       and '화면 갈아 끼우기는 위쪽 탭' in single and "APP_PATCH = '136'" in single
+       and '>PARALLAX v3.226</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 체크 줄 44px
@@ -259,7 +259,7 @@ def part_copy(br, base):
     lens = {k: len(t) for k, t, _ in NEW_COPY}
     tot = sum(lens.values())
     ok('E1 안내 문구 10줄 — 1,209 → %d자(6.4%%↓) · 줄마다 기대 글자 수와 같음' % tot,
-       tot == 1051 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
+       tot == 1032 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
     all_txt = ' '.join(t for _, t, _ in NEW_COPY)
     keep = ['0~100', '60점 이상', '1280px·JPEG', '360°', '13만 5천 종', '대표 127', '2,589', '11만 6천', '별자리 88', '312성좌', '18:49',
             'IAU 88별자리', '사신수', '28수', '삼원', '#calendar·#guide·#notices', '비상업적 학습·포트폴리오']
@@ -270,7 +270,7 @@ def part_copy(br, base):
       const pick=(k,sel,needle)=>{ const e=[...vis.querySelectorAll(sel)].find(x=>!x.closest('[hidden]') && (x.innerText||'').replace(/\s+/g,' ').includes(needle)); if(e) out[k]=(e.innerText||'').replace(/\s+/g,' ').trim(); };
       pick('planet-foot','p.panel-foot','출·남중·몰'); pick('catalog-sub','.section-sub','13만 5천 종');
       pick('krmap-foot','p.krmap-foot','관측 지수('); pick('ms-note','p.ms-note','사진은 1280px');
-      pick('live-sub','.section-sub','방위·고도로 그립니다'); pick('find-tip-1','p.mn-find-tip','화면 갈아');
+      pick('live-sub','.section-sub','방위·고도로'); pick('find-tip-1','p.mn-find-tip','화면 갈아');
       pick('find-tip-2','p.mn-find-tip','기능 찾기'); pick('m-lic-lead','p.mn-lic-lead','비상업적 학습');
       const op=[...document.querySelectorAll('#manual .op-item')];
       const low=op.find(x=>(x.innerText||'').includes('지금은 낮')); if(low) out['op-low-sun']=(low.innerText||'').includes('천문박명까지 남으면');
