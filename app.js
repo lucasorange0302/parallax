@@ -2670,7 +2670,8 @@
   }
 
   function catalogHay(o) {
-    return searchNorm([o.name, o.sub, o.id, o.en, o.con, o.type,
+    /* v3.220 — 외계행성 검색 별칭(alias: '케플러186f' 같은 띄어쓰기·하이픈 변형)을 포함 */
+    return searchNorm([o.name, o.sub, o.id, o.en, (o.alias || []).join(' '), o.con, o.type,
       o.brief, o.detail, o.science, o.tips, o.myth, o.find].join(' '));
   }
 
@@ -2684,6 +2685,7 @@
       });
     };
     push(o.name); push(o.sub); push(o.id); push(o.en);
+    (o.alias || []).forEach(function (a) { const n = searchNorm(a); if (n && out.indexOf(n) < 0) out.push(n); });
     const m = String(o.name || '').match(/^(.*?)\s*[(（]([^)）]+)[)）]\s*$/);
     if (m) { push(m[1]); push(m[2]); }
     return out;
@@ -2722,6 +2724,13 @@
   /** 전체 도감 항목의 보이는 이름 — 한국어 이름이 있으면 그것, 없으면 읽기 좋은 번호 */
   function wideItemName(it) {
     const ko = String(it.ko || '');
+    /* v3.220 — 확장 도감의 외계행성 모항성(Kepler-186·TRAPPIST-1)은 한국어 이름으로 보여 줍니다 */
+    if (it.t === 'exo') {
+      const en0 = String(it.en || it.i || '');
+      let m0;
+      if ((m0 = en0.match(/^Kepler[- ]?(\d+)\s*([a-z]?)$/i))) return '케플러-' + m0[1] + (m0[2] ? ' ' + m0[2] : '');
+      if ((m0 = en0.match(/^TRAPPIST-1\s*([a-z]?)$/i))) return '트라피스트-1' + (m0[1] ? ' ' + m0[1] : '');
+    }
     /* v3.121 — 「거문고자리 베타」처럼 바이어 표기가 이름 자리에 있으면, 별명에 있는
        고유 한글 이름(셸리아크)을 먼저 보여 줍니다. */
     if (ko && /자리\s/.test(ko) && window.StarIndex) {
@@ -3002,18 +3011,35 @@
     var m = n.match(/^(ngc|ic|m|hip|hd|hr)(\d+)$/);
     return m ? m[1] + String(Number(m[2])) : n;
   }
+  /* v3.220 — 확장 도감의 외계행성 모항성(Kepler-186 등)을 한국어 '케플러-186'로도 찾게 */
+  function ucExoAliases(it) {
+    if (!it || it.t !== 'exo') return [];
+    if (it.__xa) return it.__xa;
+    const nm = String(it.i || it.en || '');
+    const out = []; let m;
+    if ((m = nm.match(/^Kepler[- ]?(\d+)\s*([a-z]?)$/i))) { out.push('케플러-' + m[1] + (m[2] ? ' ' + m[2] : ''), '케플러' + m[1] + (m[2] || '')); }
+    else if ((m = nm.match(/^TRAPPIST-1\s*([a-z]?)$/i))) { out.push('트라피스트-1' + (m[1] || ''), '트라피스트1' + (m[1] || '')); }
+    else if (/^K2[- ]/i.test(nm)) { out.push(nm.replace(/^K2/i, '케이2')); }
+    else if ((m = nm.match(/^TOI[- ](.*)$/i))) { out.push('토이-' + m[1], '토이' + m[1]); }
+    else if ((m = nm.match(/^WASP[- ](.*)$/i))) { out.push('와스프-' + m[1]); }
+    else if ((m = nm.match(/^GJ\s+(.*)$/i))) { out.push('글리제 ' + m[1]); }
+    else if (/^Proxima/i.test(nm)) { out.push('프록시마 센타우리'); }
+    else if (/^Teegarden/i.test(nm)) { out.push('티가든별'); }
+    it.__xa = out;
+    return out;
+  }
   function ucHay(row) {
     if (typeof row === 'number') return '';
     if (row.__h != null) return row.__h;
     let parts;
     if (row.src === 'rep') {
       const o = row.o;
-      parts = [o.name, o.sub, o.id, o.en, o.con, o.type, o.brief, o.detail, o.science, o.tips, o.find];
+      parts = [o.name, o.sub, o.id, o.en, (o.alias || []).join(' '), o.con, o.type, o.brief, o.detail, o.science, o.tips, o.find];
     } else {
       const it = row.r;
-      parts = [row.name, it.en, it.i, it.M, it.ko, it.x, ucZeroFree(it.i), ucZeroFree(it.M)];
+      parts = [row.name, it.en, it.i, it.M, it.ko, ucExoAliases(it).join(' '), it.x, ucZeroFree(it.i), ucZeroFree(it.M)];
     }
-    row.__h = searchNorm(parts.filter(Boolean).join(' ')).slice(0, 260);
+    row.__h = searchNorm(parts.filter(Boolean).join(' ')).slice(0, 300);
     return row.__h;
   }
   function ucKeys(row) {
@@ -3030,6 +3056,10 @@
           const z = ucZeroFree(piece);
           if (z && keys.indexOf(z) < 0) keys.push(z);
         });
+      });
+      ucExoAliases(it).forEach(function (v) {
+        const n = searchNorm(v);
+        if (n && keys.indexOf(n) < 0) keys.push(n);
       });
     }
     row.__k = keys;
@@ -3214,6 +3244,12 @@
         const am = (typeof a === 'number') ? 2 : (a.src === 'rep' ? 0 : (a.r.M ? 1 : 2));
         const bm = (typeof b === 'number') ? 2 : (b.src === 'rep' ? 0 : (b.r.M ? 1 : 2));
         if (am !== bm) return am - bm;
+        /* v3.220 — 외계행성 검색·갈래 필터에서는 대표 외계행성을 엄선 순위(exoRank)로 */
+        if (am === 0 && (ranks || state.filter.type === '외계행성')) {
+          const ao = (a.src === 'rep' && a.o.group === 'exo' && a.o.exoRank) ? a.o.exoRank : 9999;
+          const bo = (b.src === 'rep' && b.o.group === 'exo' && b.o.exoRank) ? b.o.exoRank : 9999;
+          if (ao !== bo) return ao - bo;
+        }
         return magCmp(a, b);
       }
       if (mode === 'alt' || mode === 'size') return key(b) - key(a) || magCmp(a, b);
@@ -3284,7 +3320,9 @@
       '<p class="obj-brief">' + esc(o.brief) + '</p>' +
       '<div class="obj-meta">' + (o.group === 'meteor'
         ? '<span>ZHR <b>' + o.meteor.zhr + '</b></span><span>모천체 <b>' + esc(o.meteor.parent) + '</b></span>'
-        : '<span>등급 <b>' + (pos.mag > 0 ? '+' : '') + nf(pos.mag, 1) + '</b></span><span>거리 <b>' + esc(o.dist) + '</b></span>') +
+        : (o.group === 'exo' && o.exo
+          ? '<span>모항성 <b>' + (o.exo.hostMag != null ? (o.exo.hostMag > 0 ? '+' : '') + nf(o.exo.hostMag, 1) + '등' : '—') + '</b></span><span>거리 <b>' + esc(o.dist) + '</b></span><span>공전 <b>' + esc(o.exo.period) + '</b></span>'
+          : '<span>등급 <b>' + (pos.mag > 0 ? '+' : '') + nf(pos.mag, 1) + '</b></span><span>거리 <b>' + esc(o.dist) + '</b></span>')) +
       /* v3.183 — 별자리가 없는 천체(태양·달)는 이름 없는 「—」 한 칸만 남았습니다.
          「—」는 「빈칸」으로 읽히므로 그 칸 자체를 그리지 않습니다. */
       (o.con && o.con !== '—' ? '<span><b>' + esc(o.con) + '</b></span>' : '') + '</div>' +
@@ -3424,13 +3462,15 @@
       const stars = UC.starN || 0;
       const fullTotal = (UC.rows ? UC.rows.length : UC.total);
       badge.textContent = '전체 ' + fullTotal.toLocaleString('en-US') + '종';
-      badge.title = '도감 ' + (UC.catN || 0).toLocaleString('en-US') + '종 + HYG 별 ' + stars.toLocaleString('en-US') +
-        '종 = 135,777장. HYG 116,006별 중 이미 도감에 있는 별은 한 번만 넣고, 같은 천체를 가리키는 카드' +
-        '(예: M31 과 NGC 224)도 한 장만 남겨 ' + fullTotal.toLocaleString('en-US') + '장입니다. 60개씩 넘겨 봅니다.';
+      /* v3.220 — 대표 도감에 외계행성이 늘어 총수를 실제 구성에서 셉니다 */
+      const exoN = (D.catalog || []).filter(function (o) { return o.group === 'exo'; }).length;
+      badge.title = '대표 도감 ' + (D.catalog || []).length.toLocaleString('en-US') + '종(외계행성 ' + exoN + ' 포함) + 전체 도감 ' + (UC.catN || 0).toLocaleString('en-US') +
+        '종 + HYG 별 ' + stars.toLocaleString('en-US') + '종을 한 목록으로 합쳐, 별이 겹치거나 같은 천체를 가리키는 카드' +
+        '(예: M31 과 NGC 224)를 한 장으로 남긴 ' + fullTotal.toLocaleString('en-US') + '장입니다. 60개씩 넘겨 봅니다.';
     }
     const note = $('#ucNote');
     if (note) {
-      note.textContent = '대표 천체·확장 성도(OpenNGC·IC·외계행성)·HYG 별·별자리 88개를 한 목록에서 찾습니다.';
+      note.textContent = '대표 천체·외계행성 76·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.';
     }
     /* v3.126 — 정렬이 「관측 쉬운 순」일 때만 장비 배지 설명을 펼칩니다 */
     const easeNote = $('#ucEase');
@@ -3562,7 +3602,7 @@
     let nowLine;
     if (ni.neverUp) nowLine = '<span>이 위도에서는 지평선 위로 올라오지 않습니다.</span>';
     else {
-      nowLine = '<span>선택 시각: ' + (pos.hor.alt > 0 ? dirName(pos.hor.az) + ' ' + Math.round(pos.hor.alt) + '°' : '지평선 아래') + '</span>' +
+      nowLine = '<span>' + (o.group === 'exo' ? '모항성 위치(선택 시각): ' : '선택 시각: ') + (pos.hor.alt > 0 ? dirName(pos.hor.az) + ' ' + Math.round(pos.hor.alt) + '°' : '지평선 아래') + '</span>' +
         '<span>오늘 밤 최고: ' + Math.round(ni.maxAlt) + '° (' + A.fmtClock(ni.maxJd) + ')</span>' +
         '<span>출/몰: ' + A.fmtClock(ni.riseJd) + ' / ' + A.fmtClock(ni.setJd) + '</span>';
     }
@@ -3581,6 +3621,22 @@
         stat('복사점 적위', fmtDec(pos.decD), '복사점 고도가 높을수록 유성이 많이 보입니다.') +
         stat('관측 난이도', '★'.repeat(o.diff) + '☆'.repeat(Math.max(0, 5 - o.diff))) +
         stat('필요 장비', '맨눈')
+      ) : o.group === 'exo' && o.exo ? (
+        /* v3.220 — 외계행성 카드: 발견 연도·모항성·주기·반지름·질량·평형온도·발견 방법 */
+        stat('모항성', o.exo.host + (o.exo.star && o.exo.star !== '—' ? ' · ' + o.exo.star : ''), '이 행성이 도는 중심별입니다.') +
+        stat('모항성 겉보기 등급', o.exo.hostMag != null ? (o.exo.hostMag > 0 ? '+' : '') + nf(o.exo.hostMag, 2) + '등' : '—', '모항성의 겉보기 밝기입니다. 행성 자체는 보이지 않습니다.') +
+        stat('거리', o.dist, '지구에서 모항성까지의 거리입니다.') +
+        stat('발견', (o.exo.year || '—') + '년 · ' + o.exo.method, '행성을 처음 확인한 해와 발견 방법입니다.') +
+        stat('공전 주기', o.exo.period, '행성이 모항성을 한 바퀴 도는 시간입니다.') +
+        stat('반지름', o.exo.radius, '행성의 반지름(지구 반지름 = 1).') +
+        stat('질량', o.exo.mass, '행성의 질량(지구 질량 = 1). 시선속도법은 최소 질량, 모형은 추정값입니다.') +
+        stat('평형 온도', o.exo.temp, '별빛을 받은 행성이 평형에 이르는 온도(반사율 0 가정). 대기에 따라 표면 온도는 달라집니다.') +
+        stat('궤도 반지름', o.exo.sep, '모항성에서 행성까지의 평균 거리(AU = 지구~태양 거리).') +
+        stat('적경(모항성)', fmtRA(pos.raH), '하늘의 가로 좌표(경도 같은 것). 24시간이 360°입니다.') +
+        stat('적위(모항성)', fmtDec(pos.decD), '하늘의 세로 좌표(위도 같은 것). +90°가 북극성 방향입니다.') +
+        stat('관측 난이도', '★'.repeat(o.diff) + '☆'.repeat(Math.max(0, 5 - o.diff)), '외계행성은 어떤 망원경으로도 직접 볼 수 없습니다.') +
+        stat('필요 장비', '관측 불가 (사진 · 연구 대상)', '외계행성은 어떤 망원경으로도 직접 볼 수 없습니다.') +
+        stat('모항성이 보이는 시기', o.months.length ? o.months.map(function (m) { return m + '월'; }).join(' ') : '—', '모항성이 저녁 하늘에서 남중하는 달입니다.')
       ) : (
         stat('겉보기 등급', (pos.mag > 0 ? '+' : '') + nf(pos.mag, 1) + '등', '지구에서 본 밝기. 숫자가 작을수록 밝습니다.') +
       stat('절대 등급', absMagText(pos.mag, o.dist, o), '10파섹(32.6광년) 거리에서 봤을 때의 밝기. 태양은 +4.83등, 행성·달은 10pc 대신 1 AU 기준 H 로 표기합니다.') +
@@ -10719,7 +10775,7 @@
      안내 문구 5줄 428 → 370자(13.6%↓) · 학습관 탭 전환 페이드(.2s). */
   /* v3.218 — 07시 대규모 업데이트: 필터 칩 묶음 10곳 role="group" + 이름표 · 안내 문구 8차 다듬기(10줄 1,186 → 1,113자, 6.2%↓)
      · 스크롤 내린 머리말 옅은 그림자(층 나눔) · 데스크톱 레일 높이 63 → 65px(머리말 65px 와 정합). */
-  const APP_PATCH = '129';
+  const APP_PATCH = '130';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

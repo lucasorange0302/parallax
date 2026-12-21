@@ -106,9 +106,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.207 (APP_PATCH 118 · RELEASE 39)',
-       "const APP_PATCH = '129'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '130'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-21.3'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-21.4'" in sw)
 
     # A3 — 더보기 메뉴 키보드 (app.js initNav)
     seg = app[app.index('const menuFocusables = function'):app.index("document.addEventListener('click', function (e) {\n        if (menu.hidden || !e.target.closest) return;")]
@@ -157,17 +157,17 @@ def part_a():
 
     ok('A9 data-notices.js — v3.207 · 공지 179개 · 2026-12-20 생성',
        ntc.count('"v": "3.207"') == 1 and ntc.count('"v": "3.206"') == 1
-       and re.search(r'생성 2026-12-21 · 191개', ntc) is not None and ntc.count('"i": ') == 191,
+       and re.search(r'생성 2026-12-21 · 192개', ntc) is not None and ntc.count('"i": ') == 192,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.207' % f, '>PARALLAX v3.219</p>' in html)
+        ok('A10 %s 표기 v3.207' % f, '>PARALLAX v3.220</p>' in html)
     ok('A11 단일 파일판 — 메뉴 키보드 · 달력 roving · 칩 44px · 「현재」 .64rem · 판 v3.207',
        'const menuFocusables = function () {' in single and "dstr === roverDay ? '0' : '-1'" in single
        and 'min-height: 44px;   /* v3.207' in single and '.mv-chip .ver-now {\n  font-size: .64rem;' in single
-       and '>PARALLAX v3.219</p>' in single, '')
+       and '>PARALLAX v3.220</p>' in single, '')
     ok('A12 README 첫 절이 06시 v3.207',
-       readme.lstrip().startswith('## 2026-12-21 09시') and '「v3.219」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-21 12시') and '「v3.220」' in readme[:3000], readme[:60])
     ok('A13 일정·정보 최종 확인일 2026.12.21 그대로',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx, '')
     ok('A14 관측 명소 34곳 URL 그대로 · 개인 위치(세마동) 없음',

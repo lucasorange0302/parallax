@@ -81,10 +81,10 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.219 (APP_PATCH 129 · RELEASE 39)',
-       "const APP_PATCH = '129'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.219 (APP_PATCH 130 · RELEASE 39)',
+       "const APP_PATCH = '130'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.3', "var VERSION = '2026-12-21.3'" in sw)
+    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-21.4'" in sw)
     ok('A3 styles.css — 스크롤바 마감 html scrollbar-width thin · scrollbar-color rgba(255,255,255,.18) transparent · 레드라이트 rgba(255,110,80,.38)',
        'html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; }' in css
        and 'html:has(body.red) { scrollbar-color: rgba(255, 110, 80, .38) transparent; }' in css, '')
@@ -107,20 +107,20 @@ def part_a():
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY)
        and all(x not in idx for x in OLD_PHRASES),
        [x for x in OLD_PHRASES if x in idx][:4])
-    ok('A8 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-21 09시') and '「v3.219」' in readme[:6000], readme[:60])
-    ok('A9 data-notices.js — v3.219 · 공지 191개 · 2026-12-21 생성',
-       ntc.count('"v": "3.219"') == 1 and ntc.count('"v": "3.218"') == 1
-       and re.search(r'생성 2026-12-21 · 191개', ntc) is not None and ntc.count('"i": ') == 191,
+    ok('A8 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-21 12시') and '「v3.220」' in readme[:6000], readme[:60])
+    ok('A9 data-notices.js — v3.220 · 공지 191개 · 2026-12-21 생성',
+       ntc.count('"v": "3.220"') == 1 and ntc.count('"v": "3.218"') == 1
+       and re.search(r'생성 2026-12-21 · 192개', ntc) is not None and ntc.count('"i": ') == 192,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.219' % f, '>PARALLAX v3.219</p>' in html)
-    ok('A11 단일 파일판 — 스크롤바 규칙 · labTabs 이름표 · aria-haspopup dialog · 새 문구 · 판 v3.219 · APP_PATCH 129',
+        ok('A10 %s 표기 v3.219' % f, '>PARALLAX v3.220</p>' in html)
+    ok('A11 단일 파일판 — 스크롤바 규칙 · labTabs 이름표 · aria-haspopup dialog · 새 문구 · 판 v3.220 · APP_PATCH 130',
        'scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent' in single
        and 'role="tablist" id="labTabs" aria-label="계산기 탭"' in single
        and 'aria-haspopup="dialog"' in single and 'html:has(body.red)' in single
        and '이 기록은 업데이트 문서(README.md)에서' in single and '끌거나' in single
-       and "APP_PATCH = '129'" in single and '>PARALLAX v3.219</p>' in single, '')
+       and "APP_PATCH = '130'" in single and '>PARALLAX v3.220</p>' in single, '')
     ok('A12 최종 확인일 2026.12.21 — 일정·정보·설명서 라이선스(mn-lic-note) · licenses.js CHECKED 2026-12-21 · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.21</b>' in idx and '정보 최종 확인일 2026.12.21.' in idx
        and '최종 확인 2026.12.21 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-21';" in lic
@@ -176,8 +176,8 @@ def part_aria(br, base):
     pg.evaluate("()=>{ location.hash='#learn'; window.scrollTo(0,0); }"); pg.wait_for_timeout(1600)
     pg.evaluate("()=>{ const t=document.getElementById('learnTab-curriculum'); if(t) t.click(); }"); pg.wait_for_timeout(1400)
     lu = J(pg.evaluate("""()=>{ const hs=[...document.querySelectorAll('.learn-unit-head')]; return JSON.stringify(hs.map(h=>{ const b=document.getElementById(h.getAttribute('aria-controls')); return {id:h.id, ctl:h.getAttribute('aria-controls'), ok:!!b, role:b? b.getAttribute('role'):null, lb:b? b.getAttribute('aria-labelledby'):null}; })); }"""))
-    ok('B4 390 학습관 단원 5개 — head id · aria-controls · body id · role=region · aria-labelledby',
-       len(lu) == 5 and all(x['ok'] and x['role'] == 'region' and x['lb'] == x['id'] and x['ctl'] == x['id'].replace('-head', '-body') for x in lu), lu[:2])
+    ok('B4 390 학습관 초등 10단원 — head id · aria-controls · body id · role=region · aria-labelledby',
+       len(lu) == 10 and all(x['ok'] and x['role'] == 'region' and x['lb'] == x['id'] and x['ctl'] == x['id'].replace('-head', '-body') for x in lu), lu[:2])
     pg.evaluate("()=>{ const h=document.querySelector('.learn-unit-head'); if(h) h.click(); }"); pg.wait_for_timeout(450)
     op = J(pg.evaluate("""()=>{ const h=document.querySelector('.learn-unit-head'); const b=document.getElementById(h.getAttribute('aria-controls')); return JSON.stringify({exp:h.getAttribute('aria-expanded'), hidden:b.hidden}); }"""))
     ok('B5 390 학습관 단원 첫 번째 펼침 — aria-expanded true · aria-controls 가 가리키는 본문 열림',
