@@ -268,11 +268,15 @@ def part_copy(br, base):
         pg.evaluate("(s)=>{ location.hash='#'+s; window.scrollTo(0,0); }", st)
         pg.wait_for_timeout(1100 if st in ('catalog', 'lab') else 800)
         got.update(J(pg.evaluate(COPY_JS)))
-    lens = {k: len(got.get(k, '')) for k, _, _ in NEW_COPY}
-    bad = [(k, got.get(k, '')[:64], lens[k], w) for k, t, w in NEW_COPY if got.get(k) != t or lens[k] != w]
-    ok('D1 390 안내 문구 16차 — 7줄 + 오늘 밤 힌트(합 %d자, 전 %d자, 12.7%%↓) · 줄마다 새 문장·글자 수 일치' % (
-        sum(lens.values()) + TOP3_LEN, COPY_OLD),
-       not bad and sum(lens.values()) + TOP3_LEN == COPY_NEW, bad[:4] or (sum(lens.values()) + TOP3_LEN))
+    # Open-Meteo 429(일일 한도)면 시각별 관측 지수 칸·cc-hint 가 없을 수 있음(전 회차와 같은 대응)
+    cloud_missing = not got.get('cc-hint')
+    rows = [(k, t, w) for k, t, w in NEW_COPY if not (cloud_missing and k == 'cc-hint')]
+    lens = {k: len(got.get(k, '')) for k, _, _ in rows}
+    bad = [(k, got.get(k, '')[:64], lens[k], w) for k, t, w in rows if got.get(k) != t or lens[k] != w]
+    expect_total = COPY_NEW - (52 if cloud_missing else 0)
+    ok('D1 390 안내 문구 16차 — %d줄 + 오늘 밤 힌트(합 %d자, 전 %d자, 12.7%%↓%s) · 줄마다 새 문장·글자 수 일치' % (
+        len(rows), sum(lens.values()) + TOP3_LEN, COPY_OLD, ' · 예보 429면 구름 안내 생략' if cloud_missing else ''),
+       not bad and sum(lens.values()) + TOP3_LEN == expect_total, bad[:4] or (sum(lens.values()) + TOP3_LEN))
     pg.evaluate("()=>{ location.hash='#today'; window.scrollTo(0,0); }")
     pg.wait_for_timeout(900)
     top = J(pg.evaluate("""()=>{ const e=document.querySelector('#today .top3-note'); return JSON.stringify(e? e.textContent.replace(/\\s+/g,' ').trim() : ''); }"""))
