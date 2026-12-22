@@ -57,9 +57,9 @@ NEW_COPY = [
     ('news-sub-note', '기사는 Spaceflight News API에서 실시간으로 받아옵니다. 제목·요약·원문 링크만 보여 주며 기사 저작권은 각 언론사(NASASpaceflight·SpaceNews·Ars Technica 등). 🌐 번역은 Google 번역 기계 번역. 사이트 안내문·NASA 학습 자료는 덜어 냈습니다.', 167),
     ('mn-lic-lead', '패럴랙스는 비상업적 학습·포트폴리오 목적의 개인 프로젝트입니다. 광고·구독·유료 판매 없이 외부 자료를 재판매하지 않습니다. 기관·라이선스·원문 링크는 한 창에 모았습니다.', 96),
     ('cat2-src', '좌표·등급 출처: OpenNGC (CC BY-SA 4.0), HYG Database v4.1 (CC BY-SA 2.5), NASA/IPAC 외계행성 아카이브, d3-celestial Messier (BSD-3), Stellarium 별자리 선·그림 (Free Art License 1.3 · GPL-2.0-or-later). 적색편이 거리는 추정값입니다.', 198),
-    ('man2023', '⚙ 조작의 「✨ 별자리 보이기」를 누르면 연결선·이름표·그림이 한 번에 사라져 별·은하수·행성·달만 남습니다. 전천 지도 버튼과 같은 상태이고, 다시 켜면 「✨ 별자리 그림」도 함께 돌아옵니다.', 108),
-    ('man2027', '「✨ 별자리 그림」을 켜면 서양은 IAU 88별자리, 동양은 사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원 그림이 시야 중앙에 가까울수록 또렷합니다. 나머지 성좌에도 금빛 광배와 전통 문양이 깔려 312성좌가 비지 않습니다.', 129),
-    ('man1971', '해가 떠 있으면 「☀️ 지금은 낮」, 해 진 뒤 천문박명까지 남으면(예: 18:49까지) 「🌆 아직 박명」이 폰 라이브 하늘 맨 위에 뜹니다. 누르면 「하늘 시각」의 밤 시각으로 갑니다.', 104),
+    ('man2023', '⚙ 조작의 「✨ 별자리 보이기」를 누르면 연결선·이름표·그림이 모두 사라져 별·은하수·행성·달만 남습니다. 전천 지도와 같은 스위치, 다시 켜면 「✨ 별자리 그림」도 돌아옵니다.', 99),
+    ('man2027', '「✨ 별자리 그림」을 켜면 서양은 IAU 88별자리, 동양은 사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원 그림이 중앙에 가까울수록 또렷합니다. 나머지 성좌도 금빛 광배·전통 문양으로 채워 312성좌가 비지 않습니다.', 125),
+    ('man1971', '해가 떠 있으면 「☀️ 지금은 낮」, 천문박명 전(예: 18:49까지)이면 「🌆 아직 박명」이 라이브 하늘 위에 뜹니다. 누르면 「하늘 시각」의 밤 시각으로 갑니다.', 92),
 ]
 OLD_PHRASES = [
     '예보 범위 안의 날은', '맑은 하늘로 셈해 카드에 적습니다', '비·흐림이면 취소 또는 영상·강의로 대체되며',
@@ -126,9 +126,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.217 (APP_PATCH 131 · RELEASE 39)',
-       "const APP_PATCH = '140'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '141'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-22.4'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-22.5'" in sw)
     ok('A3 styles.css — 머리말·남은 버튼 44px (brand·nav-link·icon-btn 44 · .btn 44 · .mini-btn 44 · .chip min-width 44 · .lu-fonts button 44 · .lc-close 44 · .lc-name 44 · .tm-chip 44 · .iv-item 44 · button.src-link 44)',
        'flex: 0 0 auto; min-height: 44px; }   /* v3.217 — 34 → 44px */' in css
        and 'display: inline-flex; align-items: center; min-height: 44px;   /* v3.217 — 40 → 44px */' in css
@@ -174,14 +174,14 @@ def part_a():
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY if k in idx_keys)
        and all(re.sub(r'\s+', '', t) in re.sub(r'\s+', '', plain_news + plain_su) for k, t, _ in NEW_COPY if k in news_keys)
        and all(x not in plain_all for x in OLD_PHRASES), [x for x in OLD_PHRASES if x in plain_all][:4])
-    ok('A8 README 첫 절이 2026-12-21 04시 v3.217', readme.lstrip().startswith('## 2026-12-22 14시') and '「v3.230」' in readme[:4200], readme[:60])
+    ok('A8 README 첫 절이 2026-12-21 04시 v3.217', readme.lstrip().startswith('## 2026-12-22 17시') and '「v3.231」' in readme[:4200], readme[:60])
     ok('A9 data-notices.js — v3.220 · 공지 191개 · 2026-12-21 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-22 · 202개', ntc) is not None and ntc.count('"i": ') == 202,
+       and re.search(r'생성 2026-12-22 · 203개', ntc) is not None and ntc.count('"i": ') == 203,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.230</p>' in html)
+        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.231</p>' in html)
     ok('A11 일정·정보 최종 확인일 2026.12.22 · 명소 34곳 URL · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
@@ -189,8 +189,8 @@ def part_a():
     ok('A12 단일 파일판 — 44px 규칙 · tabular-nums · 장비 탭 ARIA · 새 문구 · 판 v3.217',
        '.btn { min-height: 44px; }' in single and 'id="tonightTargets" role="tabpanel" aria-labelledby="tierTab-1"' in single
        and 'aria-controls="tonightTargets"' in single and 'font-variant-numeric: tabular-nums;' in single
-       and '관측 지수(<b>0~100점</b>)' in single and '맑은 하늘로 셉니다' in single and "APP_PATCH = '140'" in single
-       and '>PARALLAX v3.230</p>' in single, '')
+       and '관측 지수(<b>0~100점</b>)' in single and '맑은 하늘로 셉니다' in single and "APP_PATCH = '141'" in single
+       and '>PARALLAX v3.231</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 머리말·본문 44px
@@ -338,7 +338,7 @@ def part_copy(br, base):
     lens = {k: len(t) for k, t, _ in NEW_COPY}
     tot = sum(lens.values())
     ok('E1 안내 문구 10줄 — 1,463 → %d자(4.9%%↓) · 줄마다 기대 글자 수와 같음' % tot,
-       tot == 1361 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
+       tot == 1336 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
     all_txt = ' '.join(t for _, t, _ in NEW_COPY)
     keep = ['0~100', '16일', '밤 10시', '뜨는(↑)·지는(↓)', '달 없음', '2026.12.22', '60점 이상', '관측 좋음',
             'OpenNGC (CC BY-SA 4.0)', 'HYG Database v4.1 (CC BY-SA 2.5)', 'NASA/IPAC', 'GPL-2.0-or-later',

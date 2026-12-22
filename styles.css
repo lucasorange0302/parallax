@@ -8658,3 +8658,22 @@ html:has(body.red) { scrollbar-color: rgba(255, 110, 80, .38) transparent; }
 }
 .live-stage.is-short .live-zoom .live-fov-val { flex: 0 0 100%; order: 10; text-align: center; }
 #live .live-stage.is-short .live-center-card { max-width: calc(100% - 216px); }
+
+/* ==========================================================================
+   v3.231 — 17시 대규모 업데이트
+   ① 라이선스 창 「자료 갈래」 목차 버튼 8개 — 390에서 높이 30px(±19px 위아래 실패) → 손끝 44px
+      (≤820px·터치 기기에서만. 데스크톱 포인터의 30px·보이는 모양·글자는 그대로)
+   ② 사진 갤러리 「원본 보기 ↗」·원본 링크(a.sg-link · a.cp-link) — 30px → 44px 누름 높이
+      (v3.205 의 30px ::after 위에 덮어씀. 목록이 빽빽한 라이선스 링크는 30px 그대로)
+   ③ 「자료 출처 및 라이선스」 제목(.lic-title)이 390에서 44px 닫기 버튼(.lic-x)과
+      27×10px 겹치던 것 → 오른쪽 여백 46px 로 비켜 제목이 자연스럽게 두 줄로 나뉩니다
+   ========================================================================== */
+@media (max-width: 820px), (pointer: coarse) {
+  .lic-toc > button { min-height: 44px; }
+}
+.lic-toc > button { transition: color .15s ease, border-color .15s ease, background-color .15s ease; }
+/* v3.231 — 사진 갤러리 「원본 보기 ↗」·원본 링크(a.sg-link · a.cp-link) — 고립된 링크라 누름 높이 30 → 44px
+   (v3.205 의 30px 규칙 위에 덮어씀. 라이선스 목록의 빽빽한 링크 a.lic-n·a.lic-tag-l 은 30px 그대로) */
+a.sg-link::after, a.cp-link::after { height: 44px; }
+.lic-title { padding-right: 46px; }
+@media (prefers-reduced-motion: reduce) { .lic-toc > button { transition: none; } }

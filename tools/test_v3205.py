@@ -110,9 +110,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.206 (APP_PATCH 116 · RELEASE 39)',
-       "const APP_PATCH = '140'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '141'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-22.4'" in sw)
+    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-22.5'" in sw)
     ok('A3 styles.css — 겹침 창 링크 4종(a.lic-n · a.lic-tag-l · a.sg-link · a.cp-link) ::after 30px 누름 면',
        'a.lic-n, a.lic-tag-l, a.sg-link, a.cp-link { position: relative; }' in css
        and "a.lic-n::after, a.lic-tag-l::after, a.sg-link::after, a.cp-link::after {" in css
@@ -143,17 +143,17 @@ def part_a():
        and 'night: "2027-12-14"' in data and 'night: "2027-12-22"' in data, '')
     ok('A8 data-notices.js — v3.206 · 공지 179개 · 2026-12-20 생성',
        ntc.count('"v": "3.206"') == 1 and ntc.count('"v": "3.204"') == 1
-       and re.search(r'생성 2026-12-22 · 202개', ntc) is not None and ntc.count('"i": ') == 202,
+       and re.search(r'생성 2026-12-22 · 203개', ntc) is not None and ntc.count('"i": ') == 203,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.206' % f, '>PARALLAX v3.230</p>' in html)
+        ok('A9 %s 표기 v3.206' % f, '>PARALLAX v3.231</p>' in html)
     ok('A10 단일 파일판 — 겹침 창 링크 규칙 · bestNight · 판 v3.206',
        'a.lic-n, a.lic-tag-l, a.sg-link, a.cp-link { position: relative; }' in single
        and 'function bestNight(e) {' in single
-       and '>PARALLAX v3.230</p>' in single, '')
+       and '>PARALLAX v3.231</p>' in single, '')
     ok('A11 README 첫 절이 02시 v3.206',
-       readme.lstrip().startswith('## 2026-12-22 14시') and '「v3.230」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-22 17시') and '「v3.231」' in readme[:3000], readme[:60])
     ok('A12 일정·정보 최종 확인일 2026.12.22',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx, '')
     ok('A13 관측 명소 34곳 URL 그대로 · 개인 위치(세마동) 없음',

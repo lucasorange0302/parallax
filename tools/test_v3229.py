@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.228 → v3.230 — 「관측 로그 시상·투명도 1~5 눈금 누름 면 겹침(768·1024·1280 16px) 해소 · 키보드 초점 표시 · 안내 문구 18차(16줄 1,121 → 963자, 13.0%↓)」
+"""🚀 PARALLAX v3.228 → v3.231 — 「관측 로그 시상·투명도 1~5 눈금 누름 면 겹침(768·1024·1280 16px) 해소 · 키보드 초점 표시 · 안내 문구 18차(16줄 1,121 → 963자, 13.0%↓)」
 
   11시 회차(2026-12-22). 20화면 × 5기기 실측에서 관측 로그 「시상·투명도」 1~5 눈금의 첫·끝(1·5)
   44×44 누름 면이 눈금 칸 밖으로 12px 씩 돌출해, 두 칸 배치(768·1024·1280)에서 옆 칸 눈금과
@@ -39,7 +39,7 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.230 안내 문구 18차 (평문 기준 글자 수) — 조작 사전 .op-item 설명 16줄
+# v3.231 안내 문구 18차 (평문 기준 글자 수) — 조작 사전 .op-item 설명 16줄
 NEW_COPY = [
     ('추적 중에도 가로 회전', '추적 중 좌우로 밀면 방위(수평)만 미세 보정 — 고도·기울기는 센서가 지킵니다.', 45),
     ('시야 1′~180°', '버튼 또는 두 손가락으로 확대·축소. 180°면 하늘 반구가 한 화면.', 39),
@@ -97,10 +97,10 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.230 (APP_PATCH 140 · RELEASE 39)',
-       "const APP_PATCH = '140'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.231 (APP_PATCH 141 · RELEASE 39)',
+       "const APP_PATCH = '141'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.4', "var VERSION = '2026-12-22.4'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-22.5'" in sw)
     ok('A3 눈금 누름 면 CSS — 첫·끝 칸 안(left 0 / left 100% · padding 24px) · ::before 10px · 좁은 칸 한 줄 배치(1150px~) · 칸 사이 20px',
        '.lf-tick:first-child { left: 0; transform: none; padding: 0 24px 0 0; }' in css
        and '.lf-tick:last-child { left: 100%; transform: translateX(-100%); padding: 0 0 0 24px; }' in css
@@ -120,21 +120,21 @@ def part_a():
     src_ok = all(d in plain_idx or d in idx for _, d, _ in NEW_COPY)
     ok('A5 안내 문구 18차 — 16줄 새 문장(HTML) · 옛 문구 16개 사라짐', src_ok and not old_hit,
        {'miss': [t for t, d, _ in NEW_COPY if d not in plain_idx and d not in idx][:3], 'old': old_hit[:4]})
-    ok('A6 README 첫 절이 2026-12-22 14시 v3.230',
-       readme.lstrip().startswith('## 2026-12-22 14시') and '「v3.230」' in readme[:8000], readme[:60])
-    ok('A7 data-notices.js — v3.230 · 공지 202개 · 2026-12-22 생성',
+    ok('A6 README 첫 절이 2026-12-22 17시 v3.231',
+       readme.lstrip().startswith('## 2026-12-22 17시') and '「v3.231」' in readme[:8000], readme[:60])
+    ok('A7 data-notices.js — v3.231 · 공지 203개 · 2026-12-22 생성',
        ntc.count('"v": "3.230"') == 1 and ntc.count('"v": "3.228"') == 1
-       and re.search(r'생성 2026-12-22 · 202개', ntc) is not None and ntc.count('"i": ') == 202
-       and '"n": "44.82"' in ntc,
+       and re.search(r'생성 2026-12-22 · 203개', ntc) is not None and ntc.count('"i": ') == 203
+       and '"n": "44.83"' in ntc,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A8 %s 표기 v3.230' % f, '>PARALLAX v3.230</p>' in html)
-    ok('A9 단일 파일판 — 18차 문구 · 눈금 칸 안 CSS · focus-visible · APP_PATCH 140 · 판 v3.230',
+        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.231</p>' in html)
+    ok('A9 단일 파일판 — 18차 문구 · 눈금 칸 안 CSS · focus-visible · APP_PATCH 141 · 판 v3.231',
        '추적 중 좌우로 밀면 방위(수평)만 미세 보정' in single
        and '.lf-tick:first-child { left: 0; transform: none; padding: 0 24px 0 0; }' in single
        and '.live-field input[type="range"]:focus-visible,' in single
-       and "APP_PATCH = '140'" in single and '>PARALLAX v3.230</p>' in single, '')
+       and "APP_PATCH = '141'" in single and '>PARALLAX v3.231</p>' in single, '')
     ok('A10 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic

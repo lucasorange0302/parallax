@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.229 → v3.230 — 「11.2px 글자 바닥(모달·더보기·학습 Q&A·달력 범례) · 상세 창 손끝 44px · 더보기 판 고르기 칩 넘침 해소 · 안내 문구 19차(18줄 812 → 705자, 13.2%↓)」
+"""🚀 PARALLAX v3.229 → v3.231 — 「11.2px 글자 바닥(모달·더보기·학습 Q&A·달력 범례) · 상세 창 손끝 44px · 더보기 판 고르기 칩 넘침 해소 · 안내 문구 19차(18줄 812 → 705자, 13.2%↓)」
 
   14시 회차(2026-12-22). 20화면 × 5기기 스윕은 `section[data-view]` 의 보이는 글자만 봤지만,
   전체 문서 텍스트와 모달·더보기·하위 탭까지 넓힌 스캔에서 11.2px 미만 글자(10.24~11.04px)와
@@ -42,7 +42,7 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.230 안내 문구 19차 (평문 기준 글자 수) — 조작 사전 나머지 18줄
+# v3.231 안내 문구 19차 (평문 기준 글자 수) — 조작 사전 나머지 18줄
 NEW19 = [
     ('실시간 센서 추적', '폰을 든 대로 하늘을 따라갑니다. 다시 누르면 꺼집니다.', 31),
     ('시간 프리셋', '지금·일몰·20시·22시·자정·새벽 2시로 그 밤 하늘을 바로 봅니다.', 39),
@@ -104,10 +104,10 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.230 (APP_PATCH 140 · RELEASE 39)',
-       "const APP_PATCH = '140'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.231 (APP_PATCH 141 · RELEASE 39)',
+       "const APP_PATCH = '141'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.4', "var VERSION = '2026-12-22.4'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-22.5'" in sw)
     ok('A3 글자 바닥 CSS — .md-stat span · .sg-count · .sg-cap · .lic-tag · .qna-tag · .more-title · .mi-txt small · .skc-legend · .krmap-legend · .cat2-src · .bd-cat · .lo-note · .vb-ends · .dev-legend .70rem',
        '.md-stat span { display: block; font-size: .70rem; color: var(--faint); }' in css
        and 'font: 700 .70rem var(--font); color: var(--text); font-variant-numeric: tabular-nums;' in css
@@ -141,22 +141,22 @@ def part_a():
     ok('A6 안내 문구 19차 — 18줄 새 문장(HTML) · 옛 문구 17개 사라짐',
        src_ok and not old_hit,
        {'miss': [t for t, d, _ in NEW19 if d not in plain_idx and d not in idx][:3], 'old': old_hit[:4]})
-    ok('A7 README 첫 절이 2026-12-22 14시 v3.230',
-       readme.lstrip().startswith('## 2026-12-22 14시') and '「v3.230」' in readme[:8000], readme[:60])
-    ok('A8 data-notices.js — v3.230 · 공지 202개 · 2026-12-22 생성',
+    ok('A7 README 첫 절이 2026-12-22 17시 v3.231',
+       readme.lstrip().startswith('## 2026-12-22 17시') and '「v3.231」' in readme[:8000], readme[:60])
+    ok('A8 data-notices.js — v3.231 · 공지 203개 · 2026-12-22 생성',
        ntc.count('"v": "3.230"') == 1 and ntc.count('"v": "3.229"') == 1
-       and re.search(r'생성 2026-12-22 · 202개', ntc) is not None and ntc.count('"i": ') == 202
-       and '"n": "44.82"' in ntc,
+       and re.search(r'생성 2026-12-22 · 203개', ntc) is not None and ntc.count('"i": ') == 203
+       and '"n": "44.83"' in ntc,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.230' % f, '>PARALLAX v3.230</p>' in html)
-    ok('A10 단일 파일판 — 19차 문구 · 11.2px CSS · 손끝 44 CSS · APP_PATCH 140 · 판 v3.230',
+        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.231</p>' in html)
+    ok('A10 단일 파일판 — 19차 문구 · 11.2px CSS · 손끝 44 CSS · APP_PATCH 141 · 판 v3.231',
        '폰을 든 대로 하늘을 따라갑니다' in single
        and '.md-stat span { display: block; font-size: .70rem; color: var(--faint); }' in single
        and '.mv-chip { gap: 4px; }' in single
        and 'display: inline-flex; align-items: center; gap: 2px; padding: 3px 8px; min-height: 44px;' in single
-       and "APP_PATCH = '140'" in single and '>PARALLAX v3.230</p>' in single, '')
+       and "APP_PATCH = '141'" in single and '>PARALLAX v3.231</p>' in single, '')
     ok('A11 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic
