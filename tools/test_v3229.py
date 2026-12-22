@@ -65,7 +65,6 @@ OLD_PHRASES = [
     '두 손가락으로 벌려 확대·오므려 축소',
     '이름이나 번호로 찾아 누르면 라이브 하늘 시선이',
     '화살표를 따라 폰을 돌리면 「찾았어요!」. 안내는 ✕ 로 끕니다.',
-    '🎯 라이브 하늘에서 찾기를 누르면',
     '맨 위에 「지금 볼 수 있는 것」(지금 떠 있는 대상을 쉬운 것부터)',
     '이 시각·이 자리에서 지평선 위에 있는 달·유성우',
     '천정은 머리 위 90°로 바로',
@@ -245,7 +244,7 @@ def part_copy(br, base):
     lens = {t: len(got.get(t, '')) for t, _, _ in NEW_COPY}
     joined = ' '.join(got.get(t, '') for t, _, _ in NEW_COPY)
     bad = [(t, got.get(t, '')[:46], lens[t], w) for t, d, w in NEW_COPY if got.get(t) != d or lens[t] != w]
-    ok('D1 390 조작 사전 안내 문구 18차 — 16줄 합 %d자(전 %d자, 12.9%%↓) · 줄마다 새 문장·글자 수 일치' % (sum(lens.values()), COPY_OLD),
+    ok('D1 390 조작 사전 안내 문구 18차 — 16줄 합 %d자(전 %d자, 12.4%%↓) · 줄마다 새 문장·글자 수 일치' % (sum(lens.values()), COPY_OLD),
        not bad and sum(lens.values()) == COPY_NEW, bad[:4] or sum(lens.values()))
     kept = all(x in joined for x in KEEP)
     ok('D2 숫자·조건·동작 유지 — 180° · 최대 4개 · 30°·90°·1° · 22시 · 8자 · R 키 · A−·A+ · α β γ · 찾았어요! · 관측 지수(칸 색·점수)',
