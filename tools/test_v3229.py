@@ -8,7 +8,7 @@
     ① 🎚 .lf-tick 첫·끝 눈금을 칸 안으로(0~44 · 100%-44~100%) · 44×44 그대로 · 1160px~ 한 줄씩 배치
     ② ⌨ 라이브 방위·고도·시야·별 격자 진하기·하늘 시각 슬라이더 focus-visible 링 (outline none → solid 2px)
     ③ ✍ 안내 문구 18차: 16줄 1,121 → 963자(13.0%↓). 숫자·조건·동작은 그대로.
-    ④ 📅 관측 명소 34곳 URL · 확인일 2026.12.22 · 게시판 0/0/0
+    ④ 📅 관측 명소 34곳 URL · 확인일 2026.12.23 · 게시판 0/0/0
 
   로컬  : LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tools/test_v3229.py
   실서버: python3 tools/test_v3229.py https://parallax-kr.vercel.app
@@ -98,9 +98,9 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 141 · RELEASE 39)',
-       "const APP_PATCH = '143'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '144'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-22.7'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.0'" in sw)
     ok('A3 눈금 누름 면 CSS — 첫·끝 칸 안(left 0 / left 100% · padding 24px) · ::before 10px · 좁은 칸 한 줄 배치(1150px~) · 칸 사이 20px',
        '.lf-tick:first-child { left: 0; transform: none; padding: 0 24px 0 0; }' in css
        and '.lf-tick:last-child { left: 100%; transform: translateX(-100%); padding: 0 0 0 24px; }' in css
@@ -121,23 +121,23 @@ def part_a():
     ok('A5 안내 문구 18차 — 16줄 새 문장(HTML) · 옛 문구 16개 사라짐', src_ok and not old_hit,
        {'miss': [t for t, d, _ in NEW_COPY if d not in plain_idx and d not in idx][:3], 'old': old_hit[:4]})
     ok('A6 README 첫 절이 2026-12-22 17시 v3.231',
-       readme.lstrip().startswith('## 2026-12-22 22시') and '「v3.233」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 01시') and '「v3.234」' in readme[:8000], readme[:60])
     ok('A7 data-notices.js — v3.231 · 공지 203개 · 2026-12-22 생성',
        ntc.count('"v": "3.230"') == 1 and ntc.count('"v": "3.228"') == 1
-       and re.search(r'생성 2026-12-22 · 205개', ntc) is not None and ntc.count('"i": ') == 205
-       and '"n": "44.85"' in ntc,
+       and re.search(r'생성 2026-12-23 · 206개', ntc) is not None and ntc.count('"i": ') == 206
+       and '"n": "44.86"' in ntc,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.233</p>' in html)
+        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.234</p>' in html)
     ok('A9 단일 파일판 — 18차 문구 · 눈금 칸 안 CSS · focus-visible · APP_PATCH 141 · 판 v3.231',
        '추적 중 좌우로 밀면 방위(수평)만 미세 보정' in single
        and '.lf-tick:first-child { left: 0; transform: none; padding: 0 24px 0 0; }' in single
        and '.live-field input[type="range"]:focus-visible,' in single
-       and "APP_PATCH = '143'" in single and '>PARALLAX v3.233</p>' in single, '')
-    ok('A10 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
-       and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic
+       and "APP_PATCH = '144'" in single and '>PARALLAX v3.234</p>' in single, '')
+    ok('A10 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
+       and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in idx and '오산시' not in data, data.count('siteUrl:'))
 
 

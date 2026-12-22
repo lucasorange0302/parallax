@@ -13,7 +13,7 @@
     ② ✍ 안내 문구 9차 다듬기 — 12줄 799 → 749자(6.3%↓), 숫자·조건·동작 보존.
     ③ 🎨 스크롤바 마감 — html scrollbar-width thin · scrollbar-color rgba(255,255,255,.18) transparent ·
        레드라이트 html:has(body.red) rgba(255,110,80,.38).
-    ④ 📅 최종 확인일 — 설명서 라이선스 「최종 확인 2026.12.15 → 2026.12.22」 · licenses.js CHECKED.
+    ④ 📅 최종 확인일 — 설명서 라이선스 「최종 확인 2026.12.15 → 2026.12.23」 · licenses.js CHECKED.
 
   로컬  : LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tools/test_v3219.py
   실서버: python3 tools/test_v3219.py https://parallax-kr.vercel.app
@@ -57,7 +57,7 @@ NEW_COPY = [
     ('manual-sub', '세 단계로 오늘 밤 하늘을 엽니다. 카드로 그 화면에 가고, 버튼·제스처는 맨 아래 조작 사전에 있습니다.', 59),
     ('lf-photo-note', '붙인 사진은 긴 변 1000px · JPEG로 줄여 이 기기에만 저장 · 기록당 4장', 47),
     ('skymap-hint', '두 손가락 확대 · 한 손가락 이동 · 가운데 천정, 테두리 지평선', 37),
-    ('fresh-note', '일정 최종 확인일 2026.12.22 · 지난 일정은 숨기고, 다음 천문 이벤트는 오늘 기준으로 바뀝니다.', 59),
+    ('fresh-note', '일정 최종 확인일 2026.12.23 · 지난 일정은 숨기고, 다음 천문 이벤트는 오늘 기준으로 바뀝니다.', 59),
 ]
 OLD_PHRASES = [
     '사이트의 업데이트 문서', '용어·본문의 점선 낱말', '서쪽</b>입니다', '맞춰 줍니다', '또는 카메라+렌즈',
@@ -82,9 +82,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.219 (APP_PATCH 131 · RELEASE 39)',
-       "const APP_PATCH = '143'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '144'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-22.7'" in sw)
+    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-23.0'" in sw)
     ok('A3 styles.css — 스크롤바 마감 html scrollbar-width thin · scrollbar-color rgba(255,255,255,.18) transparent · 레드라이트 rgba(255,110,80,.38)',
        'html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; }' in css
        and 'html:has(body.red) { scrollbar-color: rgba(255, 110, 80, .38) transparent; }' in css, '')
@@ -107,23 +107,23 @@ def part_a():
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY)
        and all(x not in idx for x in OLD_PHRASES),
        [x for x in OLD_PHRASES if x in idx][:4])
-    ok('A8 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-22 22시') and '「v3.233」' in readme[:6000], readme[:60])
+    ok('A8 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-23 01시') and '「v3.234」' in readme[:6000], readme[:60])
     ok('A9 data-notices.js — v3.220 · 공지 191개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.218"') == 1
-       and re.search(r'생성 2026-12-22 · 205개', ntc) is not None and ntc.count('"i": ') == 205,
+       and re.search(r'생성 2026-12-23 · 206개', ntc) is not None and ntc.count('"i": ') == 206,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.219' % f, '>PARALLAX v3.233</p>' in html)
+        ok('A10 %s 표기 v3.219' % f, '>PARALLAX v3.234</p>' in html)
     ok('A11 단일 파일판 — 스크롤바 규칙 · labTabs 이름표 · aria-haspopup dialog · 새 문구 · 판 v3.231 · APP_PATCH 131',
        'scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent' in single
        and 'role="tablist" id="labTabs" aria-label="계산기 탭"' in single
        and 'aria-haspopup="dialog"' in single and 'html:has(body.red)' in single
        and '이 기록은 업데이트 문서(README.md)에서' in single and '끌거나' in single
-       and "APP_PATCH = '143'" in single and '>PARALLAX v3.233</p>' in single, '')
-    ok('A12 최종 확인일 2026.12.22 — 일정·정보·설명서 라이선스(mn-lic-note) · licenses.js CHECKED 2026-12-21 · 명소 34곳 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
-       and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic
+       and "APP_PATCH = '144'" in single and '>PARALLAX v3.234</p>' in single, '')
+    ok('A12 최종 확인일 2026.12.23 — 일정·정보·설명서 라이선스(mn-lic-note) · licenses.js CHECKED 2026-12-21 · 명소 34곳 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
+       and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
 
@@ -253,8 +253,8 @@ def part_copy(br, base):
        tot == 638 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
     all_txt = ' '.join(t for _, t, _ in NEW_COPY)
     keep = ['9.0°', '0.52°', 'M42(85′×60′)', 'M31(178′×63′)', '여름 1시간 55분', '겨울 1시간 30분', '「일몰 + 1시간 30분(여름 2시간)」',
-            '1000px', 'JPEG', '기록당 4장', '89개', '2026.12.22', 'iOS는 권한 허용 필요', '북·동·남·서·천정']
-    ok('D2 숫자·조건·동작 보존 — 9.0° · 0.52° · M42(85′×60′) · M31(178′×63′) · 1시간 55분 · 1시간 30분 · 1000px · 기록당 4장 · 89개 · 2026.12.22',
+            '1000px', 'JPEG', '기록당 4장', '89개', '2026.12.23', 'iOS는 권한 허용 필요', '북·동·남·서·천정']
+    ok('D2 숫자·조건·동작 보존 — 9.0° · 0.52° · M42(85′×60′) · M31(178′×63′) · 1시간 55분 · 1시간 30분 · 1000px · 기록당 4장 · 89개 · 2026.12.23',
        all(x in all_txt for x in keep), [x for x in keep if x not in all_txt])
 
     ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#today', viewport=(390, 844), mobile=True)

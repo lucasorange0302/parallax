@@ -15,7 +15,7 @@
        곳(.sa-meta 200 · .lq-time · .cat-tab · .cat2-badge · .lu-num · .lu-badge · .bortle-chip 등)
        과 장비 단계·마이페이지 탭 전환 목록에 짧은 페이드(fadeUp .22s, 모션 줄이기면 없음).
     ④ ✍ 안내 문구 7차 다듬기 — 10줄 1,463 → 1,391자(4.9%↓), 숫자·조건·동작 보존.
-    ⑤ 📅 최종 확인일 2026.12.22 · 명소 34곳(서버 33/34 + 황매산 공식 페이지는 실제 브라우저로 확인) · Supabase 대기 0/0/0.
+    ⑤ 📅 최종 확인일 2026.12.23 · 명소 34곳(서버 33/34 + 황매산 공식 페이지는 실제 브라우저로 확인) · Supabase 대기 0/0/0.
 
   로컬  : LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tools/test_v3217.py
   실서버: python3 tools/test_v3217.py https://parallax-kr.vercel.app
@@ -52,7 +52,7 @@ OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.docume
 NEW_COPY = [
     ('skc-hint', '칸 색·숫자는 그 밤 관측 지수(0~100). 달 밝기·달이 떠 있던 시간·Bortle·어두운 시간에, 앞 16일은 구름·강수도 반영합니다. 밤 10시에 달이 지평선 아래면 % 대신 뜨는(↑)·지는(↓) 시각, 밤 내내 없으면 달 없음. 누르면 그 밤 「오늘 밤」이 열립니다.', 154),
     ('krmap-foot', '관측 지수(0~100점)는 달 밝기·Bortle·어두운 시간·구름·강수로 냅니다 — 「오늘 밤」·달력·명소 카드와 같은 식. 60점 이상은 「관측 좋음」, 구름 예보가 없으면 맑은 하늘로 셉니다.', 109),
-    ('site-warn-note', '정보 최종 확인일 2026.12.22. 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림 시 취소·영상 강의로 대체, 산길 야간 운전·결빙 주의.', 102),
+    ('site-warn-note', '정보 최종 확인일 2026.12.23. 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림 시 취소·영상 강의로 대체, 산길 야간 운전·결빙 주의.', 102),
     ('sa-note', 'NASA·ESA·ESO·JAXA·KARI·SpaceX 등이 공개한 실제 촬영본. 제목·설명은 원문(영어) 그대로, 저작자·이용 조건은 사진 원본 링크에 있습니다. KARI는 KOGL 제1유형(출처 표시), Wikimedia Commons·Flickr는 원본의 CC BY / CC BY-SA 조건. 카드마다 촬영·제공 기관(credit)을 적습니다.', 194),
     ('news-sub-note', '기사는 Spaceflight News API에서 실시간으로 받아옵니다. 제목·요약·원문 링크만 보여 주며 기사 저작권은 각 언론사(NASASpaceflight·SpaceNews·Ars Technica 등). 🌐 번역은 Google 번역 기계 번역. 사이트 안내문·NASA 학습 자료는 덜어 냈습니다.', 167),
     ('mn-lic-lead', '패럴랙스는 비상업적 학습·포트폴리오 목적의 개인 프로젝트입니다. 광고·구독·유료 판매 없이 외부 자료를 재판매하지 않습니다. 기관·라이선스·원문 링크는 한 창에 모았습니다.', 96),
@@ -126,9 +126,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.217 (APP_PATCH 131 · RELEASE 39)',
-       "const APP_PATCH = '143'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '144'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-22.7'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-23.0'" in sw)
     ok('A3 styles.css — 머리말·남은 버튼 44px (brand·nav-link·icon-btn 44 · .btn 44 · .mini-btn 44 · .chip min-width 44 · .lu-fonts button 44 · .lc-close 44 · .lc-name 44 · .tm-chip 44 · .iv-item 44 · button.src-link 44)',
        'flex: 0 0 auto; min-height: 44px; }   /* v3.217 — 34 → 44px */' in css
        and 'display: inline-flex; align-items: center; min-height: 44px;   /* v3.217 — 40 → 44px */' in css
@@ -174,23 +174,23 @@ def part_a():
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY if k in idx_keys)
        and all(re.sub(r'\s+', '', t) in re.sub(r'\s+', '', plain_news + plain_su) for k, t, _ in NEW_COPY if k in news_keys)
        and all(x not in plain_all for x in OLD_PHRASES), [x for x in OLD_PHRASES if x in plain_all][:4])
-    ok('A8 README 첫 절이 2026-12-21 04시 v3.217', readme.lstrip().startswith('## 2026-12-22 22시') and '「v3.233」' in readme[:4200], readme[:60])
+    ok('A8 README 첫 절이 2026-12-21 04시 v3.217', readme.lstrip().startswith('## 2026-12-23 01시') and '「v3.234」' in readme[:4200], readme[:60])
     ok('A9 data-notices.js — v3.220 · 공지 191개 · 2026-12-21 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-22 · 205개', ntc) is not None and ntc.count('"i": ') == 205,
+       and re.search(r'생성 2026-12-23 · 206개', ntc) is not None and ntc.count('"i": ') == 206,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.233</p>' in html)
-    ok('A11 일정·정보 최종 확인일 2026.12.22 · 명소 34곳 URL · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
+        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.234</p>' in html)
+    ok('A11 일정·정보 최종 확인일 2026.12.23 · 명소 34곳 URL · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
     ok('A12 단일 파일판 — 44px 규칙 · tabular-nums · 장비 탭 ARIA · 새 문구 · 판 v3.217',
        '.btn { min-height: 44px; }' in single and 'id="tonightTargets" role="tabpanel" aria-labelledby="tierTab-1"' in single
        and 'aria-controls="tonightTargets"' in single and 'font-variant-numeric: tabular-nums;' in single
-       and '관측 지수(<b>0~100점</b>)' in single and '맑은 하늘로 셉니다' in single and "APP_PATCH = '143'" in single
-       and '>PARALLAX v3.233</p>' in single, '')
+       and '관측 지수(<b>0~100점</b>)' in single and '맑은 하늘로 셉니다' in single and "APP_PATCH = '144'" in single
+       and '>PARALLAX v3.234</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 머리말·본문 44px
@@ -340,12 +340,12 @@ def part_copy(br, base):
     ok('E1 안내 문구 10줄 — 1,463 → %d자(4.9%%↓) · 줄마다 기대 글자 수와 같음' % tot,
        tot == 1336 and all(lens[k] == ln for k, t, ln in NEW_COPY), {'total': tot, 'lens': lens})
     all_txt = ' '.join(t for _, t, _ in NEW_COPY)
-    keep = ['0~100', '16일', '밤 10시', '뜨는(↑)·지는(↓)', '달 없음', '2026.12.22', '60점 이상', '관측 좋음',
+    keep = ['0~100', '16일', '밤 10시', '뜨는(↑)·지는(↓)', '달 없음', '2026.12.23', '60점 이상', '관측 좋음',
             'OpenNGC (CC BY-SA 4.0)', 'HYG Database v4.1 (CC BY-SA 2.5)', 'NASA/IPAC', 'GPL-2.0-or-later',
             'Spaceflight News API', 'Google 번역', '기사 저작권은 각 언론사', 'KARI는 KOGL 제1유형(출처 표시)',
             'CC BY / CC BY-SA', 'NASA·ESA·ESO·JAXA·KARI·SpaceX', '비상업적 학습·포트폴리오 목적',
             'IAU 88별자리', '사신수(청룡·백호·주작·현무)·견우·직녀·28수·삼원', '312성좌', '18:49', '전천 지도']
-    ok('E2 숫자·조건·동작 보존 — 0~100 · 16일 · 밤 10시 · 2026.12.22 · 60점 이상 · 라이선스 4종 · 18:49 · 28수 · 312성좌',
+    ok('E2 숫자·조건·동작 보존 — 0~100 · 16일 · 밤 10시 · 2026.12.23 · 60점 이상 · 라이선스 4종 · 18:49 · 28수 · 312성좌',
        all(x in all_txt for x in keep), [x for x in keep if x not in all_txt])
 
     COPYJS = r"""() => { const vis=[...document.querySelectorAll('section[data-view]')].filter(s=>!s.hidden)[0]; const out={}; if(!vis) return JSON.stringify(out);

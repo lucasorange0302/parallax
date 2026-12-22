@@ -12,7 +12,7 @@
     ③ 📢 「오늘 밤」 요약 카드의 aria-live 가 카드 전체를 덮어 분 단위 시계(23:20→23:21) 갱신까지 알렸습니다
        → 카드 aria-live 제거, sr-only #heroLive 가 사용자가 밤(날짜·시각·관측지)을 바꿀 때만 한 줄 알림.
     ④ ✍ 안내 문구 5차 다듬기 — 10줄 1,207 → 1,132자(6.2%↓), 숫자·조건 보존.
-    ⑤ 📅 명소 34곳 URL 200 34/34 · 최종 확인일 2026.12.22 · Supabase 대기 0/0/0 (README 기록).
+    ⑤ 📅 명소 34곳 URL 200 34/34 · 최종 확인일 2026.12.23 · Supabase 대기 0/0/0 (README 기록).
 
   로컬  : LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tools/test_v3215.py
   실서버: python3 tools/test_v3215.py https://parallax-kr.vercel.app
@@ -86,9 +86,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.217 (APP_PATCH 126 · RELEASE 39)',
-       "const APP_PATCH = '143'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '144'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-22.7'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-23.0'" in sw)
     ok('A3 요약 카드 aria-live 제거 · sr-only #heroLive(role=status · polite · atomic) · app.js 밤 키가 바뀔 때만 알림',
        '<div class="sr-only" id="heroLive" role="status" aria-live="polite" aria-atomic="true"></div>' in idx
        and '<div class="summary-card" id="heroSummary">' in idx
@@ -116,22 +116,22 @@ def part_a():
     ok('A7 안내 문구 10줄 새 문장 — index.html 에 그대로 · 옛 문구 10개 사라짐',
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY if k not in ('op-low-sun', 'op-con-art')) and op_ok
        and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A8 README 첫 절이 01시 v3.217', readme.lstrip().startswith('## 2026-12-22 22시') and '「v3.233」' in readme[:4000], readme[:60])
+    ok('A8 README 첫 절이 01시 v3.217', readme.lstrip().startswith('## 2026-12-23 01시') and '「v3.234」' in readme[:4000], readme[:60])
     ok('A9 data-notices.js — v3.220 · 공지 191개 · 2026-12-20 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-22 · 205개', ntc) is not None and ntc.count('"i": ') == 205,
+       and re.search(r'생성 2026-12-23 · 206개', ntc) is not None and ntc.count('"i": ') == 206,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.233</p>' in html)
-    ok('A11 일정·정보 최종 확인일 2026.12.22 · 명소 34곳 URL 그대로 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
+        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.234</p>' in html)
+    ok('A11 일정·정보 최종 확인일 2026.12.23 · 명소 34곳 URL 그대로 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
     ok('A12 단일 파일판 — #heroLive · sens aria-pressed · 새 문구 · 판 v3.217',
        'id="heroLive"' in single and 'data-sens="1" aria-pressed="true"' in single
-       and '화면 갈아 끼우기는 위쪽 탭' in single and "APP_PATCH = '143'" in single
-       and '>PARALLAX v3.233</p>' in single, '')
+       and '화면 갈아 끼우기는 위쪽 탭' in single and "APP_PATCH = '144'" in single
+       and '>PARALLAX v3.234</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 체크 줄 44px

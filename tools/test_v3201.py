@@ -131,9 +131,9 @@ def part_a():
     spc = (ROOT / 'space-ui.js').read_text(encoding='utf-8')
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.201', "const APP_PATCH = '143'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.201', "const APP_PATCH = '144'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.6', "var VERSION = '2026-12-22.7'" in sw)
+    ok('A2 캐시 2026-12-19.6', "var VERSION = '2026-12-23.0'" in sw)
     ok('A3 styles.css — v3.201 문장 속 링크 밑줄·손끝 30px 규칙',
        '.step p a, .source-list a, .explain p a {' in css
        and 'padding: 15.5px 9px; margin: -15.5px -9px;' in css
@@ -174,8 +174,8 @@ def part_a():
     ok("A9 소스 — 동적 단위 문자열( + ' km' · ' km/s' · ' 광년') 0", dyn == [], dyn[:4])
     ok('A10 data-notices.js — 역사 기록은 그대로 (v3.202 · 공지 174개)',
        ntc.count('"v": "3.201"') == 1 and ntc.count('"v": "3.200"') == 1
-       and re.search(r'생성 2026-12-22 · 205개', ntc) is not None
-       and ntc.count('"i": ') == 205, ntc.count('"i": '))
+       and re.search(r'생성 2026-12-23 · 206개', ntc) is not None
+       and ntc.count('"i": ') == 206, ntc.count('"i": '))
     ok('A11 단일 파일판 — 같은 규칙·문구',
        '.step p a, .source-list a, .explain p a {' in single
        and '.inline-link::after, .link-btn::after {' in single
@@ -186,10 +186,10 @@ def part_a():
        and "formula: '500 법칙: t = 500 / f · NPF: t = (35N + 30p) / (f·cos δ)'" in single, '')
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.201' % f, '>PARALLAX v3.233</p>' in html)
-    ok('A13 단일 파일판 표기 v3.201', '>PARALLAX v3.233</p>' in single)
+        ok('A12 %s 표기 v3.201' % f, '>PARALLAX v3.234</p>' in html)
+    ok('A13 단일 파일판 표기 v3.201', '>PARALLAX v3.234</p>' in single)
     ok('A14 README 첫 절이 14시 v3.201',
-       readme.lstrip().startswith('## 2026-12-22 22시') and '「v3.233」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 01시') and '「v3.234」' in readme[:3000], readme[:60])
 
 
 # ---------------------------------------------------------------- B. 390 실측
@@ -447,8 +447,8 @@ def part_widths(br, base):
 def part_decisions(br, base):
     idx = (ROOT / 'index.html').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
-    ok('E1 일정·정보 최종 확인일 2026.12.22 (일정 11.26 · 명소 11.30 → 12.20)',
-       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
+    ok('E1 일정·정보 최종 확인일 2026.12.23 (일정 11.26 · 명소 11.30 → 12.20)',
+       '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '2026.11.26</b>' not in idx and '2026.11.30.</b>' not in idx, '')
     ok('E2 달력 일정 최신화 — 근지점 356,700km(17:29) · 금성 02:58 · 사분의자리 달 12%(04:47) · 2027-01-08 삭 추가 (37 → 38)',
        '근지점(356,700km' in data and '금성 서방 최대이각 47.0° (02:58)' in data

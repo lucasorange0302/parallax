@@ -49,7 +49,7 @@ NEW_COPY = [
     ('liveMagDeclNote', '이 지역 자북은 진북에서 9.0° 서쪽. 아이폰 나침반 값을 진북 기준 성도에 맞춥니다.', 49),
     ('ucNote', '대표·외계행성 76·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.', 56),
     ('conFoot', '연결선은 Stellarium 현대 IAU 그림, 좌표·등급은 J2000 카탈로그. ‘가장 밝은 별’은 겉보기 등급이 가장 낮은 별입니다.', 76),
-    ('fresh-note', '일정 최종 확인일 2026.12.22 · 지난 일정은 숨기고, 다음 천문 이벤트는 오늘 기준으로 바뀝니다.', 59),
+    ('fresh-note', '일정 최종 확인일 2026.12.23 · 지난 일정은 숨기고, 다음 천문 이벤트는 오늘 기준으로 바뀝니다.', 59),
     ('ms-note', '📌 사진은 1280px·JPEG로 줄어 공유 게시판에 올라갑니다. 원본은 서버로 보내지 않고, 서버에 닿지 않으면 이 기기에만 저장됩니다.', 77),
     ('glossary-sub', '천문학 용어 89개. 점선 낱말을 누르면 설명이 열립니다.', 32),
     ('manual-sub', '세 단계로 오늘 밤 하늘을 엽니다. 카드로 그 화면에 가고, 버튼·제스처는 맨 아래 조작 사전에 있습니다.', 59),
@@ -83,9 +83,9 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '143'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '144'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-22.7'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.0'" in sw)
     ok('A3 layout-desktop.css — 1179px 이하 4열 격자 · cat-tab 44px·가운데·두 줄 · cat-tab-num 숨김',
        '@media (max-width: 1179px)' in ld
        and 'html[data-layout="desktop"] .cat-tabs {\n    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr;\n    gap: 6px; width: 100%; overflow: visible;\n  }' in ld
@@ -109,21 +109,21 @@ def part_a():
        and '나침반이 흔들려도 자이로가' not in app and '아이폰 나침반(자북) 값' not in app
        and 'IAU 별자리 그림, 좌표·등급은 J2000 카탈로그입니다' not in app, '')
     ok('A7 README 첫 절이 2026-12-21 16시 v3.227',
-       readme.lstrip().startswith('## 2026-12-22 22시') and '「v3.233」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 01시') and '「v3.234」' in readme[:8000], readme[:60])
     ok('A8 data-notices.js — v3.227 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-22 · 205개', ntc) is not None and ntc.count('"i": ') == 205,
+       and re.search(r'생성 2026-12-23 · 206개', ntc) is not None and ntc.count('"i": ') == 206,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.233</p>' in html)
+        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.234</p>' in html)
     ok('A10 단일 파일판 — 새 문구(정적·동적) · 판 v3.231 · APP_PATCH 135 (layout-*.css 는 단일 파일에 안 들어감 — styles.css 만 인라인)',
        '센서는 HTTPS에서만, iOS는 권한 허용 필요.' in single and '새 판마다 늘어납니다.' in single
        and '대표·외계행성 76·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.' in single
-       and "APP_PATCH = '143'" in single and '>PARALLAX v3.233</p>' in single, '')
-    ok('A11 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
-       and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic
+       and "APP_PATCH = '144'" in single and '>PARALLAX v3.234</p>' in single, '')
+    ok('A11 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
+       and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in idx and '오산시' not in data, data.count('siteUrl:'))
     ok('A12 styles.css 무변경 확인 — .cat-tab-num 기본 규칙 그대로(1280 배지)',
        '.cat-tab-num { font-size: .70rem; font-weight: 700; padding: 2px 7px; border-radius: 99px;' in css, '')
@@ -212,7 +212,7 @@ def part_sliders(br, base):
     pg.evaluate("()=>{ const b=document.getElementById('liveToolsBtn'); if(b) b.click(); }")
     pg.wait_for_timeout(700)
     sl = {x['id']: x for x in J(pg.evaluate(SL_JS))}
-    ok('C1 390 모바일 라이브 슬라이더 — 방위·고도·시야 모두 높이 44px(v3.233) · margin -7px · 배경 투명 · 격자 진하기 44 그대로',
+    ok('C1 390 모바일 라이브 슬라이더 — 방위·고도·시야 모두 높이 44px(v3.234) · margin -7px · 배경 투명 · 격자 진하기 44 그대로',
        all(sl.get(i, {}).get('h') == 44 for i in ('liveAz', 'liveAlt', 'liveFov'))
        and all(sl[i]['mt'] == '-7px' and sl[i]['bg'] == 'rgba(0, 0, 0, 0)' for i in ('liveAz', 'liveAlt', 'liveFov'))
        and sl.get('liveGrid', {}).get('h') == 44
@@ -234,7 +234,7 @@ def part_sliders(br, base):
     pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
     pg.wait_for_timeout(1700)
     sl = {x['id']: x for x in J(pg.evaluate(SL_JS))}
-    ok('C3 1280 데스크톱 라이브 슬라이더 — 방위·고도·시야·격자 44px(v3.233) · 복귀 306px · 넘침 0',
+    ok('C3 1280 데스크톱 라이브 슬라이더 — 방위·고도·시야·격자 44px(v3.234) · 복귀 306px · 넘침 0',
        all(sl.get(i, {}).get('h') == 44 for i in ('liveAz', 'liveAlt', 'liveFov', 'liveGrid'))
        and sl['liveAz']['w'] == 306 and pg.evaluate(OVER) == 0 and not errs,
        {k: (v['w'], v['h']) for k, v in sl.items()})
@@ -245,7 +245,7 @@ def part_sliders(br, base):
     pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
     pg.wait_for_timeout(1400)
     r = J(pg.evaluate("()=>{ const e=document.querySelector('.ex-preview-range'); if(!e) return 'null'; const b=e.getBoundingClientRect(); return JSON.stringify({w:Math.round(b.width), h:Math.round(b.height)}); }"))
-    ok('C4 390 실험실 노출 시간 슬라이더 44px(v3.233) · 콘솔 0', r and r['h'] == 44 and not errs, r)
+    ok('C4 390 실험실 노출 시간 슬라이더 44px(v3.234) · 콘솔 0', r and r['h'] == 44 and not errs, r)
     ctx.close()
 
     # 레드라이트 390 — 슬라이더 30px
@@ -296,9 +296,9 @@ def part_copy(br, base):
                                    '새 판이 나올 때마다', '아이폰 나침반(자북) 값', '한 목록에서 함께 찾습니다']),
        [x for x in ['센서는 보안 연결에서만 동작합니다', '다이얼을 한 바퀴 돌리면', '나침반이 흔들려도 자이로가', '새 판이 나올 때마다', '아이폰 나침반(자북) 값', '한 목록에서 함께 찾습니다'] if x in body][:4])
     all_txt = ' '.join(got.get(k, '') for k, _, _ in NEW_COPY)
-    keep = ['HTTPS', 'iOS', '0~11시', '9.0°', '1280px·JPEG', '89개', '2026.12.22', '0.52°', '85′×60′', '178′×63′',
+    keep = ['HTTPS', 'iOS', '0~11시', '9.0°', '1280px·JPEG', '89개', '2026.12.23', '0.52°', '85′×60′', '178′×63′',
             '망원경+아이피스', '카메라+렌즈', 'J2000']
-    ok('D3 숫자·조건·동작 보존 — HTTPS · iOS · 0~11시 · 9.0° · 1280px·JPEG · 89개 · 2026.12.22 · 0.52° · 85′×60′ · 178′×63′',
+    ok('D3 숫자·조건·동작 보존 — HTTPS · iOS · 0~11시 · 9.0° · 1280px·JPEG · 89개 · 2026.12.23 · 0.52° · 85′×60′ · 178′×63′',
        all(x in all_txt for x in keep), [x for x in keep if x not in all_txt])
     ok('D4 390 오늘 밤 콘솔 오류 0 · 넘침 0', not errs and pg.evaluate(OVER) == 0, errs[:2])
     ctx.close()

@@ -115,9 +115,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.206 (APP_PATCH 116 · RELEASE 39)',
-       "const APP_PATCH = '143'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '144'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-22.7'" in sw)
+    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-23.0'" in sw)
     ok('A3 kr-map.js — PICK_PX 40 · nearestMarker · onPick: 점·숫자·이름표 직접 → 그 마커, 그 밖은 가장 가까운 마커',
        'var PICK_PX = 40;' in km and 'function nearestMarker(x, y) {' in km
        and "t.closest('.kr-dot, .kr-num, .kr-name')" in km
@@ -141,20 +141,20 @@ def part_a():
        and 'aria-label="천문 학습관 — 실험실 · 가이드 · 용어 · 원리 · 기록관"' not in idx, '')
     ok('A8 data-notices.js — v3.206 · 공지 179개 · 2026-12-20 생성',
        ntc.count('"v": "3.206"') == 1 and ntc.count('"v": "3.205"') == 1
-       and re.search(r'생성 2026-12-22 · 205개', ntc) is not None and ntc.count('"i": ') == 205,
+       and re.search(r'생성 2026-12-23 · 206개', ntc) is not None and ntc.count('"i": ') == 206,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.206' % f, '>PARALLAX v3.233</p>' in html)
+        ok('A9 %s 표기 v3.206' % f, '>PARALLAX v3.234</p>' in html)
     ok('A10 단일 파일판 — PICK_PX 40 · balance 규칙 · 274개 · 판 v3.206',
        'var PICK_PX = 40;' in single and 'function nearestMarker(x, y) {' in single
        and '.section-head h2 { text-wrap: balance; }' in single
        and "value: '274개', unit: '확인 (2025년 3월)'," in single
-       and '>PARALLAX v3.233</p>' in single, '')
+       and '>PARALLAX v3.234</p>' in single, '')
     ok('A11 README 첫 절이 04시 v3.206',
-       readme.lstrip().startswith('## 2026-12-22 22시') and '「v3.233」' in readme[:3000], readme[:60])
-    ok('A12 일정·정보 최종 확인일 2026.12.22 그대로',
-       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx, '')
+       readme.lstrip().startswith('## 2026-12-23 01시') and '「v3.234」' in readme[:3000], readme[:60])
+    ok('A12 일정·정보 최종 확인일 2026.12.23 그대로',
+       '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx, '')
     ok('A13 관측 명소 34곳 URL 그대로 · 개인 위치(세마동) 없음',
        data.count("siteUrl: 'http") == 34 and '세마동' not in data, data.count("siteUrl: 'http"))
     ok('A14 다른 기록 카드 숫자–단위 그대로 (TON 618 660억 배 · 스티븐슨 2-18 2,150배 · 올림푸스 약 22 · 보이저 약 259억)',

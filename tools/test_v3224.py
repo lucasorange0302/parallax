@@ -8,7 +8,7 @@
        (.cc-sc·.cc-score-note·.data-table th·.night-seg·.hour-now·.flag·.top3-order/note·.region-hint·.score-basis·.field-time .mini-btn)
     ② 🎯 시각별 관측 지수 13칸 .cc-sc 24×32 → 24×44px(768 51×44 · 1280 37×44) · 「지금」 버튼 44×32 → 44×44px(폰) · 데스크톱은 ::after 로 누름 면 44px
     ③ ✍ 안내 문구 13차: 12줄 820 → 737자(10.1%↓). 숫자·조건·동작은 그대로.
-    ④ 📅 관측 명소 34곳 URL(200 33/34 · 강화 마니산 타임아웃) · 확인일 2026.12.22 · 게시판 대기 0/0/0
+    ④ 📅 관측 명소 34곳 URL(200 33/34 · 강화 마니산 타임아웃) · 확인일 2026.12.23 · 게시판 대기 0/0/0
 
   로컬  : LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu python3 tools/test_v3224.py
   실서버: python3 tools/test_v3224.py https://parallax-kr.vercel.app
@@ -45,7 +45,7 @@ NEW_COPY = [
     ('records-sub', '크기를 같은 축척 그림으로 견줍니다. 카드를 누르면 펼쳐지고, 하늘의 천체는 🎯로 방향 안내.', 52),
     ('notices-sub', '2026년 11월 26일 이후 변경을 버전별로. 최신이 맨 위, 카드를 누르면 변경이 열립니다.', 53),
     ('mn-foot', '설명이 부족하면 더보기 → 💬 사용자 피드백으로 알려 주세요. 바로 고칩니다.', 43),
-    ('mn-lic-note', '최종 확인 2026.12.22 · 잘못된 표기는 「사용자 피드백」으로 알려 주시면 바로 고칩니다.', 54),
+    ('mn-lic-note', '최종 확인 2026.12.23 · 잘못된 표기는 「사용자 피드백」으로 알려 주시면 바로 고칩니다.', 54),
     ('cloud-hover', '위 = 구름양(%), 아래 띠 = 관측 지수, 파란 기둥 = 강수량. 칸을 눌러 그 시각으로.', 52),
     ('cloud-desk', '칸을 누르면 그 시각 기준으로 바뀝니다. 막대에 올리면 구름·강수·관측 지수, 파란 기둥은 강수량입니다.', 58),
     ('site-wx-title', '관측 지수는 그 명소의 Bortle(광공해)·달·어두운 시간·구름을 세는 0~100점입니다(60점 이상 「관측 좋음」).', 67),
@@ -81,9 +81,9 @@ def part_a():
     nc = (ROOT / 'night-card.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '143'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '144'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-22.7'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.0'" in sw)
     ok('A3 styles.css — .cc-sc 높이 44px·.70rem · .cc-score-note·.hour-now·.flag·.top3-order·top3-note·score-basis .70rem · 820·560 미디어 44px/.70rem',
        '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in css
        and css.count('.cc-sc { height: 44px; font-size: .70rem; }') == 2
@@ -108,14 +108,14 @@ def part_a():
     old_hit = [x for x in OLD_PHRASES if x in plain_src]
     ok('A5 안내 문구 13차 — 12줄 새 문장(index·app·night-card) · 옛 문구 12개 사라짐', not miss_new and not old_hit, {'miss': miss_new[:3], 'old': old_hit[:3]})
     ok('A6 README 첫 절이 2026-12-21 21시 v3.227',
-       readme.lstrip().startswith('## 2026-12-22 22시') and '「v3.233」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 01시') and '「v3.234」' in readme[:8000], readme[:60])
     ok('A7 data-notices.js — v3.227 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.224"') == 1 and ntc.count('"v": "3.223"') == 1
-       and re.search(r'생성 2026-12-22 · 205개', ntc) is not None and ntc.count('"i": ') == 205,
+       and re.search(r'생성 2026-12-23 · 206개', ntc) is not None and ntc.count('"i": ') == 206,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.233</p>' in html)
+        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.234</p>' in html)
     ok('A9 단일 파일판 — 새 문구(정적·동적) · .cc-sc 44px/.70rem · 「지금」 44px · 판 v3.231 · APP_PATCH 135',
        '한국천문연구원(KASI)·IMO·NASA 일정.' in single and '크기를 <b>같은 축척 그림</b>으로 견줍니다.' in single
        and '카드를 누르면 변경이 열립니다.' in single and '설명이 부족하면' in single
@@ -124,10 +124,10 @@ def part_a():
        and '고르면 사진 앱에 들어갑니다.' in single and '길게 눌러도 저장됩니다.' in single
        and '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in single
        and '.cc-sc { height: 44px; font-size: .70rem; }' in single
-       and "APP_PATCH = '143'" in single and '>PARALLAX v3.233</p>' in single, '')
-    ok('A11 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
-       and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic
+       and "APP_PATCH = '144'" in single and '>PARALLAX v3.234</p>' in single, '')
+    ok('A11 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
+       and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in idx and '오산시' not in data, data.count('siteUrl:'))
 
 
@@ -256,7 +256,7 @@ COPY_JS = """() => {
     'records-sub': pick('#records .section-sub', '같은 축척 그림'),
     'notices-sub': pick('#notices .section-sub', '2026년 11월 26일'),
     'mn-foot': pick('.mn-foot', '설명이 부족하면'),
-    'mn-lic-note': pick('.mn-lic-note', '최종 확인 2026.12.22'),
+    'mn-lic-note': pick('.mn-lic-note', '최종 확인 2026.12.23'),
     'cloud-hover': norm((document.querySelector('#cloudFoot .cc-hint') || {}).innerText),
     'site-wx-title': (document.querySelector('.site-wx-note') || {}).title || ''
   });

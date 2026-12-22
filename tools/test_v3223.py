@@ -42,7 +42,7 @@ OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.docume
 NEW_COPY = [
     ('skc-hint', '칸 색·숫자는 그 밤 관측 지수(0~100). 달 밝기·달이 떠 있던 시간·Bortle·어두운 시간에, 앞 16일은 구름·강수도 반영합니다. 밤 10시에 달이 지평선 아래면 % 대신 뜨는(↑)·지는(↓) 시각, 밤 내내 없으면 달 없음. 누르면 그 밤 「오늘 밤」이 열립니다.', 154),
     ('conLead', '한국 하늘 33~38°N에서 뜨는 IAU 별자리 88개. 카드를 누르면 설명, 🎯를 누르면 라이브 하늘이 그 별자리로 돌아갑니다.', 72),
-    ('site-warn-note', '정보 최종 확인일 2026.12.22. 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림 시 취소·영상 강의로 대체, 산길 야간 운전·결빙 주의.', 102),
+    ('site-warn-note', '정보 최종 확인일 2026.12.23. 운영 시간·요금·예약은 방문 전 공식 홈페이지·전화로 확인하세요. 야간 관측은 비·흐림 시 취소·영상 강의로 대체, 산길 야간 운전·결빙 주의.', 102),
     ('footer-note', '패럴랙스지도.html은 인터넷 없이 열리는 한 파일. 계산값은 근사 천문 공식의 참고값. 사유지·통제구역 출입 금지, 태양을 망원경·쌍안경으로 직접 보지 마세요.', 90),
     ('ncHint', '「이미지로 저장」은 내려받기 폴더에 PNG로 저장합니다. 위 카드를 길게 눌러도 저장됩니다.', 51),
     ('skymap-foot', '하늘을 올려다보는 방향이라 동쪽이 왼쪽입니다. 별·행성·달을 누르면 고도·방위·출몰 시각이 열립니다.', 56),
@@ -82,9 +82,9 @@ def part_a():
     nc = (ROOT / 'night-card.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '143'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '144'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-22.7'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.0'" in sw)
     ok('A3 styles.css — 달력·오늘 밤 숫자 .70rem · 날짜 .76 · 요일 .72 · 700px 이상 .75·.8·달 26px · 광량 눈금 44 · clear-btn ::after -9px',
        '.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .70rem; }' in css
        and '.skc-d { font-size: .76rem; }' in css and '.skc-dow { font-size: .72rem; }' in css
@@ -112,23 +112,23 @@ def part_a():
        and '위 카드를 길게 눌러도 저장됩니다.' in nc
        and '길게 눌러 저장할 수도 있습니다' not in nc, '')
     ok('A7 README 첫 절이 2026-12-21 21시 v3.227',
-       readme.lstrip().startswith('## 2026-12-22 22시') and '「v3.233」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 01시') and '「v3.234」' in readme[:8000], readme[:60])
     ok('A8 data-notices.js — v3.227 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-22 · 205개', ntc) is not None and ntc.count('"i": ') == 205,
+       and re.search(r'생성 2026-12-23 · 206개', ntc) is not None and ntc.count('"i": ') == 206,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.233</p>' in html)
+        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.234</p>' in html)
     ok('A10 단일 파일판 — 새 문구(정적·동적) · .70rem 달력 숫자 · 판 v3.231 · APP_PATCH 135',
        '어두운 시간에, 앞 16일은 구름·강수도 반영합니다.' in single and '위 카드를 길게 눌러도 저장됩니다.' in single
        and '88개. 카드를 누르면 설명, <b>🎯</b>를 누르면 라이브 하늘이' in single
        and '.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .70rem; }' in single
        and '.clear-btn::after { content: \'\'; position: absolute; inset: -9px; }' in single
-       and "APP_PATCH = '143'" in single and '>PARALLAX v3.233</p>' in single, '')
-    ok('A11 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
-       '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
-       and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic
+       and "APP_PATCH = '144'" in single and '>PARALLAX v3.234</p>' in single, '')
+    ok('A11 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
+       '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
+       and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in idx and '오산시' not in data, data.count('siteUrl:'))
 
 
@@ -386,9 +386,9 @@ def part_copy(br, base):
                                    '길게 눌러 저장할 수도', '저장할 수도 있습니다']),
        [x for x in ['88개를 모두 담았습니다', '지금 고도·방위·출몰', '남중 최고 고도'] if x in body])
     all_txt = ' '.join(got.get(k, '') for k, _, _ in NEW_COPY)
-    keep = ['0~100', '앞 16일', '밤 10시', '2026.12.22', '33~38°N', '88개', '90°', '10° 이하', '20° 이상', 'PNG', '1080×1350'] if False else \
-           ['0~100', '앞 16일', '밤 10시', '2026.12.22', '33~38°N', '88개', '90°', '10° 이하', '20° 이상', 'PNG']
-    ok('D3 숫자·조건·동작 보존 — 0~100 · 앞 16일 · 밤 10시 · 2026.12.22 · 33~38°N · 88개 · 90° · 10° 이하 · 20° 이상 · PNG',
+    keep = ['0~100', '앞 16일', '밤 10시', '2026.12.23', '33~38°N', '88개', '90°', '10° 이하', '20° 이상', 'PNG', '1080×1350'] if False else \
+           ['0~100', '앞 16일', '밤 10시', '2026.12.23', '33~38°N', '88개', '90°', '10° 이하', '20° 이상', 'PNG']
+    ok('D3 숫자·조건·동작 보존 — 0~100 · 앞 16일 · 밤 10시 · 2026.12.23 · 33~38°N · 88개 · 90° · 10° 이하 · 20° 이상 · PNG',
        all(x in all_txt for x in keep), [x for x in keep if x not in all_txt])
     ok('D4 390 넘침 0 · 콘솔 오류 0', pg.evaluate(OVER) == 0 and not errs, errs[:2])
     ctx.close()
