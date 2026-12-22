@@ -331,7 +331,7 @@ window.SkyAuth = (function () {
         ? '<span class="au-who">👤 <b>' + esc(nick()) + '</b><span class="au-mail">' + esc(u.email || '') + '</span></span>' +
           (adm ? '<span class="au-adm">🛡️ 개발자</span>' : '') +
           '<button class="mini-btn au-out" type="button" data-au-out="1">로그아웃</button>'
-        : '<span class="au-who au-guest">👤 로그인 없이 읽기·관측·검색은 그대로 쓸 수 있어요</span>' +
+        : '<span class="au-who au-guest">👤 로그인 없이 읽기·관측·검색 그대로</span>' +
           '<button class="mini-btn au-in" type="button" data-au-in="1">로그인 · 회원가입</button>';
       if (el.innerHTML !== html) el.innerHTML = html;
       el.classList.toggle('is-in', !!u);

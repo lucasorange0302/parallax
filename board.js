@@ -378,7 +378,7 @@ window.ShareBoard = (function () {
     var a = auth();
     if (!a || !me()) {
       if (a) a.requireLogin({
-        reason: '댓글을 남기려면 로그인해 주세요. 적어 둔 내용은 그대로 남아 있습니다.',
+        reason: '댓글을 남기려면 로그인해 주세요. 적은 내용은 그대로 남습니다.',
         then: function () {
           var n = $('#bdCmtNick');
           if (n && !n.value) n.value = myNick();

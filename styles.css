@@ -8705,3 +8705,25 @@ a.sg-link::after, a.cp-link::after { height: 44px; }
   transform: translate(-50%, -50%);
 }
 @media (prefers-reduced-motion: reduce) { #liveSensorChip { transition: none; } }
+
+/* ==========================================================================
+   v3.233 — 22시 대규모 업데이트
+   ① 슬라이더 누름 높이 44px — 라이브 하늘 ⚙ 조작(방위·고도·시야 · 별 격자 진하기),
+      관측 로그(시상·투명도), 실험실 별 점상 노출 시간.
+      실측(v3.232 실서버): 데스크톱 1280 에서 26px(±19px 위아래 실패 — 방위·고도·시야
+      306×26 · 로그 417×26 · 실험실 516×26 · 격자 129×26), 768 에서 방위·고도 349×26.
+      폰(coarse)은 라이브 30px · 격자 34px · 실험실 34px 이었습니다.
+      → 보이는 트랙(6~8px)·손잡이·차지하는 줄 높이는 그대로 두고 누름 상자만 44px 로 넓힙니다
+      (위아래 음수 여백으로 되돌림 — 데스크톱 1280 은 줄 높이 변화 0).
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .live-field input[type="range"] { height: 44px; margin: -17px 0; }
+  .live-grid-range input[type="range"] { height: 44px; margin: -14px 0; }
+  .log-form input[type="range"] { height: 44px; margin: -11px 0; }
+  .ex-preview-range { height: 44px; margin: -11px 0 -15px; }
+}
+@media (pointer: coarse) {
+  .live-field input[type="range"] { height: 44px; margin: -7px 0; }
+  .live-grid-range input[type="range"] { min-height: 44px; margin: -5px 0; }
+  .lab-panel input[type="range"] { min-height: 44px; margin: -3px 0 -5px; }
+}

@@ -162,7 +162,7 @@ window.SkyMypage = (function () {
       return;
     }
     if (!list.length) {
-      box.innerHTML = '<p class="mp-empty">아직 담은 천체가 없습니다. 도감이나 라이브 하늘에서 <b>☆ 즐겨찾기</b>를 눌러 보세요.</p>' +
+      box.innerHTML = '<p class="mp-empty">아직 담은 천체가 없습니다. 도감·라이브 하늘에서 <b>☆ 즐겨찾기</b>를 눌러 보세요.</p>' +
         '<div class="mp-acts"><a class="mini-btn" href="#catalog">도감에서 고르기</a><a class="mini-btn" href="#live">라이브 하늘</a></div>';
       return;
     }

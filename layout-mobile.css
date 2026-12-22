@@ -952,3 +952,9 @@ html[data-layout="mobile"] .obj-card-foot .mini-btn { min-height: 44px; }
 .krl-item, .skc-day, .top3-item, .hour-obj, .target-item, .sa-card b {
   font-variant-numeric: tabular-nums;
 }
+
+/* ==========================================================================
+   v3.233 — 22시 대규모 업데이트: 폰 라이브 하늘 ⚙ 조작 슬라이더 누름 높이 30 → 44px
+   · 보이는 트랙 6px · 손잡이 26px · 차지하는 줄 높이 30px 그대로(위아래 -7px 로 되돌림)
+   ========================================================================== */
+html[data-layout="mobile"] .live-field input[type="range"] { height: 44px; margin: -7px 0; }

@@ -318,7 +318,7 @@ window.SkyBoard = (function () {
     if (!grid) return;
     var vis = visible();
     grid.innerHTML = vis.length ? vis.map(cardHtml).join('')
-      : '<p class="ms-empty">아직 이 조건의 사진이 없습니다. <b>[＋ 사진 올리기]</b>로 첫 사진을 올려 보세요.</p>';
+      : '<p class="ms-empty">이 조건의 사진이 없습니다. <b>[＋ 사진 올리기]</b>로 첫 사진을 올려 보세요.</p>';
     var cnt = $('#msCount');
     var live = B.sharedState === 'ok' ? ' · 모두에게 공유 중' : (B.sharedState === 'loading' ? ' · 공유 사진 불러오는 중' : '');
     if (cnt) cnt.textContent = (vis.length ? vis.length + '장 · 카드를 누르면 크게 보기' : '0장') + live;
@@ -415,7 +415,7 @@ window.SkyBoard = (function () {
       '  <button class="ms-modal-x" type="button" data-ms-close aria-label="닫기">×</button>' +
       '  <h3>' + (editing ? '✏ 사진 정보 고치기' : '📸 내가 찍은 하늘 올리기') + '</h3>' +
       '  <p class="ms-form-lead">' + (editing
-        ? '사진은 그대로 두고 제목·관측 정보·소감만 고칩니다. 저장하면 모두가 보는 게시판에 바로 반영됩니다.'
+        ? '제목·관측 정보·소감만 고칩니다. 저장하면 게시판에 바로 반영됩니다.'
         : '사진은 이 기기에서 자동으로 1280px·JPEG 로 줄여 올립니다. 인터넷이 되면 <b>패럴랙스 공유 게시판</b>에 올라가 모두가 볼 수 있습니다.') + '</p>' +
       '  <p class="ms-form-who">👤 <b>' + esc(myNick() || '회원') + '</b> 님의 이름으로 남깁니다.</p>' +
       '  <div class="ms-pick">' +
