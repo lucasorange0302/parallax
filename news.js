@@ -464,6 +464,9 @@
       var ko = !!a.koTitle && a.showKo !== false;    // 지금 한국어 번역을 보여 주는 중
       var title = ko ? a.koTitle : a.title;
       var sum = ko ? (a.koSum || a.summary || a.sumKo) : (a.summary || a.sumKo);
+      /* v3.235 — 영어 원문에는 lang="en" — 화면 읽기가 한국어 규칙으로 읽지 않게 */
+      var tLang = hasHangul(title) ? '' : ' lang="en"';
+      var sLang = (sum && !hasHangul(sum)) ? ' lang="en"' : '';
       var badge = a.ko ? '<span class="nc-ko">한국어 요약</span>'
         : (ko ? '<span class="nc-ko nc-ko-mt">🌐 기계 번역</span>' : '');
       return '<div class="news-card" role="button" tabindex="0" data-news="' + i + '" aria-label="' + esc(title) + ' 상세 보기">' +
@@ -471,9 +474,9 @@
         '<span class="nc-body">' +
         '<span class="nc-meta"><span class="nc-cat">' + (CAT_LABEL[a.cat] || '') + '</span>' +
         '<span>' + esc(a.site) + '</span><span>' + esc(fmtDate(a.date)) + '</span></span>' +
-        '<span class="nc-title">' + esc(title) + '</span>' +
+        '<span class="nc-title"' + tLang + '>' + esc(title) + '</span>' +
         badge +
-        (sum ? '<span class="nc-sum">' + esc(sum) + '</span>' : '') +
+        (sum ? '<span class="nc-sum"' + sLang + '>' + esc(sum) + '</span>' : '') +
         '</span>' +
         '<span class="nc-actions">' + trButtonHtml(a, i) +
         '<span class="nc-open">자세히 ›</span></span>' +
@@ -521,8 +524,9 @@
     return '<div class="nd-rel"><p class="nd-rel-head">' + esc(a.site) + '의 다른 소식</p>' +
       rel.map(function (x) {
         var idx = N.items.indexOf(x);
+        var rt = x.koTitle && x.showKo !== false ? x.koTitle : x.title;
         return '<button class="nd-rel-item" type="button" data-news-rel="' + idx + '">' +
-          '<span>' + esc(x.koTitle && x.showKo !== false ? x.koTitle : x.title) + '</span>' +
+          '<span' + (hasHangul(rt) ? '' : ' lang="en"') + '>' + esc(rt) + '</span>' +
           '<small>' + esc(fmtDate(x.date)) + '</small></button>';
       }).join('') + '</div>';
   }
@@ -537,12 +541,14 @@
     document.body.classList.add('space-lock');
     N.detail = a;
     var ko = !!a.koTitle && a.showKo !== false;
+    var dTitle = ko ? a.koTitle : a.title;
+    var dSum = ko ? (a.koSum || a.summary || a.sumKo || '이 기사에는 요약이 없습니다. 원문에서 확인해 주세요.')
+      : (a.summary || a.sumKo || '이 기사에는 요약이 없습니다. 원문에서 확인해 주세요.');
     $('#newsModalBody').innerHTML =
       '<p class="nd-meta"><span class="nc-cat">' + (CAT_LABEL[a.cat] || '') + '</span>' +
       '<span>' + esc(a.site) + '</span><span>' + esc(fmtDate(a.date)) + '</span></p>' +
-      '<h3 id="newsModalTitle">' + esc(ko ? a.koTitle : a.title) + '</h3>' +
-      '<p class="nd-sum">' + esc(ko ? (a.koSum || a.summary || a.sumKo || '이 기사에는 요약이 없습니다. 원문에서 확인해 주세요.')
-        : (a.summary || a.sumKo || '이 기사에는 요약이 없습니다. 원문에서 확인해 주세요.')) + '</p>' +
+      '<h3 id="newsModalTitle"' + (hasHangul(dTitle) ? '' : ' lang="en"') + '>' + esc(dTitle) + '</h3>' +
+      '<p class="nd-sum"' + (hasHangul(dSum) ? '' : ' lang="en"') + '>' + esc(dSum) + '</p>' +
       (a.sumKo ? '<p class="nd-note">오늘의 천문사진(APOD) 안내는 NASA APOD 페이지를 바탕으로 이 사이트에서 정리했습니다.</p>'
         : a.ko ? '<p class="nd-note">한국어 요약은 공식 자료를 바탕으로 이 사이트에서 정리한 것입니다.</p>'
         : ko ? '<p class="nd-note">제목·요약의 한국어는 Google 번역의 기계 번역입니다. 정확한 내용은 원문에서 확인하세요.</p>'

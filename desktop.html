@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.234</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.235</p>
         </div>
       </div>
     </div>
@@ -1579,7 +1579,7 @@ body.red #bwSplash .bws-veil{
           <label class="field"><span class="field-label">대상 적위 (°)</span><input type="number" id="exDec" value="0" min="-90" max="90" step="1">
             <span class="field-hint">천구적도 0° · 오리온 성운 −5° · 북두칠성 +55°</span></label>
         </div>
-        <div class="calc-results">
+        <div class="calc-results" aria-live="polite">
           <div class="result-grid">
             <div class="result-card accent">
               <span class="result-label term" data-tip="조리개·픽셀피치·초점거리·적위를 모두 반영해 '별이 점으로 찍히는 최대 노출'을 구하는 경험식입니다.">NPF 권장 최대 노출</span>
@@ -1643,7 +1643,7 @@ body.red #bwSplash .bws-veil{
           <label class="field"><span class="field-label">접안렌즈 초점거리 (mm)</span><input type="number" id="opEyepiece" value="25" min="1" step="1"></label>
           <label class="field"><span class="field-label">접안렌즈 겉보기 시야 (°)</span><input type="number" id="opAfov" value="50" min="20" max="120" step="1"></label>
         </div>
-        <div class="calc-results">
+        <div class="calc-results" aria-live="polite">
           <div class="result-grid">
             <div class="result-card accent"><span class="result-label">배율</span><strong id="opMag">—</strong><span class="result-note">초점거리 ÷ 접안렌즈</span></div>
             <div class="result-card"><span class="result-label">실시야</span><strong id="opTfov">—</strong><span class="result-note">보이는 하늘의 폭</span></div>
@@ -1701,7 +1701,7 @@ body.red #bwSplash .bws-veil{
             </label>
           </div>
         </div>
-        <div class="calc-results">
+        <div class="calc-results" aria-live="polite">
           <div class="fov-canvas-wrap"><canvas id="fovCanvas" width="640" height="480" aria-label="시야 시뮬레이터"></canvas></div>
           <div class="seg-row fov-target-row" id="fovTargets" role="group" aria-label="비교할 천체">
             <button class="seg-btn is-active" data-fovtarget="moon" type="button" aria-pressed="true">보름달</button>
@@ -1735,15 +1735,15 @@ body.red #bwSplash .bws-veil{
           <label class="field"><span class="field-label">절대 등급 (M)</span><input type="number" id="mgAbsolute" step="0.01" placeholder="예: -20.5"></label>
           <div class="field field-inline">
             <span class="field-label">거리</span>
-            <input type="number" id="mgDistance" step="0.001" placeholder="예: 1.344">
-            <select id="mgUnit"><option value="ly">광년</option><option value="pc">파섹</option><option value="au">AU</option><option value="kly">천광년</option><option value="mly">백만광년</option></select>
+            <input type="number" id="mgDistance" step="0.001" placeholder="예: 1.344" aria-label="거리">
+            <select id="mgUnit" aria-label="거리 단위"><option value="ly">광년</option><option value="pc">파섹</option><option value="au">AU</option><option value="kly">천광년</option><option value="mly">백만광년</option></select>
           </div>
           <div class="btn-row">
             <button class="btn btn-primary" id="mgCalc">계산</button>
             <button class="btn btn-ghost" id="mgClear">지우기</button>
           </div>
         </div>
-        <div class="calc-results">
+        <div class="calc-results" aria-live="polite">
           <div class="result-grid">
             <div class="result-card accent"><span class="result-label">겉보기 등급</span><strong id="mgOutM">—</strong></div>
             <div class="result-card"><span class="result-label">절대 등급</span><strong id="mgOutAbs">—</strong></div>
