@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.233 → v3.234 — 「움직임 줄이기 잔여 애니메이션 2 → 0 · 짧은 라벨·제목 외톨이 줄 → 0 · 용어사전 작은따옴표 → 「」 · 안내 문구 23차(13줄 469 → 421자, 10.2%↓) · 확인일 2026.12.23」
+"""🚀 PARALLAX v3.233 → v3.235 — 「움직임 줄이기 잔여 애니메이션 2 → 0 · 짧은 라벨·제목 외톨이 줄 → 0 · 용어사전 작은따옴표 → 「」 · 안내 문구 23차(13줄 469 → 421자, 10.2%↓) · 확인일 2026.12.23」
 
   01시 회차(2026-12-23). 20화면 × 5기기 스윕은 수정 전 v3.233 실서버에서 넘침 0 · 콘솔 0 ·
   11px 미만 글자 0 · 대비 AA 미달 0(.grad·버튼 그라디언트 제외) · 레드라이트 0 · 잘림 0 · 겹침 0(계측 한계분 제외).
@@ -46,7 +46,7 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.234 안내 문구 23차 (평문 기준) — (파일, 옛 문구, 새 문구, 새 글자 수)
+# v3.235 안내 문구 23차 (평문 기준) — (파일, 옛 문구, 새 문구, 새 글자 수)
 NEW23 = [
     ('app.js', '— 달·광공해까지 함께 관측 지수에 반영됩니다.', '— 달·광공해까지 관측 지수에 반영됩니다.', 23),
     ('data.js', '일몰·천문박명 시각 확인 (이 사이트 「오늘 밤」)', '일몰·천문박명 시각 확인 (「오늘 밤」)', 22),
@@ -99,12 +99,12 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.234 (APP_PATCH 144 · RELEASE 39)',
-       "const APP_PATCH = '144'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.235 (APP_PATCH 145 · RELEASE 39)',
+       "const APP_PATCH = '145'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-23.0', "var VERSION = '2026-12-23.0'" in sw)
+    ok('A2 캐시 2026-12-23.1', "var VERSION = '2026-12-23.1'" in sw)
 
-    ok('A3 CSS v3.234 — 움직임 줄이기에 .cat-panel · .lab-panel.is-active animation none · 짧은 라벨 text-wrap balance 9종',
+    ok('A3 CSS v3.235 — 움직임 줄이기에 .cat-panel · .lab-panel.is-active animation none · 짧은 라벨 text-wrap balance 9종',
        '@media (prefers-reduced-motion: reduce) {\n  .cat-panel, .lab-panel.is-active { animation: none; }\n}' in css
        and '.top3-note, .lu-title, .nc-title, .result-note, .mn-desc, .ms-meta, .b-targets, .decl-meta, .ladder-targets { text-wrap: balance; }' in css
        and 'v3.234 — 01시 대규모 업데이트' in css, '')
@@ -138,27 +138,27 @@ def part_a():
        not q_old and not q_new and q_old == [] and "'" not in '\n'.join(
            [n for _, n in QUOTES]), {'old': q_old[:2], 'new': q_new[:2]})
 
-    ok('A8 README 첫 절이 2026-12-23 01시 v3.234',
-       readme.lstrip().startswith('## 2026-12-23 01시 대규모 업데이트 (44.86)') and '「v3.234」' in readme[:9000], readme[:70])
-    ok('A9 data-notices.js — v3.234 · 공지 206개 · 2026-12-23 생성 · 44.86',
+    ok('A8 README 첫 절이 2026-12-23 01시 v3.235',
+       readme.lstrip().startswith('## 2026-12-23 04시 대규모 업데이트 (44.87)') and '「v3.235」' in readme[:9000], readme[:70])
+    ok('A9 data-notices.js — v3.235 · 공지 207개 · 2026-12-23 생성 · 44.87',
        ntc.count('"v": "3.234"') == 1 and ntc.count('"v": "3.233"') == 1
-       and re.search(r'생성 2026-12-23 · 206개', ntc) is not None and ntc.count('"i": ') == 206
-       and '"n": "44.86"' in ntc, ntc.count('"i": '))
+       and re.search(r'생성 2026-12-23 · 207개', ntc) is not None and ntc.count('"i": ') == 207
+       and '"n": "44.87"' in ntc, ntc.count('"i": '))
     labels = []
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        labels.append('>PARALLAX v3.234</p>' in html)
-    ok('A10 네 판 표기 v3.234', all(labels), labels)
-    ok('A11 단일 파일판 — v3.234 CSS · 23차 문구 · APP_PATCH 144 · 판 v3.234',
+        labels.append('>PARALLAX v3.235</p>' in html)
+    ok('A10 네 판 표기 v3.235', all(labels), labels)
+    ok('A11 단일 파일판 — v3.235 CSS · 23차 문구 · APP_PATCH 145 · 판 v3.235',
        '.cat-panel, .lab-panel.is-active { animation: none; }' in single
        and '.ladder-targets { text-wrap: balance; }' in single
        and '밤의 띠는 17시 → 다음 날 07시의 어둠·달 뜬 시간' in single and '전파 없는 곳에서도' in single
-       and "APP_PATCH = '144'" in single and '>PARALLAX v3.234</p>' in single, '')
+       and "APP_PATCH = '145'" in single and '>PARALLAX v3.235</p>' in single, '')
     ok('A12 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in idx and '오산시' not in data, data.count('siteUrl:'))
-    ok('A13 styles.css 끝이 v3.234 블록 (마지막 규칙 = .ladder-targets balance)',
+    ok('A13 styles.css 끝이 v3.235 블록 (마지막 규칙 = .ladder-targets balance)',
        css.rstrip().endswith('.ladder-targets { text-wrap: balance; }'), css.rstrip()[-90:])
     ok('A14 layout-mobile.css 그대로 — v3.233 폰 라이브 슬라이더 44px/-7px 끝 유지',
        lm.rstrip().endswith('html[data-layout="mobile"] .live-field input[type="range"] { height: 44px; margin: -7px 0; }'), '')

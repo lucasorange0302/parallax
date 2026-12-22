@@ -98,9 +98,9 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 141 · RELEASE 39)',
-       "const APP_PATCH = '144'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '145'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.0'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.1'" in sw)
     ok('A3 눈금 누름 면 CSS — 첫·끝 칸 안(left 0 / left 100% · padding 24px) · ::before 10px · 좁은 칸 한 줄 배치(1150px~) · 칸 사이 20px',
        '.lf-tick:first-child { left: 0; transform: none; padding: 0 24px 0 0; }' in css
        and '.lf-tick:last-child { left: 100%; transform: translateX(-100%); padding: 0 0 0 24px; }' in css
@@ -121,20 +121,20 @@ def part_a():
     ok('A5 안내 문구 18차 — 16줄 새 문장(HTML) · 옛 문구 16개 사라짐', src_ok and not old_hit,
        {'miss': [t for t, d, _ in NEW_COPY if d not in plain_idx and d not in idx][:3], 'old': old_hit[:4]})
     ok('A6 README 첫 절이 2026-12-22 17시 v3.231',
-       readme.lstrip().startswith('## 2026-12-23 01시') and '「v3.234」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 04시') and '「v3.235」' in readme[:8000], readme[:60])
     ok('A7 data-notices.js — v3.231 · 공지 203개 · 2026-12-22 생성',
        ntc.count('"v": "3.230"') == 1 and ntc.count('"v": "3.228"') == 1
-       and re.search(r'생성 2026-12-23 · 206개', ntc) is not None and ntc.count('"i": ') == 206
-       and '"n": "44.86"' in ntc,
+       and re.search(r'생성 2026-12-23 · 207개', ntc) is not None and ntc.count('"i": ') == 207
+       and '"n": "44.87"' in ntc,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.234</p>' in html)
+        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.235</p>' in html)
     ok('A9 단일 파일판 — 18차 문구 · 눈금 칸 안 CSS · focus-visible · APP_PATCH 141 · 판 v3.231',
        '추적 중 좌우로 밀면 방위(수평)만 미세 보정' in single
        and '.lf-tick:first-child { left: 0; transform: none; padding: 0 24px 0 0; }' in single
        and '.live-field input[type="range"]:focus-visible,' in single
-       and "APP_PATCH = '144'" in single and '>PARALLAX v3.234</p>' in single, '')
+       and "APP_PATCH = '145'" in single and '>PARALLAX v3.235</p>' in single, '')
     ok('A10 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
