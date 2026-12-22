@@ -93,9 +93,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.217 (APP_PATCH 126 · RELEASE 39)',
-       "const APP_PATCH = '137'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '138'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-22.1'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-22.2'" in sw)
     ok('A3 styles.css — .chip 44px (기본·820·768·krmap-nights·lf-chips) · layout-mobile .chip 44px',
        '.chip { min-height: 44px; min-width: 44px; padding: 6px 13px; }' in css
        and '.chip { min-height: 44px; padding: 8px 14px; font-size: .8rem; }' in css
@@ -135,14 +135,14 @@ def part_a():
        and NEW_COPY[6][1] in app and '」= 방위·고도' in app and '막대 = 고도 20° 이상 보이는 시간 · 흰 줄 = 지금</p>' in app
        and "'「⏳ 검토 대기 중」인 글도 내 계정에서 보입니다.</p>'" in myp
        and all(x not in (idx + app + myp) for x in OLD_PHRASES), '')
-    ok('A9 README 첫 절이 2026-12-21 01시 v3.217', readme.lstrip().startswith('## 2026-12-22 04시') and '「v3.227」' in readme[:4000], readme[:60])
+    ok('A9 README 첫 절이 2026-12-21 01시 v3.217', readme.lstrip().startswith('## 2026-12-22 08시') and '「v3.228」' in readme[:4000], readme[:60])
     ok('A10 data-notices.js — v3.220 · 공지 191개 · 2026-12-21 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-22 · 199개', ntc) is not None and ntc.count('"i": ') == 199,
+       and re.search(r'생성 2026-12-22 · 200개', ntc) is not None and ntc.count('"i": ') == 200,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A11 %s 표기 v3.217' % f, '>PARALLAX v3.227</p>' in html)
+        ok('A11 %s 표기 v3.217' % f, '>PARALLAX v3.228</p>' in html)
     ok('A12 일정·정보 최종 확인일 2026.12.22 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
@@ -150,8 +150,8 @@ def part_a():
     ok('A13 단일 파일판 — .chip 44px · 탭 aria-controls · 새 문구 · 판 v3.217',
        '.chip { min-height: 44px; min-width: 44px; padding: 6px 13px; }' in single
        and 'aria-controls="learnCurriculum"' in single and 'id="mpList" role="tabpanel" aria-labelledby="mpTab-posts"' in single
-       and '관측 후기·장비·질문을 나눕니다' in single and "APP_PATCH = '137'" in single
-       and '>PARALLAX v3.227</p>' in single, '')
+       and '관측 후기·장비·질문을 나눕니다' in single and "APP_PATCH = '138'" in single
+       and '>PARALLAX v3.228</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 칩 44px
@@ -216,16 +216,18 @@ def part_tools(br, base):
         # 조작 열기 — .lb-chip · .sens-btn
         pg.evaluate("()=>{ const b=document.getElementById('liveToolsBtn'); if(b) b.click(); }"); pg.wait_for_timeout(600)
         lb1 = J(pg.evaluate(BOX_JS, ['#liveBestRow .lb-chip', '.sens-btn']))
+        day_empty = pg.evaluate("()=>!!document.querySelector('#liveBestRow .lb-empty')")   # v3.228 — 낮 실행이면 「지금 볼 수 있는 것」 칩 없음
         # 명소 — .krl-item · .kr-top · .krmap-nights .chip
         pg.evaluate("()=>{ location.hash='#sites'; window.scrollTo(0,0); }"); pg.wait_for_timeout(1300)
         sb = J(pg.evaluate(BOX_JS, ['.krl-item', '.kr-top', '.krmap-nights .chip']))
         tgt = [('hour-obj', hb), ('lq-btn', lb0['.lq-btn']), ('live-zbtn', lb0['.live-zbtn']), ('lb-chip', lb1['#liveBestRow .lb-chip']),
                ('sens-btn', lb1['.sens-btn']), ('krl-item', sb['.krl-item']), ('kr-top', sb['.kr-top']), ('krmap-nights .chip', sb['.krmap-nights .chip'])]
-        bad = {k: [x for x in v if x[1] < 43.5] for k, v in tgt if not v or any(x[1] < 43.5 for x in v)}
+        tgt_need = [x for x in tgt if not (day_empty and x[0] == 'lb-chip')]
+        bad = {k: [x for x in v if x[1] < 43.5] for k, v in tgt_need if not v or any(x[1] < 43.5 for x in v)}
         ok('C%d %d 라이브·오늘 밤·명소 도구 44px — hour-obj %d · lq-btn %d · live-zbtn %d · lb-chip %d · sens-btn %d · krl-item %d · kr-top %d · krmap-nights %d' % (
             1 if w == 390 else 2, w, len(hb), len(lb0['.lq-btn']), len(lb0['.live-zbtn']), len(lb1['#liveBestRow .lb-chip']),
             len(lb1['.sens-btn']), len(sb['.krl-item']), len(sb['.kr-top']), len(sb['.krmap-nights .chip'])),
-           not bad and all(len(v) >= 1 for _, v in tgt) and pg.evaluate(OVER) == 0 and not errs,
+           not bad and all(len(v) >= 1 for _, v in tgt_need) and pg.evaluate(OVER) == 0 and not errs,
            {'bad': bad, 'lq': lb0['.lq-btn'][:2], 'z': lb0['.live-zbtn'][:2], 'hour': hb[:1], 'errs': errs[:1]})
         ctx.close()
 
@@ -415,7 +417,8 @@ def part_keep(br, base):
     pg.evaluate("()=>{ const b=document.getElementById('liveToolsBtn'); if(b) b.click(); }"); pg.wait_for_timeout(450)
     s0 = J(pg.evaluate("""()=>JSON.stringify([...document.querySelectorAll('.sens-btn')].map(b=>b.getAttribute('aria-pressed')))"""))
     l0 = J(pg.evaluate("""()=>JSON.stringify([...document.querySelectorAll('#liveBestRow .lb-chip')].map(b=>b.getAttribute('aria-pressed')))"""))
-    ok('F8 센서 민감도·「지금 볼 수 있는 것」 aria-pressed 그대로', len(s0) == 3 and all(x in ('true', 'false') for x in s0) and l0 and all(x in ('true', 'false') for x in l0), {'s': s0, 'l': l0[:4]})
+    day_empty = pg.evaluate("()=>!!document.querySelector('#liveBestRow .lb-empty')")   # v3.228 — 낮 실행이면 「지금 볼 수 있는 것」 칩 없음
+    ok('F8 센서 민감도·「지금 볼 수 있는 것」 aria-pressed 그대로', len(s0) == 3 and all(x in ('true', 'false') for x in s0) and ((l0 and all(x in ('true', 'false') for x in l0)) or (not l0 and day_empty)), {'s': s0, 'l': l0[:4], 'day': day_empty})
     ctx.close()
 
 

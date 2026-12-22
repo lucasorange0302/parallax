@@ -8621,3 +8621,17 @@ body.red .site-header.is-scrolled {
    ========================================================================== */
 html { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; }
 html:has(body.red) { scrollbar-color: rgba(255, 110, 80, .38) transparent; }
+
+/* ==========================================================================
+   v3.228 — 라이브 하늘 확대·도구 열, 낮은 무대에서는 두 칸으로 접기
+   · 1024×768(무대 377px) · 768×1024(390px) · 1280×600(295px)처럼 무대가 낮으면
+     한 줄 열(높이 306px)이 무대 위쪽까지 올라가 「딥스카이」 칩과 겹쳤습니다
+     (1024×768: 22px · 768×1024: 8px · 1280×600: 3개 버튼). app.js 가 무대 높이
+     430px 미만이면 .live-stage.is-short 를 붙입니다.
+   · 버튼 크기 44×44px 그대로 · 순서는 도구 4 → ＋ － → 시야 값(폭 92px · 높이 158px).
+   ========================================================================== */
+.live-stage.is-short .live-zoom {
+  flex-direction: row; flex-wrap: wrap; width: 92px; justify-content: center; align-items: center; gap: 4px;
+}
+.live-stage.is-short .live-zoom .live-fov-val { flex: 0 0 100%; order: 10; text-align: center; }
+#live .live-stage.is-short .live-center-card { max-width: calc(100% - 216px); }

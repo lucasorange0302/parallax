@@ -155,7 +155,7 @@ window.SkyMypage = (function () {
     var u = user();
     var list = window.SkyFav ? SkyFav.list() : [];
     if (!u) {
-      box.innerHTML = '<p class="mp-empty">로그인하면 ☆ 로 담아 둔 천체가 여기에 모입니다. ' +
+      box.innerHTML = '<p class="mp-empty">로그인하면 ☆ 즐겨찾기한 천체가 여기에 모입니다. ' +
         '도감·라이브 하늘·전천 지도에서 별을 고르고 <b>☆ 즐겨찾기</b>를 눌러 보세요.</p>' +
         '<div class="mp-acts"><button class="mini-btn" type="button" data-au-in="1">로그인 · 회원가입</button>' +
         '<a class="mini-btn" href="#catalog">도감에서 고르기</a></div>';

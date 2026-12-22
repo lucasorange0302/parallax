@@ -479,8 +479,8 @@ window.KrMap = (function () {
     if (!e) {
       /* 아직 고르지 않았으면 「가장 좋은 곳」을 안내만 합니다(카드는 비우지 않고 안내문). */
       box.className = 'krmap-card is-hint';
-      box.innerHTML = '<p class="krc-hint">지역이나 명소를 누르면 <b>' + esc(nightLabel(nightDate())) +
-        ' 관측 지수·구름·달</b>이 여기 나오고, 그 지역으로 관측지를 바꿀 수 있어요.</p>';
+      box.innerHTML = '<p class="krc-hint">지역·명소를 누르면 <b>' + esc(nightLabel(nightDate())) +
+        ' 관측 지수·구름·달</b>이 여기 나오고, 그 지역으로 관측지를 바꿉니다.</p>';
       return;
     }
     var sc = e.score;

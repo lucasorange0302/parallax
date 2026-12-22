@@ -86,9 +86,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.217 (APP_PATCH 126 · RELEASE 39)',
-       "const APP_PATCH = '137'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '138'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-22.1'" in sw)
+    ok('A2 캐시 2026-12-21.1', "var VERSION = '2026-12-22.2'" in sw)
     ok('A3 요약 카드 aria-live 제거 · sr-only #heroLive(role=status · polite · atomic) · app.js 밤 키가 바뀔 때만 알림',
        '<div class="sr-only" id="heroLive" role="status" aria-live="polite" aria-atomic="true"></div>' in idx
        and '<div class="summary-card" id="heroSummary">' in idx
@@ -116,22 +116,22 @@ def part_a():
     ok('A7 안내 문구 10줄 새 문장 — index.html 에 그대로 · 옛 문구 10개 사라짐',
        all(re.sub(r'\s+', '', t) in plain_ns for k, t, _ in NEW_COPY if k not in ('op-low-sun', 'op-con-art')) and op_ok
        and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A8 README 첫 절이 01시 v3.217', readme.lstrip().startswith('## 2026-12-22 04시') and '「v3.227」' in readme[:4000], readme[:60])
+    ok('A8 README 첫 절이 01시 v3.217', readme.lstrip().startswith('## 2026-12-22 08시') and '「v3.228」' in readme[:4000], readme[:60])
     ok('A9 data-notices.js — v3.220 · 공지 191개 · 2026-12-20 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-22 · 199개', ntc) is not None and ntc.count('"i": ') == 199,
+       and re.search(r'생성 2026-12-22 · 200개', ntc) is not None and ntc.count('"i": ') == 200,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.227</p>' in html)
+        ok('A10 %s 표기 v3.217' % f, '>PARALLAX v3.228</p>' in html)
     ok('A11 일정·정보 최종 확인일 2026.12.22 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
        data.count('siteUrl:'))
     ok('A12 단일 파일판 — #heroLive · sens aria-pressed · 새 문구 · 판 v3.217',
        'id="heroLive"' in single and 'data-sens="1" aria-pressed="true"' in single
-       and '화면 갈아 끼우기는 위쪽 탭' in single and "APP_PATCH = '137'" in single
-       and '>PARALLAX v3.227</p>' in single, '')
+       and '화면 갈아 끼우기는 위쪽 탭' in single and "APP_PATCH = '138'" in single
+       and '>PARALLAX v3.228</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 체크 줄 44px
@@ -203,14 +203,16 @@ def part_live(br, base):
        and all((x['p'] == 'true') == x['on'] for x in s1), s1)
 
     l0 = J(pg.evaluate("""()=>JSON.stringify([...document.querySelectorAll('#liveBestRow .lb-chip')].map(b=>({t:b.innerText.trim().slice(0,10), p:b.getAttribute('aria-pressed'), on:b.classList.contains('is-on')})))"""))
+    day_empty = pg.evaluate("()=>!!document.querySelector('#liveBestRow .lb-empty')")   # v3.228 — 낮 실행이면 칩 대신 낮 안내
     ok('C3 「지금 볼 수 있는 것」 칩 — aria-pressed 전부 있음(%d개) · is-on 과 일치 (수정 전 전부 없음)' % len(l0),
-       len(l0) >= 1 and all(x['p'] in ('true', 'false') for x in l0) and all((x['p'] == 'true') == x['on'] for x in l0), l0)
+       ((len(l0) >= 1 and all(x['p'] in ('true', 'false') for x in l0) and all((x['p'] == 'true') == x['on'] for x in l0))
+        or (len(l0) == 0 and day_empty)), {'l0': l0, 'day_empty': day_empty})
     pg.evaluate("()=>{ const b=[...document.querySelectorAll('#liveBestRow .lb-chip')][1] || document.querySelector('#liveBestRow .lb-chip'); if(b) b.click(); }")
     pg.wait_for_timeout(500)
     l1 = J(pg.evaluate("""()=>JSON.stringify([...document.querySelectorAll('#liveBestRow .lb-chip')].map(b=>({t:b.innerText.trim().slice(0,10), p:b.getAttribute('aria-pressed'), on:b.classList.contains('is-on')})))"""))
     ok('C4 칩을 누르면 aria-pressed — 누른 칩 true · 나머지 false · is-on 과 일치',
-       any(x['p'] == 'true' for x in l1) and sum(1 for x in l1 if x['p'] == 'true') == 1
-       and all((x['p'] == 'true') == x['on'] for x in l1), l1)
+       (any(x['p'] == 'true' for x in l1) and sum(1 for x in l1 if x['p'] == 'true') == 1
+        and all((x['p'] == 'true') == x['on'] for x in l1)) or (len(l1) == 0 and day_empty), l1)
     ok('C5 390 라이브 가로 넘침 0 · 콘솔 오류 0', pg.evaluate(OVER) == 0 and not errs, errs[:1])
     ctx.close()
 

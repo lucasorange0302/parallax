@@ -147,7 +147,7 @@ body.red #bwSplash .bws-veil{
 <script src="splash.js"></script>
 
 <noscript>
-  <div class="noscript-warn" role="alert"><b>JavaScript가 꺼져 있습니다.</b> 패럴랙스는 달 위상·행성 위치·박명 시각을 이 브라우저에서 직접 계산합니다. 브라우저 설정에서 JavaScript를 켜면 모든 기능이 동작합니다.</div>
+  <div class="noscript-warn" role="alert"><b>JavaScript가 꺼져 있습니다.</b> 패럴랙스는 달·행성·박명을 이 브라우저에서 직접 계산합니다. 설정에서 JavaScript를 켜 주세요.</div>
 </noscript>
 
 <a class="skip-link" href="#mainContent">본문으로 건너뛰기</a>
@@ -290,7 +290,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.227</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.228</p>
         </div>
       </div>
     </div>
@@ -391,7 +391,7 @@ body.red #bwSplash .bws-veil{
 
     <!-- 지금이 낮일 때의 안내 (밤 기준으로 한 번에 바꾸기) -->
     <div class="day-note" id="dayNote" role="status" hidden>
-      <span id="dayNoteText">☀️ 지금은 낮입니다 — 달·관측 지수는 오늘 밤 22:00 기준이에요. 지금 하늘은 시각을 바꿔 보세요.</span>
+      <span id="dayNoteText">☀️ 지금은 낮입니다 — 달·관측 지수는 오늘 밤 22:00 기준. 지금 하늘은 시각을 바꿔 보세요.</span>
       <button class="mini-btn" id="btnNight22" type="button">🌙 오늘 밤 22:00으로 보기</button>
     </div>
 
@@ -487,7 +487,7 @@ body.red #bwSplash .bws-veil{
     <div class="panel cloud-panel" id="cloudPanel">
       <div class="panel-head">
         <h2>시간별 구름양·강수 <span class="cloud-pill" id="cloudPill">—</span></h2>
-        <span class="panel-note" id="cloudNote">구름·강수 예보: <a class="src-link" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="Open-Meteo — CC BY 4.0">Open-Meteo</a> · 오늘 18시 → 내일 06시</span>
+        <span class="panel-note" id="cloudNote"><a class="src-link" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="Open-Meteo — CC BY 4.0">Open-Meteo</a> · 오늘 18시 → 내일 06시</span>
       </div>
       <div class="cloud-chart" id="cloudChart" aria-live="polite"></div>
       <div class="cloud-legend" id="cloudLegend">
@@ -535,7 +535,7 @@ body.red #bwSplash .bws-veil{
     <div class="panel" data-dash="hourly">
       <div class="panel-head">
         <h2>시간대별로 무엇을 볼까</h2>
-        <span class="panel-note">정시마다 그 시각 가장 잘 보이는 천체</span>
+        <span class="panel-note">정시마다 가장 잘 보이는 천체</span>
       </div>
       <div class="hourly-plan" id="hourlyPlan"></div>
       <p class="panel-foot">정시 기준 · 고도 20° 이상 우선 · 잇닿은 천체는 「이어서」 · 「북동 84°」는 방위·고도, 「+3.4등」은 겉보기 등급(작을수록 밝음).</p>
@@ -1372,7 +1372,7 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <div class="panel" id="failurePanel">
-      <div class="panel-head"><h2>별 보러 갔는데 아무것도 안 보였다 — 실패 원인 14가지</h2><span class="panel-note">대부분은 하늘 문제가 아니라 준비 문제입니다</span></div>
+      <div class="panel-head"><h2>별 보러 갔는데 아무것도 안 보였다 — 실패 원인 14가지</h2><span class="panel-note">대부분은 하늘보다 준비 문제입니다</span></div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="실패 원인 14가지 표 — 가로로 스크롤">
         <table class="data-table failure-table">
           <thead><tr><th scope="col">#</th><th scope="col">실패 원인</th><th scope="col">실제로 일어나는 일</th><th scope="col">해결</th></tr></thead>
@@ -1388,13 +1388,13 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <div class="panel">
-      <div class="panel-head"><h2>장비 단계 — 지금 가진 것으로</h2><span class="panel-note">위에서 아래로 확장하면 됩니다</span></div>
+      <div class="panel-head"><h2>장비 단계 — 지금 가진 것으로</h2><span class="panel-note">위에서 아래로 확장</span></div>
       <div class="equip-ladder" id="equipLadder"></div>
     </div>
 
     <!-- 스마트폰 촬영 -->
     <div class="panel" id="phonePhoto">
-      <div class="panel-head"><h2>스마트폰으로 은하수·성운 찍기</h2><span class="panel-note">삼각대와 30분만 있으면 됩니다</span></div>
+      <div class="panel-head"><h2>스마트폰으로 은하수·성운 찍기</h2><span class="panel-note">삼각대와 30분이면 됩니다</span></div>
       <div class="photo-grid">
         <div class="photo-col">
           <h3>1. 준비물</h3>
@@ -1440,7 +1440,7 @@ body.red #bwSplash .bws-veil{
 
     <!-- 적위 한계 계산 -->
     <div class="panel" id="declPanel">
-      <div class="panel-head"><h2>내 위치에서 이 천체가 보일까?</h2><span class="panel-note">적위만 알면 바로 계산됩니다</span></div>
+      <div class="panel-head"><h2>내 위치에서 이 천체가 보일까?</h2><span class="panel-note">적위만으로 계산</span></div>
       <div class="decl-layout">
         <div class="decl-input">
           <label class="field"><span class="field-label">천체의 적위 (°)</span>
@@ -1922,7 +1922,7 @@ body.red #bwSplash .bws-veil{
 
       <div class="op-legend" role="list" aria-label="제스처 한눈에">
         <span class="op-legend-item" role="listitem"><span class="op-g" aria-hidden="true">👆</span><b>한 손가락</b> 둘러보기 · 방위 보정</span>
-        <span class="op-legend-item" role="listitem"><span class="op-g" aria-hidden="true">✌️</span><b>두 손가락</b> 벌리면 확대 · 오므리면 축소</span>
+        <span class="op-legend-item" role="listitem"><span class="op-g" aria-hidden="true">✌️</span><b>두 손가락</b> 확대 · 축소</span>
         <span class="op-legend-item" role="listitem"><span class="op-g" aria-hidden="true">✨</span><b>별 탭</b> 정보 카드 · 사진 갤러리</span>
         <span class="op-legend-item" role="listitem"><span class="op-g" aria-hidden="true">◀</span><b>뒤로</b> 열린 창부터 닫기</span>
       </div>

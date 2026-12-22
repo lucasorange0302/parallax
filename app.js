@@ -6823,6 +6823,9 @@
     cv.height = Math.round(live.h * dpr);
     live.ctx = cv.getContext('2d');
     live.dpr = dpr;
+    /* v3.228 — 무대가 낮으면(태블릿 가로 1024×768 등) 확대·도구 열을 두 칸으로 접습니다.
+       한 줄 열(306px)이 무대 위쪽까지 올라가 「딥스카이」 칩과 겹치던 것을 막습니다. */
+    stage.classList.toggle('is-short', rect.height < 430);
     liveHudBottom();   // 상단 HUD 칩 줄의 실제 아래쪽 끝 — 딥칩·깊이 문구의 기준선
     liveDirty = true;
     aimFit();          // 조준 유도 캔버스·안전 영역도 같은 크기로
@@ -8730,6 +8733,15 @@
           chipBoxes.push({ x: r.left - c.left - 8, y: r.top - c.top - 14, w: r.width + 16, h: r.height + 16 });
         }
       }
+      /* v3.228 — 오른쪽 확대·도구 열의 실제 왼쪽 끝까지 이름표가 비키게 합니다(두 칸 접힘 포함). */
+      let zoomW = 62;
+      (function () {
+        const z = document.querySelector('#liveStage .live-zoom');
+        if (!z) return;
+        const zr = z.getBoundingClientRect();
+        if (zr.width > 4 && zr.height > 4) zoomW = Math.max(62, Math.round(c.right - zr.left + 8));
+      })();
+      live.__zoomW = zoomW;
       live.__chipBoxes = chipBoxes;
       /* v3.143 — 이름표 금지 띠.
          제보(IMG_2923·IMG_2928 — 「위쪽에 글씨가 겹쳐」): 칩 상자 하나하나는 피했지만
@@ -8762,7 +8774,7 @@
       const ty = clamp(y, 22, Math.max(22, H - 6));
       /* v3.118 — 오른쪽 도구 열(🔭 🛰 ⭐ ＋ －)과 아래 빠른 실행 줄 뒤로 이름이 숨지 않게
          그 자리는 비웁니다. (버튼에 가린 이름은 읽을 수 없고, 겹쳐 보이면 지저분합니다) */
-      if (tx + w > W - 62 && ty > H * 0.26 && ty < H * 0.94) return false;
+      if (tx + w > W - (live.__zoomW || 62) && ty > H * 0.26 && ty < H * 0.94) return false;
       if (ty > H - 58) return false;
       const bx = align === 'center' ? { x: tx - w / 2, y: ty - 9, w: w, h: 13 } : { x: tx, y: ty - 9, w: w, h: 13 };
       /* v3.143 — 상단 HUD 띠·아래 도크 띠에는 이름표를 놓지 않습니다(칩과 겹쳐 읽을 수 없음). */
@@ -10780,7 +10792,7 @@
   /* v3.227 — 04시 대규모 업데이트: 「오늘 밤」 추천 천체 카드가 내용 최소 너비에 밀려 잘리던 것
      (360 49px · 390 19px · 768 41px · 1024 65px) 해소 · 라이브 센서 버튼 「부드럽게」 3px 넘침 0
      · 안내 문구 16차 다듬기(8줄 577 → 505자, 12.5%↓). */
-  const APP_PATCH = '137';
+  const APP_PATCH = '138';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
