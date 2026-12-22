@@ -116,9 +116,9 @@ def part_a():
     idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.206 (APP_PATCH 116 · RELEASE 39)',
-       "const APP_PATCH = '142'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '143'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-22.6'" in sw)
+    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-22.7'" in sw)
     ok('A3 app.js — SkyDialog 한 곳: 보이는 aria-modal 창을 고르고 Tab 을 가둔다 · 닫힌 details 걸러냄',
        'window.SkyDialog = {' in app and "document.addEventListener('keydown', handleTab, true);" in app
        and "el.closest('details')" in app and "role=\"dialog\"][aria-modal=\"true\"" in app, '')
@@ -145,16 +145,16 @@ def part_a():
        '취소합니땀' not in board and '다시 누르면 공감을 취소합니다' in board, '')
     ok('A9 data-notices.js — v3.206 · 공지 179개 · 2026-12-20 생성',
        ntc.count('"v": "3.206"') == 1 and ntc.count('"v": "3.203"') == 1
-       and re.search(r'생성 2026-12-22 · 204개', ntc) is not None and ntc.count('"i": ') == 204,
+       and re.search(r'생성 2026-12-22 · 205개', ntc) is not None and ntc.count('"i": ') == 205,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.206' % f, '>PARALLAX v3.232</p>' in html)
+        ok('A10 %s 표기 v3.206' % f, '>PARALLAX v3.233</p>' in html)
     ok('A11 단일 파일판 — SkyDialog · 슬라이더 규칙 · 판 v3.206',
        'window.SkyDialog = {' in single and '.live-field input[type="range"] {\n    height: 26px; margin: -8px 0; background: transparent;' in single
-       and '>PARALLAX v3.232</p>' in single, '')
+       and '>PARALLAX v3.233</p>' in single, '')
     ok('A12 README 첫 절이 02시 v3.206',
-       readme.lstrip().startswith('## 2026-12-22 19시') and '「v3.232」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-22 22시') and '「v3.233」' in readme[:3000], readme[:60])
     ok('A13 일정·정보 최종 확인일 2026.12.22 그대로',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx, '')
 
@@ -329,11 +329,11 @@ def part_1280(br, base):
         for x in J(pg.evaluate(SLIDER, sel)):
             hits[x['id'] or 'live'] = x
         ctx.close()
-    ok('C3 1280 데스크톱 슬라이더 7개 — 실제 닿는 높이 26px (24 이상) · 여백 되돌림으로 자리 그대로',
+    ok('C3 1280 데스크톱 슬라이더 7개 — 실제 닿는 높이 44px (v3.233 · 24 이상) · 여백 되돌림으로 자리 그대로',
        len([k for k in hits if k != 'live']) == 7 and all(x['hitH'] >= 24 for x in hits.values())
-       and all(abs(x['h'] - 26) <= 0 for x in hits.values())
-       and hits['liveAz']['mt'] == '-8px' and hits['liveGrid']['mt'] == '-5px'
-       and hits['logSeeing']['mt'] == '-2px' and hits['exSecs']['mt'] == '-2px',
+       and all(abs(x['h'] - 44) <= 0 for x in hits.values())
+       and hits['liveAz']['mt'] == '-17px' and hits['liveGrid']['mt'] == '-14px'
+       and hits['logSeeing']['mt'] == '-11px' and hits['exSecs']['mt'] == '-11px',
        {k: (v['hitH'], v['h'], v['mt']) for k, v in hits.items()})
 
     # C4 슬라이더 키보드 조작 그대로 — ArrowRight 로 방위 값이 바뀐다
