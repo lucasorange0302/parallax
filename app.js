@@ -1138,7 +1138,7 @@
       foot.innerHTML =
         '<span class="cc-foot-row">' + bWord + ' 구름 <b>' + shown + '</b> · ' + rainTxt +
         (bHour == null
-          ? ' — 달·광공해까지 함께 관측 지수에 반영됩니다.'
+          ? ' — 달·광공해까지 관측 지수에 반영됩니다.'
           : ' — 그 시각 값이 관측 지수에 반영됩니다(밤 전체는 위 차트).') +
         '</span>' +
         '<span class="cc-foot-row cc-foot-tools"><span class="cc-hint">' + hintTxt + '</span>' +
@@ -4151,7 +4151,7 @@
     const logs = store.get('logs', []);
     const box = $('#logList');
     if (!logs.length) {
-      box.innerHTML = '<p class="muted small">아직 기록이 없습니다. 첫 관측을 남겨 보세요.</p>';
+      box.innerHTML = '<p class="muted small">기록이 없습니다. 첫 관측을 남겨 보세요.</p>';
       return;
     }
     box.innerHTML = '<p class="panel-note">기록 ' + logs.length + '건 · 최신순</p>' +
@@ -10795,7 +10795,7 @@
   /* v3.229 — 11시 대규모 업데이트: 관측 로그 시상·투명도 1~5 눈금 첫·끝(1·5)의 44×44 누름 면을 칸 안으로
      가둬 옆 칸 눈금과의 16px 겹침(768·1024·1280) 해소 · 키보드 초점 표시(라이브 방위·고도·시야 등) ·
      안내 문구 18차 다듬기(16줄 1,121 → 963자, 14.1%↓). */
-  const APP_PATCH = '143';
+  const APP_PATCH = '144';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

@@ -8727,3 +8727,16 @@ a.sg-link::after, a.cp-link::after { height: 44px; }
   .live-grid-range input[type="range"] { min-height: 44px; margin: -5px 0; }
   .lab-panel input[type="range"] { min-height: 44px; margin: -3px 0 -5px; }
 }
+
+/* =========================================================================
+   v3.234 — 01시 대규모 업데이트
+   ① 움직임 줄이기(prefers-reduced-motion)에 남은 탭 전환 애니메이션 둘 —
+      도감 탭 .cat-panel(catIn .22s) · 실험실 탭 .lab-panel.is-active(fadeUp .3s)를 끕니다.
+      다른 전환 규칙(v3.210·v3.232 등)은 그대로입니다.
+   ② 짧은 라벨·제목의 외톨이 줄 — p·li·dd(pretty) · h3·h4(balance)에 이어
+      span·작은 안내에도 줄을 고르게(balance) 맞춥니다.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .cat-panel, .lab-panel.is-active { animation: none; }
+}
+.top3-note, .lu-title, .nc-title, .result-note, .mn-desc, .ms-meta, .b-targets, .decl-meta, .ladder-targets { text-wrap: balance; }

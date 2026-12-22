@@ -127,7 +127,7 @@ window.SkyMypage = (function () {
     }
     if (box.innerHTML !== html) box.innerHTML = html;
     var note = $('#mpMineNote');
-    if (note) note.textContent = u ? (nickOf(u) + '님의 글·사진·댓글') : '로그인하면 내 글·사진·댓글이 모입니다';
+    if (note) note.textContent = u ? (nickOf(u) + '님의 글·사진·댓글') : '로그인하면 글·사진·댓글이 모입니다';
   }
 
   function saveNick() {
@@ -248,7 +248,7 @@ window.SkyMypage = (function () {
       cell('🧠', '퀴즈 최고 기록', quizN ? (best ? (best.s + ' / ' + (best.n || '?') + '점') : quizN + '종목') : '기록 없음',
         quizN ? quizN + '종목 도전' : '하늘 탐험 퀴즈에 도전해 보세요') +
       /* v3.192 — 「내 사진」 탭은 이 요약 아래(📚 내가 남긴 것)에 있습니다 → 위 → 아래 */
-      cell('📸', '이 기기에 보관한 사진', deviceN + '장', '공유한 사진은 아래 「📸 내 사진」에 모입니다') +
+      cell('📸', '이 기기에 보관한 사진', deviceN + '장', '공유한 사진은 「📸 내 사진」에 모입니다') +
       cell('⭐', '즐겨찾기한 천체', favN + '개', user() ? '계정에 저장됨' : '로그인하면 계정에 저장됩니다') +
       cell('📍', '관측지', (site && site.name) ? String(site.name) : '서울(기본)', '「오늘 밤」에서 바꿀 수 있습니다') +
       '</div>';
