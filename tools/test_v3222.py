@@ -82,10 +82,10 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.228 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '138'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.229 (APP_PATCH 135 · RELEASE 39)',
+       "const APP_PATCH = '139'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.2', "var VERSION = '2026-12-22.2'" in sw)
+    ok('A2 캐시 2026-12-22.3', "var VERSION = '2026-12-22.3'" in sw)
     ok('A3 layout-desktop.css — 1179px 이하 4열 격자 · cat-tab 44px·가운데·두 줄 · cat-tab-num 숨김',
        '@media (max-width: 1179px)' in ld
        and 'html[data-layout="desktop"] .cat-tabs {\n    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr;\n    gap: 6px; width: 100%; overflow: visible;\n  }' in ld
@@ -109,18 +109,18 @@ def part_a():
        and '나침반이 흔들려도 자이로가' not in app and '아이폰 나침반(자북) 값' not in app
        and 'IAU 별자리 그림, 좌표·등급은 J2000 카탈로그입니다' not in app, '')
     ok('A7 README 첫 절이 2026-12-21 16시 v3.227',
-       readme.lstrip().startswith('## 2026-12-22 08시') and '「v3.228」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-22 11시') and '「v3.229」' in readme[:8000], readme[:60])
     ok('A8 data-notices.js — v3.227 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-22 · 200개', ntc) is not None and ntc.count('"i": ') == 200,
+       and re.search(r'생성 2026-12-22 · 201개', ntc) is not None and ntc.count('"i": ') == 201,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.228' % f, '>PARALLAX v3.228</p>' in html)
-    ok('A10 단일 파일판 — 새 문구(정적·동적) · 판 v3.228 · APP_PATCH 135 (layout-*.css 는 단일 파일에 안 들어감 — styles.css 만 인라인)',
+        ok('A9 %s 표기 v3.229' % f, '>PARALLAX v3.229</p>' in html)
+    ok('A10 단일 파일판 — 새 문구(정적·동적) · 판 v3.229 · APP_PATCH 135 (layout-*.css 는 단일 파일에 안 들어감 — styles.css 만 인라인)',
        '센서는 HTTPS에서만, iOS는 권한 허용 필요.' in single and '새 판마다 늘어납니다.' in single
        and '대표·외계행성 76·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.' in single
-       and "APP_PATCH = '138'" in single and '>PARALLAX v3.228</p>' in single, '')
+       and "APP_PATCH = '139'" in single and '>PARALLAX v3.229</p>' in single, '')
     ok('A11 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic

@@ -80,10 +80,10 @@ def part_a():
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.228 (APP_PATCH 131 · RELEASE 39)',
-       "const APP_PATCH = '138'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.229 (APP_PATCH 131 · RELEASE 39)',
+       "const APP_PATCH = '139'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.2', "var VERSION = '2026-12-22.2'" in sw)
+    ok('A2 캐시 2026-12-22.3', "var VERSION = '2026-12-22.3'" in sw)
     ok('A3 styles.css — .md-stat min-width:0 · strong text-wrap:balance · .md-stats-exo grid-auto-rows:1fr · line-height 1.35',
        'padding: 8px 11px; min-width: 0; }' in css
        and 'text-wrap: balance; overflow-wrap: anywhere;' in css
@@ -121,19 +121,19 @@ def part_a():
     ok('A9 index.html — 학습관 머리 「80단원 · 천문 Q&A 100문항 · 실험실 3종」',
        '초등부터 대학 심화까지 80단원, <b>천문 Q&amp;A 100문항</b>, 실험실 3종.' in idx, '')
     ok('A10 README 첫 절이 2026-12-21 14시 v3.227',
-       readme.lstrip().startswith('## 2026-12-22 08시') and '「v3.228」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-22 11시') and '「v3.229」' in readme[:8000], readme[:60])
     ok('A11 data-notices.js — v3.227 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-22 · 200개', ntc) is not None and ntc.count('"i": ') == 200,
+       and re.search(r'생성 2026-12-22 · 201개', ntc) is not None and ntc.count('"i": ') == 201,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.228' % f, '>PARALLAX v3.228</p>' in html)
-    ok('A13 단일 파일판 — md-stats-exo · obj-card.is-exo · 모항성 주변 하늘 사진 · 80단원 · 판 v3.228 · APP_PATCH 131',
+        ok('A12 %s 표기 v3.229' % f, '>PARALLAX v3.229</p>' in html)
+    ok('A13 단일 파일판 — md-stats-exo · obj-card.is-exo · 모항성 주변 하늘 사진 · 80단원 · 판 v3.229 · APP_PATCH 131',
        'md-stats-exo' in single and "' is-exo' : ''" in single
        and '모항성 주변 하늘 사진 불러오는 중…' in single and '행성 자체는 보이지 않습니다' in single
        and '초등부터 대학 심화까지 80단원' in single
-       and "APP_PATCH = '138'" in single and '>PARALLAX v3.228</p>' in single, '')
+       and "APP_PATCH = '139'" in single and '>PARALLAX v3.229</p>' in single, '')
     ok('A14 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic

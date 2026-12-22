@@ -1080,6 +1080,10 @@ body.red .site-link-official:hover{ background: rgba(255, 106, 61, .22); border-
 
 .log-form { display: flex; flex-direction: column; gap: 8px; }
 .log-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.log-row.log-row-scales { column-gap: 20px; }   /* v3.229 — 시상·투명도 두 칸의 「3 / 5 투명도」·「좋음 나쁨」이 붙어 보이지 않게 */
+/* v3.229 — 넓은 데스크톱(1160px~)은 오른쪽 레일 때문에 칼럼이 169px 로 좁아져 44px 눈금 5개가 들어가지 않음:
+   시상·투명도를 한 줄씩으로 펼쳐 눈금 칸을 양쪽으로 넓힙니다(1160 미만은 두 칸 그대로). */
+@media (min-width: 1150px) { .log-row.log-row-scales { grid-template-columns: 1fr; } }
 .log-form input[type="range"] { padding: 0; }
 .log-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .log-entry { background: rgba(255, 255, 255, .035); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: .82rem; }
@@ -1135,7 +1139,15 @@ body.red .lf-scale input[type="range"] { filter: none; }
   color: var(--faint); font-family: inherit; font-size: .68rem; font-weight: 700; line-height: 1;
   font-variant-numeric: tabular-nums; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
+/* v3.229 — 첫·끝 눈금(1·5)의 44×44 누름 면을 눈금 칸 안으로 가둡니다.
+   전에는 양 끝으로 12px 씩 밖으로 나가 두 칸(768·1024·1280)에서 이웃 칸 눈금과 16px 겹쳐
+   「5」 오른쪽을 누르면 옆 칸 「1」이 눌렸습니다. 숫자·눈금선은 손잡이 끝(10px) 자리 그대로,
+   누름 면만 칸 안(0~44 · 100%-44~100%)에 두고 안쪽 여백으로 숫자 중심을 10px 에 맞춥니다. */
+.lf-tick:first-child { left: 0; transform: none; padding: 0 24px 0 0; }
+.lf-tick:last-child { left: 100%; transform: translateX(-100%); padding: 0 0 0 24px; }
 .lf-tick::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 3px; background: rgba(255, 255, 255, .22); transform: translateX(-.5px); }
+.lf-tick:first-child::before { left: 10px; }
+.lf-tick:last-child::before { left: calc(100% - 10px); }
 body.red .lf-tick::before { background: rgba(255, 120, 80, .32); }
 .lf-tick.is-on { color: var(--accent); }
 .lf-tick.is-on::before { background: var(--accent); height: 4px; }
@@ -1975,6 +1987,10 @@ body.red .lguide-pill { background: rgba(12, 2, 1, .86); border-color: rgba(255,
 .live-field input[type="range"]::-moz-range-thumb {
   width: 16px; height: 16px; border-radius: 50%; background: var(--accent-2); border: 2px solid #04101a;
 }
+/* v3.229 — 키보드 초점 표시: outline:none 이던 슬라이더(라이브 방위·고도·시야 · 별 격자 진하기 · 하늘 시각)에 focus-visible 링 */
+.live-field input[type="range"]:focus-visible,
+.live-grid-range input[type="range"]:focus-visible,
+.ltc-slider input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 99px; }
 .live-actions { display: flex; flex-direction: column; gap: 6px; min-width: 172px; }
 .live-actions .mini-btn[aria-pressed="true"] { color: var(--accent-2); border-color: rgba(126, 224, 192, .4); background: var(--accent-2-soft); }
 /* 격자 — 보이기/숨기기 버튼 + 진하기 슬라이더(0~100%) */
@@ -8338,6 +8354,9 @@ body.red .mn-row-lead .mn-row-ico { background: rgba(255, 106, 61, .16); }
   .kr-pt:active { opacity: .72; }
   /* .lf-tick 은 가운데 정렬용 translateX(-50%) 를 함께 유지합니다 */
   .lf-tick:active { transform: translateX(-50%) scale(.88); opacity: .8; }
+  /* v3.229 — 첫·끝 눈금은 칸 안으로 가두며 transform 을 바꿨으므로 눌림 변환도 따로 */
+  .lf-tick:first-child:active { transform: scale(.88); }
+  .lf-tick:last-child:active { transform: translateX(-100%) scale(.88); }
   .mn-row:active { transform: scale(.955); opacity: .78; }
 }
 
