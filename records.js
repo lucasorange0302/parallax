@@ -726,7 +726,7 @@
       acts.push('<button type="button" class="rec-btn" data-rec-cat="' + esc(r.catalog) + '">📖 도감 카드</button>');
     }
     var see = (r.aim && r.aim.kind === 'radec' && !r.catalog)
-      ? '<p class="rec-see">🔭 이 천체는 맨눈으로 보이지 않아요. 찾기는 라이브 하늘에서 그 방향을 알려 줍니다.</p>' : '';
+      ? '<p class="rec-see">🔭 맨눈으로 보이지 않아요. 찾기는 라이브 하늘에서 그 방향을 알려 줍니다.</p>' : '';
     return '<article class="rec-card' + (isOpen ? ' is-open' : '') + '" data-rec="' + esc(r.id) + '" data-cat="' + esc(r.cat) + '">' +
       '<button class="rec-head" type="button" data-rec-toggle="' + esc(r.id) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-controls="recb-' + esc(r.id) + '">' +
         '<span class="rec-ico" aria-hidden="true">' + esc(r.ico) + '</span>' +
@@ -828,7 +828,7 @@
          같은 말을 빼고, 버튼 이름과 동작만 남깁니다. */
       '<p class="rec-guide"><b>🎯 라이브 하늘에서 찾기</b>를 누르면 화면이 그 방향으로 돌아가요. <span class="rec-count" id="recCount" aria-live="polite"></span></p>' +
       '<div class="rec-list" id="recList"></div>' +
-      '<p class="rec-foot">수치는 공개 논문·NASA·ESA 자료에서 확인한 값이고, 측정이 갈리는 값은 <b>확실히 알아 두세요</b>에 함께 적었습니다.</p>';
+      '<p class="rec-foot">수치는 공개 논문·NASA·ESA 자료로 확인했고, 측정이 갈리는 값은 <b>확실히 알아 두세요</b>에 적었습니다.</p>';
     renderList();
 
     HOST.addEventListener('click', function (e) {

@@ -87,9 +87,9 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 141 · RELEASE 39)',
-       "const APP_PATCH = '141'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '142'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-22.5'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-22.6'" in sw)
     ok('A3 두 칸 접기 CSS — .live-stage.is-short .live-zoom (row wrap · 92px) · 시야 값 order 10 · 가운데 카드 max-width 216px',
        '.live-stage.is-short .live-zoom {\n  flex-direction: row; flex-wrap: wrap; width: 92px; justify-content: center; align-items: center; gap: 4px;\n}' in css
        and '.live-stage.is-short .live-zoom .live-fov-val { flex: 0 0 100%; order: 10; text-align: center; }' in css
@@ -121,21 +121,21 @@ def part_a():
     ok('A5 안내 문구 17차 — 11줄 새 문장(HTML·JS) · 옛 문구 11개 사라짐',
        all(src_ok.values()) and not old_hit, {'miss': [k for k, v in src_ok.items() if not v], 'old': old_hit[:4]})
     ok('A6 README 첫 절이 2026-12-22 17시 v3.231',
-       readme.lstrip().startswith('## 2026-12-22 17시') and '「v3.231」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-22 19시') and '「v3.232」' in readme[:8000], readme[:60])
     ok('A7 data-notices.js — v3.228 · 공지 200개 · 2026-12-22 생성',
        ntc.count('"v": "3.230"') == 1 and ntc.count('"v": "3.228"') == 1
-       and re.search(r'생성 2026-12-22 · 203개', ntc) is not None and ntc.count('"i": ') == 203
-       and '"n": "44.83"' in ntc,
+       and re.search(r'생성 2026-12-22 · 204개', ntc) is not None and ntc.count('"i": ') == 204
+       and '"n": "44.84"' in ntc,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.231</p>' in html)
+        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.232</p>' in html)
     ok('A9 단일 파일판 — 17차 문구 · is-short 두 칸 CSS · __zoomW 가드 · APP_PATCH 141 · 판 v3.231',
        '패럴랙스는 달·행성·박명을 이 브라우저에서 직접 계산합니다.' in single
        and '.live-stage.is-short .live-zoom {' in single
        and "stage.classList.toggle('is-short', rect.height < 430);" in single
        and 'live.__zoomW = zoomW;' in single
-       and "APP_PATCH = '141'" in single and '>PARALLAX v3.231</p>' in single, '')
+       and "APP_PATCH = '142'" in single and '>PARALLAX v3.232</p>' in single, '')
     ok('A10 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic

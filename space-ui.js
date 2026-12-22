@@ -772,7 +772,7 @@
     }
     if (note) {
       if (searching) note.textContent = '1만 장 전체에서 찾은 결과입니다';
-      else note.textContent = got ? (got.toLocaleString('en-US') + ' / ' + total.toLocaleString('en-US') + '장 불러옴 · 아래로 내리면 이어서') : '사진을 불러오는 중…';
+      else note.textContent = got ? (got.toLocaleString('en-US') + ' / ' + total.toLocaleString('en-US') + '장 불러옴 · 내리면 이어서') : '사진을 불러오는 중…';
     }
   }
 
@@ -842,7 +842,7 @@
     grid.innerHTML = shown.map(function (x) { return saCard(x.e, true, x.g.mission, x.g.d); }).join('') ||
       '<p class="cat2-empty">사진을 불러오는 중…</p>';
     var c2 = $('#saCount');
-    if (c2) c2.textContent = '10,000장 가운데 ' + shown.length.toLocaleString('en-US') + '장 · 🔀 새로 섞기로 다른 묶음';
+    if (c2) c2.textContent = '10,000장 중 ' + shown.length.toLocaleString('en-US') + '장 · 🔀 새로 섞기로 다른 묶음';
     saBindThumbFallback();
     saPaintMore();
   }

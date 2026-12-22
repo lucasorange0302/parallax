@@ -2524,14 +2524,14 @@
       });
       levelsBar.hidden = true;
       levelNote.hidden = true;
-      note.textContent = '검색 결과 ' + hits.length + '개' + (hits.length ? ' · 단원을 누르면 바로 열립니다' : ' — 다른 낱말로 찾아보세요');
+      note.textContent = '검색 결과 ' + hits.length + '개' + (hits.length ? ' · 누르면 바로 열립니다' : ' — 다른 낱말로 찾아보세요');
       var host = $('#learnUnits');
       host.innerHTML = hits.length ? hits.map(function (h) {
         return '<button type="button" class="lu-result" data-open="' + h.id + '">' +
           '<span class="lu-res-lv">' + esc(h.label) + '</span>' +
           '<span class="lu-res-title">' + esc(h.u.title) + '</span>' +
           '<span class="lu-res-sub">' + esc(snippet(h, terms[0])) + '</span></button>';
-      }).join('') : '<p class="lu-empty">찾는 개념이 없습니다. 예: "연주시차", "허블", "흑체", "트랜짓", "CMB".</p>';
+      }).join('') : '<p class="lu-empty">찾는 개념이 없습니다. 예: 연주시차 · 허블 · 흑체 · 트랜짓 · CMB.</p>';
     }
     box.addEventListener('input', function () { clearTimeout(box._t); box._t = setTimeout(runSearch, 140); });
     box.addEventListener('keydown', function (e) {

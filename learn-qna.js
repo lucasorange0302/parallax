@@ -1261,13 +1261,13 @@
     if (!host) return;
     var list = filterList();
     host.innerHTML = list.length ? list.map(cardHtml).join('')
-      : '<p class="qna-empty">해당하는 질문이 없습니다. 예: 달, 검색, 반짝, 우주, 망원경.</p>';
+      : '<p class="qna-empty">해당 질문이 없습니다. 예: 달, 검색, 반짝, 우주, 망원경.</p>';
     if (note) {
       var bits = [];
       bits.push('질문 ' + list.length + '개');
       if (state.cat) bits.push(CAT_LABEL[state.cat] + ' 분류');
       if (state.q.trim()) bits.push('\'' + state.q.trim() + '\' 검색');
-      bits.push('질문을 누르면 결론과 이유가 펼쳐집니다');
+      bits.push('누르면 결론과 이유가 펼쳐집니다');
       note.textContent = bits.join(' · ');
     }
     var all = state.root.querySelector('#qnaOpenAll');
@@ -1345,7 +1345,7 @@
       '<p class="lu-search-note" id="qnaNote" role="status" aria-live="polite"></p>' +
       '</div>' +
       '<div class="qna-cats chip-row" id="qnaCats" role="group" aria-label="질문 분류"></div>' +
-      '<p class="qna-intro">궁금했던 질문 ' + total + '개를 한 줄 결론과 쉬운 이유로 정리했습니다. 흔한 오해는 「오개념 짚기」에서 따로 짚었습니다.</p>' +
+      '<p class="qna-intro">질문 ' + total + '개를 한 줄 결론·쉬운 이유로 정리했습니다. 흔한 오해는 「오개념 짚기」에 따로 모았습니다.</p>' +
       '<div class="qna-list" id="qnaList"></div>';
 
     var box = host.querySelector('#qnaSearch');

@@ -8677,3 +8677,31 @@ html:has(body.red) { scrollbar-color: rgba(255, 110, 80, .38) transparent; }
 a.sg-link::after, a.cp-link::after { height: 44px; }
 .lic-title { padding-right: 46px; }
 @media (prefers-reduced-motion: reduce) { .lic-toc > button { transition: none; } }
+
+/* ==========================================================================
+   v3.232 — 19시 대규모 업데이트
+   ① 라이브 하늘 HUD 「센서 꺼짐」 칩(#liveSensorChip) — 보이는 칩 30px 그대로,
+      누름 면만 44px로 넓힙니다(위아래 ±7px). 바로 아래 딥스카이·별자리 그림 칩의
+      44px 누름 면과 겹치지 않도록 둘째 줄 간격을 8 → 14px 로 벌립니다.
+      · 함께 내린 자리: 두 칩 줄 아래에 뜨는 🎯 찾기 안내(.lguide-bar) ·
+        🧭 나침반 안내(.live-comp-hint), ⚙ 조작을 열었을 때의 확대/축소 열(layout-mobile.css)
+        — 모두 HUD 칩 줄 아래 b + 52px (칩 아래 끝 b + 44px + 8px).
+   ② 라이브 하늘 안내판 닫기 — 🎯 찾기 안내 ✕(.lguide-x, 데스크톱 24px) ·
+      🧭 나침반 안내 닫기(.lch-x, 40×26px)의 누름 면을 44×44px 로 넓힙니다(보이는 크기 그대로).
+   ========================================================================== */
+#liveSensorChip { position: relative; transition: color .15s ease, border-color .15s ease, background-color .15s ease; }
+#liveSensorChip::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px;
+  transform: translateY(-50%);
+}
+/* 둘째 줄 칩(딥스카이 · ✨ 별자리 그림) — HUD 칩 줄 아래 8 → 14px */
+.live-deep-chip { top: calc(var(--live-hud-b, 44px) + 14px); }
+/* 칩 줄 아래에 뜨는 안내판도 두 줄(칩 아래 끝 b + 44px · 누름 면 b + 51px) 아래로 */
+.live-comp-hint { top: calc(var(--live-hud-b, 35px) + 52px); }
+.lguide-bar { top: calc(var(--live-hud-b, 40px) + 52px); }
+.lguide-x, .lch-x { position: relative; }
+.lguide-x::after, .lch-x::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px;
+  transform: translate(-50%, -50%);
+}
+@media (prefers-reduced-motion: reduce) { #liveSensorChip { transition: none; } }

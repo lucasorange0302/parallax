@@ -321,7 +321,7 @@ window.SkyBoard = (function () {
       : '<p class="ms-empty">아직 이 조건의 사진이 없습니다. <b>[＋ 사진 올리기]</b>로 첫 사진을 올려 보세요.</p>';
     var cnt = $('#msCount');
     var live = B.sharedState === 'ok' ? ' · 모두에게 공유 중' : (B.sharedState === 'loading' ? ' · 공유 사진 불러오는 중' : '');
-    if (cnt) cnt.textContent = (vis.length ? vis.length + '장 · 카드를 누르면 크게 볼 수 있습니다' : '0장') + live;
+    if (cnt) cnt.textContent = (vis.length ? vis.length + '장 · 카드를 누르면 크게 보기' : '0장') + live;
     paintChips();
   }
 
