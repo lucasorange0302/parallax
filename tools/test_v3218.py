@@ -95,9 +95,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.219 (APP_PATCH 131 · RELEASE 39)',
-       "const APP_PATCH = '139'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '140'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-22.3'" in sw)
+    ok('A2 캐시 2026-12-21.4', "var VERSION = '2026-12-22.4'" in sw)
     ok('A3 styles.css — 머리말 스크롤 그림자(.is-scrolled) · 0.22s 전환 · 레드라이트 붉은 테두리 · 모션 줄이기 none',
        '.site-header.is-scrolled {' in css
        and 'box-shadow: 0 16px 36px -24px rgba(0, 0, 0, .9);' in css
@@ -130,18 +130,18 @@ def part_a():
        all(re.sub(r'\s+', '', t) in (plain_ns if k != 'archive-sub' else plain_suns) for k, t, _ in NEW_COPY)
        and all(x not in (idx + '\n' + su) for x in OLD_PHRASES),
        [x for x in OLD_PHRASES if x in (idx + '\n' + su)][:4])
-    ok('A7 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-22 11시') and '「v3.229」' in readme[:5000], readme[:60])
+    ok('A7 README 첫 절이 2026-12-21 09시 v3.219', readme.lstrip().startswith('## 2026-12-22 14시') and '「v3.230」' in readme[:5000], readme[:60])
     ok('A8 data-notices.js — v3.220 · 공지 191개 · 2026-12-21 생성',
        ntc.count('"v": "3.218"') == 1 and ntc.count('"v": "3.217"') == 1
-       and re.search(r'생성 2026-12-22 · 201개', ntc) is not None and ntc.count('"i": ') == 201,
+       and re.search(r'생성 2026-12-22 · 202개', ntc) is not None and ntc.count('"i": ') == 202,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.219' % f, '>PARALLAX v3.229</p>' in html)
-    ok('A10 단일 파일판 — 스크롤 그림자 · 칩 묶음 이름표 · 새 문구 · 판 v3.229 · APP_PATCH 131',
+        ok('A9 %s 표기 v3.219' % f, '>PARALLAX v3.230</p>' in html)
+    ok('A10 단일 파일판 — 스크롤 그림자 · 칩 묶음 이름표 · 새 문구 · 판 v3.230 · APP_PATCH 131',
        '.site-header.is-scrolled' in single and 'role="group" aria-label="천체 갈래"' in single
        and 'id="saChips" role="group" aria-label="자료 갈래"' in single and 'J2000 카탈로그.' in single
-       and '출·남중·몰 = 뜨는' in single and "APP_PATCH = '139'" in single and '>PARALLAX v3.229</p>' in single, '')
+       and '출·남중·몰 = 뜨는' in single and "APP_PATCH = '140'" in single and '>PARALLAX v3.230</p>' in single, '')
     ok('A11 일정·정보 최종 확인일 2026.12.22 · 명소 34곳 URL · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,

@@ -81,10 +81,10 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.229 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '139'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.230 (APP_PATCH 135 · RELEASE 39)',
+       "const APP_PATCH = '140'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.3', "var VERSION = '2026-12-22.3'" in sw)
+    ok('A2 캐시 2026-12-22.4', "var VERSION = '2026-12-22.4'" in sw)
     ok('A3 styles.css — 타 화면 작은 글자 .70rem(11.2px): .live-chip·.live-fov-val·.dial-sub·.tm-scale·.tm-dial-val·.bortle-chip .chip-num·.ms-badge·.nt-badge·.lf-photos-*·.lf-scale-ends·.con-* 등',
        '.live-chip { font-size: .70rem; padding: 4px 9px; }' in css
        and '.live-fov-val { font-size: .70rem;' in css
@@ -119,16 +119,16 @@ def part_a():
     old_hit = [x for x in OLD_PHRASES if x in plain_src]
     ok('A5 안내 문구 14차 — 11줄 새 문장(index.html) · 옛 문구 11개 사라짐', not miss_new and not old_hit,
        {'miss': miss_new[:3], 'old': old_hit[:3]})
-    ok('A6 README 첫 절이 2026-12-22 11시 v3.229',
-       readme.lstrip().startswith('## 2026-12-22 11시') and '「v3.229」' in readme[:8000], readme[:60])
+    ok('A6 README 첫 절이 2026-12-22 14시 v3.230',
+       readme.lstrip().startswith('## 2026-12-22 14시') and '「v3.230」' in readme[:8000], readme[:60])
     ok('A7 data-notices.js — v3.227 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.225"') == 1 and ntc.count('"v": "3.224"') == 1
-       and re.search(r'생성 2026-12-22 · 201개', ntc) is not None and ntc.count('"i": ') == 201,
+       and re.search(r'생성 2026-12-22 · 202개', ntc) is not None and ntc.count('"i": ') == 202,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A8 %s 표기 v3.229' % f, '>PARALLAX v3.229</p>' in html)
-    ok('A9 단일 파일판 — 14차 문구(11줄) · .term 44×44 · 문장 속 앵커 15.5px 9px · 표 머리 44px · 판 v3.229 · APP_PATCH 135',
+        ok('A8 %s 표기 v3.230' % f, '>PARALLAX v3.230</p>' in html)
+    ok('A9 단일 파일판 — 14차 문구(11줄) · .term 44×44 · 문장 속 앵커 15.5px 9px · 표 머리 44px · 판 v3.230 · APP_PATCH 135',
        '앞으로 14일 · 밤 11시 달 밝기' in single and '장비 단계별 추천 · 막대는 고도 20° 이상 시간' in single
        and '체크·관측 기록은 외부로 나가지 않습니다.' in single and '점선 용어를 누르면 설명이 열립니다.' in single
        and '2픽셀 이하는 점, 그 이상은 타원.' in single and '밤하늘 전체 한 장 · 천체별 상세와 난이도.' in single
@@ -137,7 +137,7 @@ def part_a():
        and ".term[data-tip]::after {\n  content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px;" in single
        and '.data-table th { height: 44px; }' in single
        and '.term[data-tip] { z-index: 1; }' in single
-       and "APP_PATCH = '139'" in single and '>PARALLAX v3.229</p>' in single, '')
+       and "APP_PATCH = '140'" in single and '>PARALLAX v3.230</p>' in single, '')
     ok('A11 최종 확인일 2026.12.22 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.22</b>' in idx and '정보 최종 확인일 2026.12.22.' in idx
        and '최종 확인 2026.12.22 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-22';" in lic

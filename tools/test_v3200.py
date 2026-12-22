@@ -111,9 +111,9 @@ def part_a():
     rec = (ROOT / 'records.js').read_text(encoding='utf-8')
     ntc = (ROOT / 'data-notices.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.200', "const APP_PATCH = '139'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.200', "const APP_PATCH = '140'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.5', "var VERSION = '2026-12-22.3'" in sw)
+    ok('A2 캐시 2026-12-19.5', "var VERSION = '2026-12-22.4'" in sw)
     ui_files = ('app.js', 'live-fav.js', 'live-find.js', 'quiz.js', 'records.js', 'sitefind.js',
                 'space-ui.js', 'index.html', 'desktop.html', 'mobile.html')
     left = {f: (ROOT / f).read_text(encoding='utf-8').count('라이브뷰') for f in ui_files}
@@ -175,10 +175,10 @@ def part_a():
        and 'button.src-link { min-height: 30px; display: inline-flex; align-items: center; }' in single, '')
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.200' % f, '>PARALLAX v3.229</p>' in html)
-    ok('A13 단일 파일판 표기 v3.200', '>PARALLAX v3.229</p>' in single)
+        ok('A12 %s 표기 v3.200' % f, '>PARALLAX v3.230</p>' in html)
+    ok('A13 단일 파일판 표기 v3.200', '>PARALLAX v3.230</p>' in single)
     ok('A14 README 첫 절이 11시 v3.200',
-       readme.lstrip().startswith('## 2026-12-22 11시') and '「v3.229」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-22 14시') and '「v3.230」' in readme[:3000], readme[:60])
     m = re.search(r'생성 2026-12-20 · (\d+)개', ntc)
     ok('A15 data-notices.js — v3.202 · 공지 174개',
        '"v": "3.210"' in ntc[:600] and bool(m) and int(m.group(1)) == 183, m.group(1) if m else None)
