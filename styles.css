@@ -5950,7 +5950,7 @@ html[data-layout] .au-card .au-pw-wrap input { padding-right: 52px; font-size: 1
 .au-pw-toggle:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
 .au-pw-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .au-pw-toggle[aria-pressed="true"] { color: var(--accent); background: rgba(255, 212, 121, .08); }
-.au-eyebrow { margin: 0; font-size: .68rem; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
+.au-eyebrow { margin: 0; font-size: .70rem; font-weight: 800; letter-spacing: .08em; color: var(--accent); }   /* v3.248 — .68 → .70rem(11.2px) */
 .au-title { margin: 2px 40px 2px 0; font-size: 1.1rem; line-height: 1.4; word-break: keep-all; }
 .au-sub { margin: 0 0 4px; font-size: .78rem; line-height: 1.6; color: var(--muted); word-break: keep-all; }
 .au-tabs { display: flex; gap: 6px; margin: 4px 0 2px; }
@@ -5968,7 +5968,7 @@ html[data-layout] .au-card .au-pw-wrap input { padding-right: 52px; font-size: 1
 .au-tab:active { transform: scale(.985); }
 .au-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .au-err { margin: 2px 0 0; font-size: .78rem; line-height: 1.55; color: #ff9d8a; }
-.au-foot { margin: 4px 0 0; font-size: .68rem; line-height: 1.55; color: var(--faint); word-break: keep-all; }
+.au-foot { margin: 4px 0 0; font-size: .70rem; line-height: 1.55; color: var(--faint); word-break: keep-all; }   /* v3.248 — .68 → .70rem(11.2px) */
 .au-admin-card .au-title { color: var(--accent); }
 body.au-open { overflow: hidden; }
 body.au-open .cookie-float { display: none; }
@@ -7651,6 +7651,8 @@ body.red .src-link { color: var(--accent); }
   animation: sheetFlowIn .26s cubic-bezier(.22, .68, .32, 1) both;
 }
 body.lic-lock { overflow: hidden; }
+/* v3.248 — ☰ 더보기 메뉴(모바일 전면 시트·데스크톱 드롭다운)가 열려 있는 동안 뒤 화면이 따라 스크롤되지 않게 */
+body:has(#moreMenu:not([hidden])) { overflow: hidden; }
 .lic-x {
   position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%;   /* v3.230 — 36 → 44px */
   display: grid; place-items: center; background: var(--panel); border: 1px solid var(--border);
