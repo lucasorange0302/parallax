@@ -119,9 +119,9 @@ def part_a():
     single = (ROOT / '패럴랙스지도.html').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.202 (APP_PATCH 112 · RELEASE 39)',
-       "const APP_PATCH = '146'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '147'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-19.7', "var VERSION = '2026-12-23.2'" in sw)
+    ok('A2 캐시 2026-12-19.7', "var VERSION = '2026-12-23.3'" in sw)
     ok('A3 styles.css — .check-inline 44px · .lu-search-label 30px · .kr-hit 투명 누름 원',
        '.check-inline { display: inline-flex; align-items: center; gap: 6px; min-height: 44px;' in css
        and '.lu-search-label { display: inline-flex; align-items: center; padding-block: 5px; margin-block: -5px;' in css
@@ -135,19 +135,19 @@ def part_a():
        and "(r.s.elev >= 1000 ? r.s.elev.toLocaleString('en-US') : r.s.elev)" in km, '')
     ok('A6 data-notices.js — v3.202 · 공지 174개 · 2026-12-19 생성',
        ntc.count('"v": "3.202"') == 1 and ntc.count('"v": "3.201"') == 1
-       and re.search(r'생성 2026-12-23 · 208개', ntc) is not None and ntc.count('"i": ') == 208,
+       and re.search(r'생성 2026-12-23 · 209개', ntc) is not None and ntc.count('"i": ') == 209,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A7 %s 표기 v3.202' % f, '>PARALLAX v3.236</p>' in html)
+        ok('A7 %s 표기 v3.202' % f, '>PARALLAX v3.237</p>' in html)
     ok('A8 단일 파일판 — 같은 규칙·판 v3.202',
        'padding-block: 4.5px; margin-block: -4.5px;' in single
        and '.kr-hit { fill: transparent; stroke: none; pointer-events: all; }' in single
        and 'var HIT_PX = 26;' in single
        and "(s.elev >= 1000 ? s.elev.toLocaleString('en-US') : s.elev)" in single
-       and '>PARALLAX v3.236</p>' in single, '')
+       and '>PARALLAX v3.237</p>' in single, '')
     ok('A9 README 첫 절이 17시 v3.202',
-       readme.lstrip().startswith('## 2026-12-23 07시') and '「v3.236」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 10시') and '「v3.237」' in readme[:3000], readme[:60])
 
 
 # ---------------------------------------------------------------- B. 390 실측

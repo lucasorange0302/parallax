@@ -149,7 +149,7 @@ def mobile(br, base):
     r = pg.evaluate("""() => ({posts: document.querySelectorAll('#bdList .bd-item, #bdList article, #bdList li, #bdList .bd-post').length,
       text: (document.getElementById('bdList')||{}).textContent.trim().slice(0, 60)})""")
     ok('게시판 글 목록', r['posts'] >= 1, r)
-    pg.evaluate("""() => { const it = document.querySelector('#bdList .bd-item, #bdList article, #bdList li');
+    pg.evaluate("""() => { const it = document.querySelector('#bdList .bd-item, #bdList article, #bdList li, #bdList .bd-post');
       if (it) it.click(); }""")
     pg.wait_for_timeout(1600)
     r = pg.evaluate("""() => { const m = document.getElementById('bdModal');

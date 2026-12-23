@@ -123,9 +123,9 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.236 (APP_PATCH 146 · RELEASE 39)',
-       "const APP_PATCH = '146'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '147'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-23.2', "var VERSION = '2026-12-23.2'" in sw)
+    ok('A2 캐시 2026-12-23.2', "var VERSION = '2026-12-23.3'" in sw)
     ok('A3 실험실 — .calc-results 4곳 aria-live="polite" (탭 4개 모두)', idx.count('class="calc-results" aria-live="polite"') == 4
        and idx.count('class="calc-results"') == 4, idx.count('class="calc-results" aria-live="polite"'))
     ok('A4 실험실 「등급 · 거리」 — #mgDistance aria-label="거리" · #mgUnit aria-label="거리 단위"',
@@ -151,21 +151,21 @@ def part_a():
     ok('A7 숫자·조건 보존 — ' + ' · '.join(KEEP24[:8]),
        all(x in data for x in KEEP24), [x for x in KEEP24 if x not in data])
     ok('A8 README 첫 절이 2026-12-23 07시 v3.236',
-       readme.lstrip().startswith('## 2026-12-23 07시 대규모 업데이트 (44.88)') and '「v3.236」' in readme[:9000], readme[:70])
+       readme.lstrip().startswith('## 2026-12-23 10시 대규모 업데이트 (44.89)') and '「v3.237」' in readme[:9000], readme[:70])
     ok('A9 data-notices.js — v3.236 · 공지 208개 · 2026-12-23 생성 · 44.88',
        ntc.count('"v": "3.235"') == 1 and ntc.count('"v": "3.234"') == 1
-       and re.search(r'생성 2026-12-23 · 208개', ntc) is not None and ntc.count('"i": ') == 208
-       and '"n": "44.88"' in ntc, ntc.count('"i": '))
+       and re.search(r'생성 2026-12-23 · 209개', ntc) is not None and ntc.count('"i": ') == 209
+       and '"n": "44.89"' in ntc, ntc.count('"i": '))
     labels = []
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        labels.append('>PARALLAX v3.236</p>' in html)
+        labels.append('>PARALLAX v3.237</p>' in html)
     ok('A10 네 판 표기 v3.236', all(labels), labels)
     ok('A11 단일 파일판 — aria-live 4 · 거리 이름표 · lang en · 24차 문구 · APP_PATCH 146 · 판 v3.236',
        single.count('class="calc-results" aria-live="polite"') == 4
        and 'aria-label="거리 단위"' in single and 'aria-label="거리"' in single
-       and 'var tLang = hasHangul(title)' in single and "APP_PATCH = '146'" in single
-       and '전국에서 광공해가 가장 낮은 곳' in single and '>PARALLAX v3.236</p>' in single, '')
+       and 'var tLang = hasHangul(title)' in single and "APP_PATCH = '147'" in single
+       and '전국에서 광공해가 가장 낮은 곳' in single and '>PARALLAX v3.237</p>' in single, '')
     ok('A12 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic

@@ -115,7 +115,7 @@ def drag(pg, dx, dy=0, steps=10, feeding=True, y_ratio=0.5):
 
 def toggled(pg):
     return pg.evaluate("() => { const e = document.querySelector('#liveCompAuto');"
-                       " return {checked: e.getAttribute('aria-checked'), pressed: e.getAttribute('aria-pressed'),"
+                       " return {checked: e.getAttribute('aria-checked'), pressed: e.getAttribute('aria-pressed'), pressedAttr: e.hasAttribute('aria-pressed'),"
                        " state: document.querySelector('#liveCompState').textContent,"
                        " note: document.querySelector('#liveCompNote').textContent,"
                        " ls: localStorage.getItem('bw.compassAuto')}; }")
@@ -155,14 +155,14 @@ def part_a(br, base):
 
     t = toggled(pg)
     ok('A2 기본은 켜짐 — aria-checked=true · 상태 「켜짐」 · 설정 저장값 1',
-       t['checked'] == 'true' and t['pressed'] == 'true' and t['state'] == '켜짐' and t['ls'] in ('1', None),
+       t['checked'] == 'true' and t['pressed'] is None and not t['pressedAttr'] and t['state'] == '켜짐' and t['ls'] in ('1', None),
        t)
 
     pg.click('#liveCompAuto')
     pg.wait_for_timeout(120)
     t2 = toggled(pg)
     ok('A3 스위치를 누르면 꺼짐 — aria-checked=false · 「꺼짐 · 자이로 우선」 · localStorage 0',
-       t2['checked'] == 'false' and t2['pressed'] == 'false'
+       t2['checked'] == 'false' and t2['pressed'] is None and not t2['pressedAttr']
        and '자이로 우선' in t2['state'] and t2['ls'] == '0', t2)
     ok('A4 끈 상태의 안내 문구가 자이로+중력 우선을 설명',
        '자이로+중력' in t2['note'], t2['note'][:120])
