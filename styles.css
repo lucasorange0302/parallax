@@ -5714,7 +5714,9 @@ summary, .dd-card, .rec-head, .learn-unit-head, .krl-item, .top3-item, .hour-obj
 .modal-card, .sm-info, .li-card, .ms-modal-card, .pwa-sheet-card { scroll-behavior: smooth; }
 
 /* 6) 아이폰 사파리 입력칸 자동 확대 차단 — 폰에서는 모든 입력 글자를 16px 이상으로 ----- */
-@media (max-width: 768px) {
+/* v3.247 — 769px 이상이라도 손가락(pointer: coarse)으로 쓰는 태블릿·가로 화면에서는 같은 규칙을 적용합니다.
+   (iPad 가로 1024·1280 에서 입력칸이 12.8~15.04px 이라 포커스 때 사파리가 화면을 확대하던 것) */
+@media (max-width: 768px), (pointer: coarse) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
   select, textarea {
     font-size: 16px !important;

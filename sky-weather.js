@@ -79,6 +79,18 @@
     return { status: 'unavailable', date: date, lat: lat, lon: lon, series: [], fetchedAt: Date.now(), reason: reason || 'forecast' };
   }
 
+  /* v3.247 — 진행 중인 범위 예보 요청. 범위 요청이 같은 지점·날짜의 하루 요청을
+     흡수해 Open-Meteo 를 같은 관측지로 두 번 부르지 않게 합니다. */
+  var pendingRange = [];
+  function pendingRangeFor(lat, lon, date) {
+    var la = Number(lat).toFixed(4), lo = Number(lon).toFixed(4);
+    for (var i = 0; i < pendingRange.length; i++) {
+      var p = pendingRange[i];
+      if (p.lat === la && p.lon === lo && date >= p.from && date <= p.to) return p;
+    }
+    return null;
+  }
+
   function rawCached(lat, lon, date) {
     var k = key(lat, lon, date);
     var e = mem[k];
@@ -125,6 +137,9 @@
       return;
     }
     if (pending[k]) { pending[k].push(cb); return; }
+    /* v3.247 — 같은 날짜를 담은 범위 예보가 이미 진행 중이면 따로 부르지 않고 그 응답을 나눠 씁니다. */
+    var rng = pendingRangeFor(lat, lon, date);
+    if (rng) { rng.waiters.push({ date: date, cb: cb }); return; }
     pending[k] = [cb];
 
     var url = 'https://api.open-meteo.com/v1/forecast' +
@@ -259,6 +274,11 @@
       '&hourly=cloud_cover,precipitation,precipitation_probability' +
       '&timezone=Asia%2FSeoul&start_date=' + miss[0] + '&end_date=' + clampEnd(miss[0], addDay(endDate));
 
+    /* v3.247 — 이 범위 요청에 붙어 기다리는 하루(단일 날짜) 요청들. 응답이 오면 함께 깨웁니다. */
+    var entry = { lat: Number(lat).toFixed(4), lon: Number(lon).toFixed(4),
+      from: miss[0], to: endDate, waiters: [] };
+    pendingRange.push(entry);
+
     var done = false;
     function finish(json) {
       if (done) return;
@@ -273,6 +293,13 @@
         writeLS(key(lat, lon, date), snap);
         out[date] = snap;
         stampN++;
+      });
+      var at = pendingRange.indexOf(entry);
+      if (at >= 0) pendingRange.splice(at, 1);
+      (entry.waiters || []).forEach(function (w) {
+        var e = mem[key(lat, lon, w.date)];
+        var wsnap = (e && e.snap) || unavailable(w.date, lat, lon, json ? 'empty' : 'network');
+        try { w.cb(wsnap); } catch (err) { }
       });
       cb(out, miss);
     }
