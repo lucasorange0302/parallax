@@ -21,7 +21,14 @@
 - `app.js` `APP_PATCH '154'` (`APP_RELEASE '39'`) → **v3.244** · `sw.js` VERSION **`2026-12-24.1`** · 공지 **216개**(`"n": "44.96"`) · 최종 확인일 `2026.12.24` 유지 · 개인 위치·좌표 없음.
 
 ### ⑤ ✅ 검증·배포
-- (작성 중)
+- 새 검사 `tools/test_v3244.py` **24검사**(판·소스 12 · HTTP 1 · 실화면 11) — **로컬 24/24 · Vercel 24/24 · GitHub Pages 24/24**.
+- 실측(390·1280): 20화면 가로 넘침 0 · 콘솔 오류 0 · 독 버튼 2개(`cookie`·`gallery`) · `#aiDrawer` 없음 · `SpaceUI.openAI` undefined · 「AI 천문 도우미」·「AI 질문」 문구 0 · ☰ 더보기 메뉴 `data-open` = share·feedback 뿐(14항목 · 「설정 · 실행」이 「떠다니는 우주 쿠키」로 끝) · 기능 찾기 「AI 도우미」 0건 · 설명서 「설정 · 실행」 3줄(딥스카이 확장·별자리 문화·떠다니는 우주 쿠키) · 라이선스 창 Pollinations·Gemini·OpenAI 0 · 「서버 함수 두 개 — /api/gaia(가이아 조회) · /api/sat(TLE)」 · 데스크톱 레일 「바로 열기」 우주 쿠키 1개.
+- 핵심 화면 실동작: 오늘 밤 지수 21 · 지도 SVG 2 · 라이브 캔버스 390px · 도감 카드 24 · 뉴스 카드 30 · 게시판 칩 5 · 실험실 탭 4 · axe 390 `meta-viewport` 1 · 1280 0.
+- 회귀(로컬, 1개씩 순차): `test_v3239` **25/25**(AI 도우미 인사말 1줄 제외로 28차 문구 792→741자 재계산) · `test_v3224` **38/38** · `test_v3139` **74/74** · `test_v3212` **44/44** · `audit_flows_1213` **30/30** · `audit_v3152` **문제 묶음 0개**.
+- 기대값 이동: `test_v3139`·`test_v3200`~`test_v3243`(APP_PATCH 154 · 캐시 `2026-12-24.1` · v3.244 · README 01시 · 공지 216개 `"n": "44.96"` · `"i": ` 216).
+- `sw.js` `2026-12-24.1` · 앱 `v3.244`(APP_PATCH 154) · 공지 216개 · 코드 커밋 **`bab891f`** · Vercel·GitHub Pages **HTTP 200 + v3.244 + `2026-12-24.1` + `/api/ask` 404** · 핵심 21파일 해시 세 곳 동일(`screenshots/v3244/hashes.json`) — app.js `7aec46839ba5` · styles.css `92c2e4a77610` · sw.js `beb361e4ec94` · index.html `fb13ef9ed273` · data-notices.js `8bf8c0eb78f6` · space-ui.js `834347e4ec0e`.
+- 스크린샷 `/workspace/screenshots/v3244/`: `vercel_main_390.png`(오늘 밤) · `vercel_more_390.png`(☰ 더보기 — 「설정 · 실행」이 떠다니는 우주 쿠키로 끝) · `vercel_manual_390.png`(설명서 — 「설정 · 실행」 3줄) · `vercel_desktop_1280.png`(좌측 레일 「바로 열기」 — 우주 쿠키 하나) + `pages_*` 4장.
+- (참고) Vercel 환경변수 `GITHUB_MODELS_TOKEN` 은 이제 완전히 불필요합니다.
 
 ## 2026-12-24 00시 대규모 업데이트 (44.95) — 💧 구름 패널 밖 ☔ 이모지까지 인라인 SVG 물방울(.cc-drop)로 통일 — 「오늘 밤」 근거 배지·사이드 구름 값·추천 밤 목록 · ✍ 안내 문구 32차 다듬기 — 학습관 심화 10줄 1,605 → 1,494자(6.9%↓) · 명소 URL 33/34(404 0 · 합천 황매산 연결 끊김) · 최종 확인일 2026.12.24 · Supabase 0/0/0 — 캐시 `2026-12-24.0` · 검사 29개 — 「v3.243」
 
