@@ -79,9 +79,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.211 (APP_PATCH 121 · RELEASE 39)',
-       "const APP_PATCH = '147'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '148'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-23.3'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-23.4'" in sw)
     ok('A3 본문 조판 — p·li·dd pretty · h3·h4 balance · 기존 h1·h2 pretty/section h2 balance 유지',
        'p, li, dd { text-wrap: pretty; }' in css and 'h3, h4 { text-wrap: balance; }' in css
        and 'h1, h2, .section-head h2 { text-wrap: pretty; }' in css
@@ -124,14 +124,14 @@ def part_a():
        all(x not in idx for x in OLD_TEXTS if '전화로 확인' not in x)
        and '운영 시간·요금·예약은 수시로 바뀌니 방문 전에' not in idx
        and 'NASA 이미지 라이브러리의 실제 관측·임무 사진' not in space, '')
-    ok('A12 README 첫 절이 14시 v3.211', readme.lstrip().startswith('## 2026-12-23 10시') and '「v3.237」' in readme[:4000], readme[:60])
+    ok('A12 README 첫 절이 14시 v3.211', readme.lstrip().startswith('## 2026-12-23 14시') and '「v3.238」' in readme[:4000], readme[:60])
     ok('A13 data-notices.js — v3.211 · 공지 183개 · 2026-12-20 생성',
        ntc.count('"v": "3.211"') == 1 and ntc.count('"v": "3.210"') == 1
-       and re.search(r'생성 2026-12-23 · 209개', ntc) is not None and ntc.count('"i": ') == 209,
+       and re.search(r'생성 2026-12-23 · 210개', ntc) is not None and ntc.count('"i": ') == 210,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A14 %s 표기 v3.211' % f, '>PARALLAX v3.237</p>' in html)
+        ok('A14 %s 표기 v3.211' % f, '>PARALLAX v3.238</p>' in html)
     ok('A15 일정·정보 최종 확인일 2026.12.23 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and data.count("siteUrl: 'http") == 34 and '세마동' not in data and '오산시' not in data,
@@ -140,7 +140,7 @@ def part_a():
        'p, li, dd { text-wrap: pretty; }' in single
        and '.nt-more, .site-link, .nc-tr, .aim-btn,' in single
        and "tip.setAttribute('role', 'tooltip')" in single
-       and "APP_PATCH = '147'" in single and '>PARALLAX v3.237</p>' in single, '')
+       and "APP_PATCH = '148'" in single and '>PARALLAX v3.238</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 본문 조판(외톨이 줄)

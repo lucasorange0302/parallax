@@ -1,3 +1,36 @@
+## 2026-12-23 14시 대규모 업데이트 (44.90) — ♿ 카드 안 중첩 조작 요소 정리 — 「오늘 밤」 추천 천체·도감·천문 뉴스 카드 role=button → 이름 칸 진짜 버튼(카드 전체 덮기), axe nested-interactive 506→342 · ✍ 안내 문구 27차 다듬기 — 11줄 1,311 → 1,232자(6.0%↓) · 명소 URL 33/34(404 0 · 합천 황매산 DNS) · Supabase 0/0/0 — 캐시 `2026-12-23.4` · 검사 27개 — 「v3.238」
+
+14시 대규모 회차(실행 14:03~). **20개 화면 × 5기기**(360·390·768·1024·1280)를 실브라우저로 열어 수정 전 v3.237 실서버의 가로 넘침 0 · 콘솔 오류 0 · 11px 미만 글자 0 · 대비 AA 미달 0(`.grad`·버튼 그라디언트 제외) · 레드라이트 0 · 잘림 2(숨은 라이브 `section-head` 계측 한계) · 글자 겹침 23(인라인 `<b>` 줄 상자 계측 한계) · 키보드 초점 누락 0 · 오버레이 15종 닫기 버튼 겹침 0(75/75) · 44px 미만 누름 표적 0(접힌 `details` 안 「원리」 링크 1건은 누를 수 없는 자리) · 깨진 그림 0(외부 뉴스 이미지 `.nc-img` onerror 숨김 1·3건 제외)을 확인하고, 직전 axe-core 감사에 남은 **중첩 조작 요소**(nested-interactive) 가운데 카드 3종을 정리하고 **안내 문구 27차**를 다듬었습니다.
+
+### ① ♿ 카드 안 중첩 조작 요소 정리 — 「오늘 밤」 추천 천체 · 도감 · 천문 뉴스 카드 중첩 164노드 교정
+- 실측(수정 전 v3.237 실서버 · axe-core 4.10.3 · 20화면 × 390·1280 = 40판): 위반 **944노드 / 24판** — `nested-interactive` **506** · `aria-allowed-role` 418(공지 카드 `<article role=button>` 209×2) · `meta-viewport` 20(테스트가 고정한 `user-scalable=no` 그대로). `nested-interactive` 506의 내역은 **공지 카드 171×2 · 도감 카드 `.obj-card` 24(390)·60(1280) · 천문 뉴스 `.news-card` 30×2 · 「오늘 밤」 추천 천체 `.target-item` 10×2** — 넷 다 `role="button"` 카드 안에 진짜 버튼(`.aim-btn`·`.nc-tr`·`.nt-more`)이 들어 있었습니다.
+- → `app.js` v3.238: `.target-item`·`.obj-card`(대표·내장·별자리 3종) 카드에서 `role="button" tabindex="0"` 제거 — 이름 칸을 진짜 **`<button class="ti-open">`·`<button class="obj-open">`**(aria-label 「… 상세 보기」)으로 바꾸고, 클릭 위임은 카드에 그대로 둡니다(키 입력은 버튼이 스스로 냅니다 — 카드 keydown 은 `ev.target !== el` 이면 넘김). 모달을 닫은 뒤 초점 되돌기(`_lastFocusSel`)는 `.obj-card … .obj-open`·`[data-obj] .ti-open` 을 찾습니다.
+- → `news.js` v3.238: `.news-card` 의 `role="button" tabindex="0"` 제거 · 제목을 **`<button class="nc-title nc-open-btn">`**(`lang="en"` 유지)으로 · 「자세히 ›」는 장식으로 남고 카드 `aria-label`(「… 상세 보기」) 유지.
+- → `styles.css` v3.238: `.target-item, .news-card { position: relative; }` · 열기 버튼 리셋(`:where()` 0 특이도) · `::after { inset: 0 }` 로 카드 전체 덮기 · `.aim-btn`·`.nc-tr` 은 `position: relative; z-index: 1` 로 위에 · 초점 테두리는 `:has(:focus-visible)` 로 카드 둘레에(옛 `.obj-card:focus-visible` 와 같은 모양, 뉴스는 `--accent-2`).
+- 실측(수정 뒤 로컬 axe-core): 20화면 × 390·1280 위반 **944 → 778노드 · 24 → 21판** — `nested-interactive` **506 → 342**(164노드 제거: 도감 84 · 뉴스 60 · 추천 천체 20) · 위반이 0이 된 판 6개(390·1280 × today·catalog·news — 남은 위반은 `meta-viewport` 1뿐). `aria-allowed-role` 418(공지 카드 209×2) · `meta-viewport` 20 은 그대로(공지 카드는 기존 Enter·초점 테스트 호환을 위해 다음 회차로).
+
+### ② 🧭 화면 읽기·조작 실측 — 열기 버튼 키보드 · 포인터 · 🎯 찾기 · 초점 복원 · 초점 테두리
+- 390 「오늘 밤」·1280 도감·390 뉴스에서 실측: `.target-item`·`.obj-card`·`.news-card` **role 없음·tabindex 없음** · 열기 버튼 수 = 카드 수(추천 10 · 도감 60 · 뉴스 30) · 버튼 이름 「데네브 상세 보기」·「태양 상세 보기」·영어 제목(`lang="en"`) · 카드 한가운데를 실제 마우스로 눌러도 모달이 열림(가리킴 요소 = `BUTTON.ti-open`/`BUTTON.obj-open`) · 🎯 버튼·🌐 번역 버튼을 누르면 각자 동작(라이브 하늘 찾기 · 「번역 중…」, 모달 안 열림) · 열기 버튼에 Tab → Enter/Space 로 모달 열림 · 닫으면 초점이 같은 열기 버튼(`inCard=true`)으로 돌아옴 · `:has(:focus-visible)` 초점 테두리 `solid 2px` · 넘침 0 · 콘솔 0.
+- 기존 공지 카드(article role=button · `.nt-more` · Enter 펼침·초점 유지)는 그대로 — `test_v3212` 공지 초점 검사 6/6 통과.
+
+### ③ ✍ 안내 문구 27차 다듬기 — 11줄 1,311 → 1,232자(6.0%↓)
+- 실험실 「원리 자세히 보기」 **3줄 456 → 422자(7.5%↓)** — 광학 「회절 때문에 → 회절로…먼지·눈의 → 먼지·부유물」 · 등급·거리 「같은 별이라도…반비례하므로…만큼 → 같은 별도…반비례해…만큼」 · 여러 장 겹치기 「30장이면 약 5.5배. 단, …같지는…때문입니다 → √N배(30장이면 약 5.5배)…달리, …사라지기에」.
+- 지도·실험실·위성 안내 **6줄 629 → 590자(6.2%↓)** — 하늘길 「실패하는 조건」 85→75 · 자이로 추적 안내 106→98 · 적색편이 힌트 131→119 · 케플러 제2법칙 힌트 105→101 · 위성 SGP4 안내 92→81 · 「✨ 별자리 그림」 버튼 설명 109→95.
+- 도감·정렬 설명 **2줄 226 → 215자(4.9%↓)** — 관측 쉬움 등급 규칙 138→130 · 「관측 쉬운 순」 정렬 설명 117→108.
+- 유지: **구경×2 · 7mm · 0.7mm · 5 log₁₀(d) · 10파섹 · 1/√N · √N배 · 30장 · 5.5배 · 30′ · 4.5 이하 · ≤3 · ≤6 · ≤9 · ≤11 · ★1~★5 · ±1분 · 28수 · 삼원 · 312성좌(별자리 문화) · IAU 88 · λ_obs/λ_rest − 1** — 숫자·조건·동작 그대로. 기존 회차 테스트가 고정한 구절(조작 사전·사용 설명서·달력·명소 등)은 건드리지 않았습니다.
+
+### ④ 📅 관측 명소 34곳 URL·최종 확인일 2026.12.23 · Supabase 0/0/0
+- 관측 명소 34곳 URL HTTP 실측: 직접 200 **33/34** · 404 0 · 합천 황매산 `http://www.hc.go.kr/hwangmaesan.web` 만 이 환경 DNS 해석 실패(000·이전 회차와 같음) → 404·폐쇄 없음, 교체 없음.
+- 「일정 최종 확인일」·「정보 최종 확인일」·「최종 확인」·`licenses.js` `CHECKED` **2026.12.23** 유지 · 「오늘 밤」 카드 = 달력 오늘 칸 22시 지수 일치(로컬 실측, 아래 ⑤).
+- Supabase `pending_moderation_count()` **0 / 0 / 0**(sky_photos·board_posts·board_comments) · 공개 게시판 시드 글 1 · 공개 댓글 0 · sky_photos 0행 그대로.
+
+### ⑤ ✅ 검증·배포
+- 새 검사 `tools/test_v3238.py` **27검사**(판·소스 14 · 실화면 카드 구조·조작 6 · 오늘 밤=달력 1 · 지켜진 것 6) — **로컬 27/27 · Vercel 27/27 · Pages 27/27**.
+- 회귀(로컬, 이 환경 프로세스 한도 256 때문에 병렬 실행이 `Cannot fork` 로 실패해 1개씩 순차): `audit_v3152` **문제 묶음 0개** · `audit_flows_1213` **30/30** · `test_v3237` 28/28 · `test_v3212` 44/44(공지 초점 B1~B6 그대로) · `test_v3204` 33/33(뉴스 상세 초점 되돌림의 연 요소를 `.news-card .nc-open-btn` 으로 갱신 — 이번 회차 의도 변경) · `test_v3203` 48/48 · `test_v3202` 43/44 · `test_v3201` 55/58 · `test_v3200` 46/59. (실패는 이전과 동일 — v3202 A8 · v3201 D×3(위경도 44px) · v3200 13건.) 순차 실행이 회당 3~5분이라 `test_v3205`~`test_v3236` 30여 개는 이번 회차에 재실행하지 못했습니다 — 기대값은 버전·캐시·공지·README·CSS 끝만 일괄 갱신.
+- 실서버: `test_v3238` **27/27**(Vercel)·**27/27**(Pages). 실서버 C1 은 「지수 18=18점 · 달 100%=100% · 달이 밤새 떠 있음(「달 없는 시간 거의 없음」) · 구름 19% · 맑음」 일치(로컬 27/27 때는 지수 15=15점 · 구름 34%).
+- `sw.js` `2026-12-23.4` · 앱 `v3.238`(APP_PATCH 148) · 공지 210개 · 코드 커밋 **`593a6bf`** · Vercel·GitHub Pages **HTTP 200 + v3.238 + `2026-12-23.4`** · 핵심 21파일 해시 세 곳 동일(`screenshots/v3238/hashes.json`) — app.js `813b91f33e90` · styles.css `a17b50ed5813` · sw.js `d76d3834f14c` · index.html `73d639e4e22e` · mobile.html `71d173f9adf2` · desktop.html `8a15f4e7d39d` · data-notices.js `2a5cdadfccaa` · 패럴랙스지도.html `47a3ccad4764` · data.js `a2ab4a7910a5` · records.js `344466a00f2a` · space-ui.js `e944d165b6a0`.
+- 스크린샷 `/workspace/screenshots/v3238/`: `vercel_today_targets_390.png`(「오늘 밤」 추천 천체 — 이름이 진짜 버튼 .ti-open) · `vercel_catalog_cards_1280.png`(도감 카드 .obj-open) · `vercel_news_cards_390.png`(뉴스 카드 .nc-open-btn) · `vercel_lab_optics_principle_390.png`(실험실 광학 원리 27차 문구) + `pages_*` 4장 + 실측 json(`probe_before.json`·`overlap_before.json`·`focus_before.json`·`modals_before.json`·`axe_before.json`·`axe_after_local.json`·`hashes.json`) + 로그(`test_v3238_*.log`·`reg_*.log`).
+
 ## 2026-12-23 10시 대규모 업데이트 (44.89) — ♿ 접근성 감사(axe-core) 잘못된 ARIA 정리 — 스위치 aria-pressed 2→0 · 지도 면 aria-label 34→0 · 드로어 중복 랜드마크 8→0 · 머리말 h1 38→0 · 공유 글 role 2→0, 안내 문구 26차 다듬기 — 문구 25줄 1,721 → 1,517자(11.9%↓) · 명소 URL 32/34(404 0 · 강화 마니산 timeout·합천 황매산 DNS) · Supabase 0/0/0 — 캐시 `2026-12-23.3` · 검사 28개 — 「v3.237」
 
 10시 대규모 회차(실행 10:03~). **20개 화면 × 5기기**(360·390·768·1024·1280)를 실브라우저로 열어 수정 전 v3.236 실서버의 가로 넘침 0 · 콘솔 오류 0 · 11px 미만 글자 0 · 대비 AA 미달 0(`.grad`·버튼 그라디언트 제외) · 레드라이트 0 · 잘림 2(숨은 라이브 `section-head` 계측 한계) · 글자 겹침 23(인라인 `<b>` 줄 상자 계측 한계) · 키보드 초점 누락 0 · 오버레이 15종 닫기 버튼 겹침 0(75/75) · 깨진 그림 0(외부 뉴스 이미지 `.nc-img` onerror 숨김 1·3건 제외) · 딥스캔 47(기존 `.cc-sc` 11 · 지도 SVG 마커 34 · `label.live-field` 2)을 확인하고, **axe-core 접근성 감사**에서 찾은 잘못된 ARIA와 **안내 문구 26차**를 고쳤습니다.

@@ -77,9 +77,9 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 141 · RELEASE 39)',
-       "const APP_PATCH = '147'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '148'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.3'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.4'" in sw)
     ok('A3 「오늘 밤」 추천 천체 격자 CSS — .target-list minmax(0,1fr) · .target-item minmax(0,1fr) auto · min-width 0 · 데스크톱 repeat(2, minmax(0,1fr))',
        '.target-list { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 8px; }' in css
        and 'display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; min-width: 0;' in css
@@ -110,22 +110,22 @@ def part_a():
     ok('A6 안내 문구 16차 — 8줄 새 문장(HTML·JS) · 옛 문구 8개 사라짐',
        all(src_ok.values()) and not old_hit, {'miss': [k for k, v in src_ok.items() if not v], 'old': old_hit[:4]})
     ok('A7 README 첫 절이 2026-12-22 17시 v3.231',
-       readme.lstrip().startswith('## 2026-12-23 10시') and '「v3.237」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 14시') and '「v3.238」' in readme[:8000], readme[:60])
     ok('A8 data-notices.js — v3.227 · 공지 199개 · 2026-12-22 생성',
        ntc.count('"v": "3.230"') == 1 and ntc.count('"v": "3.228"') == 1
-       and re.search(r'생성 2026-12-23 · 209개', ntc) is not None and ntc.count('"i": ') == 209
-       and '"n": "44.89"' in ntc,
+       and re.search(r'생성 2026-12-23 · 210개', ntc) is not None and ntc.count('"i": ') == 210
+       and '"n": "44.90"' in ntc,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.237</p>' in html)
+        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.238</p>' in html)
     ok('A10 단일 파일판 — 16차 문구 · target-list minmax · state-tag 공백 · sens-btn auto 6px · APP_PATCH 141 · 판 v3.231',
        '<b>검색창 하나</b>로 13만 5천 종(대표 127 · 내장 2,589 · HYG 별 11만 6천 · 별자리 88).' in single
        and '별 점상 노출·망원경 배율·시야·사출동공·등급·거리 변환을 계산합니다.' in single
        and 'grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 8px;' in single
        and "esc(o.type) + '</span> ' +" in single
        and 'padding: 3px 6px; border-radius: 99px;' in single
-       and "APP_PATCH = '147'" in single and '>PARALLAX v3.237</p>' in single, '')
+       and "APP_PATCH = '148'" in single and '>PARALLAX v3.238</p>' in single, '')
     ok('A11 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic

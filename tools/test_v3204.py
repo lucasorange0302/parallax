@@ -116,9 +116,9 @@ def part_a():
     idx = (ROOT / 'index.html').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.206 (APP_PATCH 116 · RELEASE 39)',
-       "const APP_PATCH = '147'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '148'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-23.3'" in sw)
+    ok('A2 캐시 2026-12-20.1', "var VERSION = '2026-12-23.4'" in sw)
     ok('A3 app.js — SkyDialog 한 곳: 보이는 aria-modal 창을 고르고 Tab 을 가둔다 · 닫힌 details 걸러냄',
        'window.SkyDialog = {' in app and "document.addEventListener('keydown', handleTab, true);" in app
        and "el.closest('details')" in app and "role=\"dialog\"][aria-modal=\"true\"" in app, '')
@@ -145,16 +145,16 @@ def part_a():
        '취소합니땀' not in board and '다시 누르면 공감을 취소합니다' in board, '')
     ok('A9 data-notices.js — v3.206 · 공지 179개 · 2026-12-20 생성',
        ntc.count('"v": "3.206"') == 1 and ntc.count('"v": "3.203"') == 1
-       and re.search(r'생성 2026-12-23 · 209개', ntc) is not None and ntc.count('"i": ') == 209,
+       and re.search(r'생성 2026-12-23 · 210개', ntc) is not None and ntc.count('"i": ') == 210,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A10 %s 표기 v3.206' % f, '>PARALLAX v3.237</p>' in html)
+        ok('A10 %s 표기 v3.206' % f, '>PARALLAX v3.238</p>' in html)
     ok('A11 단일 파일판 — SkyDialog · 슬라이더 규칙 · 판 v3.206',
        'window.SkyDialog = {' in single and '.live-field input[type="range"] {\n    height: 26px; margin: -8px 0; background: transparent;' in single
-       and '>PARALLAX v3.237</p>' in single, '')
+       and '>PARALLAX v3.238</p>' in single, '')
     ok('A12 README 첫 절이 02시 v3.206',
-       readme.lstrip().startswith('## 2026-12-23 10시') and '「v3.237」' in readme[:3000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 14시') and '「v3.238」' in readme[:3000], readme[:60])
     ok('A13 일정·정보 최종 확인일 2026.12.23 그대로',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx, '')
 
@@ -164,7 +164,7 @@ def part_a():
 JOBS_DIRECT = [
     ('detail', 'today', '#heroTop3 .top3-item', '#modal', 1500),
     ('nightcard', 'today', '#btnNightCard', '#nightCardModal', 900),
-    ('news', 'news', '.news-card', '#newsModal', 900),
+    ('news', 'news', '.news-card .nc-open-btn', '#newsModal', 900),   # v3.238 — 카드가 아니라 안쪽 열기 버튼이 초점을 받습니다
     ('license', 'manual', '#manual [data-lic-open]', '#licOverlay', 900),
     ('auth', 'mypage', '#mypage [data-au-in]', '#authModal', 900),
     ('boardpost', 'board', '.bd-post', '#bdModal', 900),
