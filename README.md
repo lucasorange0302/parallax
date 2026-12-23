@@ -22,7 +22,14 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**(sky_photos·board_posts·board_comments) · 공개 게시판 시드 글 1(「공유 게시판을 열었습니다 — 이렇게 쓰면 좋아요」) · 공개 댓글 0 · sky_photos 0행 그대로(시드 글·시험 사진 삭제 없음).
 
 ### ⑤ ✅ 검증·배포
-- (검증 기록은 작업 뒤 채웁니다)
+- 새 검사 `tools/test_v3247.py` **25검사**(판·소스 13 · HTTP 1 · 실화면 10 · 오늘 밤=달력 1) — **로컬 25/25 · Vercel 25/25 · GitHub Pages 25/25**.
+- 실측: 390 폰 입력칸 16px 미만 0건(20화면) · 1024 태블릿 터치(`pointer: coarse`) `dateInput` 15.04 → 16px · `sortSelect` 12.8 → 16px · 입력칸 16px 미만 0건 · 20화면 넘침·오류 0 · 1024 마우스는 15.04·12.8 그대로 · 390 첫 로드 Open-Meteo **1건**(2→1) · 날짜 스냅 ok · 구름 「30% · 조금 구름」(모의 예보) · 차단 시 「예보 연결 실패」 · 20화면 × 390·1280 넘침 0 · 콘솔 0 · 390 레드라이트 5화면 넘침 0 · axe 390 `meta-viewport` 1 / 1280 0 · 35차 새 한 줄 결론 화면 확인.
+- 회귀(로컬, 1개씩 순차): `test_v3246` **25/25** · `test_v3245` **27/27** · `test_v3244` **24/24** · `test_v3239` **25/25** · `test_v3224` **38/38** · `test_v3139` **74/74** · `test_v3212` **44/44** · `audit_flows_1213` **30/30** · `audit_v3152` **문제 묶음 0개** · `test_v3243` **29/29** · `test_v3235` **31/31**.
+- 기대값 이동: `test_v3200`~`test_v3245`(APP_PATCH 157 · 캐시 `2026-12-24.4` · v3.247 · README 05시 · 공지 219개 `\"n\": \"44.99\"` · `\"i\": ` 219) · `test_v3246` 의 CSS 주석 기대값 2곳(`/* v3.246 — 44px 누름 면`, `min-height: 44px;   /* v3.246`)은 v3.246 그대로 복원.
+- 「오늘 밤」 카드 = 달력 오늘 칸(22시) — 로컬·Vercel·GitHub Pages 모두 **지수 10 = 10점 · 달 100% = 100% · 구름 67% · 구름 많음** · 달이 밤새 떠 있음(이번 회차 Open-Meteo 실예보 수신 — 429 없음).
+- 수정 전 v3.246 실서버 점검: 20화면 × 5기기 넘침 0 · 콘솔/JS 오류 0 · 11px 미만 글자 0 · 대비 AA 미달 2(`.btn-primary` 버튼 그라디언트 — 기준 제외) · 레드라이트 0 · 깨진 그림 0(외부 뉴스 `.nc-img` onerror 숨김 2·3건 제외) · axe-core 20노드(`meta-viewport` 20 고정) · 겹침 390 6(달력 4 · 명소 1 · 설명서 1 — 인라인 `<b>` 줄 상자 계측 한계) / 1280 0 · 44px 미만 누름 표적 strict = `.cc-sc`(360·390 24×44 · 1280 37×44) · 지도 마커 `.kr-hit`(근접 40px 판정) · 실험실 인라인 링크 1건.
+- `sw.js` `2026-12-24.4` · 앱 `v3.247`(APP_PATCH 157) · 공지 219개(44.99) · 코드 커밋 **`09ab400`** · Vercel·GitHub Pages **HTTP 200 + v3.247 + `2026-12-24.4` + `/api/ask` 404**(Vercel POST 404 / Pages POST 405) · 핵심 21파일 해시 세 곳 동일(`screenshots/v3247/hashes.json`) — app.js `dd231486d95e` · styles.css `c82472462d55` · sw.js `c9eeea58fab1` · index.html `278f801c89f9` · mobile.html `d564b9e2e62b` · desktop.html `937c1af5480c` · data-notices.js `e01f7d39db5a` · learn-qna.js `670a132bc02b` · 패럴랙스지도.html `0edc3d797a25` · space-ui.js `834347e4ec0e` · (21파일 밖 `sky-weather.js` `cebccb7b16d0` 도 세 곳 동일).
+- 스크린샷 `/workspace/screenshots/v3247/`: `vercel_tablet_today_1024.png`(1024 태블릿 터치 「오늘 밤」 — 입력칸 16px) · `vercel_tablet_catalog_1024.png`(1024 태블릿 터치 「도감」 — 검색·필터 선택칸 16px) · `vercel_qa_one_390.png`(390 학습관 Q&A 올베르스 — 35차 새 한 줄 결론) · `vercel_today_390.png`(390 「오늘 밤」 첫 화면) + `pages_*` 4장 + 실서버 `probe_before.json`·`axe_before.json`·`overlap_before.json`·`targets_strict_before.json`·`survey_before.json`·`a11y_before.json`·`focus_before.json` + 로그(`test_v3247_*.log`·`reg_*.log`·`sites_before.log`·`hashes.log`).
 
 ## 2026-12-24 03시 대규모 업데이트 (44.98) — 📰 뉴스 상세 「같은 곳의 다른 소식」 행 버튼 37 → 44px 손끝 표적 · 🍪 떠다니는 우주 쿠키 누름 면 40 → 44px · ✍ 안내 문구 34차 다듬기(학습 Q&A 오개념 13줄 968 → 857자, 11.5%↓) · 명소 URL 33/34(404 0) · Supabase 0/0/0 — 캐시 `2026-12-24.3` · 검사 25개 — 「v3.246」
 
