@@ -459,7 +459,7 @@ window.SatSky = (function () {
     if (!card) return;
     if (!S.order.length) {
       card.innerHTML = '<div class="ltc-head"><b>🛰️ 인공위성</b><button class="ltc-x" type="button" data-sat-close aria-label="닫기">✕</button></div>' +
-        '<p class="sat-empty">위성 궤도 데이터를 불러오지 못했습니다. 인터넷이 없으면 내장 TLE 로도 동작하니, 잠시 뒤 다시 눌러 주세요.</p>';
+        '<p class="sat-empty">위성 궤도 데이터를 불러오지 못했습니다. 인터넷이 없어도 내장 TLE로 동작하니, 잠시 뒤 다시 눌러 주세요.</p>';
       return;
     }
     var passes = allPasses();
@@ -493,7 +493,7 @@ window.SatSky = (function () {
       html += '</div>';
     });
     html += '<div class="sat-foot"><button class="mini-btn" type="button" data-sat-off>🛰 위성 표시 끄기</button></div>' +
-      '<p class="sat-caveat">위성은 초속 7~8km 로 지나가 4~6분이면 사라집니다. 가장 밝은 순간은 최대 고도 무렵입니다. TLE 오차로 ±1분 어긋날 수 있으니 1~2분 일찍 나가 하늘을 훑어보세요.</p>';
+      '<p class="sat-caveat">위성은 초속 7~8km로 4~6분이면 사라집니다. 가장 밝은 순간은 최대 고도 무렵. TLE 오차로 ±1분 어긋날 수 있으니 1~2분 일찍 나가 하늘을 훑어보세요.</p>';
     card.innerHTML = html;
   }
 

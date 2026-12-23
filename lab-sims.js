@@ -173,7 +173,7 @@ window.LabSims = (function () {
       id: 'mass', title: '⭐ 별의 질량 → 수명 · 최후', playLabel: '수명 흐름 보기', pauseLabel: '수명 흐름 멈춤',
       label: '별의 질량에 따른 HR도 위치',
       controls: [{ k: 'm', label: '별의 질량 (태양 = 1)', min: 0.5, max: 40, step: 0.5, value: 1, fmt: function (v) { return nf(v, 1) + ' M☉'; } }],
-      hint: '태양(1 M☉)의 주계열 수명을 약 100억 년(10 Gyr)으로 두면 <b>수명 ≈ 10 Gyr × (질량)^−2.5</b>입니다. 질량이 10배면 연료는 10배지만 밝기는 3,000배가 넘어 수명은 1/300로 줄어듭니다. 그래서 파란 별은 짧게 살고, 빨간 왜성은 우주 나이보다 오래 삽니다.',
+      hint: '태양(1 M☉)의 주계열 수명 약 100억 년(10 Gyr)을 기준으로 <b>수명 ≈ 10 Gyr × (질량)^−2.5</b>. 질량이 10배면 연료는 10배지만 밝기는 3,000배가 넘어 수명은 1/300로 줄어듭니다. 파란 별은 짧게 살고, 빨간 왜성은 우주 나이보다 오래 삽니다.',
       tick: function (S, T) { if (T.t > 6) T.t = 0; },
       draw: function (ctx, W, H, S, T) {
         var m = S.m, st = star(m), col = kelvinRGB(st.T);
@@ -470,7 +470,7 @@ window.LabSims = (function () {
       '<div class="lsim-grid"><div data-lsim="mass" class="lsim-slot"></div>' +
       '<div data-lsim="kepler" class="lsim-slot"></div>' +
       '<div data-lsim="redshift" class="lsim-slot"></div></div>' +
-      '<p class="sim-hint lsim-foot">수치는 교과서 근사식으로 계산한 <b>경향</b>입니다(별: L≈M³·⁵, 수명≈10 Gyr·M⁻²·⁵ / 궤도: 케플러 법칙 / 적색편이: 특수상대론 + 허블 법칙). 실제 천체의 정밀 값은 질량·금속함량·회전에 따라 달라집니다.</p>';
+      '<p class="sim-hint lsim-foot">수치는 교과서 근사식의 <b>경향</b>입니다(별: L≈M³·⁵, 수명≈10 Gyr·M⁻²·⁵ / 궤도: 케플러 법칙 / 적색편이: 특수상대론 + 허블 법칙). 실제 값은 질량·금속함량·회전에 따라 다릅니다.</p>';
     var slots = host.querySelectorAll('[data-lsim]');
     if (slots[0]) simMass(slots[0]);
     if (slots[1]) simKepler(slots[1]);

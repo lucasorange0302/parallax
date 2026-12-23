@@ -310,7 +310,7 @@ body.red #bwSplash .bws-veil{
               <span class="pwa-badge" id="pwaInstallBadge" hidden>실행 중</span>
             </button>
           </div>
-          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.238</p>
+          <p class="more-ver" id="appVer" data-app-version title="지금 보고 있는 수정판">PARALLAX v3.239</p>
         </div>
       </div>
     </div>
@@ -458,8 +458,8 @@ body.red #bwSplash .bws-veil{
         <div class="sum-side-row"><span>일몰</span><strong id="heroSunset">—</strong></div>
         <div class="sum-side-row"><span>천문박명 끝</span><strong id="heroDusk">—</strong></div>
         <div class="sum-side-row"><span>새벽 박명 시작</span><strong id="heroDawn">—</strong></div>
-        <div class="sum-side-row"><span class="term" data-tip="왼쪽이 달이 뜨는 시각(월출), 오른쪽이 지는 시각(월몰)입니다. 그 밤에 달이 없으면 다음 월출 시각을 적습니다.">월출 / 월몰</span><strong id="heroMoonRS">—</strong></div>
-        <div class="sum-side-row"><span class="term" id="heroCloudLbl" data-tip="관측 지수와 같은 기준의 구름·강수입니다 — 시각을 고르지 않았을 때는 그 밤(어두운 시간) 평균, 시각을 고르면 그 시각 한 시간입니다. (Open-Meteo)">구름(밤 평균)</span><strong id="heroCloud">—</strong></div>
+        <div class="sum-side-row"><span class="term" data-tip="왼쪽이 뜨는 시각(월출), 오른쪽이 지는 시각(월몰). 그 밤에 달이 없으면 다음 월출 시각을 적습니다.">월출 / 월몰</span><strong id="heroMoonRS">—</strong></div>
+        <div class="sum-side-row"><span class="term" id="heroCloudLbl" data-tip="관측 지수와 같은 기준의 구름·강수입니다 — 시각을 고르지 않았을 때는 그 밤(어두운 시간) 평균, 시각을 고르면 그 시각 한 시간. (Open-Meteo)">구름(밤 평균)</span><strong id="heroCloud">—</strong></div>
         <div class="sum-side-row"><span class="term" data-tip="내 위치 기준 하늘의 '현재 시각'. 적경 0h가 남중하는 때를 0시로 셉니다. 별이 지금 어디 있는지 계산하는 기준입니다.">지방항성시</span><strong id="heroLst">—</strong></div>
         <!-- v3.145 — 두 버튼을 한 줄에: ① 글로 복사 ② 그림 카드로 저장(1080×1350) -->
         <div class="sum-actions">
@@ -1083,7 +1083,7 @@ body.red #bwSplash .bws-veil{
         <li>국제유성기구(IMO) 2027 Meteor Shower Calendar — 극대 시각(UT), ZHR, 달 조건</li>
         <li>NASA GSFC Eclipse Web Site / NASA Science — 2026~2027 일식·월식 종류와 가시 지역</li>
         <li>NAOJ 2027 천문현상 표 — 행성 충·최대이각 시각</li>
-        <li>행성 위치는 사이트 내 VSOP87 계열 근사 계산(Schlyter)으로, 실제와 ±1~2′ 차이가 날 수 있습니다.</li>
+        <li>행성 위치는 사이트 내 VSOP87 근사 계산(Schlyter)으로 실제와 ±1~2′ 차이가 날 수 있습니다.</li>
         <li>시·도 → 시·군·구 지역 좌표·인구: Wikidata 행정구역(2026년 7월 1일 시행 기준, CC0). 2026년 7월 광주광역시·전라남도가 전남광주통합특별시로 통합되고 인천광역시가 2군 9구로 개편된 내용을 반영했습니다.</li>
         <li>광공해(Bortle) 등급은 측정값이 아니라 시·군·구 인구와 도시까지의 거리로 추정한 값입니다. 전국 관측지 46곳의 기존 등급을 기준으로 눈금을 맞췄습니다(오차 약 ±0.5등급).</li>
         <li>천체 사진: NASA Image and Video Library(images-api.nasa.gov) 검색 결과와 NASA SkyView(DSS2·2MASS·WISE·ROSAT) 실제 하늘 탐사 사진. NASA 공개 이미지는 저작권 없이 쓸 수 있으며, 사진마다 관측 기관을 표시합니다.</li>
@@ -1137,7 +1137,7 @@ body.red #bwSplash .bws-veil{
     </div>
 
     <div class="panel bortle-panel is-collapsed" id="bortlePanel">
-      <div class="panel-head"><h2><span class="term" data-tip="관측지 하늘의 어두움을 1(가장 어두움)~9(도심)로 나눈 국제적 기준. 낮을수록 은하수와 흐린 은하까지 보입니다.">Bortle 광공해 등급</span>이란</h2><span class="panel-note">1에 가까울수록 어둡습니다</span><button type="button" class="mini-btn bortle-toggle" id="bortleToggle" aria-expanded="false" aria-controls="bortleGrid">등급 표 보기</button></div>
+      <div class="panel-head"><h2><span class="term" data-tip="관측지 하늘 어두움을 1(가장 어두움)~9(도심)로 나눈 국제 기준. 낮을수록 은하수와 흐린 은하까지 보입니다.">Bortle 광공해 등급</span>이란</h2><span class="panel-note">1에 가까울수록 어둡습니다</span><button type="button" class="mini-btn bortle-toggle" id="bortleToggle" aria-expanded="false" aria-controls="bortleGrid">등급 표 보기</button></div>
       <div class="bortle-grid" id="bortleGrid"></div>
     </div>
 

@@ -76,9 +76,9 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 141 · RELEASE 39)',
-       "const APP_PATCH = '148'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '149'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.4'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.5'" in sw)
 
     ok('A3 CSS v3.231 — lic-toc 44 미디어 · lic-title padding-right 46px · a.sg-link/a.cp-link ::after 44px · lic-toc 전환 · v3.205 30px 규칙 유지',
        '@media (max-width: 820px), (pointer: coarse) {\n  .lic-toc > button { min-height: 44px; }\n}' in css
@@ -100,27 +100,27 @@ def part_a():
     ok('A5 안내 문구 20차 — 마지막 3줄 새 문장(HTML) · 옛 문구 7개 사라짐',
        not old_hit and not miss, {'miss': miss[:2], 'old': old_hit[:3]})
     ok('A6 README 첫 절이 2026-12-22 17시 v3.231',
-       readme.lstrip().startswith('## 2026-12-23 14시') and '「v3.238」' in readme[:8000], readme[:50])
+       readme.lstrip().startswith('## 2026-12-23 16시') and '「v3.239」' in readme[:8000], readme[:50])
     ok('A7 data-notices.js — v3.231 · 공지 203개 · 2026-12-22 생성 · 44.83',
        ntc.count('"v": "3.231"') == 1 and ntc.count('"v": "3.230"') == 1
-       and re.search(r'생성 2026-12-23 · 210개', ntc) is not None and ntc.count('"i": ') == 210
-       and '"n": "44.90"' in ntc,
+       and re.search(r'생성 2026-12-23 · 211개', ntc) is not None and ntc.count('"i": ') == 211
+       and '"n": "44.91"' in ntc,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.238</p>' in html)
+        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.239</p>' in html)
     ok('A9 단일 파일판 — 20차 문구 · v3.231 CSS · APP_PATCH 141 · 판 v3.231',
        '천문박명 전(예: 18:49까지)이면' in single
        and '.lic-title { padding-right: 46px; }' in single
        and 'a.sg-link::after, a.cp-link::after { height: 44px; }' in single
        and '@media (max-width: 820px), (pointer: coarse) {\n  .lic-toc > button { min-height: 44px; }\n}' in single
-       and "APP_PATCH = '148'" in single and '>PARALLAX v3.238</p>' in single, '')
+       and "APP_PATCH = '149'" in single and '>PARALLAX v3.239</p>' in single, '')
     ok('A10 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in idx and '오산시' not in data, data.count('siteUrl:'))
     ok('A11 styles.css 끝이 v3.236 블록 (마지막 규칙 = reduced-motion #liveSensorChip)',
-       css.rstrip().endswith('.news-card:has(.nc-open-btn:focus-visible) { outline: 2px solid var(--accent-2); outline-offset: 2px; }')
+       css.rstrip().endswith('.nt-open:focus-visible { outline: none; }')
        and 'v3.236 — 07시 대규모 업데이트' in css, css.rstrip()[-80:])
 
 

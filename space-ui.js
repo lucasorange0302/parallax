@@ -1821,7 +1821,7 @@
     var log = $('#aiLog');
     if (!log) return;
     log.innerHTML = '<div class="ai-msg bot"><div class="ai-bubble">안녕하세요! 패럴랙스의 <strong>AI 천문 도우미</strong>입니다.<br>' +
-      '이 사이트의 <strong>오늘 밤 하늘 정보</strong>(관측지·시각·달·행성·도감)를 알고 답하고, AI 답변은 <strong>하루 15회까지 무료</strong>입니다. 무료 AI 제공자(Pollinations)가 요청을 거절(HTTP 429)하면 내장 도우미가 대신 답하고, 다시 되는 시각은 남은 초로 알려 드립니다. ⚙️에서 Gemini·OpenAI 키를 넣으면 더 자유로운 질문도 가능합니다.<br>' +
+      '이 사이트의 <strong>오늘 밤 하늘 정보</strong>(관측지·시각·달·행성·도감)를 알고 답합니다. AI 답변은 <strong>하루 15회까지 무료</strong>. 무료 AI 제공자(Pollinations)가 거절(HTTP 429)하면 내장 도우미가 대신 답하고, 다시 되는 시각은 남은 초로 알려 드립니다. ⚙️에서 Gemini·OpenAI 키를 넣으면 더 자유로운 질문도 됩니다.<br>' +
       '지금 상태: <span id="aiCtxLine">' + esc(contextLine()) + '</span></div></div>';
   }
 

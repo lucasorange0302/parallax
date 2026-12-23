@@ -85,14 +85,17 @@ window.SkyNotices = (function () {
     var more = pts.length > 2;
     /* v3.212 — 펼침 버튼·카드와 요점 목록을 aria-controls 로 잇습니다. */
     var ptsId = 'ntPts-' + i;
+    /* v3.239 — 카드 <article role="button" tabindex="0"> 는 role 이 허용되지 않고(axe aria-allowed-role)
+       안쪽 「자세히」 버튼과 겹쳐 중첩 조작 요소(nested-interactive)로 잡혔습니다.
+       카드는 누를 수 있는 상자로 두고, 제목이 진짜 <button class="nt-open"> 이며 ::after 로 카드 전체를 덮습니다. */
     return '<article class="nt-card' + (isNewest ? ' is-latest' : '') + (open ? ' is-open' : '') +
-      '" data-i="' + i + '" aria-expanded="' + open + '" aria-controls="' + ptsId + '">' +
+      '" data-i="' + i + '">' +
       '<div class="nt-card-head">' +
       '<span class="nt-ver">' + esc(label(it)) + '</span>' +
       (isNewest ? '<span class="nt-badge">최신</span>' : '') +
       '<time class="nt-date" datetime="' + esc(it.date) + '">' + esc(dateText(it.date)) + '</time>' +
       '</div>' +
-      '<h3 class="nt-title">' + esc(it.title) + '</h3>' +
+      '<h3 class="nt-title"><button class="nt-open" type="button" aria-expanded="' + open + '" aria-controls="' + ptsId + '">' + esc(it.title) + '</button></h3>' +
       (shown.length ? '<ul class="nt-pts" id="' + ptsId + '">' + shown.map(function (p) {
         return '<li>' + esc(p) + '</li>';
       }).join('') + '</ul>' : '') +
@@ -134,6 +137,7 @@ window.SkyNotices = (function () {
         if (again) {
           if (wasIn) {
             var target = (wasBtn && again.querySelector('.nt-more')) || again;
+            if (target === again) target = again.querySelector('.nt-open') || again;   // v3.239 — 카드 대신 제목 버튼
             try { target.focus({ preventScroll: true }); } catch (e1) { try { target.focus(); } catch (e2) { /* ignore */ } }
           }
           again.scrollIntoView({ block: 'nearest' });
@@ -143,11 +147,7 @@ window.SkyNotices = (function () {
         if (ev.target.closest && ev.target.closest('a')) return;
         toggle();
       });
-      card.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); }
-      });
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
+      /* v3.239 — 카드는 role/tabindex 를 두지 않고, 제목(.nt-open)이 진짜 버튼으로 Enter·Space 를 받습니다. */
       if (openBtn) openBtn.addEventListener('click', function (ev) { ev.stopPropagation(); toggle(); });
     });
   }

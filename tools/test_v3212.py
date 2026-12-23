@@ -88,9 +88,9 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.212 (APP_PATCH 122 · RELEASE 39)',
-       "const APP_PATCH = '148'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '149'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-23.4'" in sw)
+    ok('A2 캐시 2026-12-20.7', "var VERSION = '2026-12-23.5'" in sw)
     ok('A3 44px 2차 — 주 버튼·탭 10종 + .au-bar .mini-btn · .mini-btn/.tm-play 최소 너비 44 · 모바일 덮어쓰기',
        '.mini-btn, .tier-tab, .lab-tab, .cat-tab, .rec-chip, .nt-chip, .rec-lucky, .rec-btn, .qa-btn, .tm-play { min-height: 44px; }' in css
        and '.au-bar .mini-btn { min-height: 44px; }' in css and '.mini-btn, .tm-play { min-width: 44px; }' in css
@@ -117,14 +117,14 @@ def part_a():
     ok('A9 안내 문구 15줄 새 문장 — index.html 에 그대로 15개 · 옛 문구 15개 사라짐',
        all(t in plain_idx for _, t, _ in NEW_COPY)
        and all(x not in idx for x in OLD_PHRASES), '')
-    ok('A10 README 첫 절이 16시 v3.212', readme.lstrip().startswith('## 2026-12-23 14시') and '「v3.238」' in readme[:4000], readme[:60])
+    ok('A10 README 첫 절이 16시 v3.212', readme.lstrip().startswith('## 2026-12-23 16시') and '「v3.239」' in readme[:4000], readme[:60])
     ok('A11 data-notices.js — v3.212 · 공지 184개 · 2026-12-20 생성',
        ntc.count('"v": "3.217"') == 1 and ntc.count('"v": "3.216"') == 1
-       and re.search(r'생성 2026-12-23 · 210개', ntc) is not None and ntc.count('"i": ') == 210,
+       and re.search(r'생성 2026-12-23 · 211개', ntc) is not None and ntc.count('"i": ') == 211,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A12 %s 표기 v3.212' % f, '>PARALLAX v3.238</p>' in html)
+        ok('A12 %s 표기 v3.212' % f, '>PARALLAX v3.239</p>' in html)
     ok('A13 일정·정보 최종 확인일 2026.12.23 · 명소 34곳 URL 그대로 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and data.count('siteUrl:') == 34 and '세마동' not in data and '오산시' not in data,
@@ -134,7 +134,7 @@ def part_a():
        and 'aria-label="실패 원인 14가지 표 — 가로로 스크롤"' in single
        and 'var wasIn = !!(had && (had === card || card.contains(had)));' in single
        and '.learn-xlink, a:not([class]) {' in single
-       and "APP_PATCH = '148'" in single and '>PARALLAX v3.238</p>' in single, '')
+       and "APP_PATCH = '149'" in single and '>PARALLAX v3.239</p>' in single, '')
 
 
 # ---------------------------------------------------------------- B. 공지 초점
@@ -146,21 +146,22 @@ def part_notices(br, base):
     ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#notices', viewport=(390, 844), mobile=True)
     pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
     pg.wait_for_timeout(1700)
-    ctl = pg.evaluate("()=>{const c=document.querySelector('#ntList .nt-card'); const b=c.querySelector('.nt-more'); return {btnCtrl:b?b.getAttribute('aria-controls'):null, btnExp:b?b.getAttribute('aria-expanded'):null, cardExp:c.getAttribute('aria-expanded'), cardCtrl:c.getAttribute('aria-controls'), ulId:c.querySelector('.nt-pts')?c.querySelector('.nt-pts').id:null};}")
-    ok('B1 390 공지 카드 — 카드·자세히 버튼 aria-controls = 요점 목록 id(ntPts-0) · aria-expanded 연결 (수정 전 null/null/null)',
-       ctl['btnCtrl'] == 'ntPts-0' and ctl['ulId'] == 'ntPts-0' and ctl['cardCtrl'] == 'ntPts-0'
-       and ctl['cardExp'] == 'false' and ctl['btnExp'] == 'false', ctl)
-    pg.evaluate("()=>document.querySelector('#ntList .nt-card').focus()")
+    ctl = pg.evaluate("()=>{const c=document.querySelector('#ntList .nt-card'); const b=c.querySelector('.nt-open'); const m=c.querySelector('.nt-more'); return {openCtrl:b?b.getAttribute('aria-controls'):null, openExp:b?b.getAttribute('aria-expanded'):null, moreCtrl:m?m.getAttribute('aria-controls'):null, moreExp:m?m.getAttribute('aria-expanded'):null, cardRole:c.getAttribute('role'), cardTab:c.getAttribute('tabindex'), cardExp:c.getAttribute('aria-expanded'), cardCtrl:c.getAttribute('aria-controls'), ulId:c.querySelector('.nt-pts')?c.querySelector('.nt-pts').id:null};}")
+    ok('B1 390 공지 카드 — v3.239 카드 role/tabindex 없음 · 제목 버튼(.nt-open)·자세히(.nt-more) aria-controls = ntPts-0 · aria-expanded false',
+       ctl['openCtrl'] == 'ntPts-0' and ctl['ulId'] == 'ntPts-0' and ctl['moreCtrl'] == 'ntPts-0'
+       and ctl['openExp'] == 'false' and ctl['moreExp'] == 'false'
+       and ctl['cardRole'] is None and ctl['cardTab'] is None and ctl['cardExp'] is None and ctl['cardCtrl'] is None, ctl)
+    pg.evaluate("()=>document.querySelector('#ntList .nt-card .nt-open').focus()")
     c0 = ae(pg)
     pg.keyboard.press('Enter'); pg.wait_for_timeout(420)
     c1 = ae(pg)
-    open1 = pg.evaluate("()=>{const c=document.querySelector('#ntList .nt-card'); const b=c.querySelector('.nt-more'); return {open:c.classList.contains('is-open'), exp:b.getAttribute('aria-expanded'), cardExp:c.getAttribute('aria-expanded'), li:c.querySelectorAll('.nt-pts li').length};}")
-    ok('B2 390 카드에서 Enter — 펼침 + 초점이 새 카드에 유지(수정 전 BODY) · aria-expanded true · 요점 4줄',
-       c0['inCard'] and c1['inCard'] and c1['tag'] == 'ARTICLE' and open1['open'] and open1['exp'] == 'true' and open1['cardExp'] == 'true' and open1['li'] == 4, {'before': c0, 'after': c1, 'open': open1})
+    open1 = pg.evaluate("()=>{const c=document.querySelector('#ntList .nt-card'); const b=c.querySelector('.nt-open'); const m=c.querySelector('.nt-more'); return {open:c.classList.contains('is-open'), exp:b.getAttribute('aria-expanded'), moreExp:m.getAttribute('aria-expanded'), li:c.querySelectorAll('.nt-pts li').length};}")
+    ok('B2 390 제목 버튼(.nt-open)에서 Enter — 펼침 + 초점이 같은 제목 버튼에 유지(수정 전 BODY) · aria-expanded true · 요점 4줄',
+       c0['inCard'] and c1['inCard'] and c1['tag'] == 'BUTTON' and 'nt-open' in (c1['cls'] or '') and open1['open'] and open1['exp'] == 'true' and open1['moreExp'] == 'true' and open1['li'] == 4, {'before': c0, 'after': c1, 'open': open1})
     pg.keyboard.press('Enter'); pg.wait_for_timeout(420)
     c2 = ae(pg)
-    closed = pg.evaluate("()=>{const c=document.querySelector('#ntList .nt-card'); return {open:c.classList.contains('is-open'), exp:c.querySelector('.nt-more').getAttribute('aria-expanded')};}")
-    ok('B3 390 다시 Enter — 접힘 + 초점 카드 유지', c2['inCard'] and c2['tag'] == 'ARTICLE' and (not closed['open']) and closed['exp'] == 'false', {'after': c2, 'closed': closed})
+    closed = pg.evaluate("()=>{const c=document.querySelector('#ntList .nt-card'); return {open:c.classList.contains('is-open'), exp:c.querySelector('.nt-open').getAttribute('aria-expanded')};}")
+    ok('B3 390 다시 Enter — 접힘 + 초점 제목 버튼 유지', c2['inCard'] and c2['tag'] == 'BUTTON' and (not closed['open']) and closed['exp'] == 'false', {'after': c2, 'closed': closed})
     pg.evaluate("()=>{const b=document.querySelector('#ntList .nt-card .nt-more'); if(b) b.focus();}")
     b0 = ae(pg)
     pg.keyboard.press('Enter'); pg.wait_for_timeout(420)

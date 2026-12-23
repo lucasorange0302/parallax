@@ -93,9 +93,9 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.238 (APP_PATCH 148 · RELEASE 39)',
-       "const APP_PATCH = '148'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '149'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-23.4', "var VERSION = '2026-12-23.4'" in sw)
+    ok('A2 캐시 2026-12-23.5', "var VERSION = '2026-12-23.5'" in sw)
     ok('A3 app.js 「오늘 밤」 추천 카드 — .target-item role/tabindex 제거 · 이름이 진짜 <button class="ti-open"> · keydown 은 안쪽 버튼을 넘김',
        "'<div class=\"target-item\" data-obj=\"' + esc(o.id) + '\">'" in app
        and '<div class="target-item" data-obj="\' + esc(o.id) + \'" role="button"' not in app
@@ -117,7 +117,7 @@ def part_a():
        and ".ti-open::after, .obj-open::after, .nc-open-btn::after { content: ''; position: absolute; inset: 0; }" in css
        and '.target-item .aim-btn, .obj-card .aim-btn, .news-card .nc-tr { position: relative; z-index: 1; }' in css
        and '.target-item:has(.ti-open:focus-visible), .obj-card:has(.obj-open:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }' in css
-       and css.rstrip().endswith('.news-card:has(.nc-open-btn:focus-visible) { outline: 2px solid var(--accent-2); outline-offset: 2px; }')
+       and css.rstrip().endswith('.nt-open:focus-visible { outline: none; }')
        and lm.rstrip().endswith('html[data-layout="mobile"] .live-field input[type="range"] { height: 44px; margin: -7px 0; }'), '')
     miss_new, old_hit = [], []
     srcs = {}
@@ -137,15 +137,15 @@ def part_a():
     ok('A9 숫자·조건 보존 — ' + ' · '.join(KEEP27[:8]),
        all(x in allsrc for x in KEEP27), [x for x in KEEP27 if x not in allsrc])
     ok('A10 README 첫 절이 2026-12-23 14시 v3.238',
-       readme.lstrip().startswith('## 2026-12-23 14시 대규모 업데이트 (44.90)') and '「v3.238」' in readme[:9000], readme[:70])
-    ok('A11 data-notices.js — v3.238 · 공지 210개 · 2026-12-23 생성 · 44.90',
+       readme.lstrip().startswith('## 2026-12-23 16시 대규모 업데이트 (44.91)') and '「v3.239」' in readme[:9000], readme[:70])
+    ok('A11 data-notices.js — v3.238 · 공지 211개 · 2026-12-23 생성 · 44.91',
        ntc.count('"v": "3.238"') == 1 and ntc.count('"v": "3.237"') == 1
-       and re.search(r'생성 2026-12-23 · 210개', ntc) is not None and ntc.count('"i": ') == 210
-       and '"n": "44.90"' in ntc, ntc.count('"i": '))
+       and re.search(r'생성 2026-12-23 · 211개', ntc) is not None and ntc.count('"i": ') == 211
+       and '"n": "44.91"' in ntc, ntc.count('"i": '))
     labels = []
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        labels.append('>PARALLAX v3.238</p>' in html)
+        labels.append('>PARALLAX v3.239</p>' in html)
     ok('A12 네 판 표기 v3.238', all(labels), labels)
     ok('A13 단일 파일판 — ti-open · obj-open · nc-open-btn · v3.238 CSS · 27차 문구 · APP_PATCH 148 · 판 v3.238',
        '<button class="ti-open" type="button" aria-label="' in single
@@ -153,7 +153,7 @@ def part_a():
        and '<button class="nc-title nc-open-btn" type="button"' in single
        and '.target-item:has(.ti-open:focus-visible), .obj-card:has(.obj-open:focus-visible)' in single
        and '집광력은 구경의 제곱, 분해능은 구경에 반비례합니다.' in single and '회절로 오히려 흐려집니다.' in single
-       and "APP_PATCH = '148'" in single and '>PARALLAX v3.238</p>' in single, '')
+       and "APP_PATCH = '149'" in single and '>PARALLAX v3.239</p>' in single, '')
     ok('A14 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
@@ -305,18 +305,21 @@ def part_cards(br, base):
     else:
         ok('B5 axe-core — 도구 없음(건너뜀)', False, str(AXE_PATH))
 
-    # B6 지켜진 것 — 공지 카드(article role=button) Enter 펼침 · 초점 카드 유지 (v3.212·v3.237 그대로)
+    # B6 v3.239 — 공지 카드 article role=button 제거 · 제목 버튼(.nt-open) Enter 펼침 + 초점 유지 (v3.238까지는 카드 article role=button)
     ctx, pg, errs = T.open_page(br, base, 'mobile.html', '#notices', viewport=(390, 844), mobile=True)
     pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
     pg.wait_for_timeout(1700)
-    nt = J(pg.evaluate("""()=>{ const c=document.querySelector('#ntList .nt-card'); const b=c.querySelector('.nt-more');
-      return JSON.stringify({tag:c.tagName, role:c.getAttribute('role'), tab:c.getAttribute('tabindex'), more:!!b, moreTab:b?b.getAttribute('tabindex'):null}); }"""))
-    pg.evaluate("()=>{ const c=document.querySelector('#ntList .nt-card'); c.scrollIntoView({block:'start', behavior:'instant'}); c.focus(); }")
+    nt = J(pg.evaluate("""()=>{ const cs=[...document.querySelectorAll('#ntList .nt-card')]; const c=cs[0]; const b=c.querySelector('.nt-open'); const m=c.querySelector('.nt-more');
+      return JSON.stringify({tag:c.tagName, role:c.getAttribute('role'), tab:c.getAttribute('tabindex'), n:cs.length,
+        roles:cs.filter(x=>x.getAttribute('role')).length, tabs:cs.filter(x=>x.getAttribute('tabindex')!==null).length,
+        opens:document.querySelectorAll('#ntList .nt-open').length, btag:b&&b.tagName, more:!!m, moreTab:m?m.getAttribute('tabindex'):null}); }"""))
+    pg.evaluate("()=>{ const c=document.querySelector('#ntList .nt-card'); c.scrollIntoView({block:'start', behavior:'instant'}); c.querySelector('.nt-open').focus(); }")
     pg.keyboard.press('Enter'); pg.wait_for_timeout(420)
-    nf = pg.evaluate("()=>{ const a=document.activeElement; const c=document.querySelector('#ntList .nt-card'); return {tag:a.tagName, inCard:!!(a.closest&&a.closest('.nt-card')), open:c.classList.contains('is-open')}; }")
-    ok('B6 지켜진 것 — 공지 카드 article role=button tabindex=0 · .nt-more 버튼 그대로 · Enter 펼침 + 초점 카드 유지',
-       nt['tag'] == 'ARTICLE' and nt['role'] == 'button' and nt['tab'] == '0' and nt['more'] and nt['moreTab'] is None
-       and nf['tag'] == 'ARTICLE' and nf['inCard'] and nf['open'] and not errs, {'nt': nt, 'nf': nf, 'errs': errs[:1]})
+    nf = pg.evaluate("()=>{ const a=document.activeElement; const c=document.querySelector('#ntList .nt-card'); return {tag:a.tagName, cls:String(a.className||''), inCard:!!(a.closest&&a.closest('.nt-card')), open:c.classList.contains('is-open')}; }")
+    ok('B6 v3.239 공지 카드 — article role 0·tabindex 0 · .nt-open = 카드 수 · .nt-more 그대로 · 제목 버튼 Enter 펼침 + 초점 유지',
+       nt['tag'] == 'ARTICLE' and nt['roles'] == 0 and nt['tabs'] == 0 and nt['n'] >= 200 and nt['opens'] == nt['n'] and nt['btag'] == 'BUTTON'
+       and nt['more'] and nt['moreTab'] is None
+       and nf['tag'] == 'BUTTON' and 'nt-open' in nf['cls'] and nf['inCard'] and nf['open'] and not errs, {'nt': nt, 'nf': nf, 'errs': errs[:1]})
     ctx.close()
 
 
