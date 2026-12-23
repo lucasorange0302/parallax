@@ -23,8 +23,13 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**(sky_photos·board_posts·board_comments) · 공개 게시판 시드 글 1(「공유 게시판을 열었습니다 — 이렇게 쓰면 좋아요」) · 공개 댓글 0 · sky_photos 0행 그대로(시드 글·시험 사진 삭제 없음).
 
 ### ⑤ ✅ 검증·배포
-- 새 검사 `tools/test_v3243.py` **29검사**(판·소스 11 · 실화면 비·눈 mock·추천 밤 stub 10 · 오늘 밤=달력 1 · 지켜진 것 7) — 로컬·Vercel·Pages 결과는 아래에서 채웁니다.
-- (검증 결과 기록 예정)
+- 새 검사 `tools/test_v3243.py` **29검사**(판·소스 11 · 실화면 비·눈 mock·추천 밤 stub 10 · 오늘 밤=달력 1 · 지켜진 것 7) — **로컬 29/29 · Vercel 29/29 · GitHub Pages 29/29**.
+- 회귀(로컬, 1개씩 순차): `test_v3224` **38/38** · `test_v3139` **74/74** · `test_v3212` **44/44** · `test_v3239` **25/25** · `audit_flows_1213` **30/30** · `audit_v3152` **문제 묶음 0개**. `test_v3242` **28/32**(4건 — B3·B4·B5·D7 이 열려 있는 Open-Meteo 실예보에 의존) · `test_v3241`·`test_v3240` 은 실예보 미수신으로 중간 중단(각 A 12/12 통과) — 이 회차 로컬 브라우저에서 Open-Meteo 가 **HTTP 429 Daily API request limit exceeded** 를 돌려주어 예보가 「예보 연결 실패」가 된 환경 조건입니다(같은 회차 실서버 C1 은 「맑은 하늘 가정」 가지로 일치 확인). 그 밖의 옛 회차(`test_v3200`~`test_v3238` 등)는 재실행하지 못했습니다 — 기대값은 버전·캐시·공지·README·CSS 끝만 일괄 갱신.
+- 기대값 이동: `test_v3200`~`test_v3242`(APP_PATCH 153 · 캐시 `2026-12-24.0` · v3.243 · README 00시 · 공지 215개 · `"n": "44.95"` · `"i": ` 215 · 생성 2026-12-24 · 최종 확인일 2026.12.24 · CHECKED 2026-12-24 · CSS 끝 `body.red .bn-rain .cc-drop { fill: #ffb08a; }`).
+- 실서버: `test_v3243` **29/29**(Vercel)·**29/29**(GitHub Pages). C1 은 「지수 21=21점 · 달 100%=100% · 달이 밤새 떠 있음(「달 없는 시간 거의 없음」) · 맑은 하늘 가정(예보 연결 실패 — Open-Meteo 429)」 일치.
+- `sw.js` `2026-12-24.0` · 앱 `v3.243`(APP_PATCH 153) · 공지 215개 · 코드 커밋 **`6a6261d`** · Vercel·GitHub Pages **HTTP 200 + v3.243 + `2026-12-24.0`** · 핵심 21파일 해시 세 곳 동일(`screenshots/v3243/hashes.json`) — app.js `502585ca3ce7` · styles.css `f21fc4466a8d` · sw.js `067009bf22c9` · index.html `287e0fc0fb94` · mobile.html `de82ee5dc2f5` · desktop.html `889d252b9a66` · data-notices.js `0ec40c8035d6` · data.js `f36e3e6fe00a` · learn.js `08075f43b3d4` · 패럴랙스지도.html `a2e10a7a0b2c` · layout-mobile.css `d797108a3cef` · records.js `344466a00f2a` · space-ui.js `f785c17d1a85`.
+- 스크린샷 `/workspace/screenshots/v3243/`: `vercel_card_390.png`(요약 카드 근거 배지 💧 1.1mm · 15%) · `vercel_card_cloud_390.png`(사이드 구름 값 💧 15% 1.1mm) · `vercel_cloud_panel_390.png`(구름 패널 비·눈 예보) · `vercel_best_nights_390.png`(추천 밤 💧 비 가능) + `pages_*` 4장 + 로컬 `after_card_*`·`after_spots_*`·`before_spots_*` + 실측 json(`probe_before.json`·`overlap_before.json`·`axe_before.json`·`spots_after.json`·`hashes.json`) + 로그(`test_v3243_*.log`·`reg_*.log`·`probe_before_*.log`·`overlap_before.log`·`axe_before.log`·`spots_*.log`·`sites_after.log`·`hashes.log`).
+- 실서버 대표 스크린샷은 이 회차에 로컬 브라우저의 Open-Meteo 가 일일 한도(HTTP 429)라 비·눈 표시가 실제로 뜨지 않아, **Vercel·Pages 실서버 판에 비·눈 예보 응답만 mock 으로 넣어** v3.243 표시를 찍었습니다(서버 파일·버전은 실서버 것 그대로; mock 은 `api.open-meteo.com` 응답만).
 
 ## 2026-12-23 22시 대규모 업데이트 (44.94) — 💧 구름 패널 비·눈 표시 정리 — 글꼴 폴백 4.8px 💧·☔ → 인라인 SVG 물방울(.cc-drop) · 360 범례 「강수량)」 외톨이 줄 83.7→65.3px · ✍ 안내 문구 31차 다듬기 — 용어사전 29줄 2,113 → 1,949자(7.8%↓) · 명소 URL 33/34(404 0 · 합천 황매산 연결 끊김) · Supabase 0/0/0 — 캐시 `2026-12-23.8` · 검사 32개 — 「v3.242」
 
