@@ -8829,3 +8829,22 @@ a.sg-link::after, a.cp-link::after { height: 44px; }
 .cc-sc-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 body.red .cc-sc-all::before { background: rgba(255, 106, 61, .10); }
 .cc-pick-h { color: var(--accent); font-weight: 800; }
+
+/* =========================================================================
+   v3.242 — 22시 대규모 업데이트
+   ① 구름 패널 비·눈 표시 정리 — 글꼴 이모지(💧·☔)가 폴백 글꼴에서 폭 4.8px 글리프로
+      잦아들어 읽히지 않던 것을(360·390·768·1024·1280 실측) 인라인 SVG 물방울(.cc-drop)로.
+      범례(.cc-lg-rain) · 비·눈 예보 줄(.cc-rainline) · 비 오는 시각 숫자(.cc-wet).
+   ② 360 범례 「비·눈 (파란 기둥 = 강수량)」이 한 열(153px)에 넘쳐 「강수량)」만 둘째 줄로
+      떨어지던 것 → 모바일에서 비·눈 칸이 두 열을 다 써 한 줄로(범례 높이 83.7 → 65.3px).
+   ========================================================================= */
+.cc-drop { display: inline-block; width: 8.5px; height: 12px; margin-right: 5px; vertical-align: -2.4px; fill: #86aefc; }
+body.red .cc-drop { fill: #ff9a6e; }
+.cc-rainline .cc-drop { margin-right: 4px; vertical-align: -1.6px; fill: #9cc6ff; }
+.cc-rainline.is-dry .cc-drop { fill: var(--faint); }
+body.red .cc-rainline .cc-drop { fill: #ffb08a; }
+body.red .cc-rainline.is-dry .cc-drop { fill: #ffb08a; opacity: .72; }
+.cc-wet { display: inline-block; margin-left: 1px; line-height: 1; vertical-align: -1.2px; }
+.cc-wet .cc-drop { width: 7px; height: 9.8px; margin: 0; vertical-align: 0; }
+.cloud-pill .cc-drop { width: 7px; height: 10px; margin: 0 0 0 3px; vertical-align: -1px; }
+html[data-layout="mobile"] .cloud-legend .cc-lg-rain { grid-column: 1 / -1; }

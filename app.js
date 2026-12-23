@@ -868,6 +868,10 @@
   let wxSeq = 0;
   /* v3.166 — Open-Meteo 는 데이터가 CC BY 4.0 이라 값이 보이는 자리에 출처 링크를 둡니다. */
   const OM_LINK = '<a class="src-link" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="Open-Meteo — CC BY 4.0">Open-Meteo</a>';
+  /* v3.242 — 구름 패널의 비·눈 표시. 글꼴 이모지(💧·☔)는 일부 기기의 글꼴 폴백에서 4.8px 글리프로
+     잦아들어 읽히지 않았습니다(360 실측). 어디서나 또렷한 인라인 SVG 물방울로 바꾸고, 뜻은
+     옆 글자(비·눈 · 강수 예보)가 나릅니다 — 장식이라 aria-hidden. */
+  const CC_DROP = '<svg class="cc-drop" viewBox="0 0 10 14" aria-hidden="true" focusable="false"><path d="M5 .9C5 .9 1.3 6 1.3 8.9a3.7 3.7 0 0 0 7.4 0C8.7 6 5 .9 5 .9Z"/></svg>';
 
   function kstClock(ts) {
     const d = new Date(ts + 9 * 3600000);
@@ -991,7 +995,7 @@
         '<span class="cc-val">' + (v == null ? '–' : v) + '</span>' +
         '<div class="cc-bar"><i style="height:' + hPct + '%"></i>' +
         (mm > 0 ? '<b class="cc-rain" style="height:' + rainPct + '%"></b>' : '') + '</div>' +
-        '<span class="cc-h">' + hh(s.hour) + (wet ? '<i class="cc-wet" aria-hidden="true">💧</i>' : '') + '</span>' +
+        '<span class="cc-h">' + hh(s.hour) + (wet ? '<i class="cc-wet" aria-hidden="true">' + CC_DROP + '</i>' : '') + '</span>' +
         '</div>';
     });
     html += '</div>';
@@ -1039,15 +1043,16 @@
     }
 
     const wetSlots = wx.series.filter(function (s) { return (s.mm || 0) > 0 || (s.prob || 0) >= 60; });
+    /* v3.242 — ☔ 이모지 대신 같은 물방울 SVG. .cc-rainline 은 flex 라 아이콘과 글자를 한 span 에 묶습니다. */
     if (wetSlots.length) {
-      html += '<p class="cc-rainline">☔ 비·눈 예보 ' + wetSlots.map(function (s) {
+      html += '<p class="cc-rainline"><span>' + CC_DROP + '비·눈 예보 ' + wetSlots.map(function (s) {
         return hh(s.hour) + '시 ' + ((s.mm || 0) > 0 ? nf(s.mm, 1) + 'mm' : '') +
           (s.prob != null ? ' ' + Math.round(s.prob) + '%' : '');
-      }).join(' · ') + '</p>';
+      }).join(' · ') + '</span></p>';
     } else {
-      html += '<p class="cc-rainline is-dry">☔ 강수 예보 없음' +
+      html += '<p class="cc-rainline is-dry"><span>' + CC_DROP + '강수 예보 없음' +
         (bHour == null && rainAgg && rainAgg.prob != null
-          ? ' · 밤 평균 강수확률 ' + Math.round(rainAgg.prob) + '%' : '') + '</p>';
+          ? ' · 밤 평균 강수확률 ' + Math.round(rainAgg.prob) + '%' : '') + '</span></p>';
     }
     /* v3.138 — 추천 한 줄도 구름만이 아니라 **관측 지수**로 고릅니다(달·Bortle 까지 섬). */
     if (showScore) {
@@ -1122,7 +1127,9 @@
 
     const shown = shownCloud == null ? '—' : Math.round(shownCloud) + '%';
     if (pill) {
-      pill.textContent = shown + ' · ' + SkyWeather.labelOf(shownCloud) + (wetSlots.length ? ' · ☔' : '');
+      /* v3.242 — 비·눈이 있는 밤의 알약 끝 ☔ 이모지 → 같은 물방울 SVG. */
+      pill.innerHTML = esc(shown + ' · ' + SkyWeather.labelOf(shownCloud)) +
+        (wetSlots.length ? '<span class="cc-pill-drop">' + CC_DROP + '</span>' : '');
       pill.className = 'cloud-pill ' + cloudClass(shownCloud);
       pill.title = bHour == null ? '그 밤(어두운 시간) 평균 구름 — 관측 지수에 반영된 값과 같습니다'
         : '고른 시각(' + hh(bHour) + '시) 한 시간 구름 — 관측 지수에 반영된 값과 같습니다';
@@ -10816,7 +10823,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '151';
+  const APP_PATCH = '152';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
