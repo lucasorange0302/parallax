@@ -22,7 +22,15 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**(sky_photos·board_posts·board_comments) · 공개 게시판 시드 글 1(「공유 게시판을 열었습니다 — 이렇게 쓰면 좋아요」) · 공개 댓글 0 · sky_photos 0행 그대로(시드 글·시험 사진 삭제 없음).
 
 ### ⑤ ✅ 검증·배포
-- (검증 기록은 작업 뒤 채웁니다)
+- 새 검사 `tools/test_v3246.py` **25검사**(판·소스 13 · HTTP 1 · 실화면 10 · 오늘 밤=달력 1) — **로컬 25/25 · Vercel 25/25 · GitHub Pages 25/25**.
+- 실측: 390 뉴스 상세 「같은 곳의 다른 소식」 3행 [76, 44, 76](한 줄 행 37→44 · 두 줄 행 76) · 1280 3행 [44, 44, 44](37→44) · 행을 누르면 그 소식 상세로 전환 · 390 떠다니는 우주 쿠키 보이는 원 40×40px 유지 · `::after` 44×44px(`inset: -3px`) · 누름 면 세로 46px · ±19px 4방향 · `is-text`·`is-title` 에서 `pointer-events: none`(아래 글자·버튼 그대로 누름) · 390·1280 20화면 넘침 0 · 콘솔 0 · 390 레드라이트 5화면 넘침 0 · axe 390 `meta-viewport` 1 / 1280 0 · 34차 새 오개념 문장 화면 확인.
+- 회귀(로컬, 1개씩 순차): `test_v3245` **27/27** · `test_v3244` **24/24** · `test_v3239` **25/25** · `test_v3224` **38/38** · `test_v3139` **74/74** · `test_v3212` **44/44** · `audit_flows_1213` **30/30** · `audit_v3152` **문제 묶음 0개** · `test_v3243` **29/29** · `test_v3235` **31/31**(A5 기대값 갱신 후).
+- 기대값 이동: `test_v3139`·`test_v3200`~`test_v3245`(APP_PATCH 156 · 캐시 `2026-12-24.3` · v3.246 · README 03시 · 공지 218개 `\"n\": \"44.98\"` · `\"i\": ` 218) · `test_v3235` A5 `news.js` 제목 버튼 기대값(v3.238 이후 실제 마크업).
+- 「오늘 밤」 카드 = 달력 오늘 칸(22시) — 로컬·Vercel·GitHub Pages 모두 **지수 10=10점 · 달 100%=100% · 구름 67% · 구름 많음** · 달이 밤새 떠 있음(이번 회차 Open-Meteo 실예보 수신 — 429 없음).
+- 겹침 스캔(390·1280 × 20화면, v3.245 실서버): 390 6(달력 4 · 명소 1 · 설명서 1 — 인라인 `<b>` 줄 상자 계측 한계) / 1280 0 → 수정 후 동일(새 겹침 0).
+- 수정 전 v3.245 실서버 점검: 20화면 × 5기기 넘침 0 · 콘솔/JS 오류 0 · 11px 미만 글자 0 · 대비 AA 미달 2(`.btn-primary` 버튼 그라디언트 — 기준 제외) · 깨진 그림 0(외부 뉴스 `.nc-img` onerror 숨김 2·3건 제외) · axe-core 20노드(`meta-viewport` 20 고정). 전역 44px 미만 누름 표적 탐색에서 **뉴스 상세 「같은 곳의 다른 소식」 행(37px)** 과 **떠다니는 우주 쿠키(40px)** 를 찾았습니다.
+- `sw.js` `2026-12-24.3` · 앱 `v3.246`(APP_PATCH 156) · 공지 218개 · 코드 커밋 **`ffc14aa`** · 후속 **`a737c06`**(쿠키 `::after` `inset: -3px` 로 회전 시 중심 어긋남 제거) · Vercel·GitHub Pages **HTTP 200 + v3.246 + `2026-12-24.3` + `/api/ask` 404** · 핵심 21파일 해시 세 곳 동일(`screenshots/v3246/hashes.json`) — app.js `26520b878bc4` · styles.css `a12e5d3e70bc` · sw.js `ee9d9af46539` · index.html `46b4d9702127` · mobile.html `d1dfbf246136` · desktop.html `97cefa6e8b47` · data-notices.js `3ed3c3433f55` · learn-qna.js `e07a57e74bc1` · 패럴랙스지도.html `ffed91e13a5a` · space-ui.js `834347e4ec0e`.
+- 스크린샷 `/workspace/screenshots/v3246/`: `vercel_news_rel_390.png`(390 뉴스 상세 — 같은 곳의 다른 소식 행 44px) · `vercel_news_rel_1280.png`(1280 뉴스 상세) · `vercel_cookie_1280.png`(1280 「오늘 밤」 — 떠다니는 우주 쿠키) · `vercel_qa_mis_390.png`(390 학습관 Q&A 올베르스 — 34차 새 오개념 문장) + `pages_*` 4장 + 로컬 실측(`measure_after.json`, 실서버 `probe_before.json`·`axe_before.json`·`overlap_before.json`·`targets_strict_before.json`·`survey_before.json`) + 로그(`test_v3246_*.log`·`reg_*.log`·`sites_before.log`·`hashes.log`).
 
 ## 2026-12-24 02시 대규모 업데이트 (44.97) — 🔢 실험실 「등급 · 거리」 한 줄 칸이 데스크톱에서 입력칸 26px 로 눌리던 결함 해소(26 → 150px) · 🎯 시야 시뮬레이터 `.seg-btn` 36~40 → 44px 손끝 표적(5기기) · ✍ 안내 문구 33차 다듬기(학습 Q&A 12줄 1,254 → 1,112자, 11.3%↓) · 명소 URL 33/34(404 0 · 합천 황매산 연결 끊김) · Supabase 0/0/0 — 캐시 `2026-12-24.2` · 검사 27개 — 「v3.245」
 
