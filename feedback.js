@@ -165,7 +165,7 @@
     if (FB.busy) return;
     var p = payload();
     if (p.message.length < 5) {
-      setStatus('error', '내용을 5자 이상 적어 주세요. 어떤 화면에서 무엇이 불편했는지 적어 주시면 큰 도움이 됩니다.');
+      setStatus('error', '내용을 5자 이상 적어 주세요. 어느 화면에서 무엇이 불편했는지 적어 주시면 도움이 됩니다.');
       var ta = $('#fbText');
       if (ta) { ta.classList.add('is-invalid'); ta.focus(); }
       return;

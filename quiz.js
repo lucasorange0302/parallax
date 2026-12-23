@@ -1066,10 +1066,10 @@
     var n = normNick(s);
     var i;
     for (i = 0; i < BAD_WORDS.length; i++) {
-      if (n.indexOf(BAD_WORDS[i]) >= 0) return { ok: false, msg: '쓸 수 없는 표현이 들어 있습니다. 다른 닉네임으로 해 주세요.' };
+      if (n.indexOf(BAD_WORDS[i]) >= 0) return { ok: false, msg: '쓸 수 없는 표현이 있습니다. 다른 닉네임으로 해 주세요.' };
     }
     for (i = 0; i < BAD_JAMO.length; i++) {
-      if (n.indexOf(BAD_JAMO[i]) >= 0) return { ok: false, msg: '쓸 수 없는 표현이 들어 있습니다. 다른 닉네임으로 해 주세요.' };
+      if (n.indexOf(BAD_JAMO[i]) >= 0) return { ok: false, msg: '쓸 수 없는 표현이 있습니다. 다른 닉네임으로 해 주세요.' };
     }
     for (i = 0; i < RESERVED.length; i++) {
       if (n.indexOf(RESERVED[i]) >= 0) return { ok: false, msg: '운영자·공식 이름처럼 보이는 닉네임은 쓸 수 없습니다.' };

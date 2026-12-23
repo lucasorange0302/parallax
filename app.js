@@ -719,7 +719,7 @@
       tierEl.textContent = tier.name;
       tierEl.className = 'score-tier ' + tier.key;
       tierEl.title = '점수 ' + score + '점 — ' + scoreLabel +
-        ' · 밤하늘 달력과 같은 네 단계(80 이상 최상 · 60–79 양호 · 40–59 보통 · 39 이하 어려움)입니다.';
+        ' · 밤하늘 달력과 같은 네 단계(80 이상 최상 · 60–79 양호 · 40–59 보통 · 39 이하 어려움).';
     }
 
     /* v3.215 — 낭독기 알림은 사용자가 밤을 바꿀 때만. 분 단위 시계(지금)·타임랩스 재생은
@@ -776,7 +776,7 @@
         return '<span class="sb-it">' + (i ? '<i aria-hidden="true">·</i>' : '') + h + '</span>';
       }).join('');
       basis.title = (c.cloud != null
-        ? bWord + ' 구름 ' + Math.round(c.cloud) + '%는 관측 지수에 가장 크게 반영됩니다(85% 이상은 관측이 어렵습니다). 강수량·강수확률이 높으면 추가로 감점합니다.'
+        ? bWord + ' 구름 ' + Math.round(c.cloud) + '%가 관측 지수에 가장 크게 반영됩니다(85% 이상은 어렵습니다). 강수량·강수확률이 높으면 더 감점합니다.'
         : '구름 예보가 없어 맑은 하늘(구름 0%)을 가정했습니다.')
         + (bHour == null
           ? ' — 그 밤(어두운 시간) 평균 기준입니다.'
@@ -1013,7 +1013,7 @@
         const on = hiFrom != null && x.abs >= hiFrom && x.abs <= hiTo;
         const here = pickAbs != null && x.abs === pickAbs;
         const tip = hh(x.hour) + '시 ' + (x.score == null
-          ? '아직 밝아서(박명·낮) 그 한 시간의 절반이 어둡지 않아 관측 지수를 내지 않습니다'
+          ? '아직 밝아(박명·낮) 그 한 시간의 절반이 어둡지 않아 관측 지수를 내지 않습니다'
           : '관측 지수 ' + x.score + '점(' + x.tierName + ')' +
             (x.cloud == null ? ' · 구름 정보 없음' : ' · 구름 ' + Math.round(x.cloud) + '%') +
             (x.moon === 'down' ? ' · 달 없음' : x.moon === 'up' ? ' · 달 떠 있음' : ' · 달 일부 떠 있음') +
@@ -5377,7 +5377,7 @@
       starConName = scon ? scon.name : '';
       sub = '항성' + (scon ? ' · ' + scon.name : '') + ' · 적경 ' + fmtRA(raH) + ' · 적위 ' + fmtDec(decD) +
         ' · 등급 ' + (mag > 0 ? '+' : '') + nf(mag, 2);
-      note = (scon ? scon.name + '의 별입니다. ' : '') + '겉보기 등급은 지구에서 본 밝기입니다. 실제 광도는 거리에 따라 크게 달라집니다 — 등급·거리 계산기에서 확인해 보세요.';
+      note = (scon ? scon.name + '의 별입니다. ' : '') + '겉보기 등급은 지구에서 본 밝기, 실제 광도는 거리에 따라 크게 달라집니다 — 등급·거리 계산기에서 확인하세요.';
     } else if (kind === 'dso') {
       const o = D.catalog.find(function (x) { return x.id === key; });
       if (!o) return null;
@@ -7096,7 +7096,7 @@
     return {
       kind: 'aim', key: 'aim', name: aim.name || '찾은 천체',
       sub: '찾은 천체 · 적경 ' + fmtRA(aim.raH) + ' · 적위 ' + fmtDec(aim.decD) + (wide ? ' · ' + wideLabel(wide) : ''),
-      note: '도감 목록에서 찾은 천체입니다. 기본 성도에는 아주 어두워 점으로 그리지 않고, 찾은 자리에 🎯 마커로 표시합니다. 사진은 NASA SkyView 실제 하늘 사진입니다.',
+      note: '도감에서 찾은 천체입니다. 기본 성도엔 아주 어두워 점을 찍지 않고, 찾은 자리에 🎯 마커로 표시합니다. 사진은 NASA SkyView 실제 하늘 사진입니다.',
       objId: null, wideId: wide ? wide.i : null,
       mag: null, raH: aim.raH, decD: aim.decD, alt: hor.alt, az: hor.az, ni: ni
     };
@@ -10795,7 +10795,7 @@
   /* v3.229 — 11시 대규모 업데이트: 관측 로그 시상·투명도 1~5 눈금 첫·끝(1·5)의 44×44 누름 면을 칸 안으로
      가둬 옆 칸 눈금과의 16px 겹침(768·1024·1280) 해소 · 키보드 초점 표시(라이브 방위·고도·시야 등) ·
      안내 문구 18차 다듬기(16줄 1,121 → 963자, 14.1%↓). */
-  const APP_PATCH = '145';
+  const APP_PATCH = '146';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -11419,13 +11419,13 @@
       /* v3.99 — 타일에서 온 Gaia 별은 이름이 곧 「Gaia DR4 <id>」 라서, 예전에는 HYG 이름 있는 별로
          잘못 적혔습니다. 합성 이름이면 이름 없는 별로 봅니다. */
       note: hit.name && !(isGaia && hit.name === gaiaName(hit))
-        ? 'Gaia ' + rel + ' / HYG 원본 카탈로그의 이름 있는 별입니다. 확장 성도·Gaia는 퀴즈와 기본 도감(2,589종)에 섞이지 않습니다.'
+        ? 'Gaia ' + rel + ' / HYG 원본 카탈로그의 이름 있는 별입니다. 확장 성도·Gaia는 퀴즈와 기본 도감(2,589종)에 나오지 않습니다.'
         : (isGaia
           ? (isTile
             ? 'Gaia DR4 12~15등 전천 타일에서 바로 꺼낸 별입니다. 확대하면 네트워크 없이 0초로 그려집니다.'
             : (rel === 'DR4'
-              ? 'Gaia DR4에서 방금 받아 온 별입니다. 1.2° 이하 초고배율에서 지금 본 시야의 중심 구역을 실시간으로 조회한 결과입니다.'
-              : 'Gaia DR3에서 방금 받아 온 별입니다 — DR4가 응답하지 않아 서버가 DR3 카탈로그로 답했습니다. 1.2° 이하 초고배율에서 지금 본 시야의 중심 구역을 실시간으로 조회한 결과입니다.'))
+              ? 'Gaia DR4에서 방금 받아 온 별입니다. 1.2° 이하 초고배율에서 지금 시야 중심 구역을 실시간으로 조회한 결과입니다.'
+              : 'Gaia DR3에서 방금 받아 온 별입니다 — DR4가 응답하지 않아 서버가 DR3 카탈로그로 답했습니다. 1.2° 이하 초고배율에서 지금 시야 중심 구역을 실시간으로 조회한 결과입니다.'))
           : 'HYG 원본 카탈로그의 5~12등급 별입니다. 화면에 걸치는 타일만 받아 그립니다.'),
       mag: hit.mag, raH: raH, decD: decD, alt: hor.alt, az: hor.az, ni: ni,
       deep: true,
@@ -15334,7 +15334,7 @@
       '<div class="bwshare-card" role="document">' +
         '<button type="button" class="bwshare-close" data-share-close aria-label="닫기">✕</button>' +
         '<h3 class="bwshare-t">패럴랙스 공유하기</h3>' +
-        '<p class="bwshare-sub">링크를 보내거나, 아래 QR을 그대로 보여 주세요.</p>' +
+        '<p class="bwshare-sub">링크를 보내거나, 아래 QR을 보여 주세요.</p>' +
         '<div class="bwshare-qr" data-share-qr>' + qrSvgMarkup(232) + '</div>' +
         '<p class="bwshare-url">' + QR_URL + '</p>' +
         '<p class="bwshare-ver" data-app-version>' + appVersionLabel() + '</p>' +
@@ -15738,9 +15738,9 @@
       const lab = $('#geoLabel');
       if (lab) lab.textContent = active ? '내 위치 · 자동' : '내 위치';
       if (permState === 'denied') {
-        b.title = '브라우저가 이 사이트의 위치를 막고 있습니다 — 주소창의 사이트 설정에서 위치를 허용해 주세요.';
+        b.title = '브라우저가 위치를 막고 있습니다 — 주소창의 사이트 설정에서 위치를 허용해 주세요.';
       } else if (active) {
-        b.title = '위치 권한이 허용되어 있습니다 — 패럴랙스를 열 때마다 조용히 현재 위치로 갱신합니다. 누르면 지금 위치로 다시 잡습니다.';
+        b.title = '위치 권한이 허용되어 있습니다 — 앱을 열 때마다 조용히 현재 위치로 갱신합니다. 누르면 다시 잡습니다.';
       } else {
         b.title = '위치를 허용하면 현재 위치로 계산하고, 다음부터는 앱을 열 때마다 자동으로 갱신합니다. (아이폰은 「허용」을 고르세요 — 「한 번 허용」은 다시 묻습니다)';
       }
@@ -16015,8 +16015,8 @@
         refreshPresetAfterSiteChange();
         refreshDeclination(prevDecl);
         toast(near
-          ? near.prov.short + ' ' + near.dist.name + ' 근처로 잡았습니다. 앞으로 앱을 열 때마다 자동으로 갱신합니다.'
-          : '현재 위치로 계산했습니다. 앞으로 앱을 열 때마다 자동으로 갱신합니다.');
+          ? near.prov.short + ' ' + near.dist.name + ' 근처로 잡았습니다. 앞으로 앱을 열 때마다 자동 갱신합니다.'
+          : '현재 위치로 계산했습니다. 앞으로 앱을 열 때마다 자동 갱신합니다.');
       }, function (err) {
         if (err && err.code === 1) Geo.off();   // v3.100 — 거부되면 자동 추적을 내립니다
         toast('위치를 가져오지 못했습니다(' + (err && err.code === 1 ? '권한 거부' : '시간 초과') + '). 위경도를 직접 입력하거나 관측지를 고르세요.');
@@ -16482,7 +16482,7 @@
       stat('중심 적경', fmtRA(con.raH), '별자리 중심의 가로 좌표(24시간 = 360°).') +
       stat('중심 적위', fmtDec(con.decD), '별자리 중심의 세로 좌표. +90°가 북극성 방향입니다.') +
       stat('잘 보이는 때', con.bestMonth + '월 · ' + con.season) +
-      stat('지금 하늘', altTxt, '선택한 관측지·시각 기준입니다. 시간 조정 카드로 바꿀 수 있습니다.') +
+      stat('지금 하늘', altTxt, '선택한 관측지·시각 기준입니다. 시간 조정 카드에서 바꿉니다.') +
       '</div>' +
       '<div class="md-now"><span>연결선 ' + con.lines.length + '구간</span>' +
       '<span>오늘 밤 최고: ' + (ni.neverUp ? '지평선 위로 안 오름' : nf(ni.maxAlt, 0) + '° (' + A.fmtClock(ni.maxJd) + ')') + '</span>' +
@@ -16491,7 +16491,7 @@
         /* v3.140 — 서양 IAU 별자리 ↔ 동양 천상열차 유래 (같은 토글 상태를 공유)
            v3.142 — 88별자리 모두에 그리스·로마 신화와 이름 붙인 유래(data-west-myths.js)를 붙였습니다. */
         const wm = westMyth(con.abbr);
-        const west = 'IAU 88별자리는 1922년 국제천문연맹이 하늘을 88구역으로 나눠 정한 것입니다. ' + con.desc +
+        const west = 'IAU 88별자리는 1922년 국제천문연맹이 하늘을 88구역으로 나눈 것입니다. ' + con.desc +
           (wm ? ' ' + wm : '');
         const east = (window.Eastern && Eastern.ready())
           ? Eastern.originForWest(con.abbr, con.raH * 15, con.decD) : '';

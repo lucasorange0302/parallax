@@ -132,7 +132,7 @@ window.ShareBoard = (function () {
     }).catch(function () {
       B.busy = false;
       paintMore();
-      if (!B.rows.length) paintError('지금은 게시판을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.');
+      if (!B.rows.length) paintError('게시판을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.');
       else toast('글을 더 불러오지 못했습니다.');
     });
   }

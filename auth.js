@@ -157,7 +157,7 @@ window.SkyAuth = (function () {
     if (/signups? not allowed|signup is disabled|email signups are disabled/.test(raw)) return '지금은 이메일 회원가입이 잠겨 있습니다. 잠시 뒤 다시 시도해 주세요.';
     if (/rate limit|too many requests|over_email_send_rate_limit|for security purposes/.test(raw)) return '요청이 너무 잦습니다. 잠시(1분) 뒤 다시 시도해 주세요.';
     if (/captcha/.test(raw)) return '잠시 뒤 다시 시도해 주세요. (보안 확인이 필요합니다)';
-    return '지금 처리하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+    return '지금 처리하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.';
   }
 
   /* --------------------------------------------------------------- 세션 */

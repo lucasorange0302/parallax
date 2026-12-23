@@ -8740,3 +8740,17 @@ a.sg-link::after, a.cp-link::after { height: 44px; }
   .cat-panel, .lab-panel.is-active { animation: none; }
 }
 .top3-note, .lu-title, .nc-title, .result-note, .mn-desc, .ms-meta, .b-targets, .decl-meta, .ladder-targets { text-wrap: balance; }
+
+/* =========================================================================
+   v3.236 — 07시 대규모 업데이트
+   ① 뉴스 상세 창 상단 메타 줄(.nd-meta)이 닫기(×) 버튼 아래로 들어가던 것 —
+      오른쪽 여백 46px 로 비켜 날짜·시각이 버튼과 겹치지 않게 합니다.
+      실측(v3.235 실서버, 390): 「1시간 전 · 2026.12.23 06:09」가 38.4×9px 겹침.
+   ② 같은 결의 모달·시트 첫 글자 겹침 정리 —
+      내가 찍은 하늘 올리기 폼 제목·안내(.ms-form-card h3 · .ms-form-lead)
+      28.9×1.2px(390) → 오른쪽 여백 46px · 공유 카드 안내(.bwshare-sub)
+      10.1×3.8px → 좌우 여백 14px + 짧은 문구.
+   ========================================================================== */
+.nd-meta { padding-right: 46px; }
+.ms-form-card h3, .ms-form-lead { padding-right: 46px; }
+.bwshare-sub { padding: 0 14px; }

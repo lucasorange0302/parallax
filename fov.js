@@ -15,7 +15,7 @@ window.FovGuide = (function () {
   var DEG = Math.PI / 180;
 
   var PRESETS = [
-    { id: 'eye', name: '맨눈', w: 60, h: 60, shape: 'circle', note: '두 눈으로 보는 전체 시야는 약 60°. 가운데 선명하게 읽히는 범위는 20~30°입니다.' },
+    { id: 'eye', name: '맨눈', w: 60, h: 60, shape: 'circle', note: '두 눈 전체 시야는 약 60°. 가운데 선명한 범위는 20~30°입니다.' },
     { id: 'bino', name: '10×50 쌍안경', w: 6.5, h: 6.5, shape: 'circle', note: '보급형 10×50 쌍안경의 실제 시야는 6~7°. 달·플레이아데스·은하수 흐름을 담기 좋습니다.', calc: { mode: 'scope', focal: 500, eyepiece: 25, afov: 65 } },
     { id: 'ref70', name: '입문 굴절 70/700 + 25mm', w: 1.79, h: 1.79, shape: 'circle', note: '700÷25 = 28배, 겉보기시야 50° → 실제 1.79°. 달 전체가 딱 들어갑니다.', calc: { mode: 'scope', focal: 700, eyepiece: 25, afov: 50 } },
     { id: 'dob8', name: '8인치 돕소니언 + 10mm', w: 0.65, h: 0.65, shape: 'circle', note: '1200÷10 = 120배, 광시야 아이피스 78° → 0.65°. 목성 원반과 위성 4개가 한 시야에 들어갑니다.', calc: { mode: 'scope', focal: 1200, eyepiece: 10, afov: 78 } },

@@ -2245,7 +2245,7 @@
         // 주소를 확인하지 않으면 'not-a-url' 같은 입력이 이 사이트 주소로 요청되어
         // API 키가 엉뚱한 곳으로 전송될 수 있습니다.
         if (!/^https?:\/\/[^\s]+$/i.test(url)) {
-          reject(new Error('연결 주소가 올바르지 않습니다. http:// 또는 https://로 시작하는 주소를 넣어 주세요'));
+          reject(new Error('연결 주소가 올바르지 않습니다. http:// 또는 https://로 시작하는 주소를 넣으세요'));
           return;
         }
         if (location.protocol === 'https:' && url.indexOf('http://') === 0) {
