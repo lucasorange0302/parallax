@@ -163,7 +163,7 @@ window.KrMap = (function () {
           return (i ? 'L' : 'M') + nf(q.x, 1) + ' ' + nf(q.y, 1);
         }).join(' ') + 'Z';
       }).join(' ');
-      out.push('<path class="kr-prov" data-krprov="' + p.code + '" d="' + d + '"/>');
+      out.push('<path class="kr-prov" data-krprov="' + p.code + '" aria-hidden="true" d="' + d + '"/>');
     });
     /* 독도 — 점 + 이름표(자료에 없는 섬이라 따로) */
     out.push('<g class="kr-dokdo"><circle cx="' + DOKDO.x + '" cy="' + DOKDO.y + '" r="1.8"/>' +
@@ -416,10 +416,7 @@ window.KrMap = (function () {
       var t = sc ? tierOf(sc.score).key : 't0';
       p.setAttribute('class', 'kr-prov ' + (sc ? 'kr-' + t : 'kr-t0'));
       p.setAttribute('data-tier', t);
-      if (sc) {
-        var r = REGIONS.filter(function (x) { return x.code === p.getAttribute('data-krprov'); })[0];
-        p.setAttribute('aria-label', (r ? r.name + ' ' + r.city + ' — ' : '') + '관측 지수 ' + sc.score + '점(' + sc.tierName + ')');
-      }
+      /* 시·도 면(path)은 화면 읽기에서 건너뜁니다(aria-hidden) — 같은 정보를 지역 마커가 이름·점수로 읽습니다. */
     });
   }
 

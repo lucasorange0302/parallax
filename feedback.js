@@ -71,10 +71,10 @@
     d.innerHTML =
       '<div class="sd-backdrop" data-fb-close="1"></div>' +
       '<div class="sd-panel fb-panel">' +
-      '  <header class="sd-head">' +
+      '  <div class="sd-head">' +
       '    <div><p class="sd-eyebrow">패럴랙스 의견함</p><h3 id="fbTitle">💬 사용자 피드백</h3></div>' +
       '    <button class="sd-close" type="button" data-fb-close="1" aria-label="닫기">×</button>' +
-      '  </header>' +
+      '  </div>' +
       '  <div class="fb-body" id="fbBody">' +
       '    <p class="fb-intro">불편한 점이나 있었으면 하는 기능을 알려 주세요. 지금 보고 있는 화면이 함께 전달되어 더 정확히 살펴볼 수 있습니다.</p>' +
       '    <div class="chip-row fb-cats" role="group" aria-label="피드백 종류">' +

@@ -159,14 +159,14 @@
     d.innerHTML =
       '<div class="sd-backdrop" data-close="1"></div>' +
       '<div class="sd-panel ck-panel">' +
-      '  <header class="sd-head">' +
+      '  <div class="sd-head">' +
       '    <div><p class="sd-eyebrow">NASA · SpaceX · 태양계 · 심우주</p><h3 id="ckTitle">🍪 오늘의 우주 쿠키</h3></div>' +
       '    <button class="sd-close" data-close="1" aria-label="닫기">×</button>' +
-      '  </header>' +
+      '  </div>' +
       '  <div class="ck-body" id="ckBody"></div>' +
-      '  <footer class="sd-foot"><span id="ckFoot">출처는 각 쿠키에 표시됩니다 · 수집 2026-11-26</span>' +
+      '  <div class="sd-foot"><span id="ckFoot">출처는 각 쿠키에 표시됩니다 · 수집 2026-11-26</span>' +
       '    <button class="mini-btn" data-ck="float-off">🍪 떠다니는 쿠키 숨기기</button>' +
-      '    <button class="mini-btn" data-ck="all">전체 쿠키 모아보기</button></footer>' +
+      '    <button class="mini-btn" data-ck="all">전체 쿠키 모아보기</button></div>' +
       '</div>';
     document.body.appendChild(d);
 
@@ -1651,12 +1651,12 @@
     d.innerHTML =
       '<div class="sd-backdrop" data-close="1"></div>' +
       '<div class="sd-panel ai-panel">' +
-      '  <header class="sd-head">' +
+      '  <div class="sd-head">' +
       '    <div><p class="sd-eyebrow">이 사이트의 하늘 정보로 답합니다</p><h3 id="aiTitle">🤖 AI 천문 도우미</h3></div>' +
       '    <div class="ai-head-actions"><span class="ai-badge" id="aiBadge">기본 도우미</span>' +
       '    <button class="sd-icon" id="aiGear" aria-label="AI 연결 설정" aria-expanded="false" aria-controls="aiSettings">⚙️</button>' +
       '    <button class="sd-close" data-close="1" aria-label="닫기">×</button></div>' +
-      '  </header>' +
+      '  </div>' +
       '  <div class="ai-settings" id="aiSettings" hidden>' +
       '    <label class="field"><span class="field-label">제공자</span>' +
       '      <select id="aiProvider"><option value="local">기본 도우미 (키 필요 없음)</option><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option><option value="custom">OpenAI 호환 (Ollama 등)</option></select></label>' +

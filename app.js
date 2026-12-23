@@ -10795,7 +10795,11 @@
   /* v3.229 — 11시 대규모 업데이트: 관측 로그 시상·투명도 1~5 눈금 첫·끝(1·5)의 44×44 누름 면을 칸 안으로
      가둬 옆 칸 눈금과의 16px 겹침(768·1024·1280) 해소 · 키보드 초점 표시(라이브 방위·고도·시야 등) ·
      안내 문구 18차 다듬기(16줄 1,121 → 963자, 14.1%↓). */
-  const APP_PATCH = '146';
+  /* v3.237 — 10시 대규모 업데이트: 접근성 감사(axe-core)에서 찾은 잘못된 ARIA 정리 —
+     라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
+     (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
+     공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
+  const APP_PATCH = '147';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -11889,7 +11893,6 @@
     if (!sw) return;
     const on = !!track.autoComp;
     sw.setAttribute('aria-checked', on ? 'true' : 'false');
-    sw.setAttribute('aria-pressed', on ? 'true' : 'false');
     if (st) {
       st.textContent = track.manualCal ? '방위 고정됨 · 자이로 유지' : (on ? '켜짐' : '꺼짐 · 자이로 우선');
       st.classList.toggle('is-on', track.manualCal || on);
@@ -11932,7 +11935,6 @@
     const on = !!magDeclOn;
     if (sw) {
       sw.setAttribute('aria-checked', on ? 'true' : 'false');
-      sw.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
     if (st) {
       st.textContent = on ? fmtDecl(d) + '\u00a0적용' : fmtDecl(d) + '\u00a0꺼짐';

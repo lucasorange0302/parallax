@@ -161,14 +161,14 @@ window.ShareBoard = (function () {
     var shown = B.rows.filter(function (x) { return !isPending(x) || isMine(x.user_id) || isAdmin(); });
     list.innerHTML = shown.map(function (p) {
       var cat = catOf(p.category);
-      return '<article class="bd-post" data-bd-open="' + esc(p.id) + '" tabindex="0" role="button" aria-label="' + esc(p.title) + ' 열기">' +
+      return '<div class="bd-post" data-bd-open="' + esc(p.id) + '" tabindex="0" role="button" aria-label="' + esc(p.title) + ' 열기">' +
         '<span class="bd-cat bd-cat-' + esc(catKey(cat)) + '">' + esc(cat) + '</span>' +
         '<h3 class="bd-ttl">' + esc(p.title) + (isMine(p.user_id) ? ' <span class="bd-mine">내 글</span>' : '') +
         (isPending(p) ? (isAdmin() ? ' <span class="bd-pend">⏳ 승인 대기</span>' : ' <span class="bd-pend">⏳ 검토 대기 중</span>') : '') + '</h3>' +
         '<p class="bd-body">' + esc(String(p.body || '').slice(0, 140)) + '</p>' +
         '<div class="bd-meta"><span>' + esc(validNick(p.nick)) + '</span><span>' + esc(when(p.created_at)) + '</span>' +
         '<span class="bd-likes' + (isLiked(p.id) ? ' is-liked' : '') + '">👍 ' + (Number(p.likes) || 0) + '</span></div>' +
-        '</article>';
+        '</div>';
     }).join('');
     var c = $('#bdCount');
     /* v3.188 — 목록 위 「1개」는 무엇을 센 수인지 이름이 없었습니다 → 「글 1개」. */
