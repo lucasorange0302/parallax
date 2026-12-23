@@ -4223,7 +4223,8 @@ body.red .nc-tr-link, body.red .nc-ko-mt { border-color: rgba(255, 130, 95, .45)
 .nd-rel { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
 .nd-rel-head { font-size: .74rem; font-weight: 800; color: var(--faint); letter-spacing: .02em; margin: 0 0 2px; }
 .nd-rel-item {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+  min-height: 44px;   /* v3.246 — 「같은 곳의 다른 소식」 행 버튼 37 → 44px 손끝 표적 */
   text-align: left; background: rgba(255, 255, 255, .04); border: 1px solid var(--border);
   border-radius: 10px; padding: 8px 11px; color: var(--text); font: inherit; font-size: .84rem;
   line-height: 1.45; cursor: pointer;
@@ -5861,6 +5862,7 @@ body.bd-open { overflow: hidden; }
 .cookie-float.is-over .cookie-float-btn { pointer-events: none; cursor: default; }
 .cookie-float.is-hidden { display: none !important; }
 .cookie-float-btn {
+  position: relative;   /* v3.246 — 44px 누름 면(::after)의 기준 */
   pointer-events: auto; width: 40px; height: 40px; border-radius: 50%;
   display: grid; place-items: center; font-size: 18px; line-height: 1;
   border: 1px solid rgba(255, 212, 121, .3);
@@ -8775,6 +8777,17 @@ body.red .cc-rainline.is-dry .cc-drop { fill: #ffb08a; opacity: .72; }
 .cc-wet .cc-drop { width: 7px; height: 9.8px; margin: 0; vertical-align: 0; }
 .cloud-pill .cc-drop { width: 7px; height: 10px; margin: 0 0 0 3px; vertical-align: -1px; }
 html[data-layout="mobile"] .cloud-legend .cc-lg-rain { grid-column: 1 / -1; }
+
+/* =========================================================================
+   v3.246 — 03시 대규모 업데이트
+   ① 떠다니는 우주 쿠키(.cookie-float-btn): 보이는 원은 40px 그대로 두고,
+      ::after 로 누름 면만 44×44px(가운데 정렬) — 40 → 44px 손끝 표적.
+   ② 뉴스 상세 「같은 곳의 다른 소식」(.nd-rel-item): 높이 37 → 44px(위 규칙에 min-height).
+   ========================================================================= */
+.cookie-float-btn::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px;
+  transform: translate(-50%, -50%); border-radius: 50%;
+}
 
 /* =========================================================================
    v3.243 — 00시 대규모 업데이트
