@@ -27,8 +27,9 @@
 - 새 검사 `tools/test_v3242.py` **32검사**(판·소스 13 · 실화면 비·눈 표시 11 · 오늘 밤=달력 1 · 지켜진 것 7) — **로컬 32/32**.
 - 회귀(로컬, 1개씩 순차): `test_v3241` **30/30** · `test_v3240` **25/25** · `test_v3239` **25/25** · `test_v3238` **27/27** · `test_v3224` **38/38** · `test_v3139` **74/74** · `test_v3212` **44/44** · `audit_flows_1213` **30/30** · `audit_v3152` **문제 묶음 0개**. (그 밖의 옛 회차 테스트는 이번 회차에 재실행하지 못했습니다 — 기대값은 버전·캐시·공지·README·CSS 끝만 일괄 갱신.)
 - 기대값 이동: `test_v3200`~`test_v3241`(APP_PATCH 152 · 캐시 `2026-12-23.8` · v3.242 · README 22시 · 공지 214개 · `"n": "44.94"` · `"i": ` 214 · 단일 파일판 APP_PATCH 152 · CSS 끝 `.cc-lg-rain` 모바일 두 열 규칙).
-- 실서버: (Vercel·GitHub Pages 기록 예정)
-- (커밋·해시·스크린샷 기록 예정)
+- 실서버: `test_v3242` **32/32**(Vercel)·**32/32**(GitHub Pages). 실서버 C1 은 「지수 16=16점 · 달 100%=100% · 달이 밤새 떠 있음(「달 없는 시간 거의 없음」) · 구름 29% · 조금 구름」 일치. 실서버 390·360·1280 범례 — 물방울 8.5×12 · 「비·눈 (파란 기둥 = 강수량)」 · 360 한 줄(65.3px) · 💧 0 · 넘침 0.
+- `sw.js` `2026-12-23.8` · 앱 `v3.242`(APP_PATCH 152) · 공지 214개 · 코드 커밋 **`3c853b0`** · Vercel·GitHub Pages **HTTP 200 + v3.242 + `2026-12-23.8`** · 핵심 21파일 해시 세 곳 동일(`screenshots/v3242/hashes.json`) — app.js `2c2245dc1efd` · styles.css `650392da8a4a` · sw.js `abd298fab10c` · index.html `2e4db503f509` · mobile.html `26c3f15829b2` · desktop.html `6c83b321723e` · data-notices.js `6aa67252bc2a` · data.js `f36e3e6fe00a` · learn.js `08075f43b3d4` · 패럴랙스지도.html `2204f6a38552` · layout-mobile.css `d797108a3cef` · records.js `344466a00f2a` · space-ui.js `f785c17d1a85`.
+- 스크린샷 `/workspace/screenshots/v3242/`: `vercel_cloud_legend_390.png`(물방울 범례 · 「강수 예보 없음」 물방울 · 19시 기준) · `vercel_cloud_panel_390.png` · `vercel_cloud_legend_360.png`(범례 한 줄) · `vercel_cloud_legend_1280.png` + `pages_*` 4장 + 로컬 `before_legend_*.png`·`after_legend_*.png`·`after_wet_*.png` + 실측 json(`probe_before.json`·`probe_sweep.json`·`legend_before.json`·`legend_after.json`·`wet_after.json`·`overlap_before.json`·`axe_before.json`·`sites_after.json`·`hashes.json`) + 로그(`test_v3242_*.log`·`reg_*.log`·`legend_*.log`·`wet_after.log`·`hashes.log`).
 
 ## 2026-12-23 20시 대규모 업데이트 (44.93) — 🎯 「밤 전체로」 ↔ 막대 시각 숫자 겹침 해소 — 머리줄 44px(늘) · 「밤 전체로」 73×44 누름 면·보이는 알약 22px · 03·04·05 겹침 4→0 · 고른 시각 「19시 기준」 강조 · ✍ 안내 문구 30차 다듬기 — 25줄 2,792 → 2,625자(6.0%↓) · 명소 URL 33/34(404 0 · 합천 황매산 연결 끊김) · Supabase 0/0/0 — 캐시 `2026-12-23.7` · 검사 30개 — 「v3.241」
 
