@@ -756,7 +756,8 @@
       const bits2 = [];
       if (mm >= 0.05) bits2.push(nf(mm, 1) + 'mm' + (bHour == null ? '' : '/시'));
       if (prob != null) bits2.push(prob + '%');
-      return '☔ ' + bits2.join(' · ');
+      /* v3.243 — 글꼴 폴백에서 작게 그려지던 ☔ 이모지 → 같은 인라인 SVG 물방울(.cc-drop). */
+      return '<i class="sb-rain-ic" aria-hidden="true">' + CC_DROP + '</i>' + bits2.join(' · ');
     };
 
     // 점수 산출 근거 배지 — 구름 · 강수 · 달 · Bortle
@@ -793,10 +794,12 @@
         const mm = Number(rr.mm) || 0;
         const prob = rr.prob == null ? null : Math.round(rr.prob);
         if (mm < 0.05 && !(prob != null && prob >= 20)) return '';
-        return ' · ☔ ' + (prob != null ? prob + '%' : '') + (mm >= 0.05 ? ' ' + nf(mm, 1) + 'mm' : '');
+        /* v3.243 — ☔ 이모지 → 같은 인라인 SVG 물방울(.cc-drop). */
+        return ' · <span class="hc-rain"><i class="hc-rain-ic" aria-hidden="true">' + CC_DROP + '</i>' +
+          (prob != null ? prob + '%' : '') + (mm >= 0.05 ? ' ' + nf(mm, 1) + 'mm' : '') + '</span>';
       })();
       if (c.cloud != null) {
-        hc.textContent = Math.round(c.cloud) + '% · ' + SkyWeather.labelOf(c.cloud) + rainTxt;
+        hc.innerHTML = esc(Math.round(c.cloud) + '% · ' + SkyWeather.labelOf(c.cloud)) + rainTxt;
       } else if (c.wx && c.wx.status === 'ok') hc.textContent = '예보 없음';
       /* v3.138 — 예보를 받아 오지 못했는데 「확인 중…」이 남아 있으면 계속 기다리는 줄 압니다.
          (2026-12-12 Open-Meteo 일일 한도 초과로 실제로 드러난 자리) 실패는 실패라고 적습니다. */
@@ -2473,7 +2476,8 @@
       const n = b.n;
       const wxTxt = n.cloud == null ? '구름 예보 없음' : '구름 ' + nf(n.cloud, 0) + '%';
       const wet = n.rain && ((Number(n.rain.mm) || 0) > 0.1 || (Number(n.rain.prob) || 0) >= 60);
-      const rainTxt = wet ? ' · ☔ 비 가능' : '';
+      /* v3.243 — ☔ 이모지 → 같은 인라인 SVG 물방울(.cc-drop). */
+      const rainTxt = wet ? ' · <span class="bn-rain">' + CC_DROP + '비 가능</span>' : '';
       return '<div class="best-night">' +
         '<div class="bn-date">' + Number(b.date.slice(5, 7)) + '/' + Number(b.date.slice(8, 10)) +
         ' <small>(' + weekdayKR(b.date) + ')</small>' + (isToday ? ' <span class="bn-now">오늘</span>' : '') + '</div>' +
@@ -10823,7 +10827,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '152';
+  const APP_PATCH = '153';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -15223,7 +15227,8 @@
     if (c.cloud != null) lines.push('☁️ 구름: ' + (basisHour == null ? '밤 평균 ' : hh(basisHour) + '시 ') +
       Math.round(c.cloud) + '% · ' + SkyWeather.labelOf(c.cloud));
     if (c.rain && ((c.rain.prob || 0) >= 20 || (c.rain.mm || 0) > 0.05)) {
-      lines.push('☔ 강수: 확률 ' + Math.round(c.rain.prob || 0) + '%' +
+      /* v3.243 — 텍스트 공유는 이모지 대신 한글 표기 그대로(「강수: 확률 …」). */
+      lines.push('강수: 확률 ' + Math.round(c.rain.prob || 0) + '%' +
         ((c.rain.mm || 0) > 0.05 ? (basisHour == null ? ' · 밤 합계 ' : ' · ') + nf(c.rain.mm, 1) + 'mm' : '') +
         (basisHour == null && c.rain.mmMax >= 0.5 ? ' (한때 ' + nf(c.rain.mmMax, 1) + 'mm/시)' : ''));
     }

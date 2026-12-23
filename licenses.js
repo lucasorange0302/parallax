@@ -20,7 +20,7 @@
 window.Licenses = (function () {
   'use strict';
 
-  var CHECKED = '2026-12-23';       // 마지막으로 코드와 대조한 날
+  var CHECKED = '2026-12-24';       // 마지막으로 코드와 대조한 날
 
   /* 라이선스 원문·안내 링크 */
   var LIC = {
