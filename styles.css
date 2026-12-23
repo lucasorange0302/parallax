@@ -8785,8 +8785,7 @@ html[data-layout="mobile"] .cloud-legend .cc-lg-rain { grid-column: 1 / -1; }
    ② 뉴스 상세 「같은 곳의 다른 소식」(.nd-rel-item): 높이 37 → 44px(위 규칙에 min-height).
    ========================================================================= */
 .cookie-float-btn::after {
-  content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px;
-  transform: translate(-50%, -50%); border-radius: 50%;
+  content: ''; position: absolute; inset: -3px; border-radius: 50%;   /* 안쪽 상자 38px + 3px×2 = 44×44 */
 }
 
 /* =========================================================================
