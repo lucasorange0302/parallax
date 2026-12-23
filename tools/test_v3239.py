@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.238 → v3.239 — 「♿ 공지 카드 중첩 조작 요소 정리 — <article role="button"> → 제목이 진짜 버튼(.nt-open), 카드 전체 덮기(::after) · axe aria-allowed-role 420→0 · nested-interactive 344→0(노드 784→20) · ✍ 안내 문구 28차 다듬기(10줄 986 → 927자, 6.0%↓) · 📅 확인일 2026.12.23 · Supabase 0/0/0」
+"""🚀 PARALLAX v3.238 → v3.240 — 「♿ 공지 카드 중첩 조작 요소 정리 — <article role="button"> → 제목이 진짜 버튼(.nt-open), 카드 전체 덮기(::after) · axe aria-allowed-role 420→0 · nested-interactive 344→0(노드 784→20) · ✍ 안내 문구 28차 다듬기(10줄 986 → 927자, 6.0%↓) · 📅 확인일 2026.12.23 · Supabase 0/0/0」
 
   16시 회차(2026-12-23). 20화면 × 5기기 스윕은 수정 전 v3.238 실서버에서 넘침 0 · 콘솔 0 ·
   11px 미만 글자 0 · 대비 AA 미달 0(.grad·버튼 그라디언트 제외) · 레드라이트 0 · 잘림 2(숨은 라이브 section-head 계측 한계) ·
@@ -45,7 +45,7 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.239 안내 문구 28차 — (파일, 옛 문구, 새 문구)
+# v3.240 안내 문구 28차 — (파일, 옛 문구, 새 문구)
 NEW28 = [
     ('index.html', '왼쪽이 달이 뜨는 시각(월출), 오른쪽이 지는 시각(월몰)입니다. 그 밤에 달이 없으면 다음 월출 시각을 적습니다.',
      '왼쪽이 뜨는 시각(월출), 오른쪽이 지는 시각(월몰). 그 밤에 달이 없으면 다음 월출 시각을 적습니다.'),
@@ -92,10 +92,10 @@ def part_a():
     nt = (ROOT / 'notices.js').read_text(encoding='utf-8')
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.239 (APP_PATCH 149 · RELEASE 39)',
-       "const APP_PATCH = '149'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.240 (APP_PATCH 149 · RELEASE 39)',
+       "const APP_PATCH = '150'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-23.5', "var VERSION = '2026-12-23.5'" in sw)
+    ok('A2 캐시 2026-12-23.5', "var VERSION = '2026-12-23.6'" in sw)
     ok('A3 notices.js — 카드 article role/tabindex/aria-expanded 제거 · 제목이 <button class="nt-open"> (aria-expanded·aria-controls) · 카드 keydown 제거 · 초점 복원은 .nt-open',
        '<button class="nt-open" type="button" aria-expanded="\' + open + \'" aria-controls="\' + ptsId + \'">\' + esc(it.title) + \'</button></h3>\'' in nt
        and '\'" data-i="\' + i + \'">\' +' in nt
@@ -103,14 +103,14 @@ def part_a():
        and "card.setAttribute('role', 'button');" not in nt
        and "card.setAttribute('tabindex', '0');" not in nt
        and "card.addEventListener('keydown'" not in nt
-       and "if (target === again) target = again.querySelector('.nt-open') || again;   // v3.239 — 카드 대신 제목 버튼" in nt, '')
-    ok('A4 styles.css v3.239 블록 — .nt-card relative · .nt-open 리셋 · ::after inset 0 · .nt-more z-index 1 · :has(:focus-visible) 카드 테두리 · 끝 블록 그대로',
+       and "if (target === again) target = again.querySelector('.nt-open') || again;   // v3.240 — 카드 대신 제목 버튼" in nt, '')
+    ok('A4 styles.css v3.240 블록 — .nt-card relative · .nt-open 리셋 · ::after inset 0 · .nt-more z-index 1 · :has(:focus-visible) 카드 테두리 · 끝 블록 그대로',
        '.nt-card { position: relative; }' in css
        and '.nt-open {\n  appearance: none; -webkit-appearance: none; background: none; border: 0;' in css
        and ".nt-open::after { content: ''; position: absolute; inset: 0; }" in css
        and '.nt-card .nt-more { position: relative; z-index: 1; }' in css
        and '.nt-card:has(.nt-open:focus-visible) { outline: 2px solid var(--accent-2); outline-offset: 2px; }' in css
-       and css.rstrip().endswith('.nt-open:focus-visible { outline: none; }')
+       and css.rstrip().endswith('.score-basis { margin-left: -8px; margin-right: -8px; }')
        and lm.rstrip().endswith('html[data-layout="mobile"] .live-field input[type="range"] { height: 44px; margin: -7px 0; }'), '')
     miss_new, old_hit = [], []
     srcs = {}
@@ -129,24 +129,24 @@ def part_a():
     allsrc = '\n'.join((ROOT / f).read_text(encoding='utf-8') for f in ('index.html', 'sat.js', 'lab-sims.js', 'space-ui.js', 'feedback.js'))
     ok('A7 숫자·조건 보존 — ' + ' · '.join(KEEP28[:8]),
        all(x in allsrc for x in KEEP28), [x for x in KEEP28 if x not in allsrc])
-    ok('A8 README 첫 절이 2026-12-23 16시 v3.239',
-       readme.lstrip().startswith('## 2026-12-23 16시 대규모 업데이트 (44.91)') and '「v3.239」' in readme[:9000]
+    ok('A8 README 첫 절이 2026-12-23 16시 v3.240',
+       readme.lstrip().startswith('## 2026-12-23 18시 대규모 업데이트 (44.92)') and '「v3.240」' in readme[:9000]
        and '## 2026-12-23 14시 대규모 업데이트 (44.90)' in readme, readme[:70])
-    ok('A9 data-notices.js — v3.239 · 공지 211개 · 2026-12-23 생성 · 44.91',
+    ok('A9 data-notices.js — v3.240 · 공지 211개 · 2026-12-23 생성 · 44.92',
        ntc.count('"v": "3.239"') == 1 and ntc.count('"v": "3.238"') == 1
-       and re.search(r'생성 2026-12-23 · 211개', ntc) is not None and ntc.count('"i": ') == 211
-       and '"n": "44.91"' in ntc, ntc.count('"i": '))
+       and re.search(r'생성 2026-12-23 · 212개', ntc) is not None and ntc.count('"i": ') == 212
+       and '"n": "44.92"' in ntc, ntc.count('"i": '))
     labels = []
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        labels.append('>PARALLAX v3.239</p>' in html)
-    ok('A10 네 판 표기 v3.239', all(labels), labels)
-    ok('A11 단일 파일판 — nt-open · v3.239 CSS · 28차 문구 · APP_PATCH 149 · 판 v3.239',
+        labels.append('>PARALLAX v3.240</p>' in html)
+    ok('A10 네 판 표기 v3.240', all(labels), labels)
+    ok('A11 단일 파일판 — nt-open · v3.240 CSS · 28차 문구 · APP_PATCH 149 · 판 v3.240',
        '<button class="nt-open" type="button" aria-expanded="' in single
        and '.nt-card:has(.nt-open:focus-visible) { outline: 2px solid var(--accent-2); outline-offset: 2px; }' in single
        and '수치는 교과서 근사식의 <b>경향</b>입니다' in single and '위성은 초속 7~8km로 4~6분이면 사라집니다.' in single
        and '왼쪽이 뜨는 시각(월출), 오른쪽이 지는 시각(월몰).' in single
-       and "APP_PATCH = '149'" in single and '>PARALLAX v3.239</p>' in single, '')
+       and "APP_PATCH = '150'" in single and '>PARALLAX v3.240</p>' in single, '')
     ok('A12 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic

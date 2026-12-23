@@ -82,9 +82,9 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 141 · RELEASE 39)',
-       "const APP_PATCH = '149'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '150'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.5'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.6'" in sw)
     ok('A3 별자리 격자 CSS — 560 미디어·layout-mobile .con-grid repeat(2, minmax(0,1fr)) · .con-card min-width:0 · .con-head flex-wrap',
        '.con-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; row-gap: 2px; }' in css
        and '  min-width: 0;   /* v3.226 — 2열 격자에서 내용 최소 너비가 칸을 넓혀 옆으로 넘치지 않게 */' in css
@@ -110,15 +110,15 @@ def part_a():
     ok('A6 안내 문구 15차 — 11줄 새 문장(index.html) · 옛 문구 11개 사라짐',
        not miss_new and not old_hit, {'miss': miss_new[:3], 'old': old_hit[:3]})
     ok('A7 README 첫 절이 2026-12-22 17시 v3.231',
-       readme.lstrip().startswith('## 2026-12-23 16시') and '「v3.239」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 18시') and '「v3.240」' in readme[:8000], readme[:60])
     ok('A8 data-notices.js — v3.227 · 공지 199개 · 2026-12-22 생성',
        ntc.count('"v": "3.230"') == 1 and ntc.count('"v": "3.227"') == 1
-       and re.search(r'생성 2026-12-23 · 211개', ntc) is not None and ntc.count('"i": ') == 211
-       and '"n": "44.91"' in ntc,
+       and re.search(r'생성 2026-12-23 · 212개', ntc) is not None and ntc.count('"i": ') == 212
+       and '"n": "44.92"' in ntc,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.239</p>' in html)
+        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.240</p>' in html)
     ok('A10 단일 파일판 — 15차 문구 · 격자 minmax · .con-aim::after 44×44 · dd 대비 색 · 판 v3.231 · APP_PATCH 141',
        '지역·날짜별 달 위상·어두운 시간·촬영 설정.' in single and '오늘부터 30일 · 같은 관측지 · 달·어둠·구름·강수로 계산' in single
        and '이 자리 하늘을 실제 방위·고도로. 360° 돌리고 별을 누르면 정보가 열립니다.' in single
@@ -126,7 +126,7 @@ def part_a():
        and 'grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;' in single
        and ".con-aim::after {\n  content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px;" in single
        and '.dd-meta { font-size: .68rem; color: #9aa6c0; line-height: 1.4; }' in single
-       and "APP_PATCH = '149'" in single and '>PARALLAX v3.239</p>' in single, '')
+       and "APP_PATCH = '150'" in single and '>PARALLAX v3.240</p>' in single, '')
     ok('A11 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic

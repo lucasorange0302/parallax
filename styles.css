@@ -8795,3 +8795,16 @@ a.sg-link::after, a.cp-link::after { height: 44px; }
 .nt-card .nt-more { position: relative; z-index: 1; }
 .nt-card:has(.nt-open:focus-visible) { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 .nt-open:focus-visible { outline: none; }
+
+/* =========================================================================
+   v3.240 — 「시각별 관측 지수」 띠 조작감·초점 마감 (2026-12-23 18시)
+   · 「밤 전체로」(.cc-sc-all)는 시각을 고른 뒤에만 나타나는 작은 알약(69×22px)이라
+     손끝 기준(44px)에 못 미쳤습니다. 보이는 알약·자리는 그대로 두고 누름 면만
+     44px 로 — 위 -20.6px·아래 -4px 여백으로 줄 높이(19.4px)를 되돌려, 누름 면이
+     위쪽(막대 그래프 발치 쪽)으로만 8.6px 넘치고 아래 「지수 칸」 줄은 가리지 않습니다.
+   · 390 에서 관측 지수 근거 줄(「밤 평균 구름 19% · 달 100%」)이 4.7px 차이로 두 줄이
+     되어 33px → 시각을 고르면 한 줄(15px)로 줄며 그 아래가 18px 점프하던 것:
+     좌우 -8px 여백으로 한 줄 자리를 내어(128.9 → 144.9 ≥ 133.6) 늘 한 줄입니다.
+   ========================================================================= */
+.cc-sc-all { display: inline-flex; align-items: center; justify-content: center; position: relative; z-index: 2; min-height: 44px; padding: 0 12px; margin: -20.6px 0 -4px 2px; align-self: center; }
+.score-basis { margin-left: -8px; margin-right: -8px; }

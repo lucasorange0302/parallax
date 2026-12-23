@@ -82,9 +82,9 @@ def part_a():
     nc = (ROOT / 'night-card.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '149'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '150'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.5'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.6'" in sw)
     ok('A3 styles.css — 달력·오늘 밤 숫자 .70rem · 날짜 .76 · 요일 .72 · 700px 이상 .75·.8·달 26px · 광량 눈금 44 · clear-btn ::after -9px',
        '.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .70rem; }' in css
        and '.skc-d { font-size: .76rem; }' in css and '.skc-dow { font-size: .72rem; }' in css
@@ -112,20 +112,20 @@ def part_a():
        and '위 카드를 길게 눌러도 저장됩니다.' in nc
        and '길게 눌러 저장할 수도 있습니다' not in nc, '')
     ok('A7 README 첫 절이 2026-12-21 21시 v3.227',
-       readme.lstrip().startswith('## 2026-12-23 16시') and '「v3.239」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 18시') and '「v3.240」' in readme[:8000], readme[:60])
     ok('A8 data-notices.js — v3.227 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-23 · 211개', ntc) is not None and ntc.count('"i": ') == 211,
+       and re.search(r'생성 2026-12-23 · 212개', ntc) is not None and ntc.count('"i": ') == 212,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.239</p>' in html)
+        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.240</p>' in html)
     ok('A10 단일 파일판 — 새 문구(정적·동적) · .70rem 달력 숫자 · 판 v3.231 · APP_PATCH 135',
        '어두운 시간에, 앞 16일은 구름·강수도 반영합니다.' in single and '위 카드를 길게 눌러도 저장됩니다.' in single
        and '88개. 카드를 누르면 설명, <b>🎯</b>를 누르면 라이브 하늘이' in single
        and '.skc-sc, .skc-pct, .skc-pct.is-time, .skc-pct.is-none { font-size: .70rem; }' in single
        and '.clear-btn::after { content: \'\'; position: absolute; inset: -9px; }' in single
-       and "APP_PATCH = '149'" in single and '>PARALLAX v3.239</p>' in single, '')
+       and "APP_PATCH = '150'" in single and '>PARALLAX v3.240</p>' in single, '')
     ok('A11 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
