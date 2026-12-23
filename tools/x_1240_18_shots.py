@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v3.239 대표 스크린샷 4장 (Vercel · GitHub Pages) — 공지 카드 제목 버튼 · 펼침 · 실험실 수명 힌트(28차) · 위성 안내(28차)."""
+"""v3.240 대표 스크린샷 4장 (Vercel · GitHub Pages) — 오늘 밤 근거 줄 한 줄 · 지수 띠 「밤 전체로」 44px · 누른 뒤 초점 · 명소 29차 문구."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import test_v38 as T
@@ -10,41 +10,35 @@ BASE = sys.argv[2] if len(sys.argv) > 2 else 'https://parallax-kr.vercel.app'
 OUT = pathlib.Path('/workspace/screenshots/v3240'); OUT.mkdir(exist_ok=True)
 with sync_playwright() as p:
     br = p.chromium.launch(args=['--no-sandbox'])
-    # 1 공지 카드 390 — 제목이 진짜 버튼(.nt-open), 카드 전체 덮음
-    ctx, pg, errs = T.open_page(br, BASE, 'mobile.html', '#notices', viewport=(390, 844), mobile=True)
+    # 1 오늘 밤 카드 390 — 관측 지수 근거 줄 한 줄 (밤 평균 구름 · 달)
+    ctx, pg, errs = T.open_page(br, BASE, 'mobile.html', '#today', viewport=(390, 844), mobile=True)
     pg.evaluate("try{ document.getElementById('firstVisit').hidden=true; }catch(e){}")
-    pg.wait_for_timeout(1900)
-    pg.evaluate("()=>{ const c=document.querySelector('#ntList .nt-card'); if(c) c.scrollIntoView({block:'start', behavior:'instant'}); }")
-    pg.wait_for_timeout(500)
-    pg.screenshot(path=str(OUT / (PREFIX + '_notices_cards_390.png')))
-    ctx.close()
-    # 2 공지 카드 1280 — 둘째 카드 펼침(초점 버튼 · 테두리)
-    ctx, pg, errs = T.open_page(br, BASE, 'desktop.html', '#notices', viewport=(1280, 800), mobile=False)
-    pg.evaluate("try{ document.getElementById('firstVisit').hidden=true; }catch(e){}")
-    pg.wait_for_timeout(1900)
-    pg.evaluate("()=>{ const cs=document.querySelectorAll('#ntList .nt-card'); if(cs[1]){ cs[1].scrollIntoView({block:'start', behavior:'instant'}); cs[1].querySelector('.nt-open').click(); } }")
-    pg.wait_for_timeout(500)
-    pg.screenshot(path=str(OUT / (PREFIX + '_notices_open_1280.png')))
-    ctx.close()
-    # 3 천문 학습관 → 실험실 — 별의 질량→수명 힌트(28차)
-    ctx, pg, errs = T.open_page(br, BASE, 'mobile.html', '#learn', viewport=(390, 844), mobile=True)
-    pg.evaluate("try{ document.getElementById('firstVisit').hidden=true; }catch(e){}")
-    pg.wait_for_timeout(1700)
-    pg.evaluate("()=>{ const b=document.getElementById('learnTab-lab'); if(b) b.click(); }")
+    pg.wait_for_timeout(2400)
+    pg.evaluate("()=>{ const s=document.querySelector('#heroSummary'); if(s) s.scrollIntoView({block:'start', behavior:'instant'}); window.scrollBy(0,-8); }")
+    pg.wait_for_timeout(400)
+    pg.screenshot(path=str(OUT / (PREFIX + '_hero_basis_390.png')))
+    # 2 시각별 관측 지수 띠 390 — 시각 선택 후 「밤 전체로」 44px 누름 면
+    pg.evaluate("()=>{ const b=document.querySelector('#cloudChart .cc-sc[data-abs]'); if(b) b.click(); }")
+    pg.wait_for_timeout(1300)
+    pg.evaluate("()=>{ const p=document.querySelector('#cloudPanel'); if(p) p.scrollIntoView({block:'start', behavior:'instant'}); window.scrollBy(0,-60); }")
+    pg.wait_for_timeout(400)
+    pg.screenshot(path=str(OUT / (PREFIX + '_cloud_strip_picked_390.png')))
+    # 3 「밤 전체로」 누른 뒤 390 — 선택 해제 · 초점이 띠의 기준 칸으로 (초점 테두리)
+    pg.evaluate("()=>{ const a=document.getElementById('ccAllNight'); if(a) a.click(); }")
     pg.wait_for_timeout(1200)
-    pg.evaluate("()=>{ const ps=[...document.querySelectorAll('#learnLabBody p, #learnLabBody .sim-hint')]; const p=ps.find(x=>x.innerText.includes('주계열 수명 약 100억 년')); if(p) p.scrollIntoView({block:'center', behavior:'instant'}); }")
-    pg.wait_for_timeout(500)
-    pg.screenshot(path=str(OUT / (PREFIX + '_learn_lab_lifetime_390.png')))
+    pg.evaluate("()=>{ const p=document.querySelector('#cloudPanel'); if(p) p.scrollIntoView({block:'start', behavior:'instant'}); window.scrollBy(0,-60); }")
+    pg.wait_for_timeout(400)
+    pg.screenshot(path=str(OUT / (PREFIX + '_cloud_strip_reset_390.png')))
     ctx.close()
-    # 4 라이브 하늘 위성 카드 — .sat-caveat 28차
-    ctx, pg, errs = T.open_page(br, BASE, 'mobile.html', '#live', viewport=(390, 844), mobile=True)
+    # 4 관측 명소 390 — 29차 문구 (정남진천문과학관 「600mm 망원경·천체투영실 3,000원.」)
+    ctx, pg, errs = T.open_page(br, BASE, 'mobile.html', '#sites', viewport=(390, 844), mobile=True)
     pg.evaluate("try{ document.getElementById('firstVisit').hidden=true; }catch(e){}")
-    pg.wait_for_timeout(1900)
-    pg.evaluate("()=>{ const b=document.getElementById('liveSatBtn'); if(b) b.click(); }")
-    pg.wait_for_timeout(1200)
-    pg.evaluate("()=>{ const c=document.querySelector('#satCard .sat-caveat'); if(c) c.scrollIntoView({block:'center', behavior:'instant'}); }")
+    pg.wait_for_timeout(2200)
+    pg.evaluate("""()=>{ const cards=[...document.querySelectorAll('#sites .site-card, #sites article, #sites .site-item')];
+      const c=cards.find(x=>x.innerText.includes('600mm 망원경·천체투영실')) || cards.find(x=>x.innerText.includes('국토 정중앙 표지·캠핑장'));
+      if(c) c.scrollIntoView({block:'center', behavior:'instant'}); }""")
     pg.wait_for_timeout(500)
-    pg.screenshot(path=str(OUT / (PREFIX + '_live_sat_caveat_390.png')))
+    pg.screenshot(path=str(OUT / (PREFIX + '_sites_tip_390.png')))
     ctx.close()
     br.close()
 print('shots ok', PREFIX, BASE)

@@ -103,7 +103,7 @@ def part_a():
        and "card.setAttribute('role', 'button');" not in nt
        and "card.setAttribute('tabindex', '0');" not in nt
        and "card.addEventListener('keydown'" not in nt
-       and "if (target === again) target = again.querySelector('.nt-open') || again;   // v3.240 — 카드 대신 제목 버튼" in nt, '')
+       and "if (target === again) target = again.querySelector('.nt-open') || again;   // v3.239 — 카드 대신 제목 버튼" in nt, '')
     ok('A4 styles.css v3.240 블록 — .nt-card relative · .nt-open 리셋 · ::after inset 0 · .nt-more z-index 1 · :has(:focus-visible) 카드 테두리 · 끝 블록 그대로',
        '.nt-card { position: relative; }' in css
        and '.nt-open {\n  appearance: none; -webkit-appearance: none; background: none; border: 0;' in css

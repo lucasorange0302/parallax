@@ -24,7 +24,12 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**(sky_photos·board_posts·board_comments) · 공개 게시판 시드 글 1 · 공개 댓글 0 · sky_photos 0행 그대로.
 
 ### ⑤ ✅ 검증·배포
-- (검증 결과는 실행 뒤 채웁니다)
+- 새 검사 `tools/test_v3240.py` **25검사**(판·소스 12 · 실화면 지수 띠 7 · 오늘 밤=달력 1 · 지켜진 것 5) — **로컬 25/25 · Vercel 25/25 · Pages 25/25**.
+- 회귀(로컬, 이 환경 프로세스 한도 256 때문에 병렬 실행이 `Cannot fork` 로 실패해 1개씩 순차): `test_v3139` **74/74** · `test_v3224` **38/38** · `audit_flows_1213` **30/30** · `audit_v3152` **문제 묶음 0개** · `test_v3239` **25/25** · `test_v3212` **44/44**. (이번 회차에 `test_v3238`·`test_v3237`·`test_v3236`·`test_v3187` 등 그 밖의 옛 회차는 재실행하지 못했습니다 — 기대값은 버전·캐시·공지·README·CSS 끝만 일괄 갱신.)
+- 기대값 이동: `test_v3200`~`test_v3239`(APP_PATCH 150 · 캐시 `2026-12-23.6` · v3.240 · README 18시 · 공지 212개 · `"n": "44.92"` · `"i": ` 212 · 단일 파일판 APP_PATCH 150 · CSS 끝 v3.240 블록). `test_v3239` A3 은 notices.js 소스 주석 인용(`// v3.239 — 카드 대신 제목 버튼`)을 그대로 두었습니다.
+- 실서버: `test_v3240` **25/25**(Vercel)·**25/25**(Pages). 실서버 C1 은 「지수 18=18점 · 달 100%=100% · 달이 밤새 떠 있음(「달 없는 시간 거의 없음」) · 구름 19% · 맑음」 일치. 「밤 전체로」 73×44 · hit44 4방향 · headH 19.4 · 지수 칸 top 차이 0.5px · 초점 `BUTTON.cc-sc` 복귀 실서버에서도 확인.
+- `sw.js` `2026-12-23.6` · 앱 `v3.240`(APP_PATCH 150) · 공지 212개 · 코드 커밋 **`e9cd75e`** · Vercel·GitHub Pages **HTTP 200 + v3.240 + `2026-12-23.6`** · 핵심 21파일 해시 세 곳 동일(`screenshots/v3240/hashes.json`) — app.js `1da3d7ea5845` · styles.css `5fbd32b0c75d` · sw.js `7d6e3090d5bc` · index.html `e4324d813ce2` · mobile.html `fe5d2bc1852b` · desktop.html `d2b32e6e60c8` · data-notices.js `e34c6a466388` · data.js `bce365fcb61f` · 패럴랙스지도.html `d7ed3ee5875b` · layout-mobile.css `d797108a3cef` · records.js `344466a00f2a` · space-ui.js `f785c17d1a85`.
+- 스크린샷 `/workspace/screenshots/v3240/`: `vercel_hero_basis_390.png`(오늘 밤 근거 줄 한 줄) · `vercel_cloud_strip_picked_390.png`(시각 선택 후 「밤 전체로」 44px) · `vercel_cloud_strip_reset_390.png`(누른 뒤 — 선택 해제·토스트) · `vercel_sites_tip_390.png`(정남진천문과학관 29차 문구) + `pages_*` 4장 + 실측 json(`probe_before.json`·`overlap_before.json`·`focus_before.json`·`axe_before.json`·`measure_v3240.json`·`hashes.json`) + 로그(`test_v3240_*.log`·`reg_*.log`·`overlap_after_local.log`).
 
 ## 2026-12-23 16시 대규모 업데이트 (44.91) — ♿ 공지 카드 중첩 조작 요소 정리 — <article role="button"> → 제목 칸 진짜 버튼(.nt-open)·카드 전체 덮기, axe aria-allowed-role 420→0 · nested-interactive 344→0 · ✍ 안내 문구 28차 다듬기 — 10줄 986 → 927자(6.0%↓) · 명소 URL 33/34(404 0 · 합천 황매산 DNS) · Supabase 0/0/0 — 캐시 `2026-12-23.5` · 검사 25개 — 「v3.239」
 
