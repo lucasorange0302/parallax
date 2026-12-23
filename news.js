@@ -469,12 +469,14 @@
       var sLang = (sum && !hasHangul(sum)) ? ' lang="en"' : '';
       var badge = a.ko ? '<span class="nc-ko">한국어 요약</span>'
         : (ko ? '<span class="nc-ko nc-ko-mt">🌐 기계 번역</span>' : '');
-      return '<div class="news-card" role="button" tabindex="0" data-news="' + i + '" aria-label="' + esc(title) + ' 상세 보기">' +
+      /* v3.238 — 제목을 진짜 <button class="nc-open-btn">으로 두고 ::after 로 카드 전체를 덮습니다.
+         카드가 role=button 이면 안쪽 「🌐 번역」 버튼이 중첩 조작 요소(axe nested-interactive)가 됩니다. */
+      return '<div class="news-card" data-news="' + i + '" aria-label="' + esc(title) + ' 상세 보기">' +
         img +
         '<span class="nc-body">' +
         '<span class="nc-meta"><span class="nc-cat">' + (CAT_LABEL[a.cat] || '') + '</span>' +
         '<span>' + esc(a.site) + '</span><span>' + esc(fmtDate(a.date)) + '</span></span>' +
-        '<span class="nc-title"' + tLang + '>' + esc(title) + '</span>' +
+        '<button class="nc-title nc-open-btn" type="button"' + tLang + '>' + esc(title) + '</button>' +
         badge +
         (sum ? '<span class="nc-sum"' + sLang + '>' + esc(sum) + '</span>' : '') +
         '</span>' +
@@ -492,7 +494,7 @@
       });
       b.addEventListener('keydown', function (ev) {
         if (ev.key !== 'Enter' && ev.key !== ' ' && ev.key !== 'Spacebar') return;
-        if (ev.target !== b) return;      // 안쪽 번역 버튼은 자기 키 입력을 쓺니다
+        if (ev.target !== b) return;      // 안쪽 번역·열기 버튼은 자기 키 입력을 씁니다(v3.238)
         ev.preventDefault();
         openDetail(list[+b.getAttribute('data-news')]);
       });

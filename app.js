@@ -2338,8 +2338,10 @@
         return '<span class="flag' + (f === '달빛 주의' ? ' flag-warn' : '') + '">' + esc(f) + '</span>';
       }).join('');
       const band = nightBandHtml(c, o, false);
-      return '<div class="target-item" data-obj="' + esc(o.id) + '" role="button" tabindex="0">' +
-        '<div><strong>' + esc(o.name) + '</strong> <span class="type-tag t-' + esc(o.type.replace(/ /g, '-')) + '">' + esc(o.type) + '</span> ' +
+      /* v3.238 — 카드 전체가 role=button 이면 안쪽 🎯 버튼이 중첩 조작 요소(axe nested-interactive)가 됩니다.
+         카드는 그대로 누를 수 있게 두고(클릭 위임), 이름이 진짜 <button class="ti-open"> 이며 ::after 로 카드 전체를 덮습니다. */
+      return '<div class="target-item" data-obj="' + esc(o.id) + '">' +
+        '<div><button class="ti-open" type="button" aria-label="' + esc(o.name) + ' 상세 보기"><strong>' + esc(o.name) + '</strong></button> <span class="type-tag t-' + esc(o.type.replace(/ /g, '-')) + '">' + esc(o.type) + '</span> ' +
         '<span class="state-tag">' + esc(r.state) + '</span>' +
         '<div class="t-sub">' + esc(o.brief) + '</div>' +
         (flags ? '<div class="t-flags">' + flags + '</div>' : '') + '</div>' +
@@ -2355,6 +2357,7 @@
         openObject(el.getAttribute('data-obj'));
       });
       el.addEventListener('keydown', function (ev) {
+        if (ev.target !== el) return;   // v3.238 — 안쪽 열기 버튼은 자기 Enter/Space 로 누름
         if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openObject(el.getAttribute('data-obj')); }
       });
     });
@@ -3313,8 +3316,9 @@
     else geo = ni.neverUp ? '한국에서 안 보임' : (ni.maxAlt > 8 ? '최고 ' + Math.round(ni.maxAlt) + '°' : '낮음');
     const moonRisk = c.phase.illum > 0.55 && c.moonHor.alt > 0 && isDeepSky(o) && o.mag > 5;
     if (moonRisk) geo = '달빛 주의 · ' + geo;
-    return '<div class="obj-card' + (o.group === 'exo' ? ' is-exo' : '') + '" role="button" tabindex="0" data-tone="' + toneOfKo(o.type) + '" data-obj="' + esc(o.id) + '">' +
-      '<div class="obj-card-top"><div><div class="obj-name">' + esc(o.name) + '</div>' +
+    /* v3.238 — 카드의 role=button 을 이름 칸의 진짜 버튼(.obj-open)으로 옮겨 안쪽 🎯 버튼과 겹치지 않게 합니다. */
+    return '<div class="obj-card' + (o.group === 'exo' ? ' is-exo' : '') + '" data-tone="' + toneOfKo(o.type) + '" data-obj="' + esc(o.id) + '">' +
+      '<div class="obj-card-top"><div><div class="obj-name"><button class="obj-open" type="button" aria-label="' + esc(o.name) + ' 상세 보기">' + esc(o.name) + '</button></div>' +
       '<div class="obj-sub">' + esc(o.sub) + '</div></div>' +
       '<span class="type-tag t-' + esc(o.type.replace(/ /g, '-')) + '">' + esc(o.type) + '</span></div>' +
       '<p class="obj-brief">' + esc(o.brief) + '</p>' +
@@ -3342,9 +3346,9 @@
     const sizeTxt = size ? (size >= 60 ? (size / 60).toFixed(1) + '°' : Math.round(size) + '′') : '';
     const sub = [displayIdOf(it.M || it.i), it.en && it.en !== name ? it.en : ''].filter(Boolean).join(' · ');
     const tone = ucTone(it);
-    return '<div class="obj-card obj-card-wide" role="button" tabindex="0" data-tone="' + tone + '" data-wide-obj="' + esc(it.i) + '">' +
-      '<div class="obj-card-top"><div><div class="obj-name">' + esc(name) +
-      (it.M ? ' <span class="obj-mbadge">' + esc(displayIdOf(it.M)) + '</span>' : '') + '</div>' +
+    return '<div class="obj-card obj-card-wide" data-tone="' + tone + '" data-wide-obj="' + esc(it.i) + '">' +
+      '<div class="obj-card-top"><div><div class="obj-name"><button class="obj-open" type="button" aria-label="' + esc(name) + (it.M ? ' ' + esc(displayIdOf(it.M)) : '') + ' 상세 보기">' + esc(name) +
+      (it.M ? ' <span class="obj-mbadge">' + esc(displayIdOf(it.M)) + '</span>' : '') + '</button></div>' +
       '<div class="obj-sub">' + esc(sub) + '</div></div>' +
       '<span class="type-tag">' + esc(typeNameOf(it.t) || '천체') + '</span></div>' +
       '<p class="obj-brief">' + esc(ucBrief(it)) + '</p>' +
@@ -3371,8 +3375,8 @@
   function ucConCard(con, c) {
     const hor = A.equatorialToHorizontal(con.raH, con.decD, state.site.lat, state.site.lon, c.jd);
     const aliases = conAliasNames(con.abbr).filter(function (v) { return v !== con.name && v !== con.abbr && v !== con.en; });
-    return '<div class="obj-card obj-card-con" role="button" tabindex="0" data-con-hit="' + esc(con.abbr) + '">' +
-      '<div class="obj-card-top"><div><div class="obj-name">' + esc(con.name) + ' <span class="obj-mbadge">별자리</span></div>' +
+    return '<div class="obj-card obj-card-con" data-con-hit="' + esc(con.abbr) + '">' +
+      '<div class="obj-card-top"><div><div class="obj-name"><button class="obj-open" type="button" aria-label="' + esc(con.name) + ' 별자리 상세 보기">' + esc(con.name) + ' <span class="obj-mbadge">별자리</span></button></div>' +
       '<div class="obj-sub">' + esc([con.en, con.abbr].concat(aliases.slice(0, 3)).filter(Boolean).join(' · ')) + '</div></div>' +
       '<span class="type-tag t-con">별자리</span></div>' +
       '<p class="obj-brief">' + esc(con.desc) + '</p>' +
@@ -3499,6 +3503,7 @@
           openConstellation(conHit);
         });
         el.addEventListener('keydown', function (ev) {
+          if (ev.target !== el) return;   // v3.238 — 안쪽 열기 버튼은 자기 Enter/Space 로 누름
           if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openConstellation(conHit); }
         });
         return;
@@ -3514,6 +3519,7 @@
           if (window.SpaceUI && SpaceUI.openCatalogObject) SpaceUI.openCatalogObject(wideId);
         });
         el.addEventListener('keydown', function (ev) {
+          if (ev.target !== el) return;   // v3.238 — 안쪽 열기 버튼은 자기 Enter/Space 로 누름
           if (ev.key === 'Enter' || ev.key === ' ') {
             ev.preventDefault();
             if (window.SpaceUI && SpaceUI.openCatalogObject) SpaceUI.openCatalogObject(wideId);
@@ -3532,6 +3538,7 @@
         openObject(el.getAttribute('data-obj'));
       });
       el.addEventListener('keydown', function (ev) {
+        if (ev.target !== el) return;   // v3.238 — 안쪽 열기 버튼은 자기 Enter/Space 로 누름
         if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openObject(el.getAttribute('data-obj')); }
       });
     });
@@ -3806,7 +3813,8 @@
     if (af && af !== document.body) {
       if (af.id) state._lastFocusSel = '#' + af.id;
       else if (af.getAttribute && af.getAttribute('data-obj')) {
-        state._lastFocusSel = '.top3-item[data-obj="' + af.getAttribute('data-obj') + '"], .obj-card[data-obj="' + af.getAttribute('data-obj') + '"], [data-obj="' + af.getAttribute('data-obj') + '"]';
+        /* v3.238 — 도감 카드·추천 카드의 초점은 이제 안쪽 열기 버튼(.obj-open/.ti-open)이 받습니다. */
+        state._lastFocusSel = '.top3-item[data-obj="' + af.getAttribute('data-obj') + '"], .obj-card[data-obj="' + af.getAttribute('data-obj') + '"] .obj-open, [data-obj="' + af.getAttribute('data-obj') + '"] .ti-open, [data-obj="' + af.getAttribute('data-obj') + '"]';
       }
     }
     if (window.SkyHist) SkyHist.open('modal', closeModal);
@@ -3983,7 +3991,7 @@
       nf(scale, 1) + '″를 덮습니다. 적위 ' + nf(dec, 0) + '°의 별은 지구 자전으로 초당 ' + nf(drift, 1) +
       '″(픽셀 기준 ' + nf(pxPerSec, 2) + 'px) 움직입니다. 그래서 NPF ' + nf(npf, 1) + '초면 약 ' + nf(npfPx, 1) +
       '픽셀 번지고, 500 법칙 ' + nf(rule500, 1) + '초면 약 ' + nf(trailPx, 1) + '픽셀 번집니다.' +
-      '<br><strong>실패하는 조건</strong> — 삼각대가 바람에 흔들리거나, 셔터를 손으로 누르거나, 극축이 어긋나면 계산값보다 짧게 찍어도 줄이 생깁니다. 렌즈 주변부의 코마·비네팅도 별을 늘립니다. ' +
+      '<br><strong>실패하는 조건</strong> — 삼각대 흔들림, 손으로 누른 셔터, 어긋난 극축이면 계산값보다 짧게 찍어도 줄이 생깁니다. 렌즈 주변부 코마·비네팅도 별을 늘립니다. ' +
       '반대로 적위가 높은 대상(북두칠성·카시오페이아)은 같은 시간에 덜 움직여 더 길게 찍을 수 있습니다. ' +
       '<br><strong>추천</strong> — 점상 촬영은 ' + nf(safe, 1) + '초 이하, 별 궤적은 300초 이상으로 완전히 다르게 찍으세요.';
   }
@@ -10799,7 +10807,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '147';
+  const APP_PATCH = '148';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -10916,7 +10924,7 @@
       equipLabel: function (d) { return EQUIP[d] || ''; },
       diffLabel: function (d) { return LABEL[d] || ''; },
       equip: EQUIP, label: LABEL, visibleFromKorea: visibleFromKorea,
-      RULE: '크기 30′ 이상·등급 4.5 이하 → ★1. 그 밖에는 등급 ≤3 ★1 · ≤6 ★2 · ≤9 ★3 · ≤11 ★4 · 그 이상 ★5. 은하는 표면 밝기로 한두 단계 보정. 태양계는 찾기 쉬운가로, 한국에서 안 뜨는 남반구 천체·외계행성은 ★5.'
+      RULE: '크기 30′ 이상·등급 4.5 이하 → ★1. 그 밖에는 등급 ≤3 ★1 · ≤6 ★2 · ≤9 ★3 · ≤11 ★4 · 그 이상 ★5. 은하는 표면 밝기로 한두 단계 보정. 태양계는 찾기 쉬운가로, 안 뜨는 남반구 천체·외계행성은 ★5.'
     };
   })();
 
@@ -11899,7 +11907,7 @@
     }
     if (note) {
       note.innerHTML = track.manualCal
-        ? '좌우 드래그로 맞춘 방위를 <b>자이로가 지키는 중</b>입니다. 나침반이 흔들려도 끌려가지 않아요. 다시 맞추려면 좌우로 드래그, 나침반에 맡기려면 🧭 나침반 맞추기나 이 스위치를 켜세요.'
+        ? '좌우 드래그로 맞춘 방위를 <b>자이로가 지키는 중</b>입니다. 나침반이 흔들려도 끌려가지 않아요. 다시 맞추려면 좌우 드래그, 나침반에 맡기려면 🧭 나침반 맞추기나 이 스위치.'
         : (on
           ? '실내에서는 방위가 틀어지기 쉽습니다. <b>추적 중 좌우로 드래그</b>해 맞추면 자이로가 그 방향을 지킵니다.'
           : '처음 한 번 나침반으로 방위를 잡고, 뒤로는 <b>자이로+중력</b>으로만 추적합니다. 실내에서 나침반이 180° 틀어질 때 가장 안정적입니다.');

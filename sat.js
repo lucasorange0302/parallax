@@ -446,7 +446,7 @@ window.SatSky = (function () {
       (info.note ? '<p class="li-note">' + esc(info.note) + '</p>' : '') +
       '  <h4 class="sat-sub">👁️ 맨눈으로 볼 수 있는 다음 통과</h4>' +
       '  <ul class="sat-pass-list">' + passHtml + '</ul>' +
-      '  <p class="sat-caveat">통과 예보는 지금 관측지(' + esc(st.site.name || '내 위치') + ') 기준 SGP4 계산입니다. 위성이 태양빛을 받고 하늘이 어두울 때만 맨눈 후보로 표시하며, 실제 밝기는 위성 자세·반사각에 따라 크게 달라집니다. 정확한 시각은 ±1분 차이가 날 수 있습니다.</p>' +
+      '  <p class="sat-caveat">통과 예보는 지금 관측지(' + esc(st.site.name || '내 위치') + ') 기준 SGP4 계산입니다. 위성이 태양빛을 받고 하늘이 어두울 때만 맨눈 후보로 표시하며, 실제 밝기는 자세·반사각에 따라 크게 달라집니다. 시각은 ±1분 차이가 날 수 있습니다.</p>' +
       '  <div class="li-actions"><button class="btn btn-primary btn-sm" type="button" data-sat-all="' + esc(norad) + '">통과 예보 전체 보기</button></div>' +
       '</div>';
     box.hidden = false;
