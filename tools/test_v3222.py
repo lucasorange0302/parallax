@@ -83,9 +83,9 @@ def part_a():
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '145'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '146'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.1'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.2'" in sw)
     ok('A3 layout-desktop.css — 1179px 이하 4열 격자 · cat-tab 44px·가운데·두 줄 · cat-tab-num 숨김',
        '@media (max-width: 1179px)' in ld
        and 'html[data-layout="desktop"] .cat-tabs {\n    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr;\n    gap: 6px; width: 100%; overflow: visible;\n  }' in ld
@@ -109,18 +109,18 @@ def part_a():
        and '나침반이 흔들려도 자이로가' not in app and '아이폰 나침반(자북) 값' not in app
        and 'IAU 별자리 그림, 좌표·등급은 J2000 카탈로그입니다' not in app, '')
     ok('A7 README 첫 절이 2026-12-21 16시 v3.227',
-       readme.lstrip().startswith('## 2026-12-23 04시') and '「v3.235」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 07시') and '「v3.236」' in readme[:8000], readme[:60])
     ok('A8 data-notices.js — v3.227 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.223"') == 1 and ntc.count('"v": "3.222"') == 1
-       and re.search(r'생성 2026-12-23 · 207개', ntc) is not None and ntc.count('"i": ') == 207,
+       and re.search(r'생성 2026-12-23 · 208개', ntc) is not None and ntc.count('"i": ') == 208,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.235</p>' in html)
+        ok('A9 %s 표기 v3.231' % f, '>PARALLAX v3.236</p>' in html)
     ok('A10 단일 파일판 — 새 문구(정적·동적) · 판 v3.231 · APP_PATCH 135 (layout-*.css 는 단일 파일에 안 들어감 — styles.css 만 인라인)',
        '센서는 HTTPS에서만, iOS는 권한 허용 필요.' in single and '새 판마다 늘어납니다.' in single
        and '대표·외계행성 76·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.' in single
-       and "APP_PATCH = '145'" in single and '>PARALLAX v3.235</p>' in single, '')
+       and "APP_PATCH = '146'" in single and '>PARALLAX v3.236</p>' in single, '')
     ok('A11 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
@@ -212,7 +212,7 @@ def part_sliders(br, base):
     pg.evaluate("()=>{ const b=document.getElementById('liveToolsBtn'); if(b) b.click(); }")
     pg.wait_for_timeout(700)
     sl = {x['id']: x for x in J(pg.evaluate(SL_JS))}
-    ok('C1 390 모바일 라이브 슬라이더 — 방위·고도·시야 모두 높이 44px(v3.235) · margin -7px · 배경 투명 · 격자 진하기 44 그대로',
+    ok('C1 390 모바일 라이브 슬라이더 — 방위·고도·시야 모두 높이 44px(v3.236) · margin -7px · 배경 투명 · 격자 진하기 44 그대로',
        all(sl.get(i, {}).get('h') == 44 for i in ('liveAz', 'liveAlt', 'liveFov'))
        and all(sl[i]['mt'] == '-7px' and sl[i]['bg'] == 'rgba(0, 0, 0, 0)' for i in ('liveAz', 'liveAlt', 'liveFov'))
        and sl.get('liveGrid', {}).get('h') == 44
@@ -234,7 +234,7 @@ def part_sliders(br, base):
     pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
     pg.wait_for_timeout(1700)
     sl = {x['id']: x for x in J(pg.evaluate(SL_JS))}
-    ok('C3 1280 데스크톱 라이브 슬라이더 — 방위·고도·시야·격자 44px(v3.235) · 복귀 306px · 넘침 0',
+    ok('C3 1280 데스크톱 라이브 슬라이더 — 방위·고도·시야·격자 44px(v3.236) · 복귀 306px · 넘침 0',
        all(sl.get(i, {}).get('h') == 44 for i in ('liveAz', 'liveAlt', 'liveFov', 'liveGrid'))
        and sl['liveAz']['w'] == 306 and pg.evaluate(OVER) == 0 and not errs,
        {k: (v['w'], v['h']) for k, v in sl.items()})
@@ -245,7 +245,7 @@ def part_sliders(br, base):
     pg.evaluate("try{ document.getElementById('firstVisit').hidden = true; }catch(e){}")
     pg.wait_for_timeout(1400)
     r = J(pg.evaluate("()=>{ const e=document.querySelector('.ex-preview-range'); if(!e) return 'null'; const b=e.getBoundingClientRect(); return JSON.stringify({w:Math.round(b.width), h:Math.round(b.height)}); }"))
-    ok('C4 390 실험실 노출 시간 슬라이더 44px(v3.235) · 콘솔 0', r and r['h'] == 44 and not errs, r)
+    ok('C4 390 실험실 노출 시간 슬라이더 44px(v3.236) · 콘솔 0', r and r['h'] == 44 and not errs, r)
     ctx.close()
 
     # 레드라이트 390 — 슬라이더 30px

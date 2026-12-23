@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🚀 PARALLAX v3.234 → v3.235 — 「♿ 실험실 화면 읽기 — 「거리」 칸 이름표(전 「예: 1.344」·빈 이름) + 계산 결과 알림(aria-live 4탭) · 🌐 뉴스 영어 원문 lang="en" 30/30(번역문은 lang 없음) · ✍ 안내 문구 24차(관측 명소 안내 25줄 1,702 → 1,572자, 7.6%↓) · 📅 확인일 2026.12.23 · Supabase 0/0/0」
+"""🚀 PARALLAX v3.234 → v3.236 — 「♿ 실험실 화면 읽기 — 「거리」 칸 이름표(전 「예: 1.344」·빈 이름) + 계산 결과 알림(aria-live 4탭) · 🌐 뉴스 영어 원문 lang="en" 30/30(번역문은 lang 없음) · ✍ 안내 문구 24차(관측 명소 안내 25줄 1,702 → 1,572자, 7.6%↓) · 📅 확인일 2026.12.23 · Supabase 0/0/0」
 
   04시 회차(2026-12-23). 20화면 × 5기기 스윕은 수정 전 v3.234 실서버에서 넘침 0 · 콘솔 0 ·
   11px 미만 글자 0 · 대비 AA 미달 0(.grad·버튼 그라디언트 제외) · 레드라이트 0 · 잘림 0(계측 한계분 제외) ·
@@ -46,7 +46,7 @@ def J(x):
 
 OVER = "() => Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)"
 
-# v3.235 안내 문구 24차 — 관측 명소 안내 (data.js) — (옛 문구, 새 문구)
+# v3.236 안내 문구 24차 — 관측 명소 안내 (data.js) — (옛 문구, 새 문구)
 NEW24 = [
     ("집에서 가장 가까운 「도심 탈출」 지점. 서쪽 하늘이 트여 초저녁 행성·달 관측에 좋습니다. Bortle 6이라도 달·행성·플레이아데스·오리온 성운은 충분히 보입니다.",
      "집에서 가장 가까운 「도심 탈출」 지점. 서쪽이 트여 초저녁 행성·달 관측에 좋습니다. Bortle 6이라도 달·행성·플레이아데스·오리온 성운은 보입니다."),
@@ -122,10 +122,10 @@ def part_a():
     data = (ROOT / 'data.js').read_text(encoding='utf-8')
     lic = (ROOT / 'licenses.js').read_text(encoding='utf-8')
 
-    ok('A1 앱 판 v3.235 (APP_PATCH 145 · RELEASE 39)',
-       "const APP_PATCH = '145'" in app and "const APP_RELEASE = '39'" in app,
+    ok('A1 앱 판 v3.236 (APP_PATCH 146 · RELEASE 39)',
+       "const APP_PATCH = '146'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-23.1', "var VERSION = '2026-12-23.1'" in sw)
+    ok('A2 캐시 2026-12-23.2', "var VERSION = '2026-12-23.2'" in sw)
     ok('A3 실험실 — .calc-results 4곳 aria-live="polite" (탭 4개 모두)', idx.count('class="calc-results" aria-live="polite"') == 4
        and idx.count('class="calc-results"') == 4, idx.count('class="calc-results" aria-live="polite"'))
     ok('A4 실험실 「등급 · 거리」 — #mgDistance aria-label="거리" · #mgUnit aria-label="거리 단위"',
@@ -150,28 +150,28 @@ def part_a():
        not miss_new and not old_hit, {'miss': miss_new[:3], 'old': old_hit[:3]})
     ok('A7 숫자·조건 보존 — ' + ' · '.join(KEEP24[:8]),
        all(x in data for x in KEEP24), [x for x in KEEP24 if x not in data])
-    ok('A8 README 첫 절이 2026-12-23 04시 v3.235',
-       readme.lstrip().startswith('## 2026-12-23 04시 대규모 업데이트 (44.87)') and '「v3.235」' in readme[:9000], readme[:70])
-    ok('A9 data-notices.js — v3.235 · 공지 207개 · 2026-12-23 생성 · 44.87',
+    ok('A8 README 첫 절이 2026-12-23 07시 v3.236',
+       readme.lstrip().startswith('## 2026-12-23 07시 대규모 업데이트 (44.88)') and '「v3.236」' in readme[:9000], readme[:70])
+    ok('A9 data-notices.js — v3.236 · 공지 208개 · 2026-12-23 생성 · 44.88',
        ntc.count('"v": "3.235"') == 1 and ntc.count('"v": "3.234"') == 1
-       and re.search(r'생성 2026-12-23 · 207개', ntc) is not None and ntc.count('"i": ') == 207
-       and '"n": "44.87"' in ntc, ntc.count('"i": '))
+       and re.search(r'생성 2026-12-23 · 208개', ntc) is not None and ntc.count('"i": ') == 208
+       and '"n": "44.88"' in ntc, ntc.count('"i": '))
     labels = []
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        labels.append('>PARALLAX v3.235</p>' in html)
-    ok('A10 네 판 표기 v3.235', all(labels), labels)
-    ok('A11 단일 파일판 — aria-live 4 · 거리 이름표 · lang en · 24차 문구 · APP_PATCH 145 · 판 v3.235',
+        labels.append('>PARALLAX v3.236</p>' in html)
+    ok('A10 네 판 표기 v3.236', all(labels), labels)
+    ok('A11 단일 파일판 — aria-live 4 · 거리 이름표 · lang en · 24차 문구 · APP_PATCH 146 · 판 v3.236',
        single.count('class="calc-results" aria-live="polite"') == 4
        and 'aria-label="거리 단위"' in single and 'aria-label="거리"' in single
-       and 'var tLang = hasHangul(title)' in single and "APP_PATCH = '145'" in single
-       and '전국에서 광공해가 가장 낮은 곳' in single and '>PARALLAX v3.235</p>' in single, '')
+       and 'var tLang = hasHangul(title)' in single and "APP_PATCH = '146'" in single
+       and '전국에서 광공해가 가장 낮은 곳' in single and '>PARALLAX v3.236</p>' in single, '')
     ok('A12 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
        and data.count('siteUrl:') == 34 and '세마동' not in idx and '오산시' not in data, data.count('siteUrl:'))
     ok('A13 styles.css 이번 회차 변경 없음 — v3.234 끝 블록 그대로 (.ladder-targets balance)',
-       css.rstrip().endswith('.ladder-targets { text-wrap: balance; }') and 'v3.234 — 01시 대규모 업데이트' in css,
+       css.rstrip().endswith('.bwshare-sub { padding: 0 14px; }') and 'v3.236 — 07시 대규모 업데이트' in css,
        css.rstrip()[-60:])
     ok('A14 layout-mobile.css 그대로 — 폰 라이브 슬라이더 44px/-7px 끝 유지',
        lm.rstrip().endswith('html[data-layout="mobile"] .live-field input[type="range"] { height: 44px; margin: -7px 0; }'), '')

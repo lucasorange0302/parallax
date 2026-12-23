@@ -81,9 +81,9 @@ def part_a():
     nc = (ROOT / 'night-card.js').read_text(encoding='utf-8')
 
     ok('A1 앱 판 v3.231 (APP_PATCH 135 · RELEASE 39)',
-       "const APP_PATCH = '145'" in app and "const APP_RELEASE = '39'" in app,
+       "const APP_PATCH = '146'" in app and "const APP_RELEASE = '39'" in app,
        re.search(r"APP_PATCH = '(\d+)'", app).group(1))
-    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.1'" in sw)
+    ok('A2 캐시 2026-12-22.5', "var VERSION = '2026-12-23.2'" in sw)
     ok('A3 styles.css — .cc-sc 높이 44px·.70rem · .cc-score-note·.hour-now·.flag·.top3-order·top3-note·score-basis .70rem · 820·560 미디어 44px/.70rem',
        '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in css
        and css.count('.cc-sc { height: 44px; font-size: .70rem; }') == 2
@@ -108,14 +108,14 @@ def part_a():
     old_hit = [x for x in OLD_PHRASES if x in plain_src]
     ok('A5 안내 문구 13차 — 12줄 새 문장(index·app·night-card) · 옛 문구 12개 사라짐', not miss_new and not old_hit, {'miss': miss_new[:3], 'old': old_hit[:3]})
     ok('A6 README 첫 절이 2026-12-21 21시 v3.227',
-       readme.lstrip().startswith('## 2026-12-23 04시') and '「v3.235」' in readme[:8000], readme[:60])
+       readme.lstrip().startswith('## 2026-12-23 07시') and '「v3.236」' in readme[:8000], readme[:60])
     ok('A7 data-notices.js — v3.227 · 공지 197개 · 2026-12-21 생성',
        ntc.count('"v": "3.224"') == 1 and ntc.count('"v": "3.223"') == 1
-       and re.search(r'생성 2026-12-23 · 207개', ntc) is not None and ntc.count('"i": ') == 207,
+       and re.search(r'생성 2026-12-23 · 208개', ntc) is not None and ntc.count('"i": ') == 208,
        ntc.count('"i": '))
     for f in ('index.html', 'mobile.html', 'desktop.html', '패럴랙스지도.html'):
         html = (ROOT / f).read_text(encoding='utf-8')
-        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.235</p>' in html)
+        ok('A8 %s 표기 v3.231' % f, '>PARALLAX v3.236</p>' in html)
     ok('A9 단일 파일판 — 새 문구(정적·동적) · .cc-sc 44px/.70rem · 「지금」 44px · 판 v3.231 · APP_PATCH 135',
        '한국천문연구원(KASI)·IMO·NASA 일정.' in single and '크기를 <b>같은 축척 그림</b>으로 견줍니다.' in single
        and '카드를 누르면 변경이 열립니다.' in single and '설명이 부족하면' in single
@@ -124,7 +124,7 @@ def part_a():
        and '고르면 사진 앱에 들어갑니다.' in single and '길게 눌러도 저장됩니다.' in single
        and '.cc-sc {\n  display: grid; place-items: center; height: 44px;' in single
        and '.cc-sc { height: 44px; font-size: .70rem; }' in single
-       and "APP_PATCH = '145'" in single and '>PARALLAX v3.235</p>' in single, '')
+       and "APP_PATCH = '146'" in single and '>PARALLAX v3.236</p>' in single, '')
     ok('A11 최종 확인일 2026.12.23 · licenses CHECKED · 명소 34곳 · 개인 위치 없음',
        '일정 최종 확인일 <b>2026.12.23</b>' in idx and '정보 최종 확인일 2026.12.23.' in idx
        and '최종 확인 2026.12.23 · 잘못된 표기는' in idx and "var CHECKED = '2026-12-23';" in lic
