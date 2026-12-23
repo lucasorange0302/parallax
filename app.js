@@ -1003,8 +1003,13 @@
       const scored = hours.filter(function (x) { return x.score != null; });
       const tabAbs = (pickAbs != null && scored.some(function (x) { return x.abs === pickAbs; }))
         ? pickAbs : (scored.length ? scored[0].abs : null);
-      let strip = '<div class="cc-score-head"><span class="cc-score-title">시각별 관측 지수</span> ' +
-        '<span class="cc-score-note">' + (pickAbs == null ? '누르면 그 시각 기준' : hh(bHour) + '시 기준') +
+      /* v3.241 — 머리줄(.cc-score-head)은 늘 44px 높이를 차지하고 「밤 전체로」는 그 안 오른쪽 끝에
+         놓입니다(위쪽 -20.6px 여백 제거 — 막대 발치 시각 숫자 03·04·05 와의 겹침 0).
+         고른 시각 「19시 기준」은 강조색으로 — 머리줄 안 위계를 분명히. */
+      let strip = '<div class="cc-score-head' + (pickAbs == null ? '' : ' is-picked') + '">' +
+        '<span class="cc-score-title">시각별 관측 지수</span> ' +
+        '<span class="cc-score-note">' + (pickAbs == null ? '누르면 그 시각 기준'
+          : '<strong class="cc-pick-h">' + hh(bHour) + '시 기준</strong>') +
         ' · 구름·달·Bortle</span>' +
         (pickAbs == null ? '' : '<button class="cc-sc-all" type="button" id="ccAllNight" ' +
           'aria-label="시각 선택을 지우고 그 밤 전체 평균으로 돌아갑니다">밤 전체로</button>') +
@@ -10811,7 +10816,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '150';
+  const APP_PATCH = '151';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
