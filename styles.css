@@ -840,6 +840,11 @@ body.red .ease { color: #ffc9b6; background: rgba(255, 150, 110, .12); border-co
 .calc-inputs h3 { font-size: .92rem; color: var(--accent-2); margin-bottom: 2px; }
 .calc-help { font-size: .78rem; color: var(--faint); }
 .calc-inputs .field input, .calc-inputs .field select { width: 100%; }
+/* v3.245 — 한 줄 칸(「거리」 + 단위 셀렉트): 선택 칸의 width:100% 가 flex 기준폭이 되어
+   데스크톱(≥1024)에서 입력칸이 26px 로 눌리던 것을 둘 다 같은 몫을 나누게 합니다. */
+.calc-inputs .field-inline { align-items: center; }
+.calc-inputs .field-inline input { flex: 1 1 0; min-width: 0; }
+.calc-inputs .field-inline select { flex: 1 1 0; width: auto; min-width: 96px; }
 .calc-results { display: flex; flex-direction: column; gap: 10px; }
 .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
 .result-card {
@@ -2217,7 +2222,7 @@ body.red .gloss-item .gloss-warn { color: #ffc7ad; background: rgba(255, 150, 11
 /* --------------------------------------------------- 시야(FOV) 시뮬레이터 */
 .seg-row { display: flex; gap: 6px; margin: 4px 0 12px; background: rgba(255, 255, 255, .04); padding: 4px; border-radius: 11px; }
 .seg-btn {
-  flex: 1; min-height: 36px; border: none; background: none; color: var(--muted);
+  flex: 1; min-height: 44px; border: none; background: none; color: var(--muted);   /* v3.245 — 36 → 44px 손끝 표적 */
   border-radius: 8px; cursor: pointer; font: inherit; font-size: .78rem; font-weight: 700;
 }
 .seg-btn.is-active { background: var(--panel-hi); color: var(--text); box-shadow: 0 2px 10px -4px #000; }
@@ -5546,7 +5551,7 @@ input[type="range"] { touch-action: manipulation; }
   .icon-btn, .font-ctrl { position: relative; }
   .icon-btn::after { content: ""; position: absolute; inset: -5px -3px; border-radius: inherit; }
 
-  .mini-btn, .seg-btn, .chip, .tier-tab, .lab-tab, .learn-tab { min-height: 40px; }
+  .mini-btn, .chip, .tier-tab, .lab-tab, .learn-tab { min-height: 40px; }   /* .seg-btn 은 v3.245 부터 늘 44px */
   .chip { min-height: 44px; }   /* v3.216 — 40 → 44px */
   .chip, .mini-btn { padding-top: 8px; padding-bottom: 8px; }
   .cat-tab, .nav-link, .more-item, .ltc-chip, .tm-chip, .qa-btn, .ws-chip { min-height: 44px; }
