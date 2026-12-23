@@ -22,7 +22,13 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**(sky_photos·board_posts·board_comments) · 공개 게시판 시드 글 1(「공유 게시판을 열었습니다 — 이렇게 쓰면 좋아요」) · 공개 댓글 0 · sky_photos 0행 그대로(시드 글·시험 사진 삭제 없음).
 
 ### ⑤ ✅ 검증·배포
-- (작성 중)
+- 새 검사 `tools/test_v3245.py` **27검사**(판·소스 12 · HTTP 1 · 실화면 13 · 오늘 밤=달력 1) — **로컬 27/27 · Vercel 27/27 · GitHub Pages 27/27**.
+- 실측: 390·1280 20화면 넘침 0 · 콘솔 0 · 실험실 4탭 × 390·1024·1280 넘침 0 · 1280·1024 「거리」 입력칸 150×44(26→150) · 390 「거리」 147×44 · 시야 시뮬레이터 `.seg-btn` 6개 = 44px(5기기) · 목성 눌러 `aria-pressed` 하나만 true · 등급·거리 계산 m=4.0 · M=−20.5 → 2.59백만광년 · 390 레드라이트 44px·147px · 33차 새 문장 화면 확인(올베르스 카드 펼침) · axe 390 `meta-viewport` 1 · 1280 0.
+- 회귀(로컬, 1개씩 순차): `test_v3244` **24/24** · `test_v3239` **25/25** · `test_v3224` **38/38** · `test_v3139` **74/74** · `test_v3212` **44/44** · `audit_flows_1213` **30/30** · `audit_v3152` **문제 묶음 0개** · `test_v3243` **29/29** · `test_v3235` **30/31**(A5 `news.js` 소스 문자열 검사 1건 — 이번 회차에 손대지 않은 파일의 기존 실패).
+- 기대값 이동: `test_v3139`·`test_v3200`~`test_v3244`(APP_PATCH 155 · 캐시 `2026-12-24.2` · v3.245 · README 02시 · 공지 217개 `"n": "44.97"` · `"i": ` 217).
+- 「오늘 밤」 카드 = 달력 오늘 칸(22시) — 로컬: 지수 **11=11점** · 달 **100%=100%** · 구름 **63% · 구름 많음**(Open-Meteo 실예보 수신) / 실서버(Vercel·Pages): 지수 **21=21점** · 달 **100%=100%** · 구름 「예보 연결 실패」 → 「맑은 하늘 가정」 가지로 일치(실서버 브라우저 세션에서 Open-Meteo **HTTP 429** 일일 한도).
+- `sw.js` `2026-12-24.2` · 앱 `v3.245`(APP_PATCH 155) · 공지 217개 · 코드 커밋 **`6f14ddc`** · Vercel·GitHub Pages **HTTP 200 + v3.245 + `2026-12-24.2` + `/api/ask` 404**(Vercel POST도 404 / Pages POST 405) · 핵심 21파일 해시 세 곳 동일(`screenshots/v3245/hashes.json`) — app.js `0237a7e6fa38` · styles.css `7c42a74ab9e8` · sw.js `9bbad6f9be4f` · index.html `6fa2640732a9` · mobile.html `14ff5406bb8a` · desktop.html `9a41b96c8198` · data-notices.js `234c6e363d6d` · learn-qna.js `8331eeea3fd8` · 패럴랙스지도.html `48ad98b18fe2` · space-ui.js `834347e4ec0e`.
+- 스크린샷 `/workspace/screenshots/v3245/`: `vercel_lab_mag_1280.png`(1280 등급·거리 — 거리 입력칸 150px) · `vercel_lab_fov_1280.png`(1280 시야 시뮬레이터 — 44px) · `vercel_lab_fov_390.png`(390 시야 시뮬레이터 — 44px) · `vercel_lab_mag_390.png`(390 등급·거리) + `pages_*` 4장 + 로컬 실측(`measure_before.json`·`measure_after.json`, 실서버 `probe_before.json`·`axe_before.json`) + 로그(`test_v3245_*.log`·`reg_*.log`·`sites_before.log`·`hashes.log`).
 
 ## 2026-12-24 01시 긴급 업데이트 (44.96) — 🧹 AI 천문 도우미 기능 완전 제거 — 도크·더보기·설명서·기능 찾기·라이선스에서 AI 입구 0건 · 서버리스 함수 /api/ask 삭제(404) · 나머지 20화면 그대로 — 「v3.244」
 
