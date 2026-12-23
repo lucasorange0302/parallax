@@ -727,7 +727,7 @@ html[data-layout="mobile"][data-standalone="1"] .more-menu {
   bottom: calc(66px + env(safe-area-inset-bottom, 0px));
   max-height: calc(100dvh - 84px - env(safe-area-inset-bottom, 0px) - var(--sat-top, 0px));
 }
-/* 전체를 덮는 드로어(우주 쿠키·AI·피드백) */
+/* 전체를 덮는 드로어(우주 쿠키·피드백) */
 html[data-standalone="1"] .sd-panel {
   padding-top: var(--sat-top, 0px);
   padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));

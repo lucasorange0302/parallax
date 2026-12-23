@@ -6,7 +6,7 @@
    바로 찾아 줍니다(누르면 그 화면으로 이동).
 
    · 화면 11개(v3.150 통합 허브) + 화면 안의 자주 찾는 기능(지금 볼 수 있는 것·위성 통과·용어사전 등)
-     + 바로 실행하는 것(우주 쿠키·AI 도우미·레드라이트·앱 설치·공유)
+     + 바로 실행하는 것(우주 쿠키·레드라이트·앱 설치·공유)
    · v3.150 — 19개 화면이 11개로 묶이면서, 결과 줄에 그 기능이 사는 **허브 이름**을
      함께 적습니다(예: 「관측 계획 · 관측 일정」). 누르면 그 허브의 알맞은 서브탭이 열립니다.
    · 찾는 말은 이름 · 설명 · 동의어(예: 구름=날씨, 명소=관측지)를 모두 봅니다.
@@ -76,8 +76,6 @@ window.SkyFind = (function () {
       k: '설명서 도움말 매뉴얼 사용법 버튼 조작 방법' },
     { i: '🍪', t: '우주 쿠키', s: '하루 한 조각 우주 상식', a: 'cookie',
       k: '쿠키 상식 오늘의 사실 재미' },
-    { i: '🤖', t: 'AI 도우미', s: '이 사이트의 하늘 정보로 답합니다', a: 'ai',
-      k: 'ai 도우미 질문 챗봇 물어보기 인공지능' },
     { i: '🔴', t: '레드라이트 모드', s: '암순응을 지키는 붉은 화면', a: 'red',
       k: '레드 빨강 붉은 암순응 야간 눈 보호 모드' },
     { i: '📲', t: '앱으로 설치', s: '홈 화면에 추가 · 주소창 없이', a: 'install',
@@ -162,7 +160,6 @@ window.SkyFind = (function () {
     if (f.a) {
       close();
       if (f.a === 'cookie' && window.SpaceUI) SpaceUI.openCookie();
-      else if (f.a === 'ai' && window.SpaceUI) SpaceUI.openAI();
       else if (f.a === 'feedback' && window.Feedback) window.Feedback.open();
       else if (f.a === 'red') { var r = $('#btnRed'); if (r) r.click(); }
       else if (f.a === 'install') { var p = $('#btnInstall'); if (p) p.click(); }

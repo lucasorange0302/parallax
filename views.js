@@ -421,7 +421,7 @@
   }, true);
 
   /* ------------------------------------------- 📘 사용 설명서 카드 (v3.96)
-     설명서 안의 「우주 쿠키 · AI 도우미」는 그 자리에서 창을 열고,
+     설명서 안의 「우주 쿠키」는 그 자리에서 창을 열고,
      「더보기」 카드는 머리말의 ☰ 메뉴를 그대로 엽니다(메뉴는 SkyHist 가 기록을 맡습니다). */
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
@@ -448,7 +448,6 @@
     if (!window.SpaceUI) return;
     e.preventDefault();
     if (k === 'cookie') window.SpaceUI.openCookie();
-    else if (k === 'ai') window.SpaceUI.openAI();
   });
 
   /* ------------------------------------------------ 허브 서브탭 키보드 이동 */
@@ -497,8 +496,7 @@
     /* v3.126 — 「화면」 목록에 이미 있는 자료관·내가 찍은 하늘·공유 게시판을 「바로 열기」에
        또 두어 「🛰🛰️ 자료관」처럼 이름표가 두 번 붙어 보였습니다. 겹치지 않는 도구만 남깁니다. */
     html += '<p class="as-title">바로 열기</p>' +
-      '<button type="button" class="as-item as-quick" data-open="cookie"><span class="as-ico" aria-hidden="true">🍪</span><span class="as-txt"><b>우주 쿠키</b><small>오늘의 우주 사실</small></span></button>' +
-      '<button type="button" class="as-item as-quick" data-open="ai"><span class="as-ico" aria-hidden="true">🤖</span><span class="as-txt"><b>AI 도우미</b><small>이 사이트의 하늘 정보로 답변</small></span></button>';
+      '<button type="button" class="as-item as-quick" data-open="cookie"><span class="as-ico" aria-hidden="true">🍪</span><span class="as-txt"><b>우주 쿠키</b><small>오늘의 우주 사실</small></span></button>';
     side.innerHTML = html;
     var main = document.querySelector('main');
     main.parentNode.insertBefore(side, main);
@@ -508,7 +506,7 @@
       var q = e.target.closest('[data-open]');
       if (q) {
         var k = q.getAttribute('data-open');
-        if (window.SpaceUI) { if (k === 'cookie') SpaceUI.openCookie(); else SpaceUI.openAI(); }
+        if (window.SpaceUI && k === 'cookie') SpaceUI.openCookie();
       }
     });
   }

@@ -65,7 +65,7 @@ window.ParallaxDev = (function () {
     calendar: '관측 일정', sites: '관측 명소', calc: '계산기', lab: '계산기', guide: '가이드',
     science: '원리 깊이', learn: '학습관', records: '기록관', news: '뉴스',
     plan: '체크리스트', manual: '사용 설명서',
-    quiz: '퀴즈', ai: 'AI 도우미', cookie: '우주 쿠키', share: '공유',
+    quiz: '퀴즈', cookie: '우주 쿠키', share: '공유',
     feedback: '피드백', install: '앱 설치', search: '검색', objcard: '천체 카드',
     gaia_lookup: 'Gaia 정밀 조회'
   };
@@ -317,7 +317,7 @@ window.ParallaxDev = (function () {
       var o = e.target.closest && e.target.closest('[data-open]');
       if (!o) return;
       var id = o.getAttribute('data-open');
-      if (id === 'ai' || id === 'cookie' || id === 'share' || id === 'feedback') logFeatureUse(id, 'feature');
+      if (id === 'cookie' || id === 'share' || id === 'feedback') logFeatureUse(id, 'feature');
     }, true);
     /* Gaia 정밀 조회(/api/gaia)는 화면 전환이 아니라 '기능'으로 한 번 셉니다.
        fetch 를 감싸되 결과·오류·타임아웃은 손대지 않습니다. */

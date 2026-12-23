@@ -4,9 +4,6 @@
     "api/gaia.js": {
       "maxDuration": 30
     },
-    "api/ask.js": {
-      "maxDuration": 30
-    },
     "api/sat.js": {
       "maxDuration": 30
     }
