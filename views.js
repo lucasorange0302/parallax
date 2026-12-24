@@ -68,9 +68,22 @@
   function sections() {
     return Array.prototype.slice.call(document.querySelectorAll('main > section[data-view]'));
   }
+  /* v3.252 — 화면 안 한 절(#skyCalPanel·#krMapPanel 등)을 가리키는 해시도 그 절이 들어 있는
+     화면·서브탭으로 엽니다. 전에는 해시 표에 없어 첫 진입 때는 첫 화면(「오늘 밤」)으로 갔고,
+     해시가 바뀔 때는 허브 이름('plan')으로 풀려 다른 서브탭(「준비 · 기록」)이 열렸습니다. */
+  function anchorRoute(hashKey) {
+    if (!hashKey) return null;
+    var el = null;
+    try { el = document.getElementById(hashKey); } catch (e0) { return null; }
+    if (!el || el.hasAttribute('data-view') || el.hasAttribute('data-panel')) return null;
+    var sec = el.closest ? el.closest('main > section[data-view]') : null;
+    if (!sec) return null;
+    var pan = el.closest('[data-panel]');
+    return { v: sec.getAttribute('data-view'), t: pan ? pan.getAttribute('data-panel') : sec.getAttribute('data-view') };
+  }
   function resolve(hash) {
     var h = String(hash == null ? '' : hash).replace(/^#/, '');
-    return TAB[h] || TAB[DEFAULT];
+    return TAB[h] || anchorRoute(h) || TAB[DEFAULT];
   }
   function sectionFor(name) {
     return document.querySelector('main > section[data-view="' + name + '"]');
@@ -204,10 +217,32 @@
     var el = anchorEl(hashKey);
     if (!el) return false;
     var head = document.getElementById('siteHeader');
-    var top = el.getBoundingClientRect().top + window.scrollY -
-      (head ? head.offsetHeight : 0) - 12;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    var off = head ? head.offsetHeight : 0;
+    /* v3.252 — 허브의 붙박이 서브탭(.hub-tabs)이 위에 떠 있어, 그 안의 절로 내려갈 때는
+       서브탭 높이도 빼야 절 제목이 서브탭에 가리지 않습니다. */
+    var hub = el.closest ? el.closest('.hub') : null;
+    var htabs = hub ? hub.querySelector('.hub-tabs') : null;
+    if (htabs) off += htabs.offsetHeight;
+    var top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - off - 12);
+    /* v3.252 — html 에 scroll-behavior:smooth 가 있어 behavior:'auto' 도 부드럽게 움직입니다.
+       앵커 위치는 늦게 그려지는 내용(스크롤 고정)에 흔들리지 않게 즉시 맞춥니다. */
+    try { window.scrollTo({ top: top, left: 0, behavior: 'instant' }); }
+    catch (e0) { window.scrollTo({ top: top, left: 0, behavior: 'auto' }); }
     return true;
+  }
+  /* v3.252 — 첫 진입 딥링크에서 브라우저 기본 해시 스크롤 애니메이션과 뒤늦게 그려지는 내용이
+     겹쳐 절이 붙박이 탭 밑으로 숨었습니다. 사용자가 손을 대기 전(topToken 이 그대로)까지
+     몇 번 더 맞춥니다. touchstart·wheel·keydown 이면 userTookOver 가 취소합니다. */
+  var anchorTimers = [];
+  function settleAnchor(hashKey) {
+    anchorTimers.forEach(function (t) { clearTimeout(t); });
+    anchorTimers = [];
+    var token = ++topToken;
+    [120, 420, 900, 1600].forEach(function (ms) {
+      anchorTimers.push(setTimeout(function () {
+        if (token === topToken) scrollToAnchor(hashKey);
+      }, ms));
+    });
   }
 
   /* ── 화면 표시 ─────────────────────────────────────────────────────────── */
@@ -280,13 +315,16 @@
       }
     }
 
-    /* 3) 앵커 이동 — 화면 안 한 절을 가리키는 해시만(서브탭 해시는 그 탭을 여는 것으로 끝) */
+    /* 3) 앵커 이동 — 화면 안 한 절을 가리키는 해시만(서브탭 해시는 그 탭을 여는 것으로 끝)
+       v3.252 — 화면이 바뀌는 경우에도 r.t(탭 키)가 아니라 해시의 절로 내려갑니다.
+       (전에는 scrollToAnchor(r.t) 가 늘 null 이라 앵커로 들어와도 맨 위로만 갔습니다) */
+    var anchorKey = (hashKey && !TAB[hashKey]) ? String(hashKey).replace(/^#/, '') : '';
     var anchored = false;
     if (changed) {
-      anchored = scrollToAnchor(r.t);
+      anchored = anchorKey ? scrollToAnchor(anchorKey) : false;
       if (!anchored) hardTop();
-    } else if (hashKey && !TAB[hashKey]) {
-      anchored = scrollToAnchor(String(hashKey).replace(/^#/, ''));
+    } else if (anchorKey) {
+      anchored = scrollToAnchor(anchorKey);
       if (!anchored) hardTop();
     }
 
@@ -313,6 +351,7 @@
     }
     // 화면 전환 뒤 도감 탭 등이 자기 크기를 다시 재도록
     window.dispatchEvent(new Event('resize'));
+    if (anchored) settleAnchor(anchorKey);
     /* 높이가 바뀐 뒤(iOS 는 다음 프레임에 문서를 다시 물립니다) 앵커 위치를 한 번 더 맞춥니다. */
     if (anchored && typeof requestAnimationFrame === 'function') {
       requestAnimationFrame(function () { scrollToAnchor(String(hashKey).replace(/^#/, '')); });
@@ -373,7 +412,8 @@
       var el = document.getElementById(key);
       if (el) {
         var v = el.closest && el.closest('section[data-view]');
-        if (v) show(v.getAttribute('data-view'), false);
+        /* v3.252 — 절 해시는 그 절이 든 서브탭까지 resolve(anchorRoute)가 찾도록 해시 그대로 엽니다. */
+        if (v) show(key, false);
       }
     }
   });
@@ -422,10 +462,12 @@
     } else if (el) {
       var view = el.closest('section[data-view]');
       if (view) {
-        /* 다른 서브탭 안의 절을 가리키면: 그 탭을 먼저 열고 그 자리로 내려갑니다. */
+        /* 다른 서브탭 안의 절을 가리키면: 그 탭을 먼저 열고 그 자리로 내려갑니다.
+           v3.252 — 절(#skyCalPanel 등)을 가리키면 해시 그대로 show 해 앵커로 내려가게 합니다. */
         var panel = el.closest('[data-panel]');
         var tabKey = panel ? panel.getAttribute('data-panel') : view.getAttribute('data-view');
-        show(tabKey, true);
+        var isAnchor = !el.hasAttribute('data-view') && !el.hasAttribute('data-panel') && !TAB[target];
+        show(isAnchor ? target : tabKey, true);
       }
     }
   }, true);

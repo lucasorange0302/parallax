@@ -10835,7 +10835,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '161';
+  const APP_PATCH = '162';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -16417,7 +16417,23 @@
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 'r' || e.key === 'R') { $('#btnRed').click(); }
-      else if (e.key === '/') { e.preventDefault(); const s = $('#searchInput'); if (s) { s.focus(); s.scrollIntoView({ block: 'center' }); } }
+      else if (e.key === '/') {
+        e.preventDefault();
+        const s = $('#searchInput');
+        if (!s) return;
+        const searchSeen = function () {
+          return !!(s.getClientRects && s.getClientRects().length) && !s.closest('[hidden]');
+        };
+        if (searchSeen()) { s.focus(); s.scrollIntoView({ block: 'center' }); return; }
+        /* v3.252 — 다른 화면이나 도감의 다른 탭에 있을 때 `/` 를 누르면 숨은 검색칸에 초점이
+           실패해 아무 일도 없었습니다. 도감의 천체 탭을 열고 도감 화면으로 옮긴 뒤 초점을 줍니다. */
+        if ($('#modal') && !$('#modal').hidden) return;
+        try { activateCatTab('objects', false); } catch (e0) { }
+        if (window.__views && window.__views.go) window.__views.go('catalog');
+        setTimeout(function () {
+          try { if (searchSeen()) { s.focus(); s.scrollIntoView({ block: 'center' }); } } catch (e1) { }
+        }, 200);
+      }
       else if (e.key === '?') { toast('단축키 — R: 레드라이트 · /: 천체 검색 · Esc: 창 닫기'); }
     });
 
