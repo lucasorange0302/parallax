@@ -3842,16 +3842,25 @@
   function openModalEl() {
     const modal = $('#modal');
     if (!modal) return null;
+    /* v3.257 — 상세 창 안에서 다른 천체(별자리 → 대표 천체)로 넘어갈 때는 처음 연 요소를 그대로 기억합니다.
+       그래야 창을 닫았을 때 넘어가기 전 버튼(곧 사라짐)이 아니라 처음 연 카드로 초점이 돌아갑니다. */
+    const wasHidden = modal.hidden;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
-    state._lastFocus = document.activeElement;
-    state._lastFocusSel = null;
-    const af = document.activeElement;
-    if (af && af !== document.body) {
-      if (af.id) state._lastFocusSel = '#' + af.id;
-      else if (af.getAttribute && af.getAttribute('data-obj')) {
-        /* v3.238 — 도감 카드·추천 카드의 초점은 이제 안쪽 열기 버튼(.obj-open/.ti-open)이 받습니다. */
-        state._lastFocusSel = '.top3-item[data-obj="' + af.getAttribute('data-obj') + '"], .obj-card[data-obj="' + af.getAttribute('data-obj') + '"] .obj-open, [data-obj="' + af.getAttribute('data-obj') + '"] .ti-open, [data-obj="' + af.getAttribute('data-obj') + '"]';
+    if (wasHidden) {
+      state._lastFocus = document.activeElement;
+      state._lastFocusSel = null;
+      const af = document.activeElement;
+      if (af && af !== document.body) {
+        if (af.id) state._lastFocusSel = '#' + af.id;
+        else if (af.getAttribute && af.getAttribute('data-obj')) {
+          /* v3.238 — 도감 카드·추천 카드의 초점은 이제 안쪽 열기 버튼(.obj-open/.ti-open)이 받습니다. */
+          state._lastFocusSel = '.top3-item[data-obj="' + af.getAttribute('data-obj') + '"], .obj-card[data-obj="' + af.getAttribute('data-obj') + '"] .obj-open, [data-obj="' + af.getAttribute('data-obj') + '"] .ti-open, [data-obj="' + af.getAttribute('data-obj') + '"]';
+        }
+        else if (af.getAttribute && af.getAttribute('data-con')) {
+          /* v3.257 — 별자리 88 카드(.con-card)에서 연 상세 창 · 그사이 카드가 다시 그려졌어도 같은 별자리로 돌아갑니다. */
+          state._lastFocusSel = '.con-card[data-con="' + af.getAttribute('data-con') + '"]';
+        }
       }
     }
     if (window.SkyHist) SkyHist.open('modal', closeModal);
@@ -10910,7 +10919,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '166';
+  const APP_PATCH = '167';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -14789,6 +14798,10 @@
     if (!wk) { bar.hidden = true; return; }
     const chips = $('#weekendChips');
     if (chips) {
+      /* v3.257 — 날짜 칩을 키보드로 고르면 다시 그리면서 누른 칩이 사라져 초점이 BODY 로 떨어졌습니다.
+         같은 날(key) 칩으로 초점을 되돌립니다. */
+      const af = document.activeElement;
+      const wkKey = (af && af.getAttribute && chips.contains(af)) ? af.getAttribute('data-weekend-day') : '';
       chips.innerHTML = wk.plan.list.map(function (r) {
         const on = r.key === wk.chosenKey;
         const rec = r.key === wk.plan.best.key;
@@ -14801,6 +14814,10 @@
           (rec ? '<span class="ws-badge">추천</span>' : '') +
           '</button>';
       }).join('');
+      if (wkKey) {
+        const again = chips.querySelector('[data-weekend-day="' + wkKey + '"]');
+        if (again && again.focus) { try { again.focus({ preventScroll: true }); } catch (e1) { try { again.focus(); } catch (e2) { } } }
+      }
     }
     const why = $('#weekendWhy');
     if (why) why.textContent = wk.reason;
@@ -16110,6 +16127,9 @@
     function cpSetCollapsed(on, persist) {
       if (!cpPanel || !cpBarBtn) return;
       const collapsed = !!on && (document.documentElement.getAttribute('data-layout') || '') === 'mobile';
+      const wasCollapsed = cpPanel.classList.contains('is-collapsed');
+      const af = document.activeElement;
+      const wasFocusInPanel = !!(af && cpPanel.contains(af));
       cpPanel.classList.toggle('is-collapsed', collapsed);
       cpBarBtn.setAttribute('aria-expanded', String(!collapsed));
       if (cpCollapseBtn) cpCollapseBtn.setAttribute('aria-expanded', String(!collapsed));
@@ -16117,6 +16137,13 @@
       const act = $('#cpBarAct');
       if (act) act.textContent = collapsed ? '변경' : '접기';
       if (persist !== false) store.set('cpClosed', collapsed);
+      /* v3.257 — 접으면 누른 「⌃ 접기」가, 펼치면 누른 한 줄 막대가 숨겨져 초점이 BODY 로 떨어졌습니다.
+         새로 보이는 쪽(한 줄 막대 ↔ 「⌃ 접기」) 버튼으로 초점을 이어 줍니다. */
+      if (collapsed !== wasCollapsed) {
+        const fb = collapsed ? cpBarBtn : cpCollapseBtn;
+        const give = collapsed ? wasFocusInPanel : (af === cpBarBtn);
+        if (give && fb) { try { fb.focus({ preventScroll: true }); } catch (e1) { try { fb.focus(); } catch (e2) { } } }
+      }
     }
     if (cpBarBtn) {
       cpBarBtn.addEventListener('click', function () { cpSetCollapsed(false); });
@@ -16729,7 +16756,20 @@
     if (!row) return;
     const east = !!(window.Eastern && Eastern.on);
     const cur = east ? (state.conEastGroup || 'all') : (state.conSeason || '전체');
-    row.innerHTML = conFilterChips().map(function (it) {
+    const chips = conFilterChips();
+    /* v3.257 — 칩 목록(서양 계절 ↔ 동양 분류)이 그대로면 다시 만들지 않고 켜짐 표시만 바꿉니다.
+       innerHTML 을 다시 만들면 키보드로 고른 계절 칩이 사라져 초점이 BODY 로 떨어졌습니다. */
+    const sig = (east ? 'e|' : 'w|') + chips.map(function (it) { return it[0] + ':' + it[1]; }).join('|');
+    if (row.getAttribute('data-sig') === sig && row.children.length === chips.length) {
+      $$('#conSeason .chip').forEach(function (b) {
+        const on = b.getAttribute('data-season') === cur;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      return;
+    }
+    row.setAttribute('data-sig', sig);
+    row.innerHTML = chips.map(function (it) {
       return '<button class="chip' + (it[0] === cur ? ' is-active' : '') + '" type="button" data-season="' +
         esc(it[0]) + '" aria-pressed="' + (it[0] === cur) + '">' + esc(it[1]) + '</button>';
     }).join('');

@@ -1331,7 +1331,15 @@
         if (sc) st.scope = sc;
         if (lv) st.level = lv;
         if (ct) st.total = ct;
+        /* v3.257 — renderIntro() 가 shell.innerHTML 를 다시 만들어 누른 칩이 사라지면 초점이 BODY 로
+           떨어졌습니다. 키보드로 고른 경우 다시 그린 뒤 같은 칩으로 초점을 되돌립니다. */
+        var hadFocus = document.activeElement === b;
+        var pickSel = sc ? '[data-scope="' + sc + '"]' : (lv ? '[data-level="' + lv + '"]' : '[data-count="' + ct + '"]');
         renderIntro();
+        if (hadFocus) {
+          var again = shell.querySelector(pickSel);
+          if (again && again.focus) { try { again.focus({ preventScroll: true }); } catch (e1) { try { again.focus(); } catch (e2) { } } }
+        }
       });
     });
     var startBtn = $('#quizStart');
@@ -1385,7 +1393,7 @@
           (st.short ? '<p class="quiz-note">이 범위·난이도에서는 중복 없이 <b>' + st.qs.length + '문제</b>까지만 만들 수 있어 ' +
             st.qs.length + '문제로 진행합니다.</p>' : '')) +
         '<p class="quiz-kind">' + kindLabel(q.kind) + '</p>' +
-        '<h3 class="quiz-q" id="quizQ">' + esc(q.q) + '</h3>' +
+        '<h3 class="quiz-q" id="quizQ" tabindex="-1">' + esc(q.q) + '</h3>' +
         '<div class="quiz-opts" role="group" aria-labelledby="quizQ">' +
           q.choices.map(function (c, idx) {
             return '<button type="button" class="quiz-opt" data-choice="' + esc(c) + '">' +
@@ -1401,8 +1409,9 @@
     if (bar && bar.scrollIntoView) {
       try { bar.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { bar.scrollIntoView(); }
     }
+    /* v3.257 — 제목에 tabindex=-1 이 없어 focus() 가 아무 일도 안 했습니다(퀴즈 시작·다음 문제 뒤 초점 BODY). */
     var h = shell.querySelector('.quiz-q');
-    if (h && h.focus) h.focus();
+    if (h && h.focus) { try { h.focus({ preventScroll: true }); } catch (e1) { try { h.focus(); } catch (e2) { } } }
   }
 
   function kindLabel(k) {
@@ -1678,7 +1687,7 @@
       '<div class="quiz-done">' +
         '<div class="quiz-result' + (review ? ' is-review' : '') + '">' +
           '<span class="quiz-star" aria-hidden="true">' + star + '</span>' +
-          '<p class="quiz-scorebig"><b>' + s + '</b> / ' + n + '</p>' +
+          '<p class="quiz-scorebig" id="quizScore" tabindex="-1"><b>' + s + '</b> / ' + n + '</p>' +
           '<p class="quiz-ctx-line">' + (review ? '오답 복습 · ' : '') + esc(scopeMeta().name) + ' · ' + esc(levelMeta().name) + '</p>' +
           '<p class="quiz-msg">' + msg + '</p>' +
           '<p class="quiz-dur">걸린 시간 <b>' + fmtDur(st.dur) + '</b> · 문제당 ' + fmtDur(st.dur / Math.max(1, n)) + '</p>' +
@@ -1698,8 +1707,15 @@
       '</div>';
     if (reviewBtn) $('#quizReview').addEventListener('click', startReview);
     $('#quizRetry').addEventListener('click', start);
-    $('#quizOther').addEventListener('click', function () { renderIntro(); });
+    $('#quizOther').addEventListener('click', function () {
+      renderIntro();
+      var firstChip = $('#quizShell .quiz-level');
+      if (firstChip && firstChip.focus) firstChip.focus();
+    });
     bindLinks(shell);
+    /* v3.257 — 「결과 보기」를 누르면 결과 화면으로 바뀌며 초점이 BODY 로 떨어졌습니다. 점수로 옮깁니다. */
+    var scoreEl = $('#quizScore');
+    if (scoreEl && scoreEl.focus) { try { scoreEl.focus({ preventScroll: true }); } catch (e1) { try { scoreEl.focus(); } catch (e2) { } } }
     if (!review && canRank && okTime) paintResultRank(mk, s, n);
   }
 
