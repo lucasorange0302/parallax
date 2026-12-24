@@ -3506,8 +3506,13 @@
     const pg = $('#ucPage');
     if (pg) pg.textContent = (UC.page + 1) + ' / ' + UC.pages.toLocaleString('en-US');
     const prev = $('#ucPrev'), next = $('#ucNext');
+    /* v3.250 — 키보드로 첫/마지막 쪽에 닿아 누르던 버튼이 disabled 가 되면 초점이 BODY 로 떨어지던 것 →
+       반대쪽 버튼으로 초점을 옮겨 페이지 넘김 자리를 지킵니다. */
+    const ucAct = document.activeElement;
     if (prev) prev.disabled = UC.page <= 0;
     if (next) next.disabled = UC.page >= UC.pages - 1;
+    if (ucAct === next && next.disabled && prev && !prev.disabled) { try { prev.focus(); } catch (e0) { } }
+    if (ucAct === prev && prev.disabled && next && !next.disabled) { try { next.focus(); } catch (e0) { } }
 
     ucBindCards(c);
     syncCatSearchMode();   // v3.172 — 필터 요약(검색 중 접힌 줄)도 같이 맞춥니다
@@ -4903,8 +4908,19 @@
     }
 
     const prev = $('#skcPrev'), next = $('#skcNext');
+    /* v3.250 — 달 넘김을 키보드로 양 끝 달(2026년 11월 · 2029년 1월)까지 누르면 버튼이 disabled 가 되며
+       초점이 BODY 로 떨어지던 것 → 반대쪽 버튼(둘 다 막히면 격자 날짜 칸)으로 초점을 옮겨 자리를 지킵니다. */
+    const skcAct = document.activeElement;
     if (prev) prev.disabled = SKC.month <= minMonth;
     if (next) next.disabled = SKC.month >= maxMonth;
+    if (skcAct === next && next.disabled) {
+      const to = (prev && !prev.disabled) ? prev : grid.querySelector('button[data-skc]');
+      if (to) { try { to.focus(); } catch (e0) { } }
+    }
+    if (skcAct === prev && prev.disabled) {
+      const to = (next && !next.disabled) ? next : grid.querySelector('button[data-skc]');
+      if (to) { try { to.focus(); } catch (e0) { } }
+    }
     ensureSkyCalWx();                      // 보는 달에 예보 범위가 걸치면 한 번 받아 옵니다
   }
 
@@ -10819,7 +10835,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '159';
+  const APP_PATCH = '160';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
