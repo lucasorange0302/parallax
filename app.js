@@ -4181,6 +4181,7 @@
 
   /* ------------------------------------------------------------- 로그 */
   function renderLogs() {
+    disarmLogDel();
     const logs = store.get('logs', []);
     const box = $('#logList');
     if (!logs.length) {
@@ -4213,6 +4214,17 @@
     $$('#logList .del').forEach(function (b) {
       b.addEventListener('click', function () {
         const i = Number(b.getAttribute('data-i'));
+        /* v3.253 — 전체 삭제와 같이 두 번 눌러야 지웁니다(4초 안). 손끝 실수로 기록과 사진이 바로 사라지지 않게. */
+        if (b.getAttribute('data-armed') !== '1') {
+          disarmLogDel();
+          b.setAttribute('data-armed', '1');
+          b.classList.add('is-armed');
+          b.textContent = '삭제?';
+          b.setAttribute('aria-label', '한 번 더 누르면 이 기록을 삭제합니다');
+          logDelTimer = setTimeout(disarmLogDel, 4000);
+          return;
+        }
+        disarmLogDel();
         const logs2 = store.get('logs', []);
         logs2.splice(i, 1);
         store.set('logs', logs2);
@@ -4226,6 +4238,16 @@
 
   /* 로그 수정 — 목록의 ✎를 누르면 그 기록을 폼에 채우고, 저장하면 새 줄을 만들지 않고 고칩니다. */
   let logEditing = null;
+  let logDelTimer = null;                    // v3.253 — 기록 한 건 삭제 두 번 누르기(4초) 타이머
+  function disarmLogDel() {
+    if (logDelTimer) { clearTimeout(logDelTimer); logDelTimer = null; }
+    $$('#logList .del[data-armed="1"]').forEach(function (b) {
+      b.removeAttribute('data-armed');
+      b.classList.remove('is-armed');
+      b.textContent = '×';
+      b.setAttribute('aria-label', '이 기록 삭제');
+    });
+  }
   const LOG_EQUIPS = ['맨눈', '쌍안경', '망원경', '스마트폰', '카메라'];
   function setLogFormMode(on) {
     const btn = $('#logSubmit'), cancel = $('#logCancelEdit'), form = $('#logForm');
@@ -10835,7 +10857,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '162';
+  const APP_PATCH = '163';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -15090,6 +15112,7 @@
         state.filter.q = '';
         sc.hidden = true;
         UC.filtersOpen = false;            // v3.172 — 검색을 지우면 필터 줄이 돌아옵니다
+        UC.page = 0;                       // v3.253 — 검색을 지우면 전체 목록 첫 페이지부터
         renderCatalog(state.last || computeNight());
         syncCatSearchMode();
         $('#searchInput').focus();
@@ -16416,6 +16439,10 @@
     document.addEventListener('keydown', function (e) {
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) return;
+      /* v3.253 — 대화상자(role=dialog aria-modal)가 열려 있으면 단축키를 그 뒤 창에 보내지 않습니다.
+         전에는 상세 창·공유 카드·밤하늘 카드에서 `/` 가 창 뒤 도감 검색칸으로 초점을 옮기고
+         화면까지 도감으로 바꿨으며, R 은 레드라이트를, ? 는 토스트를 창 뒤에서 켰습니다. */
+      if (window.SkyDialog && SkyDialog.top()) return;
       if (e.key === 'r' || e.key === 'R') { $('#btnRed').click(); }
       else if (e.key === '/') {
         e.preventDefault();

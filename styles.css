@@ -1092,13 +1092,21 @@ body.red .site-link-official:hover{ background: rgba(255, 106, 61, .22); border-
 .log-form input[type="range"] { padding: 0; }
 .log-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .log-entry { background: rgba(255, 255, 255, .035); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: .82rem; }
-.log-entry-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; margin-bottom: 2px; }
-.log-entry .del { background: none; border: none; color: var(--faint); cursor: pointer; font-size: .9rem; }
+.log-entry-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 2px; }
+/* v3.253 — 기록 한 건의 ✎·× 가 17×15 · 20×18px 로 손끝 기준(44px)에 한참 모자랐습니다 → 44×44px 누름 면 */
+.log-entry-top > span:last-child { display: inline-flex; align-items: center; gap: 2px; }
+.log-entry .edit, .log-entry .del {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 0; border: none; border-radius: 10px;
+  background: none; color: var(--faint); cursor: pointer;
+}
+.log-entry .del { font-size: .9rem; }
+.log-entry .del.is-armed { color: var(--danger); font-size: .72rem; font-weight: 700; }
 @media (hover: hover) and (pointer: fine) {
 .log-entry .del:hover{ color: var(--danger); }
 }
 
-.log-entry .edit { background: none; border: none; color: var(--faint); cursor: pointer; font-size: .86rem; padding: 0 2px; }
+.log-entry .edit { font-size: .86rem; }
 @media (hover: hover) and (pointer: fine) {
 .log-entry .edit:hover{ color: var(--accent-2); }
 }
