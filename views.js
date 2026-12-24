@@ -570,8 +570,14 @@
     var panel = document.querySelector('#live .live-panel');
     /* v3.88 — 조작 시트도 뒤로 가기 한 번에 닫힙니다(화면만 닫는 콜백). */
     function closeLiveControls(fromHistory) {
+      /* v3.256 — ✕ 조작 닫기로 닫을 때 초점이 패널 안에 있으면 연 버튼(#liveToolsBtn)으로 돌려줍니다. */
+      var hadFocus = !!(panel && panel.contains(document.activeElement));
       if (panel) panel.classList.remove('is-controls-open');
-      if (tools) { tools.setAttribute('aria-expanded', 'false'); tools.textContent = '⚙ 조작'; }
+      if (tools) {
+        tools.setAttribute('aria-expanded', 'false');
+        tools.textContent = '⚙ 조작';
+        if (hadFocus && fromHistory !== true) { try { tools.focus({ preventScroll: true }); } catch (e0) { try { tools.focus(); } catch (e1) { } } }
+      }
       if (fromHistory !== true && window.SkyHist) window.SkyHist.dismiss('liveControls');
     }
     if (tools && panel && !tools.dataset.wired) {

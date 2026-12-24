@@ -130,12 +130,15 @@ window.SkyLiveFav = (function () {
   function close(fromHistory) {
     var card = $('#liveFavCard');
     if (!card) return;
+    /* v3.256 — ✕ 로 닫을 때 초점이 카드 안에 있으면 연 버튼(#liveFavBtn)으로 돌려줍니다. */
+    var hadFocus = !card.hidden && card.contains(document.activeElement);
     card.hidden = true;
     var b = $('#liveFavBtn');
     if (b) {
       b.classList.remove('is-on');
       b.setAttribute('aria-pressed', 'false');
       b.setAttribute('aria-expanded', 'false');
+      if (hadFocus && fromHistory !== true) { try { b.focus({ preventScroll: true }); } catch (e0) { try { b.focus(); } catch (e1) { } } }
     }
     if (!fromHistory && window.SkyHist) SkyHist.dismiss(KEY);
   }

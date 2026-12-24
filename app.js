@@ -2594,21 +2594,33 @@
 
   function buildChips() {
     const typeChips = [['all', '전체'], ['항성', '항성'], ['성운', '성운'], ['성단', '성단'], ['은하', '은하'], ['유성우', '유성우'], ['행성', '행성'], ['외계행성', '외계행성']];
-    $('#typeFilters').innerHTML = typeChips.map(function (c) {
-      return '<button class="chip' + (state.filter.type === c[0] ? ' is-active' : '') + '" data-v="' + c[0] + '" aria-pressed="' + (state.filter.type === c[0] ? 'true' : 'false') + '">' + c[1] + '</button>';
-    }).join('');
     const eqChips = [['all', '전체 장비'], ['1', '맨눈'], ['2', '쌍안경'], ['3', '망원경'], ['4', '사진·고급']];
-    $('#equipFilters').innerHTML = eqChips.map(function (c) {
-      return '<button class="chip' + (state.filter.equip === c[0] ? ' is-active' : '') + '" data-v="' + c[0] + '" aria-pressed="' + (state.filter.equip === c[0] ? 'true' : 'false') + '">' + c[1] + '</button>';
-    }).join('');
     const seChips = [['all', '전체 계절'], ['봄', '봄'], ['여름', '여름'], ['가을', '가을'], ['겨울', '겨울'], ['사철', '사철']];
-    $('#seasonFilters').innerHTML = seChips.map(function (c) {
-      return '<button class="chip' + (state.filter.season === c[0] ? ' is-active' : '') + '" data-v="' + c[0] + '" aria-pressed="' + (state.filter.season === c[0] ? 'true' : 'false') + '">' + c[1] + '</button>';
-    }).join('');
-
-    bindChipRow('#typeFilters', 'type');
-    bindChipRow('#equipFilters', 'equip');
-    bindChipRow('#seasonFilters', 'season');
+    /* v3.256 — 필터 칩은 처음 한 번만 만들고, 다음부터는 켜짐 표시만 바꿉니다.
+       renderCatalog() 가 매번 innerHTML 을 다시 만들면 키보드로 고른 칩이 사라져
+       초점이 BODY 로 떨어졌습니다(게시판·사진첩 v3.255 와 같은 원칙). */
+    const rows = [['#typeFilters', 'type', typeChips], ['#equipFilters', 'equip', eqChips], ['#seasonFilters', 'season', seChips]];
+    const sig = rows.map(function (r) { return r[2].map(function (c) { return c[0]; }).join('\u0001'); }).join('\u0002');
+    const first = $('#typeFilters');
+    if (first && first.getAttribute('data-sig') === sig) {
+      rows.forEach(function (r) {
+        $$(r[0] + ' .chip').forEach(function (b) {
+          const on = b.getAttribute('data-v') === state.filter[r[1]];
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+      return;
+    }
+    rows.forEach(function (r) {
+      const box = $(r[0]);
+      if (!box) return;
+      box.setAttribute('data-sig', sig);
+      box.innerHTML = r[2].map(function (c) {
+        return '<button class="chip' + (state.filter[r[1]] === c[0] ? ' is-active' : '') + '" data-v="' + c[0] + '" aria-pressed="' + (state.filter[r[1]] === c[0] ? 'true' : 'false') + '">' + c[1] + '</button>';
+      }).join('');
+      bindChipRow(r[0], r[1]);
+    });
   }
   function bindChipRow(sel, key) {
     $$(sel + ' .chip').forEach(function (b) {
@@ -5187,15 +5199,29 @@
   function renderSites() {
     ensureSiteWx();
     const regions = ['전체'].concat(Array.from(new Set(D.sites.map(function (s) { return s.region; }))));
-    $('#siteRegions').innerHTML = regions.map(function (r) {
-      return '<button class="chip' + (state.siteRegion === r ? ' is-active' : '') + '" data-v="' + r + '" aria-pressed="' + (state.siteRegion === r ? 'true' : 'false') + '">' + r + '</button>';
-    }).join('');
-    $$('#siteRegions .chip').forEach(function (b) {
-      b.addEventListener('click', function () {
-        state.siteRegion = b.getAttribute('data-v');
-        renderSites();
+    /* v3.256 — 권역 칩은 처음 한 번만 만들고 켜짐 표시만 바꿉니다(키보드로 고른 칩의 초점 유지). */
+    const rbox = $('#siteRegions');
+    const rsig = regions.join('\u0001');
+    if (rbox && rbox.getAttribute('data-sig') === rsig) {
+      $$('#siteRegions .chip').forEach(function (b) {
+        const on = b.getAttribute('data-v') === state.siteRegion;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-    });
+    } else if (rbox) {
+      const hadR = (document.activeElement && rbox.contains(document.activeElement)) ? document.activeElement.getAttribute('data-v') : null;
+      rbox.setAttribute('data-sig', rsig);
+      rbox.innerHTML = regions.map(function (r) {
+        return '<button class="chip' + (state.siteRegion === r ? ' is-active' : '') + '" data-v="' + r + '" aria-pressed="' + (state.siteRegion === r ? 'true' : 'false') + '">' + r + '</button>';
+      }).join('');
+      $$('#siteRegions .chip').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.siteRegion = b.getAttribute('data-v');
+          renderSites();
+        });
+      });
+      if (hadR) $$('#siteRegions .chip').forEach(function (b) { if (b.getAttribute('data-v') === hadR) { try { b.focus({ preventScroll: true }); } catch (e0) { try { b.focus(); } catch (e1) { } } } });
+    }
 
     // 권역·예약 필터를 먼저 적용한 목록으로 등급별 건수를 셈니다.
     let pool = D.sites.filter(function (s) { return state.siteRegion === '전체' || s.region === state.siteRegion; });
@@ -5206,20 +5232,35 @@
     const rule = siteBortleRule(state.siteBortle);
     const box = $('#siteBortles');
     if (box) {
-      box.innerHTML = SITE_BORTLE.map(function (g) {
-        const n = pool.filter(function (s) { return g.test(Number(s.bortle) || 9); }).length;
-        return '<button class="chip bortle-chip' + (state.siteBortle === g.key ? ' is-active' : '') +
-          (n ? '' : ' is-empty') + '" type="button" data-bortle="' + g.key + '" aria-pressed="' +
-          (state.siteBortle === g.key) + '">' + g.label +
-          (g.note ? ' <em>' + g.note + '</em>' : '') +
-          ' <b class="chip-num">' + n + '</b></button>';
-      }).join('');
-      $$('#siteBortles .chip').forEach(function (b) {
-        b.addEventListener('click', function () {
-          state.siteBortle = b.getAttribute('data-bortle');
-          renderSites();
+      /* v3.256 — 등급별 건수가 그대로면 버튼을 다시 만들지 않습니다(키보드 초점 유지).
+         권역·예약 필터로 건수가 바뀔 때만 다시 그리고, 눌렀던 등급 칩으로 초점을 돌려줍니다. */
+      const bcounts = SITE_BORTLE.map(function (g) { return pool.filter(function (s) { return g.test(Number(s.bortle) || 9); }).length; });
+      const bsig = SITE_BORTLE.map(function (g, i) { return [g.key, g.label, g.note || '', bcounts[i]].join('\u0001'); }).join('\u0002');
+      if (box.getAttribute('data-sig') === bsig) {
+        $$('#siteBortles .chip').forEach(function (b) {
+          const on = b.getAttribute('data-bortle') === state.siteBortle;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-      });
+      } else {
+        const hadB = (document.activeElement && box.contains(document.activeElement)) ? document.activeElement.getAttribute('data-bortle') : null;
+        box.setAttribute('data-sig', bsig);
+        box.innerHTML = SITE_BORTLE.map(function (g, gi) {
+          const n = bcounts[gi];
+          return '<button class="chip bortle-chip' + (state.siteBortle === g.key ? ' is-active' : '') +
+            (n ? '' : ' is-empty') + '" type="button" data-bortle="' + g.key + '" aria-pressed="' +
+            (state.siteBortle === g.key) + '">' + g.label +
+            (g.note ? ' <em>' + g.note + '</em>' : '') +
+            ' <b class="chip-num">' + n + '</b></button>';
+        }).join('');
+        $$('#siteBortles .chip').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.siteBortle = b.getAttribute('data-bortle');
+            renderSites();
+          });
+        });
+        if (hadB) $$('#siteBortles .chip').forEach(function (b) { if (b.getAttribute('data-bortle') === hadB) { try { b.focus({ preventScroll: true }); } catch (e0) { try { b.focus(); } catch (e1) { } } } });
+      }
     }
 
     let list = pool.filter(function (s) { return rule.test(Number(s.bortle) || 9); });
@@ -10386,6 +10427,7 @@
      라이브 하늘 천체 정보 창 — 이름·방위/고도·사진 갤러리(여러 장)
      ====================================================================== */
   const li = { items: [], idx: 0, info: null, busy: false };
+  let liPrev = null;   /* v3.256 — 정보 창을 열기 전에 초점이 있던 요소(닫을 때 되돌림) */
 
   function skyviewUrl(raH, decD, survey, sizeDeg, px) {
     const ra = ((raH * 15 % 360) + 360) % 360;
@@ -10868,7 +10910,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '165';
+  const APP_PATCH = '166';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -11763,6 +11805,7 @@
   function openLiveInfo(hit) {
     const box = $('#liveInfo');
     if (!box) return;
+    if (box.hidden) liPrev = (document.activeElement && document.activeElement !== document.body) ? document.activeElement : null;
     /* 🛰️ 인공위성은 하늘 좌표(적경·적위)가 아니라 '지금 이 순간의 위치'라, 도감·행성과
        다른 카드(sat.js)로 엽니다. */
     if (hit.kind === 'sat' && window.SatSky) { window.SatSky.openInfo(hit); return; }
@@ -11838,11 +11881,17 @@
   function closeLiveInfo() {
     const box = $('#liveInfo');
     if (!box || box.hidden) return;
+    /* v3.256 — 정보 창 안(✕·배경)에서 닫으면 열기 전에 초점이 있던 버튼으로 돌려줍니다. */
+    const hadFocus = box.contains(document.activeElement);
     box.hidden = true;
     box.innerHTML = '';
     document.body.classList.remove('li-open');
     live.selected = null;
     liveDirty = true; kickLive();
+    if (hadFocus && liPrev && document.contains(liPrev) && liPrev.focus) {
+      try { liPrev.focus({ preventScroll: true }); } catch (e0) { try { liPrev.focus(); } catch (e1) { } }
+    }
+    liPrev = null;
   }
 
   function renderLivePhoto(i) {
@@ -13269,6 +13318,9 @@
   function setLiveTimeCard(open) {
     const card = $('#liveTimeCard');
     if (!card) return;
+    /* v3.256 — ✕ 로 닫을 때처럼 카드 안에 초점이 있으면 연 버튼(#liveTimeBtn)으로 돌려줍니다.
+       (다른 카드를 열어서 닫히는 경우엔 초점이 카드 밖에 있으므로 건드리지 않음) */
+    const hadFocus = !card.hidden && card.contains(document.activeElement);
     ltc.open = !!open;
     /* v3.88 — 같은 자리를 쓰는 다른 카드는 닫습니다. */
     if (ltc.open) {
@@ -13282,6 +13334,7 @@
     if (btn) {
       btn.setAttribute('aria-expanded', String(ltc.open));
       btn.classList.toggle('is-on', ltc.open);
+      if (!ltc.open && hadFocus) { try { btn.focus({ preventScroll: true }); } catch (e0) { try { btn.focus(); } catch (e1) { } } }
     }
     if (window.SkyHist) {
       if (ltc.open) SkyHist.open('liveTimeCard', closeLiveTimeCard);
@@ -15213,16 +15266,30 @@
   function renderGlossary() {
     if (!$('#glossaryList')) return;
     const groups = ['전체'].concat(Array.from(new Set(D.glossary.map(function (g) { return g.group; }).filter(Boolean))));
-    if ($('#glossGroups')) {
-      $('#glossGroups').innerHTML = groups.map(function (g) {
-        return '<button class="chip' + (state.glossGroup === g ? ' is-active' : '') + '" data-g="' + esc(g) + '" type="button" aria-pressed="' + (state.glossGroup === g ? 'true' : 'false') + '">' + esc(g) + '</button>';
-      }).join('');
-      $$('#glossGroups .chip').forEach(function (b) {
-        b.addEventListener('click', function () {
-          state.glossGroup = b.getAttribute('data-g');
-          renderGlossary();
+    const gbox = $('#glossGroups');
+    if (gbox) {
+      /* v3.256 — 갈래 칩은 처음 한 번만 만들고 켜짐 표시만 바꿉니다(키보드로 고른 칩의 초점 유지). */
+      const gsig = groups.join('\u0001');
+      if (gbox.getAttribute('data-sig') === gsig) {
+        $$('#glossGroups .chip').forEach(function (b) {
+          const on = b.getAttribute('data-g') === state.glossGroup;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-      });
+      } else {
+        const hadG = (document.activeElement && gbox.contains(document.activeElement)) ? document.activeElement.getAttribute('data-g') : null;
+        gbox.setAttribute('data-sig', gsig);
+        gbox.innerHTML = groups.map(function (g) {
+          return '<button class="chip' + (state.glossGroup === g ? ' is-active' : '') + '" data-g="' + esc(g) + '" type="button" aria-pressed="' + (state.glossGroup === g ? 'true' : 'false') + '">' + esc(g) + '</button>';
+        }).join('');
+        $$('#glossGroups .chip').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.glossGroup = b.getAttribute('data-g');
+            renderGlossary();
+          });
+        });
+        if (hadG) $$('#glossGroups .chip').forEach(function (b) { if (b.getAttribute('data-g') === hadG) { try { b.focus({ preventScroll: true }); } catch (e0) { try { b.focus(); } catch (e1) { } } } });
+      }
     }
     const q = state.glossQ.trim().toLowerCase();
     const list = D.glossary.filter(function (g) {

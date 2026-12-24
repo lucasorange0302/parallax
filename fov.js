@@ -211,6 +211,16 @@ window.FovGuide = (function () {
   function paint() {
     var box = $('#fovCard');
     if (!box) return;
+    /* v3.256 — 프리셋·켜기/끄기 버튼을 누를 때 innerHTML 을 다시 만들면 초점이 BODY 로 떨어졌습니다. */
+    var af = (document.activeElement && box.contains(document.activeElement)) ? document.activeElement : null;
+    var afSel = '';
+    if (af) {
+      if (af.getAttribute('data-fov')) afSel = '[data-fov="' + af.getAttribute('data-fov') + '"]';
+      else if (af.hasAttribute('data-fov-zoom')) afSel = '[data-fov-zoom]';
+      else if (af.hasAttribute('data-fov-calc')) afSel = '[data-fov-calc]';
+      else if (af.hasAttribute('data-fov-off')) afSel = '[data-fov-off]';
+      else if (af.hasAttribute('data-fov-close')) afSel = '[data-fov-close]';
+    }
     var chips = PRESETS.map(function (p) {
       return '<button class="ltc-chip' + (!P.custom && P.id === p.id ? ' is-active' : '') + '" type="button" data-fov="' + p.id + '">' + esc(p.name) + '</button>';
     }).join('');
@@ -230,12 +240,18 @@ window.FovGuide = (function () {
       '  <button class="mini-btn" type="button" data-fov-calc>계산기 값 그대로</button>' +
       '  <button class="mini-btn" type="button" data-fov-off>' + (P.on ? '가이드 끄기' : '가이드 켜기') + '</button>' +
       '</div>';
+    if (afSel) {
+      var again = box.querySelector(afSel);
+      if (again) { try { again.focus({ preventScroll: true }); } catch (e0) { try { again.focus(); } catch (e1) { } } }
+    }
   }
 
   function openCard(open) {
     var card = $('#fovCard');
     if (!card) return;
     var want = open != null ? !!open : card.hidden;
+    /* v3.256 — ✕ 로 닫을 때 초점이 카드 안에 있으면 연 버튼(#liveFovBtn)으로 돌려줍니다. */
+    var hadFocus = !card.hidden && card.contains(document.activeElement);
     if (want) {
       /* 같은 자리를 쓰는 다른 카드(시각·위성·즐겨찾기)는 닫습니다. */
       var sc = $('#satCard'); if (sc) sc.hidden = true;
@@ -247,7 +263,11 @@ window.FovGuide = (function () {
     }
     card.hidden = !want;
     var b = $('#liveFovBtn');
-    if (b) { b.classList.toggle('is-on', want); b.setAttribute('aria-expanded', String(want)); }
+    if (b) {
+      b.classList.toggle('is-on', want);
+      b.setAttribute('aria-expanded', String(want));
+      if (!want && hadFocus) { try { b.focus({ preventScroll: true }); } catch (e0) { try { b.focus(); } catch (e1) { } } }
+    }
     /* v3.88 — 브라우저 뒤로 가기 한 번에 화각 카드가 닫힙니다. */
     if (window.SkyHist) {
       if (want) SkyHist.open('fovCard', function () { if (!card.hidden) openCard(false); });

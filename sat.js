@@ -500,6 +500,8 @@ window.SatSky = (function () {
   function openPanel(open) {
     var card = $('#satCard');
     if (!card) return;
+    /* v3.256 — ✕·통과 버튼으로 닫을 때 초점이 카드 안에 있으면 연 버튼(#liveSatBtn)으로 돌려줍니다. */
+    var hadFocus = !card.hidden && card.contains(document.activeElement);
     S.panelOpen = open != null ? !!open : !S.panelOpen;
     /* 라이브 스테이지의 카드(시각·화각·위성)는 같은 자리를 쓰므로 하나만 엽니다. */
     if (S.panelOpen) {
@@ -513,7 +515,11 @@ window.SatSky = (function () {
     }
     card.hidden = !S.panelOpen;
     var b = $('#liveSatBtn');
-    if (b) { b.classList.toggle('is-on', S.panelOpen); b.setAttribute('aria-expanded', String(S.panelOpen)); }
+    if (b) {
+      b.classList.toggle('is-on', S.panelOpen);
+      b.setAttribute('aria-expanded', String(S.panelOpen));
+      if (!S.panelOpen && hadFocus) { try { b.focus({ preventScroll: true }); } catch (e0) { try { b.focus(); } catch (e1) { } } }
+    }
     /* v3.88 — 브라우저 뒤로 가기 한 번에 위성 카드가 닫힙니다. */
     if (window.SkyHist) {
       if (S.panelOpen) SkyHist.open('satCard', function () { openPanel(false); });
