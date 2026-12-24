@@ -825,9 +825,17 @@
       ? (!SA.result || !SA.result.length || (SA.resultShown || 0) >= SA.result.length)
       : (total > 0 && got >= total);
     if (btn) {
+      /* v3.259 — 불러오는 동안 disabled 로 잠긴 버튼에 초점이 있으면 초점이 BODY 로 떨어졌습니다.
+         끝나면 같은 버튼으로 초점을 이어 줍니다(버튼이 사라졌으면 saKeepMoreFocus 가 카드로). */
+      var hadMore = !!(document.activeElement && document.activeElement.id === 'saMore');
+      if (hadMore && SA.busy) SA.moreFocus = true;
       btn.hidden = noMore;
       btn.disabled = SA.busy;
       btn.textContent = SA.busy ? '불러오는 중…' : (searching ? '결과 더 보기' : '사진 더 보기');
+      if (!SA.busy && SA.moreFocus && !btn.hidden) {
+        SA.moreFocus = false;
+        try { btn.focus({ preventScroll: true }); } catch (e0) { }
+      }
     }
     if (note) {
       if (searching) note.textContent = '1만 장 전체에서 찾은 결과입니다';
@@ -870,10 +878,26 @@
       '<span class="sa-meta">' + esc(e[4] || '') + (e[5] ? ' · ' + esc(window.pxDotted ? window.pxDotted(e[5]) : e[5]) : '') + (loaded ? '' : ' · 불러오는 중') + '</span></span></button>';
   }
 
+  /* v3.259 — 「결과 더 보기」로 마지막 결과를 불러오면 버튼이 숨겨지며 초점이 BODY 로 떨어졌습니다.
+     버튼이 사라지면 방금 새로 나타난 첫 사진 카드로 초점을 이어 줍니다. */
+  function saKeepMoreFocus(hadMore, prevShown) {
+    if (!hadMore && !SA.moreFocus) return;
+    var mb = $('#saMore');
+    if (mb && !mb.hidden && !mb.disabled) { SA.moreFocus = false; return; }
+    SA.moreFocus = false;
+    var grid = $('#saGrid');
+    var cards = grid ? grid.querySelectorAll('.sa-card') : [];
+    var tgt = (cards.length ? cards[Math.min(prevShown, cards.length - 1)] || cards[cards.length - 1] : null) || $('#saQ');
+    if (tgt && tgt.focus) { try { tgt.focus({ preventScroll: true }); } catch (e0) { try { tgt.focus(); } catch (e1) { } } }
+  }
+
   function saRender(more) {
     var grid = $('#saGrid');
     if (!grid) return;
     var rows, searching = !!(SA.filter || SA.q);
+    var af0 = document.activeElement;
+    var moreHadFocus = !!(af0 && af0.id === 'saMore');
+    var prevShown = grid.querySelectorAll('.sa-card').length;
     if (searching) {
       if (!SA.idx) { saPaintMore(); return; }
       var found = saFind() || [];
@@ -887,6 +911,7 @@
       STATE.galVis = [];
       saBindThumbFallback();
       saPaintMore();
+      saKeepMoreFocus(moreHadFocus, prevShown);
       return;
     }
     var ids = SA.order;
@@ -904,6 +929,7 @@
     if (c2) c2.textContent = '10,000장 중 ' + shown.length.toLocaleString('en-US') + '장 · 🔀 새로 섞기로 다른 묶음';
     saBindThumbFallback();
     saPaintMore();
+    saKeepMoreFocus(moreHadFocus, prevShown);
   }
 
   function saBindThumbFallback() {

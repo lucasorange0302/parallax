@@ -182,6 +182,7 @@
     return Promise.resolve(legacyCopy(text));
   }
   function legacyCopy(text) {
+    const prev = document.activeElement;      // v3.259 — 임시 글상자 선택으로 빼앗긴 초점을 돌려놓습니다
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');
@@ -192,6 +193,7 @@
     let ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
+    if (prev && prev.focus && document.contains(prev)) { try { prev.focus({ preventScroll: true }); } catch (e0) { try { prev.focus(); } catch (e1) { } } }
     /* v3.167 — 아이폰 홈 화면 앱에서는 비동기 콜백 안의 execCommand 가 손짓 만료로 막힙니다.
        그때 「아래 미리보기를 길게 눌러」 라고 했지만 그런 미리보기가 없어 막막했습니다.
        실제로 할 수 있는 길(공유 카드의 「공유 시트」)을 알려 줍니다. */
@@ -5982,6 +5984,8 @@
     // 조준한 시선은 라이브 하늘 화면에서만 보입니다 — 다른 화면에서 눌렀으면 그 화면으로 넘어갑니다.
     if (window.__VIEWS_MODE__ && window.__views && window.__views.current() !== 'live') {
       jumpTo('live');
+      /* v3.259 — 기록관·도감의 「찾기」를 누르면 누른 버튼이 숨은 화면 안에 있어 초점이 BODY 로 떨어졌습니다 */
+      try { window.__views.focusHead(); } catch (e0) { }
     } else {
       const sec = $('#live');
       if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -10939,7 +10943,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '168';
+  const APP_PATCH = '169';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -11748,6 +11752,10 @@
     });
   }
 
+  /* v3.259 — ☰ 더보기 안 스위치(딥스카이·별자리 문화)를 켜고 메뉴가 닫히면 초점이 BODY 로 떨어졌습니다.
+     메뉴를 닫을 때는 연 버튼(머리말 「더보기」 또는 하단 탭 「더보기」)으로 초점을 돌려놓습니다. */
+  let moreMenuCloseToOpener = null;
+
   function wireDeep() {
     ['#deepExtBtn', '#liveDeepChip', '#deepPanelToggle', '#deepMenuBtn'].forEach(function (sel) {
       const b = $(sel);
@@ -11757,7 +11765,10 @@
     const menuBtn = $('#deepMenuBtn');
     if (menuBtn) menuBtn.addEventListener('click', function () {
       const menu = $('#moreMenu'), b = $('#btnMore');
-      if (menu && !menu.hidden) { menu.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); }
+      if (menu && !menu.hidden) {
+        if (moreMenuCloseToOpener) moreMenuCloseToOpener();
+        else { menu.hidden = true; if (b) b.setAttribute('aria-expanded', 'false'); }
+      }
     });
     const regions = $('#deepRegions');
     if (regions) regions.addEventListener('click', function (ev) {
@@ -16988,7 +16999,10 @@
         /* 더보기 메뉴 안에서 눌렀으면 메뉴를 닫아, 바뀐 하늘·도감이 바로 보이게 */
         if (sel === '#cultureMenuBtn') {
           const menu = $('#moreMenu'), mb = $('#btnMore');
-          if (menu && !menu.hidden) { menu.hidden = true; if (mb) mb.setAttribute('aria-expanded', 'false'); }
+          if (menu && !menu.hidden) {
+            if (moreMenuCloseToOpener) moreMenuCloseToOpener();
+            else { menu.hidden = true; if (mb) mb.setAttribute('aria-expanded', 'false'); }
+          }
         }
         toast(on
           ? '🌏 동양 별자리 — 천상열차분야지도 삼원·28수 312성좌를 그립니다.'
@@ -17319,6 +17333,7 @@
         menu.classList.add('is-closing');
         closeTimer = setTimeout(hideMenuNow, 130);
       };
+      moreMenuCloseToOpener = function () { closeMenu(true); };
       const openMenu = function () {
         if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
         menu.classList.remove('is-closing');
@@ -17599,6 +17614,7 @@
     // aimAt과 같은 이유로, 다른 화면에서 부르면 라이브 하늘 화면으로 전환합니다.
     if (window.__VIEWS_MODE__ && window.__views && window.__views.current() !== 'live') {
       jumpTo('live');
+      try { window.__views.focusHead(); } catch (e0) { }   /* v3.259 — 새 화면 제목으로 초점 */
     } else {
       const sec = $('#live');
       if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });

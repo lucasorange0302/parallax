@@ -458,7 +458,19 @@
 
     /* v3.255 — 새로 받아오는 동안 버튼에 진행을 보여 주고 잠시 막습니다 */
     var rb = $('#newsRefresh');
-    if (rb) { rb.disabled = !!N.loading; rb.textContent = N.loading ? '불러오는 중…' : '↻ 새로고침'; }
+    if (rb) {
+      /* v3.259 — 새로고침을 누른 버튼은 불러오는 동안 disabled 가 되며 초점이 BODY 로 떨어졌습니다.
+         다 받으면 같은 버튼으로 초점을 되돌립니다(사용자가 다른 곳으로 옮겼으면 건드리지 않음). */
+      var hadRb = document.activeElement === rb;
+      if (hadRb && N.loading) N.rbFocus = true;
+      rb.disabled = !!N.loading;
+      rb.textContent = N.loading ? '불러오는 중…' : '↻ 새로고침';
+      if (N.rbFocus && !N.loading) {
+        N.rbFocus = false;
+        var aeRb = document.activeElement;
+        if (!aeRb || aeRb === document.body) { try { rb.focus({ preventScroll: true }); } catch (e0) { } }
+      }
+    }
 
     if (status) {
       if (!N.loaded) {
@@ -512,10 +524,31 @@
         '<span class="nc-open">자세히 ›</span></span>' +
         '</div>';
     }).join('');
+    /* v3.259 — 「🌐 번역」을 누르면 render() 가 목록을 다시 그려 초점이 BODY 로 떨어졌습니다.
+       같은 기사로 초점을 이어 줍니다(번역 중이면 제목 → 끝나면 새 번역 버튼). */
+    if (N.trFocus != null) {
+      var tCard = grid.querySelector('[data-news="' + N.trFocus + '"]');
+      if (tCard) {
+        var tBtn = tCard.querySelector('.nc-tr');
+        var tTgt = (tBtn && !tBtn.disabled) ? tBtn : tCard.querySelector('.nc-open-btn');
+        if (tTgt && tTgt.focus) {
+          try { tTgt.focus({ preventScroll: true }); } catch (e0) { try { tTgt.focus(); } catch (e1) { } }
+        }
+        if (tBtn && !tBtn.disabled) N.trFocus = null;
+      } else {
+        N.trFocus = null;
+      }
+    }
     grid.querySelectorAll('.news-card').forEach(function (b) {
       b.addEventListener('click', function (ev) {
         var tr = ev.target && ev.target.closest ? ev.target.closest('[data-news-tr]') : null;
-        if (tr) { ev.preventDefault(); ev.stopPropagation(); translateCard(list[+tr.getAttribute('data-news-tr')]); return; }
+        if (tr) {
+          ev.preventDefault(); ev.stopPropagation();
+          var tIdx = +tr.getAttribute('data-news-tr');
+          N.trFocus = tIdx;
+          translateCard(list[tIdx]);
+          return;
+        }
         if (ev.target && ev.target.closest && ev.target.closest('a')) return;   // 번역 실패 링크는 그대로 엽니다
         var idx = +b.getAttribute('data-news');
         openDetail(list[idx]);

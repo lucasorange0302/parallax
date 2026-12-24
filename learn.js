@@ -2496,6 +2496,15 @@
       if (scroll !== false) setTimeout(function () { card.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 80);
       return true;
     }
+    /* v3.259 — 개념 검색 결과나 Q&A 「📚 단원」으로 단원을 열면 누른 버튼이 사라져 초점이 BODY 로 떨어졌습니다.
+       열린 단원의 머리(제목) 버튼으로 초점을 옮겨, 이어서 Tab 으로 단원 내용을 읽을 수 있게 합니다. */
+    function focusUnitHead(id) {
+      var card = document.getElementById(id);
+      var h = card && $('.learn-unit-head', card);
+      if (!h) return false;
+      try { h.focus({ preventScroll: true }); } catch (e1) { try { h.focus(); } catch (e2) { return false; } }
+      return true;
+    }
 
     /* ---------- 개념 검색 ---------- */
     var box = $('#luSearch', root), clearBtn = $('#luSearchClear', root), note = $('#luSearchNote', root);
@@ -2586,6 +2595,7 @@
         levelsBar.hidden = false; levelNote.hidden = false;
         renderLevel(id.split('-')[1]);
         openUnit(id);
+        focusUnitHead(id);
         return;
       }
       var s = e.target.closest('[data-share]');
@@ -2636,6 +2646,7 @@
     });
     renderLevel(currentLevel);
     API.openUnit = openUnit;
+    API.focusUnitHead = focusUnitHead;
     API.renderLevel = renderLevel;
     API.index = INDEX;
     API.searchBox = { box: box, clear: clearBtn, note: note, levelsBar: levelsBar, levelNote: levelNote };
@@ -2799,6 +2810,7 @@
         if (TAB.activate) TAB.activate('curriculum');
         API.renderLevel(idx[i].level);
         API.openUnit(idx[i].id);
+        if (API.focusUnitHead) API.focusUnitHead(idx[i].id);
         return true;
       }
     }
