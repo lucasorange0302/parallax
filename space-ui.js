@@ -136,6 +136,17 @@
   /* ======================================================================
      🍪 우주 쿠키 드로어
      ====================================================================== */
+  /* v3.258 — 쿠키 서랍이 #ckBody 를 다시 그릴 때마다 초점이 BODY 로 떨어졌습니다.
+     다시 그린 뒤 누르려던 버튼(또는 결과 제목)으로 초점을 이어 주는 작은 도우미. */
+  function ckFocus(sel) {
+    var el = typeof sel === 'string' ? document.querySelector(sel) : sel;
+    if (!el || !el.focus) return false;
+    try { el.focus({ preventScroll: true }); } catch (e0) { try { el.focus(); } catch (e1) { return false; } }
+    return true;
+  }
+  function ckCatSel() {
+    return '#ckBody .ck-chips .chip[data-cat="' + String(CK.cat || '').replace(/"/g, '\\"') + '"]';
+  }
   var CK = {
     view: 'draw', manifest: null, total: 0, per: 200, lazy: false,
     chunks: {}, loading: {}, state: 'idle', cat: '',
@@ -176,7 +187,12 @@
       if (a === 'crack') crackCookie();
       else if (a === 'again') { CK.view = 'draw'; STATE.cookie = pickCookie(); renderCookie(); crackCookie(); }
       else if (a === 'all') { CK.view = 'list'; renderCookie(); }
-      else if (a === 'back') { CK.view = 'draw'; renderCookie(); }
+      else if (a === 'back') {
+        CK.view = 'draw';
+        renderCookie();
+        /* v3.258 — 「← 뽑기로」가 사라지며 초점 BODY → 뽑기 화면의 「쿠키 뜯기」 버튼으로 */
+        ckFocus('#ckBody [data-ck="crack"]');
+      }
       else if (a === 'aim') aimAtCookie(currentCookie());
       else if (a === 'item') {
         /* v3.88 — 전체 목록에서 고른 쿠키는 바로 뜯어 결과(ckResult)를 보여 줍니다. */
@@ -185,7 +201,15 @@
         renderCookie();
         if (currentCookie()) crackCookie();
       }
-      else if (a === 'cat') { CK.cat = act.getAttribute('data-cat') || ''; CK.view = 'list'; renderCookie(); }
+      else if (a === 'cat') {
+        CK.cat = act.getAttribute('data-cat') || '';
+        CK.view = 'list';
+        renderCookie();
+        /* v3.258 — 갈래 칩을 다시 그려 초점 BODY → 고른 갈래 칩으로 */
+        ckFocus(ckCatSel());
+        /* v3.258 — 아직 받지 않은 묶음까지 받아야 갈래별 결과가 맞습니다(불러온 묶음만 세면 0건으로 보임). */
+        if (CK.lazy && loadedCookieCount() < CK.total) loadAllCookieChunks();
+      }
       else if (a === 'more') loadMoreCookieChunks();
       else if (a === 'allchunks') loadAllCookieChunks();
     });
@@ -261,7 +285,21 @@
     var body = $('#ckBody');
     var note = body && $('.ck-list-more', body);
     if (note) note.innerHTML = '<span class="ck-total">더 불러오는 중…</span>';
-    loadCookieChunk(next).then(function () { renderCookie(); }).catch(function () { renderCookie(); });
+    loadCookieChunk(next).then(function () {
+      renderCookie();
+      /* v3.258 — 다시 그린 목록에서 초점 BODY → 「다음 묶음 보기」로(다 받았으면 「← 뽑기로」) */
+      if (CK.cat) ckFocus(ckCatSel());
+      else if (!ckFocus('#ckBody [data-ck="more"]')) ckFocus('#ckBody [data-ck="back"]');
+    }).catch(function () {
+      renderCookie();
+      if (!ckFocus('#ckBody [data-ck="more"]')) ckFocus('#ckBody [data-ck="back"]');
+    });
+  }
+
+  /* v3.258 — 목록을 다시 그린 뒤 초점을 이어 줄 자리: 갈래를 골랐으면 그 칩, 아니면 「쿠키 모두 보기」 */
+  function ckListFocusSel() {
+    if (CK.cat) return ckCatSel();
+    return '#ckBody [data-ck="allchunks"]';
   }
 
   function loadAllCookieChunks() {
@@ -275,11 +313,21 @@
           var body = $('#ckBody');
           var note = body && $('#ckLoadNote');
           if (note) note.textContent = '쿠키를 모으는 중…';
-          return loadCookieChunk(n).then(function () { if (CK.view === 'list') renderCookie(); }).catch(function () { });
+          return loadCookieChunk(n).then(function () {
+            if (CK.view === 'list') {
+              renderCookie();
+              /* v3.258 — 묶음을 받아 다시 그릴 때마다 초점이 BODY 로 떨어지지 않게 이어 줍니다 */
+              if (!ckFocus(ckListFocusSel())) ckFocus('#ckBody [data-ck="back"]');
+            }
+          }).catch(function () { });
         });
       })(i);
     }
-    seq.then(function () { renderCookie(); });
+    seq.then(function () {
+      renderCookie();
+      /* 다 모은 뒤: 갈래 칩 → 「← 뽑기로」 → 첫 쿠키 항목 */
+      if (!ckFocus(ckListFocusSel()) && !ckFocus('#ckBody [data-ck="back"]')) ckFocus('#ckBody .ck-item');
+    });
   }
 
   function pickCookie() {
@@ -325,6 +373,13 @@
     if (c && c.aim) {
       var b = $('[data-ck="aim"]', r || document);
       if (b) b.hidden = false;
+    }
+    /* v3.258 — 「쿠키 뜯기」를 누르면 버튼이 결과에 가려 초점이 BODY 로 떨어졌습니다 → 결과 제목으로.
+       (「다른 쿠키 뜯기」·목록에서 고른 쿠키도 같은 경로로 이 결과 제목에 닿습니다) */
+    var ttl = r && $('.ck-title', r);
+    if (ttl) {
+      if (!ttl.hasAttribute('tabindex')) ttl.setAttribute('tabindex', '-1');
+      ckFocus(ttl);
     }
   }
 
@@ -436,15 +491,16 @@
       '<div class="chip-row ck-chips" role="group" aria-label="쿠키 갈래">' + cats.map(function (p) {
         return '<button class="chip' + (cur === p[0] ? ' is-active' : '') + '" data-ck="cat" data-cat="' + esc(p[0]) + '" aria-pressed="' + (cur === p[0] ? 'true' : 'false') + '">' + esc(p[1]) + '</button>';
       }).join('') + '</div>' +
-      '<div class="ck-list">' + rows.map(function (x) {
+      '<div class="ck-list">' + (rows.length ? rows.map(function (x) {
         var cat = SD.CAT[x.c.c] || { label: x.c.c, icon: '🍪' };
         return '<button class="ck-item" data-ck="item" data-i="' + x.i + '">' +
           '<span class="ck-item-cat">' + cat.icon + ' ' + esc(cat.label) + '</span>' +
           '<strong>' + esc(x.c.t) + '</strong>' +
           '<span class="ck-item-stat">' + esc(x.c.s) + '</span></button>';
-      }).join('') + '</div>' +
+      }).join('') : '<p class="ck-empty">' + (cur ? '이 갈래의 쿠키가 아직 없습니다.' : '쿠키가 없습니다.') + '</p>') + '</div>' +
       (CK.lazy && loaded < max
-        ? '<div class="ck-list-more"><button class="mini-btn" data-ck="more">다음 묶음 보기</button>' +
+        ? '<div class="ck-list-more"><span id="ckLoadNote" class="ck-total" role="status"></span>' +
+          '<button class="mini-btn" data-ck="more">다음 묶음 보기</button>' +
           '<button class="mini-btn" data-ck="allchunks">쿠키 모두 보기</button></div>'
         : '');
     var foot = $('#ckFoot');

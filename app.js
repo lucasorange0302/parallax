@@ -4252,6 +4252,11 @@
         if (logEditing === i) endLogEdit();
         else if (logEditing != null && logEditing > i) logEditing--;
         renderLogs();
+        /* v3.258 — 지운 기록의 버튼이 사라지며 초점이 BODY 로 떨어지지 않게, 같은 자리의 다음 기록 삭제 버튼으로. */
+        const nxt = document.querySelector('#logList .del[data-i="' + (i - 1) + '"]') ||
+          document.querySelector('#logList .del[data-i="' + (i + 1) + '"]') || $('#logList .del') || $('#logList .edit') ||
+          $('#logDate') || $('#logSubmit');
+        if (nxt) { try { nxt.focus({ preventScroll: true }); } catch (e0) { try { nxt.focus(); } catch (e1) { } } }
         toast('기록을 삭제했습니다.');
       });
     });
@@ -4532,15 +4537,30 @@
   }
   function renderEvents() {
     const types = ['전체', '유성우', '월식', '일식', '행성', '달', '계절'];
-    $('#eventFilters').innerHTML = types.map(function (t) {
-      return '<button class="chip' + (state.eventType === t ? ' is-active' : '') + '" data-v="' + t + '" aria-pressed="' + (state.eventType === t ? 'true' : 'false') + '">' + t + '</button>';
-    }).join('');
-    $$('#eventFilters .chip').forEach(function (b) {
-      b.addEventListener('click', function () {
-        state.eventType = b.getAttribute('data-v');
-        renderEvents();
-      });
-    });
+    /* v3.258 — 칩을 누를 때마다 innerHTML 로 다시 만들면 키보드로 고른 칩의 초점이 BODY 로 떨어졌습니다.
+       칩 목록이 그대로면 켜짐 표시(is-active·aria-pressed)만 바꿉니다(도감 칩 v3.256 과 같은 원칙). */
+    const ebox = $('#eventFilters');
+    if (ebox) {
+      const esig = types.join('|');
+      if (ebox.getAttribute('data-sig') === esig && ebox.children.length === types.length) {
+        $$('#eventFilters .chip').forEach(function (b) {
+          const on = b.getAttribute('data-v') === state.eventType;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+      } else {
+        ebox.setAttribute('data-sig', esig);
+        ebox.innerHTML = types.map(function (t) {
+          return '<button class="chip' + (state.eventType === t ? ' is-active' : '') + '" data-v="' + t + '" aria-pressed="' + (state.eventType === t ? 'true' : 'false') + '">' + t + '</button>';
+        }).join('');
+        $$('#eventFilters .chip').forEach(function (b) {
+          b.addEventListener('click', function () {
+            state.eventType = b.getAttribute('data-v');
+            renderEvents();
+          });
+        });
+      }
+    }
 
     const todayNum = Number(todayKST().replace(/-/g, ''));
     const hidePast = $('#hidePast') ? $('#hidePast').checked : true;
@@ -10919,7 +10939,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '167';
+  const APP_PATCH = '168';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -16446,7 +16466,14 @@
       renderLogs();
       toast(nPhoto ? '관측 기록과 사진 ' + nPhoto + '장을 저장했습니다.' : '관측 기록을 저장했습니다.');
     });
-    $('#logCancelEdit').addEventListener('click', function () { endLogEdit(); toast('수정을 취소했습니다.'); });
+    $('#logCancelEdit').addEventListener('click', function () {
+      const was = logEditing;
+      endLogEdit();
+      /* v3.258 — 누른 「수정 취소」 버튼이 숨으며 초점이 BODY 로 떨어지지 않게, 수정을 시작한 기록의 ✎ 로. */
+      const back = (was != null ? document.querySelector('#logList .edit[data-i="' + was + '"]') : null) || $('#logSubmit');
+      if (back) { try { back.focus({ preventScroll: true }); } catch (e0) { try { back.focus(); } catch (e1) { } } }
+      toast('수정을 취소했습니다.');
+    });
     // 전체 삭제 — 실수로 지우지 않도록 두 번 눌러야 지웁니다(4초 안에 다시 누르지 않으면 원래대로).
     let clearLogTimer = null;
     $('#btnClearLog').addEventListener('click', function () {

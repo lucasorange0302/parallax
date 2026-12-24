@@ -373,6 +373,15 @@
     try { h.focus({ preventScroll: true }); } catch (e1) { try { h.focus(); } catch (e2) { return false; } }
     return true;
   }
+  /* v3.258 — 본문 안에서 다른 화면·서브탭으로 가는 링크(초보자 가이드 「오늘 밤」·「관측 로그」 등)를 누르면
+     링크가 든 패널이 숨으며 초점이 BODY 로 떨어졌습니다 → 새 화면 제목으로 옮깁니다.
+     (링크가 든 자리가 그대로 보이면 — 같은 화면 안 앵커 이동 — 손대지 않습니다) */
+  function keepFocusAfterNav(link) {
+    var af = document.activeElement;
+    var lost = !af || af === document.body || (af.closest && !!af.closest('[hidden]')) ||
+      (link && link.closest && !!link.closest('[hidden]'));
+    if (lost) { try { focusHead(); } catch (e3) { } }
+  }
   window.__views = {
     go: go,
     show: function (name) { show(name, false); },
@@ -459,6 +468,8 @@
         if (btn) btn.setAttribute('aria-expanded', 'false');
       }
       if (fromMenuKb) focusHead();
+      /* v3.258 — 화면으로 가는 링크를 누르면 링크가 숨으며 초점 BODY → 새 화면 제목으로 */
+      else keepFocusAfterNav(a);
     } else if (el) {
       var view = el.closest('section[data-view]');
       if (view) {
@@ -468,6 +479,8 @@
         var tabKey = panel ? panel.getAttribute('data-panel') : view.getAttribute('data-view');
         var isAnchor = !el.hasAttribute('data-view') && !el.hasAttribute('data-panel') && !TAB[target];
         show(isAnchor ? target : tabKey, true);
+        /* v3.258 — 서브탭 패널 링크(가이드 「관측 로그」 → 준비·기록 등)도 같은 이유로 새 화면 제목으로 */
+        keepFocusAfterNav(a);
       }
     }
   }, true);

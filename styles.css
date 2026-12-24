@@ -8415,6 +8415,8 @@ a.lic-n::after, a.lic-tag-l::after, a.sg-link::after, a.cp-link::after {
 .hero-head h1:focus[tabindex="-1"] { outline: none; }
 /* v3.257 — 퀴즈 문제 제목(.quiz-q)·결과 점수(.quiz-scorebig)도 스크립트가 초점을 옮기는 이름 자리라 테두리 없음 */
 .quiz-q:focus[tabindex="-1"], .quiz-scorebig:focus[tabindex="-1"] { outline: none; }
+/* v3.258 — 우주 쿠키 결과 제목(.ck-title)도 뜨우면 스크립트가 초점을 옮기는 이름 자리 */
+.ck-title:focus[tabindex="-1"] { outline: none; }
 
 /* =========================================================================
    v3.208 — 08시 대규모 업데이트: 학습관 탭 전환 페이드
