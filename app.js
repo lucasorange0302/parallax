@@ -10835,7 +10835,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '160';
+  const APP_PATCH = '161';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -17058,7 +17058,20 @@
 
   function handleHash(id) {
     if (!id) return;
-    if (window.__VIEWS_MODE__ && window.__views) { window.__views.go(id); return; }
+    if (window.__VIEWS_MODE__ && window.__views) {
+      /* v3.251 — 화면 이동은 views.js 가 첫 진입·popstate·hashchange 에서 모두 맡습니다.
+         여기서 go()(pushState)를 부르면 화면을 옮길 때마다 기록 칸이 하나 더 쌓여
+         「뒤로 가기」를 두 번 눌러야 이전 화면으로 가고 「앞으로 가기」가 막혔습니다.
+         해시가 화면(TAB) 키일 때만, 기록을 쌓지 않는 show() 로 지금 화면과 맞춥니다.
+         화면 안 앵커(#skyCalPanel 등)는 views.js 의 hashchange 가 그대로 맡습니다. */
+      var vmap = window.__views.tabMap || {};
+      if (!vmap[id]) return;
+      var vtab = window.__views.tab ? window.__views.tab() : '';
+      var vnow = window.__views.current ? window.__views.current() : '';
+      if (vmap[id].t === vtab && vmap[id].v === vnow) return;
+      try { window.__views.show(id); } catch (e0) { }
+      return;
+    }
     if (id === 'constellations') activateCatTab('const', false);
     else if (id === 'catalog') activateCatTab('objects', false);
     const target = id === 'glossary' ? 'glossaryPanel' : id;

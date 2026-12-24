@@ -304,7 +304,10 @@
       var reuse = false;
       try { if (window.SkyHist && window.SkyHist.takeForNav) reuse = window.SkyHist.takeForNav(); } catch (e0) { }
       try {
-        if (reuse) history.replaceState({ view: r.v, tab: r.t }, '', '#' + key);
+        /* v3.251 — 같은 화면을 다시 눌렀거나(바뀐 것이 없을 때) 첫 진입 해시가 빈 상태에서
+           지금 화면 탭을 누른 경우에는 기록을 새로 쌓지 않고 지금 칸의 주소·상태만 바꿉니다.
+           pushState 로 쌓으면 「뒤로 가기」가 같은 화면에 머물러 한 번 더 눌러야 했습니다. */
+        if (reuse || !changed) history.replaceState({ view: r.v, tab: r.t }, '', '#' + key);
         else history.pushState({ view: r.v, tab: r.t }, '', '#' + key);
       } catch (e) { historyOK = false; try { location.hash = key; } catch (e2) { } }
     }
@@ -351,7 +354,14 @@
      SkyHist 가 창을 닫았으면(true) 화면 전환은 하지 않고 보던 화면을 그대로 둡니다. */
   window.addEventListener('popstate', function () {
     try { if (window.SkyHist && window.SkyHist.onPop && window.SkyHist.onPop()) return; } catch (e) { }
+    var beforeKey = currentKey;
     fromLocation(false);
+    /* v3.251 — 브라우저 「뒤로/앞으로 가기」로 화면(서브탭 포함)이 바뀌면, 초점이 방금 숨은 화면 안에 남아
+       BODY 로 떨어졌습니다(다음 Tab 이 맨 위 「본문으로 건너뛰기」부터 시작 · 화면 낭독기 알림 없음).
+       키보드로 화면을 고를 때(v3.207)처럼 새 화면 제목으로 초점을 옮깁니다. */
+    if (currentKey !== beforeKey) {
+      try { focusHead(); } catch (e0) { }
+    }
   });
   window.addEventListener('hashchange', function () {
     var key = (location.hash || '').replace('#', '');
