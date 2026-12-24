@@ -7443,14 +7443,14 @@ body.red .more-menu .more-title::before { background: #ff6a3d; }
 /* v3.230 — 1280 데스크톱 더보기의 「데스크톱 현재」 칩 내용 108px 이 칩 104px 을 4px 넘쳤습니다 — 간격을 줄여 맞춤 */
 .mv-chip { gap: 4px; }
 .mv-chip .ver-now {
-  font-size: .64rem; font-weight: 800; letter-spacing: .02em;   /* v3.207 — 9.6 → 10.24px(글자 바닥) */
+  font-size: .70rem; font-weight: 800; letter-spacing: .02em;   /* v3.249 — 10.24 → 11.2px(글자 바닥, 11px 미만 0) */
   color: #180502; background: var(--accent); border-radius: 999px; padding: 1px 6px;
 }
 .mq-btn.is-on { border-color: rgba(255, 106, 61, .5); background: rgba(255, 106, 61, .16); color: #ffb59a; }
 body.red .mv-chip.is-now { color: #ffb59a; background: rgba(255, 106, 61, .16); border-color: rgba(255, 106, 61, .45); }
 body.red .mv-chip .ver-now { background: #ff6a3d; color: #180502; }
-/* v3.230 — 「현재」 알약 좌우 여백 6 → 4px (1280 더보기 「데스크톱 현재」 칩 104px 안에 넣기) */
-.mv-chip .ver-now { padding: 1px 4px; }
+/* v3.230 — 「현재」 알약 좌우 여백 6 → 4px (1280 더보기 「데스크톱 현재」 칩 104px 안에 넣기) · v3.249 — 11.2px 글자에 맞춰 4 → 3px(칩 내용 105 → 103px) */
+.mv-chip .ver-now { padding: 1px 3px; }
 .more-menu .more-group.more-pwa[hidden] { display: none; }
 
 /* 기능 찾기 결과 — 그 기능이 사는 허브 이름 */
@@ -7653,6 +7653,8 @@ body.red .src-link { color: var(--accent); }
 body.lic-lock { overflow: hidden; }
 /* v3.248 — ☰ 더보기 메뉴(모바일 전면 시트·데스크톱 드롭다운)가 열려 있는 동안 뒤 화면이 따라 스크롤되지 않게 */
 body:has(#moreMenu:not([hidden])) { overflow: hidden; }
+/* v3.249 — 🔗 공유 카드(.bwshare)가 열려 있는 동안에도 뒤 화면이 따라 스크롤되지 않게 (:has — 카드가 붙었다 떨어지면 자동) */
+body:has(.bwshare) { overflow: hidden; }
 .lic-x {
   position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%;   /* v3.230 — 36 → 44px */
   display: grid; place-items: center; background: var(--panel); border: 1px solid var(--border);
