@@ -30,7 +30,7 @@ window.ShareBoard = (function () {
     ['자유', '자유'],
     ['장비·팁', '장비·팁']
   ];
-  var B = { cat: '', q: '', rows: [], cmts: [], shown: 0, busy: false, open: null, like: {}, edit: null };
+  var B = { cat: '', q: '', rows: [], cmts: [], shown: 0, busy: false, open: null, like: {}, edit: null, gen: 0, pending: null };
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -114,26 +114,39 @@ window.ShareBoard = (function () {
 
   function load(more) {
     if (!on()) { paintError('인터넷에 연결되면 게시판 글이 보입니다.'); return; }
-    if (B.busy) return;
+    /* v3.254 — 응답을 기다리는 동안 갈래·검색어가 바뀌면 그 요청을 버리지 않고, 지금 응답이 끝난 뒤
+       최신 조건으로 다시 불러옵니다. 전에는 그냥 돌아가 새 조건이 무시되고 이전 갈래의 글이
+       새 갈래 이름 아래 남았습니다. */
+    if (B.busy) {
+      if (!more) { B.gen++; B.pending = false; }
+      else if (B.pending === null) B.pending = true;
+      return;
+    }
     B.busy = true;
     paintMore();
+    var gen = B.gen;
     var offset = more ? B.rows.length : 0;
     sbFetch(listUrl(offset)).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function (rows) {
+      if (gen !== B.gen) return;               /* 조건이 바뀐 뒤 도착한 옛 응답 — 그리지 않습니다 */
       rows = rows || [];
       if (more) B.rows = B.rows.concat(rows);
       else B.rows = rows;
       B.shown = B.rows.length;
-      B.busy = false;
       render();
-      paintMore();
     }).catch(function () {
-      B.busy = false;
-      paintMore();
+      if (gen !== B.gen) return;
       if (!B.rows.length) paintError('게시판을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.');
       else toast('글을 더 불러오지 못했습니다.');
+    }).then(function () {
+      B.busy = false;
+      if (B.pending !== null) {
+        var m = B.pending;
+        B.pending = null;
+        load(m);
+      } else paintMore();
     });
   }
 
@@ -155,7 +168,8 @@ window.ShareBoard = (function () {
     if (!list) return;
     if (!B.rows.length) {
       list.innerHTML = '<p class="bd-empty">' + (B.cat || B.q ? '조건에 맞는 글이 없습니다.' : '아직 글이 없습니다. 첫 글을 남겨 보세요!') + '</p>';
-      $('#bdCount').textContent = '0개';
+      /* v3.254 — 결과가 있을 때의 「글 1개 · 질문」과 같은 꼴로 셉니다(전에는 「0개」뿐이었습니다). */
+      $('#bdCount').textContent = '글 0개' + (B.cat ? ' · ' + B.cat : '') + (B.q ? ' · “' + B.q + '”' : '');
       return;
     }
     var shown = B.rows.filter(function (x) { return !isPending(x) || isMine(x.user_id) || isAdmin(); });

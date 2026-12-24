@@ -763,8 +763,13 @@
     var got = 0;
     for (var k in SA.loaded) if (SA.loaded[k]) got += (SA.chunks[k] || []).length;
     var searching = !!(SA.filter || SA.q);
+    /* v3.254 — 검색·기관 필터에서 0건이거나 찾은 결과를 다 보여 줬으면 「결과 더 보기」를 숨깁니다
+       (전에는 0건에서도 버튼이 남아 눌러도 아무 일이 없었습니다). 전체 목록은 1만 장을 다 받으면 숨깁니다. */
+    var noMore = searching
+      ? (!SA.result || !SA.result.length || (SA.resultShown || 0) >= SA.result.length)
+      : (total > 0 && got >= total);
     if (btn) {
-      btn.hidden = false;
+      btn.hidden = noMore;
       btn.disabled = SA.busy;
       btn.textContent = SA.busy ? '불러오는 중…' : (searching ? '결과 더 보기' : '사진 더 보기');
     }
