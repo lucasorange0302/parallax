@@ -95,6 +95,7 @@ window.SkyBoard = (function () {
   function fetchShared() {
     if (!sbOn()) { B.sharedState = 'off'; return Promise.resolve([]); }
     B.sharedState = 'loading';
+    render();                          /* v3.255 — 처음부터 「공유 사진 불러오는 중」이 보이게 */
     var url = SB.url + '/rest/v1/sky_photos?select=id,created_at,title,target,shot_date,shot_time,place,gear,nick,memo,image_path,user_id,status&order=created_at.desc&limit=' + SB.limit;
     /* 개발자는 검토 대기까지 전부, 일반 이용자는 공개된 사진 + 내가 올린 사진만 */
     var u = me();
@@ -317,11 +318,19 @@ window.SkyBoard = (function () {
     var grid = $('#msGrid');
     if (!grid) return;
     var vis = visible();
+    var q = B.q.trim(), cond = (B.filter && B.filter !== 'all') || !!q;
+    /* v3.255 — 조건 때문에 0장일 때 「첫 사진을 올려 보세요」가 뜨던 것 → 사진이 이미 있으면 검색어·갈래를 바꾸라고 안내 */
     grid.innerHTML = vis.length ? vis.map(cardHtml).join('')
-      : '<p class="ms-empty">이 조건의 사진이 없습니다. <b>[＋ 사진 올리기]</b>로 첫 사진을 올려 보세요.</p>';
+      : (cond && (B.posts.length + B.shared.length > 0)
+        ? '<p class="ms-empty">조건에 맞는 사진이 없습니다. 검색어나 갈래를 바꿔 보세요.</p>'
+        : '<p class="ms-empty">이 조건의 사진이 없습니다. <b>[＋ 사진 올리기]</b>로 첫 사진을 올려 보세요.</p>');
     var cnt = $('#msCount');
-    var live = B.sharedState === 'ok' ? ' · 모두에게 공유 중' : (B.sharedState === 'loading' ? ' · 공유 사진 불러오는 중' : '');
-    if (cnt) cnt.textContent = (vis.length ? vis.length + '장 · 카드를 누르면 크게 보기' : '0장') + live;
+    /* v3.255 — 0장은 게시판처럼 조건을 함께 적고, 공유 응답 실패도 조용히 넘기지 않습니다. */
+    var live = B.sharedState === 'ok' ? ' · 모두에게 공유 중'
+      : (B.sharedState === 'loading' ? ' · 공유 사진 불러오는 중'
+        : (B.sharedState === 'err' ? ' · 공유 사진을 불러오지 못했습니다' : ''));
+    if (cnt) cnt.textContent = (vis.length ? vis.length + '장 · 카드를 누르면 크게 보기'
+      : '사진 0장' + (B.filter && B.filter !== 'all' ? ' · ' + B.filter : '') + (q ? ' · “' + q + '”' : '')) + live;
     paintChips();
   }
 
@@ -330,9 +339,27 @@ window.SkyBoard = (function () {
     if (!box) return;
     var tags = allTargets();
     var chips = [['all', '전체']].concat(tags.map(function (t) { return [t, t]; }));
+    var sig = chips.map(function (c) { return c[0]; }).join('\u0001');
+    /* v3.255 — 갈래 목록이 그대로면 버튼을 다시 만들지 않고 켜짐 표시만 바꿉니다.
+       innerHTML 을 새로 만들면 키보드로 누른 칩이 사라져 초점이 BODY 로 떨어졌습니다. */
+    if (box.getAttribute('data-sig') === sig) {
+      $$('.chip', box).forEach(function (b) {
+        var on = b.getAttribute('data-ms-tag') === B.filter;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      return;
+    }
+    var had = (document.activeElement && box.contains(document.activeElement)) ? document.activeElement.getAttribute('data-ms-tag') : null;
+    box.setAttribute('data-sig', sig);
     box.innerHTML = chips.map(function (c) {
       return '<button class="chip' + (B.filter === c[0] ? ' is-active' : '') + '" type="button" data-ms-tag="' + esc(c[0]) + '" aria-pressed="' + (B.filter === c[0] ? 'true' : 'false') + '">' + esc(c[1]) + '</button>';
     }).join('');
+    if (had) {
+      $$('.chip', box).forEach(function (b) {
+        if (b.getAttribute('data-ms-tag') === had) { try { b.focus(); } catch (e0) { } }
+      });
+    }
   }
 
   /* ------------------------------------------------------------- 모달 */
@@ -448,6 +475,10 @@ window.SkyBoard = (function () {
     box.hidden = false;
     document.body.classList.add('ms-open');
     if (window.SkyHist) SkyHist.open('msForm', closeForm_);   /* v3.88 — 뒤로 가기로 닫힘 */
+    /* v3.255 — 폼을 열어도 초점이 뒤의 「＋ 사진 올리기」 버튼에 남던 것 → 닫기 버튼(대화상자 안)으로.
+       입력칸으로 보내면 폰에서 키보드가 바로 올라와 사진 고르기 영역을 가립니다. */
+    var fx = $('.ms-modal-x', box);
+    if (fx) { try { fx.focus({ preventScroll: true }); } catch (e0) { try { fx.focus(); } catch (e1) { } } }
     var f = $('#msFile');
     if (f) f.addEventListener('change', function () { pickFile(f.files && f.files[0]); });
     var sub = $('#msSubmit');

@@ -138,7 +138,8 @@
   ];
 
   /* ------------------------------------------------------------- 상태 */
-  var N = { items: [], cat: '', fallback: false, loaded: false, error: '', offset: 0, detail: null };
+  var N = { items: [], cat: '', fallback: false, loaded: false, error: '', offset: 0, detail: null,
+    loading: false, refreshFail: false, gen: 0 };   /* v3.255 — 새로고침 진행·실패 안내 · 늦은 응답 구분 */
 
   function getCache() {
     try {
@@ -290,15 +291,20 @@
       var c = getCache();
       if (c) { N.items = c.items; N.loaded = true; N.fallback = false; render(); return; }
     }
-    N.error = '';
+    var gen = ++N.gen;                                  /* v3.255 — 늦게 온 옛 응답이 새 결과를 덮지 않게 */
+    var keep = N.items.length > 0 && !N.fallback;       /* 보던 목록이 있으면 새로고침 실패 시 지우지 않습니다 */
+    N.error = ''; N.refreshFail = false; N.loading = true;
     render();
     var fails = [];
+    var got = false;
     var safe = function (u, ms) {
       return pull(u, ms).catch(function (e) { fails.push(e); return []; });
     };
     var show = function (raw, saveCache) {
+      if (gen !== N.gen) return;
       var items = raw.slice(0, LIST_MAX).map(normalize).filter(function (x) { return x.title; });
       if (!items.length) return;
+      got = true;
       N.items = items;
       N.loaded = true;
       N.fallback = false;
@@ -306,6 +312,7 @@
       render();
     };
     safe(API + '?limit=' + MAIN_MAX, MAIN_TIMEOUT).then(function (main) {
+      if (gen !== N.gen) return null;
       var kept = mergePages([main]);
       /* 받은 게 있으면 먼저 보여 주고(기다리지 않음), 모자랄 때만 한 곳씩 더 받아 합칩니다.
          한꺼번에 여러 곳에 물으면 느린 곳 하나에 걸려 목록이 비어 보이기 쉬워, 차례로 받습니다. */
@@ -314,11 +321,13 @@
       var pages = [main];
       var t0 = Date.now();
       var step = function (i) {
+        if (gen !== N.gen) return null;
         if (i >= SUPP_SOURCES.length || Date.now() - t0 > SUPP_DEADLINE) {
           show(mergePages(pages), true);
           return null;
         }
         return safe(API + '?limit=' + SUPP_LIMIT + '&news_site=' + encodeURIComponent(SUPP_SOURCES[i]), SUPP_TIMEOUT).then(function (arr) {
+          if (gen !== N.gen) return null;
           pages.push(arr);
           var all = mergePages(pages);
           if (all.length > kept.length) { kept = all; show(all, false); }
@@ -327,13 +336,25 @@
       };
       return step(0);
     }).then(function () {
-      if (!N.items.length) {
+      if (gen !== N.gen) return;
+      if (!got) {
         throw new Error(fails.length && fails[0] && fails[0].message ? fails[0].message : '빈 목록');
       }
+      N.loading = false;
+      render();                          /* 버튼을 「↻ 새로고침」으로 되돌립니다 */
     }).catch(function (err) {
+      if (gen !== N.gen) return;
+      N.loading = false;
       N.loaded = true;
-      N.fallback = true;
       N.error = (err && err.name === 'AbortError') ? '시간 초과' : (err && err.message ? err.message : '연결 실패');
+      if (keep) {
+        /* v3.255 — 새로고침이 실패해도 보던 목록은 그대로 두고, 실패 사실을 알려 줍니다. */
+        N.refreshFail = true;
+        render();
+        if (window.OneulBam && window.OneulBam.toast) window.OneulBam.toast('새 소식을 받아오지 못했습니다. 지금 목록을 그대로 보여 드립니다.');
+        return;
+      }
+      N.fallback = true;
       N.items = FALLBACK.map(function (f, i) {
         return { id: 'fb-' + i, title: f.title, summary: f.ko, url: f.url, image: '',
           site: f.site, date: f.date + 'T00:00:00Z', cat: f.cat, ko: true };
@@ -435,6 +456,10 @@
     var status = $('#newsStatus');
     if (!grid) return;
 
+    /* v3.255 — 새로 받아오는 동안 버튼에 진행을 보여 주고 잠시 막습니다 */
+    var rb = $('#newsRefresh');
+    if (rb) { rb.disabled = !!N.loading; rb.textContent = N.loading ? '불러오는 중…' : '↻ 새로고침'; }
+
     if (status) {
       if (!N.loaded) {
         status.className = 'news-status';
@@ -442,6 +467,9 @@
       } else if (N.fallback) {
         status.className = 'news-status is-fallback';
         status.innerHTML = '<span class="dot"></span>지금은 새 소식을 받아오지 못해 <b>확인된 한국어 소식</b>을 보여 드립니다';
+      } else if (N.refreshFail) {
+        status.className = 'news-status is-fallback';
+        status.innerHTML = '<span class="dot"></span>새 소식을 받아오지 못했습니다 — 지금 목록을 그대로 보여 드립니다';
       } else {
         status.className = 'news-status';
         status.innerHTML = '<span class="dot"></span>Spaceflight News · ' + N.items.length + '건 · 최신순 (한국 시간)';

@@ -195,9 +195,19 @@ window.ShareBoard = (function () {
   function paintChips() {
     var box = $('#bdChips');
     if (!box) return;
-    box.innerHTML = CATS.map(function (c) {
-      return '<button class="chip' + (B.cat === c[0] ? ' is-active' : '') + '" type="button" data-bd-cat="' + esc(c[0]) + '" aria-pressed="' + (B.cat === c[0] ? 'true' : 'false') + '">' + esc(c[1]) + '</button>';
-    }).join('');
+    /* v3.255 — 칩을 innerHTML 로 다시 만들면 키보드로 고른 칩이 사라져 초점이 BODY 로 떨어졌습니다.
+       처음 한 번만 만들고, 다음부터는 켜짐 표시만 바꿉니다. */
+    if (!box.children.length) {
+      box.innerHTML = CATS.map(function (c) {
+        return '<button class="chip' + (B.cat === c[0] ? ' is-active' : '') + '" type="button" data-bd-cat="' + esc(c[0]) + '" aria-pressed="' + (B.cat === c[0] ? 'true' : 'false') + '">' + esc(c[1]) + '</button>';
+      }).join('');
+      return;
+    }
+    $$('.chip', box).forEach(function (b) {
+      var on = b.getAttribute('data-bd-cat') === B.cat;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
 
   /* ------------------------------------------------------------- 글 상세 */
