@@ -587,6 +587,8 @@
       const sp = A.sunPos(jd);
       return { raH: sp.raH, decD: sp.decD, mag: -26.7, name: '태양', extra: null };
     }
+    /* v3.261 — 왜소행성·소행성·혜성·주요 위성도 행성과 같은 경로로 실시간 계산 */
+    if (A.minorPos && A.isMinor && A.isMinor(key)) return A.minorPos(key, jd);
     return A.planetPos(key, jd);
   }
 
@@ -3508,7 +3510,7 @@
     }
     const note = $('#ucNote');
     if (note) {
-      note.textContent = '대표·외계행성 76·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.';
+      note.textContent = '대표·외계행성 88·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.';
     }
     /* v3.126 — 정렬이 「관측 쉬운 순」일 때만 장비 배지 설명을 펼칩니다 */
     const easeNote = $('#ucEase');
@@ -3722,6 +3724,7 @@
       })() +
       '<div class="md-section"><h3>실전 팁</h3><p class="md-tip">' + esc(o.tips) + '</p></div>' +
       (o.bestNote ? '<div class="md-section"><h3>최적 시기 메모</h3><p>' + esc(o.bestNote) + '</p></div>' : '') +
+      (o.source ? '<div class="md-section md-source"><h3>자료 출처</h3><p>' + esc(o.source) + '</p></div>' : '') +
       '<details class="explain md-principle"><summary>원리로 이해하기 — 이 천체는 왜 그렇게 보이나</summary>' +
       '<p>' + esc(o.science) + ' ' + esc(o.detail) + '</p>' +
       '<p class="small">겉보기 등급은 거리와 실제 광도가 함께 만든 결과입니다. 같은 밝기라도 거리가 2배면 5등급 어두워집니다(거리 지수). <a href="#lab" data-close="1">등급·거리 계산기</a>에서 직접 확인해 보세요.</p>' +
@@ -5509,8 +5512,10 @@
     if (kind === 'planet') {
       const p = dynPos(key, jd);
       raH = p.raH; decD = p.decD; mag = p.mag; name = p.name;
-      sub = '행성 · 시지름 ' + nf(p.diamArcsec, 1) + '″ · 위상 ' + nf(p.phaseD, 0) + '° · 거리 ' + nf(p.distAU, 2) + ' AU';
       const o = D.catalog.find(function (x) { return x.dynamic === key; });
+      /* v3.261 — 위성·왜소행성·소행성·혜성도 자기 종류 이름으로 적습니다(예: 위성 · 시지름 …) */
+      sub = (o && o.type ? o.type : '행성') + ' · 시지름 ' + (p.diamArcsec != null ? nf(p.diamArcsec, 1) + '″' : '—') +
+        ' · 위상 ' + nf(p.phaseD, 0) + '° · 거리 ' + nf(p.distAU, 2) + ' AU';
       if (o) { note = o.brief; objId = o.id; }
     } else if (kind === 'moon') {
       const mp = A.moonPos(jd), ph = A.moonPhase(jd);
@@ -10943,7 +10948,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '170';
+  const APP_PATCH = '171';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자

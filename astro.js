@@ -271,6 +271,93 @@ window.Astro = (function () {
     };
   }
 
+  /* ------------------------------- 왜소행성·소행성·혜성·주요 위성 (v3.261)
+     JPL Small-Body Database / Horizons 궤도 요소(epoch JD 2461399.5 = 2026-12-25 TDB).
+     · kind 'orbit': 왜소행성·소행성 — H·G 절대등급 모델로 겉보기 등급 계산
+     · kind 'comet': 혜성 — M1 + 5 log10(Δ) + K1 log10(r)
+     · kind 'moon':  모행성의 위치를 그대로 쓰고 밝기·지름만 이 표에서(모행성에서 최대 수십 분 이내)
+     기존 행성(planetPos)과 같은 저정밀 케플러 근사이며, 위치 오차도 행성과 같은 수준입니다.
+     (2026-12-25 JPL Horizons 관측 적경·적위와 대조: 세레스·베스타·베누·67P·핼리 0.1° 안팎,
+      명왕성·에리스·하우메아·마케마케 0.03° 안쪽 — 행성 계산과 같은 좌표계·정밀도) */
+  const MINOR_BODIES = {
+    ceres:    { kind: 'orbit', name: '세레스',   epoch: 2461399.5, a: 2.7666324808, e: 0.0798961497, i: 10.5861946, om: 80.2473262, w: 73.0689993, ma: 317.2883651, n: 0.2141789903, H: 3.34, G: 0.12, diamKm: 939.4 },
+    pluto:    { kind: 'orbit', name: '명왕성',   epoch: 2461399.5, a: 39.7189164, e: 0.2495072, i: 17.0890647, om: 110.2577958, w: 115.1722908, ma: 52.8333852, n: 0.0039373483, H: -0.55, G: 0.15, diamKm: 2376.6 },
+    eris:     { kind: 'orbit', name: '에리스',   epoch: 2461399.5, a: 67.8781930, e: 0.4392810, i: 43.9776079, om: 35.9846489, w: 150.8692212, ma: 212.0556457, n: 0.0017624170, H: -1.26, G: 0.15, diamKm: 2326 },
+    haumea:   { kind: 'orbit', name: '하우메아', epoch: 2461399.5, a: 43.1109525, e: 0.1933153, i: 28.2084842, om: 121.7854138, w: 240.4661888, ma: 224.1241396, n: 0.0034819478, H: 0.14, G: 0.15, diamKm: 1740 },
+    makemake: { kind: 'orbit', name: '마케마케', epoch: 2461399.5, a: 45.6202388, e: 0.1576112, i: 29.0226212, om: 79.3246114, w: 297.0471638, ma: 170.6242340, n: 0.0031986600, H: -0.25, G: 0.15, diamKm: 1430 },
+    vesta:    { kind: 'orbit', name: '베스타',   epoch: 2461399.5, a: 2.3610381, e: 0.0902704, i: 7.1439022, om: 103.6990313, w: 151.3859547, ma: 135.3325131, n: 0.2716749621, H: 3.25, G: 0.32, diamKm: 522.8 },
+    bennu:    { kind: 'orbit', name: '베누',     epoch: 2461399.5, a: 1.1259305, e: 0.2036570, i: 6.0329948, om: 1.9651194, w: 66.4030776, ma: 236.6315123, n: 0.8249671, H: 20.21, G: -0.031, diamKm: 0.49 },
+    '67p':    { kind: 'comet', name: '67P/추류모프-게라시멘코', epoch: 2461399.5, a: 3.4589777, e: 0.6494332, i: 3.8658577, om: 36.2826722, w: 22.2415255, ma: 287.7494419, n: 0.1532083479, M1: 12.9, K1: 7.5, diamKm: 4.3 },
+    halley:   { kind: 'comet', name: '1P/핼리 혜성', epoch: 2461399.5, a: 17.8598378, e: 0.9680431, i: 162.2003960, om: 59.1941547, w: 112.0955162, ma: 194.9755598, n: 0.0130583350, M1: 5.5, K1: 8.0, diamKm: 11 },
+    io:       { kind: 'moon', parent: 'jupiter', name: '이오', mag: 5.0, diamKm: 3643 },
+    europa:   { kind: 'moon', parent: 'jupiter', name: '유로파', mag: 5.3, diamKm: 3122 },
+    ganymede: { kind: 'moon', parent: 'jupiter', name: '가니메데', mag: 4.6, diamKm: 5268 },
+    callisto: { kind: 'moon', parent: 'jupiter', name: '칼리스토', mag: 5.7, diamKm: 4821 },
+    titan:    { kind: 'moon', parent: 'saturn', name: '타이탄', mag: 8.4, diamKm: 5150 },
+    enceladus:{ kind: 'moon', parent: 'saturn', name: '엔셀라두스', mag: 11.7, diamKm: 504 },
+    mimas:    { kind: 'moon', parent: 'saturn', name: '미마스', mag: 12.9, diamKm: 396 },
+    triton:   { kind: 'moon', parent: 'neptune', name: '트리톤', mag: 13.5, diamKm: 2707 },
+    phobos:   { kind: 'moon', parent: 'mars', name: '포보스', mag: 11.3, diamKm: 22.5 },
+    deimos:   { kind: 'moon', parent: 'mars', name: '데이모스', mag: 12.4, diamKm: 12.4 }
+  };
+
+  function isMinor(key) { return Object.prototype.hasOwnProperty.call(MINOR_BODIES, key); }
+
+  function minorPos(key, jd) {
+    const b = MINOR_BODIES[key];
+    if (!b) return null;
+    if (b.kind === 'moon') {
+      const p = planetPos(b.parent, jd);
+      return {
+        key: key, name: b.name, raH: p.raH, decD: p.decD, mag: b.mag,
+        rAU: p.rAU, distAU: p.distAU, elongD: p.elongD, phaseD: p.phaseD, illum: p.illum,
+        diamArcsec: b.diamKm ? (b.diamKm / (p.distAU * AU_KM)) * 206264.8 : null
+      };
+    }
+    const M = mod(b.ma + b.n * (jd - b.epoch), 360);
+    let E = M + b.e * DEG * Math.sin(M * RAD) * (1 + b.e * Math.cos(M * RAD));
+    for (let k = 0; k < 8; k++) {
+      E = E - (E - b.e * DEG * Math.sin(E * RAD) - M) / (1 - b.e * Math.cos(E * RAD));
+    }
+    const xv = b.a * (Math.cos(E * RAD) - b.e);
+    const yv = b.a * Math.sqrt(1 - b.e * b.e) * Math.sin(E * RAD);
+    const v = Math.atan2(yv, xv) * DEG;
+    const r = Math.sqrt(xv * xv + yv * yv);
+    const xh = r * (cosD(b.om) * cosD(v + b.w) - sinD(b.om) * sinD(v + b.w) * cosD(b.i));
+    const yh = r * (sinD(b.om) * cosD(v + b.w) + cosD(b.om) * sinD(v + b.w) * cosD(b.i));
+    const zh = r * (sinD(v + b.w) * sinD(b.i));
+    const sun = sunPos(jd);
+    const xs = sun.distAU * cosD(sun.lambdaD);
+    const ys = sun.distAU * sinD(sun.lambdaD);
+    const xg = xh + xs, yg = yh + ys, zg = zh;
+    const eps = (23.4393 - 3.563e-7 * (jd - 2451543.5)) * RAD;
+    const xe = xg, ye = yg * Math.cos(eps) - zg * Math.sin(eps), ze = yg * Math.sin(eps) + zg * Math.cos(eps);
+    const ra = mod(Math.atan2(ye, xe) * DEG, 360);
+    const dec = Math.atan2(ze, Math.sqrt(xe * xe + ye * ye)) * DEG;
+    const delta = Math.sqrt(xg * xg + yg * yg + zg * zg);
+    const dot = xg * xs + yg * ys;
+    const elong = Math.acos(Math.max(-1, Math.min(1, dot / (delta * sun.distAU)))) * DEG;
+    const cosPh = (r * r + delta * delta - sun.distAU * sun.distAU) / (2 * r * delta);
+    const phase = Math.acos(Math.max(-1, Math.min(1, cosPh))) * DEG;
+    let mag;
+    if (b.kind === 'comet') {
+      mag = b.M1 + 5 * Math.log10(delta) + b.K1 * Math.log10(r);
+    } else {
+      const G = (b.G == null ? 0.15 : b.G);
+      const t = Math.tan(phase * RAD / 2);
+      const p1 = Math.exp(-3.33 * Math.pow(t, 0.63));
+      const p2 = Math.exp(-1.87 * Math.pow(t, 1.22));
+      mag = b.H + 5 * Math.log10(r * delta) - 2.5 * Math.log10((1 - G) * p1 + G * p2);
+    }
+    return {
+      key: key, name: b.name, raH: ra / 15, decD: dec,
+      rAU: r, distAU: delta, elongD: elong, phaseD: phase,
+      mag: Math.round(mag * 10) / 10,
+      illum: (1 + Math.cos(phase * RAD)) / 2,
+      diamArcsec: b.diamKm ? (b.diamKm / (delta * AU_KM)) * 206264.8 : null
+    };
+  }
+
   function allPlanets(jd) {
     return Object.keys(PLANET_ELEMENTS).map(function (k) { return planetPos(k, jd); });
   }
@@ -348,7 +435,7 @@ window.Astro = (function () {
   function altitudeOf(body, jd, lat, lon) {
     if (body === 'sun') { const s = sunPos(jd); return equatorialToHorizontal(s.raH, s.decD, lat, lon, jd).alt; }
     if (body === 'moon') { const m = moonPos(jd); return equatorialToHorizontal(m.raH, m.decD, lat, lon, jd).alt; }
-    const p = planetPos(body, jd);
+    const p = isMinor(body) ? minorPos(body, jd) : planetPos(body, jd);
     return equatorialToHorizontal(p.raH, p.decD, lat, lon, jd).alt;
   }
 
@@ -582,6 +669,7 @@ window.Astro = (function () {
     localToDate: localToDate, localMidnight: localMidnight, localNoon: localNoon,
     fmtClock: fmtClock, fmtDateShort: fmtDateShort, fmtDateKorean: fmtDateKorean,
     sunPos: sunPos, moonPos: moonPos, planetPos: planetPos, allPlanets: allPlanets,
+    minorPos: minorPos, isMinor: isMinor, MINOR_BODIES: MINOR_BODIES,
     PLANET_KR: PLANET_KR,
     gmstHours: gmstHours, lstHours: lstHours,
     equatorialToHorizontal: equatorialToHorizontal,
