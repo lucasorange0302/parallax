@@ -897,6 +897,9 @@
     var rows, searching = !!(SA.filter || SA.q);
     var af0 = document.activeElement;
     var moreHadFocus = !!(af0 && af0.id === 'saMore');
+    /* v3.260 — 내리면 자동으로 다음 묶음을 받아 saRender 가 그리드를 통째로 다시 그립니다.
+       그때 초점이 사진 카드에 있었으면 카드가 사라지며 초점이 BODY 로 떨어졌습니다 → 같은 사진으로 되돌립니다. */
+    var keepCard = (af0 && af0.classList && af0.classList.contains('sa-card')) ? af0.getAttribute('data-sa-open') : null;
     var prevShown = grid.querySelectorAll('.sa-card').length;
     if (searching) {
       if (!SA.idx) { saPaintMore(); return; }
@@ -912,6 +915,7 @@
       saBindThumbFallback();
       saPaintMore();
       saKeepMoreFocus(moreHadFocus, prevShown);
+      saRestoreCardFocus(keepCard);
       return;
     }
     var ids = SA.order;
@@ -930,6 +934,19 @@
     saBindThumbFallback();
     saPaintMore();
     saKeepMoreFocus(moreHadFocus, prevShown);
+    saRestoreCardFocus(keepCard);
+  }
+
+  /* v3.260 — 다시 그린 뒤에도 같은 사진(data-sa-open) 카드가 있으면 그 카드로 초점을 되돌립니다(스크롤은 그대로). */
+  function saRestoreCardFocus(id) {
+    if (!id) return;
+    var cards = document.querySelectorAll('#saGrid .sa-card');
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getAttribute('data-sa-open') === id) {
+        try { cards[i].focus({ preventScroll: true }); } catch (e0) { try { cards[i].focus(); } catch (e1) { } }
+        return;
+      }
+    }
   }
 
   function saBindThumbFallback() {
@@ -1053,7 +1070,11 @@
   function openLightbox() {
     var m = $('#spaceModal');
     if (!m) return;
-    if (m.hidden) spacePrev = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
+    /* v3.260 — 사진을 넘길 때(다음·이전 버튼·방향키·밀기)는 창이 이미 열려 있습니다. 예전에는 넘길 때마다
+       닫기(×)로 초점을 옮겨, 「다음 사진」을 두 번 누르면 창이 닫혔습니다. 처음 열 때만 닫기로 초점을 옮기고,
+       넘길 때는 누른 버튼(또는 지금 초점)에 그대로 둡니다. */
+    var wasHidden = m.hidden;
+    if (wasHidden) spacePrev = (window.SkyDialog ? SkyDialog.remember() : document.activeElement);
     if (window.SkyHist) SkyHist.open('spaceModal', spaceClose);
     var list = STATE.lbList && STATE.lbList.length ? STATE.lbList : SD.GALLERY.map(function (g, i) { return i; });
     var gi = list[STATE.lbIndex];
@@ -1097,7 +1118,7 @@
     else if (g.large || g.url) acts += '<a class="btn btn-ghost btn-sm" href="' + esc(galFull(g)) + '" target="_blank" rel="noopener noreferrer">큰 사진 열기 ↗</a>';
     $('#smActions').innerHTML = acts;
     $('#smSrc').textContent = (STATE.lbIndex + 1) + ' / ' + list.length + ' · NASA 공개 이미지 라이브러리' + (g.nasa ? ' (' + g.nasa + ')' : '');
-    var cl = $('.sm-close', m); if (cl) cl.focus();
+    if (wasHidden) { var cl = $('.sm-close', m); if (cl) cl.focus(); }
   }
 
   function moveLightbox(dir) {

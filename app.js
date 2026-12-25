@@ -10943,7 +10943,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '169';
+  const APP_PATCH = '170';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -11645,7 +11645,10 @@
   }
 
   function deepShowRegion(i) {
-    DEEP.panel = { mode: 'region', idx: i, q: '' };
+    /* v3.260 — DEEP.panel 을 통째로 새로 만들면 최초 실행 표시(init)가 지워져, 타일이 도착해
+       deepPaintPanel 이 돌 때마다 deepShowRegion(0)(「은하수 중심」)으로 되돌아갔습니다. init 을 지키고
+       모드·구역만 바꿉니다. */
+    DEEP.panel.mode = 'region'; DEEP.panel.idx = i; DEEP.panel.q = ''; DEEP.panel.init = true;
     const r = DEEP_REGIONS[i] || DEEP_REGIONS[0];
     $$('#deepRegions .chip').forEach(function (b, k) { b.classList.toggle('is-active', k === i); b.setAttribute('aria-pressed', String(k === i)); });
     if (!deepOn()) { deepRenderList([], false, '딥스카이 확장이 꺼져 있습니다 — 위 스위치를 켜면 이 구역의 별을 불러옵니다.'); return; }
@@ -11663,7 +11666,8 @@
     const box = $('#deepResult');
     const raw = String(q || '').trim();
     if (!raw) { deepShowRegion(DEEP.panel.idx || 0); return; }
-    DEEP.panel = { mode: 'search', idx: DEEP.panel.idx || 0, q: raw };
+    /* v3.260 — 여기서도 init 을 지우지 않습니다(검색 결과가 타일 도착에 덮여 사라지던 것). */
+    DEEP.panel.mode = 'search'; DEEP.panel.q = raw; DEEP.panel.init = true;
     $$('#deepRegions .chip').forEach(function (b) { b.classList.remove('is-active'); b.setAttribute('aria-pressed', 'false'); });
     if (!deepOn()) { deepRenderList([], false, '딥스카이 확장이 꺼져 있습니다 — 스위치를 켜면 Gaia를 조회합니다.'); return; }
     const idm = raw.replace(/\s/g, '');

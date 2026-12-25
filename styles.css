@@ -3622,6 +3622,10 @@ body.red .best-night {
   background: linear-gradient(160deg, rgba(255, 106, 61, .08), rgba(255, 255, 255, .02));
   border-color: rgba(255, 110, 80, .22);
 }
+/* v3.260 — 레드라이트에서 카드 면이 살짝 밝아진 자리의 작은 글자 2곳이 AA(4.5:1) 아래였습니다:
+   「이 밤으로 보기」(.bn-btn, 4.24:1) · 첫 결과 카드의 .result-note(4.20:1). 색은 붉은 계열 그대로 밝기만 올립니다. */
+body.red .best-night .mini-btn { color: #e58a62; }
+body.red .result-note { color: #dc7f57; }
 
 /* 청록 테두리·광 — 색만 남아 있던 것들 */
 body.red .chip.is-active { border-color: rgba(255, 110, 80, .4); }
