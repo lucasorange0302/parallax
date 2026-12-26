@@ -322,6 +322,60 @@ window.Astro = (function () {
     'dione': { kind: 'moon', parent: 'saturn', name: '디오네', mag: 10.4, diamKm: 1123.0 },
     'tethys': { kind: 'moon', parent: 'saturn', name: '테티스', mag: 10.2, diamKm: 1062.0 },
     'charon': { kind: 'moon', parent: 'pluto', name: '카론', mag: 16.8, diamKm: 1214.0 },
+
+    /* v3.263 — 도감 대량 확충과 함께 추가한 태양계 천체 52종 (Horizons 2026-12-25 요소 · SBDB 조회 · 위성 16) */
+    'varuna': { kind: 'orbit', name: '바루나', epoch: 2461399.5, a: 43.20833413, e: 0.05089245622, i: 17.14443022, om: 97.22490458, w: 273.1990341, ma: 116.591245, n: 0.003470186291, H: 3.79, G: 0.15, diamKm: 900 },
+    'ixion': { kind: 'orbit', name: '익시온', epoch: 2461399.5, a: 39.35332309, e: 0.2430318481, i: 19.65419739, om: 71.06757755, w: 300.5354881, ma: 295.7950775, n: 0.00399238079, H: 3.47, G: 0.15, diamKm: 620 },
+    'salacia': { kind: 'orbit', name: '살라시아', epoch: 2461399.5, a: 42.00640886, e: 0.1057135111, i: 23.92740272, om: 280.2378758, w: 308.6357449, ma: 135.728674, n: 0.003620184805, H: 4.12, G: 0.15, diamKm: 846 },
+    '2002ms4': { kind: 'orbit', name: '2002 MS4', epoch: 2461399.5, a: 41.59287067, e: 0.1476965967, i: 17.69630845, om: 216.0975213, w: 215.648233, ma: 230.8318157, n: 0.003674309456, H: 3.64, G: 0.15, diamKm: 934 },
+    'varda': { kind: 'orbit', name: '바르다', epoch: 2461399.5, a: 45.57998141, e: 0.1416834563, i: 21.51180642, om: 184.0390027, w: 184.6155969, ma: 278.1257943, n: 0.003202896156, H: 3.46, G: 0.15, diamKm: 749 },
+    'chaos': { kind: 'orbit', name: '카오스', epoch: 2461399.5, a: 46.06010602, e: 0.109819534, i: 12.02991819, om: 49.95934254, w: 57.39362607, ma: 350.9564399, n: 0.003152947025, H: 4.64, G: 0.15, diamKm: 600 },
+    '2002aw197': { kind: 'orbit', name: '2002 AW197', epoch: 2461399.5, a: 47.42351067, e: 0.1296010862, i: 24.3413739, om: 297.3723319, w: 293.8478504, ma: 305.2621574, n: 0.003017960301, H: 3.44, G: 0.15, diamKm: 768 },
+    '2003az84': { kind: 'orbit', name: '2003 AZ84', epoch: 2461399.5, a: 39.67421408, e: 0.1752652855, i: 13.55224631, om: 251.9288648, w: 13.82209844, ma: 245.0728926, n: 0.003944042401, H: 3.71, G: 0.15, diamKm: 772 },
+    'ceto': { kind: 'orbit', name: '케토', epoch: 2461399.5, a: 101.2451715, e: 0.824685541, i: 22.28450935, om: 171.8716841, w: 319.7118418, ma: 13.20314789, n: 0.000967481331, H: 6.47, G: 0.15, diamKm: 281 },
+    '2014uz224': { kind: 'orbit', name: 'DeeDee', epoch: 2461399.5, a: 109.5454627, e: 0.6493299074, i: 26.77604813, om: 131.2220581, w: 28.87219272, ma: 323.8159434, n: 0.0008596318198, H: 3.48, G: 0.15, diamKm: 635 },
+    '2002tc302': { kind: 'orbit', name: '2002 TC302', epoch: 2461399.5, a: 55.69887785, e: 0.2985559011, i: 35.04386933, om: 23.86951007, w: 86.42788736, ma: 332.3670339, n: 0.002371015568, H: 3.91, G: 0.15, diamKm: 584 },
+    'davida': { kind: 'orbit', name: '다비다', epoch: 2461399.5, a: 3.161237813, e: 0.1892802712, i: 15.94976723, om: 107.5516517, w: 336.4815269, ma: 105.3921394, n: 0.1753550678, H: 6.42, G: 0.16, diamKm: 270.327 },
+    'interamnia': { kind: 'orbit', name: '인테람니아', epoch: 2461399.5, a: 3.057299893, e: 0.1549445156, i: 17.31470673, om: 280.168907, w: 94.00887393, ma: 257.8905165, n: 0.1843728684, H: 6.34, G: -0.02, diamKm: 306.313 },
+    'europa52': { kind: 'orbit', name: '에우로파', epoch: 2461399.5, a: 3.095771619, e: 0.1130314851, i: 7.481864956, om: 128.5717795, w: 342.5484907, ma: 25.14153327, n: 0.1809467147, H: 6.65, G: 0.18, diamKm: 303.918 },
+    'sylvia': { kind: 'orbit', name: '실비아', epoch: 2461399.5, a: 3.494311706, e: 0.09446862739, i: 10.81667663, om: 72.71127476, w: 268.4352479, ma: 152.6742901, n: 0.1508903998, H: 6.93, G: 0.15, diamKm: 253.051 },
+    'eunomia': { kind: 'orbit', name: '유노미아', epoch: 2461399.5, a: 2.642089484, e: 0.1877091247, i: 11.76143024, om: 292.8803951, w: 98.43602561, ma: 205.3975709, n: 0.229500053, H: 5.42, G: 0.23, diamKm: 231.689 },
+    'eros': { kind: 'orbit', name: '에로스', epoch: 2461399.5, a: 1.458290482, e: 0.2228412328, i: 10.82858464, om: 304.2678494, w: 178.9302581, ma: 173.8778125, n: 0.5596777113, H: 10.4, G: 0.46, diamKm: 16.84 },
+    'gaspra': { kind: 'orbit', name: '가스프라', epoch: 2461399.5, a: 2.209353303, e: 0.1740027401, i: 4.104841752, om: 252.9504567, w: 129.9580368, ma: 172.7283704, n: 0.3001278645, H: 11.49, G: 0.15, diamKm: 12.2 },
+    'ida': { kind: 'orbit', name: '이다', epoch: 2461399.5, a: 2.861474347, e: 0.04623334683, i: 1.129995398, om: 323.5326862, w: 112.3287414, ma: 91.04189315, n: 0.2036194635, H: 10.06, G: 0.15, diamKm: 32 },
+    'mathilde': { kind: 'orbit', name: '마틸데', epoch: 2461399.5, a: 2.647235208, e: 0.2643624662, i: 6.740298747, om: 179.4904391, w: 157.5406474, ma: 319.1024665, n: 0.2288312213, H: 10.35, G: 0.15, diamKm: 52.8 },
+    'lutetia': { kind: 'orbit', name: '루테티아', epoch: 2461399.5, a: 2.434568007, e: 0.1647728999, i: 3.064328529, om: 80.83760238, w: 249.8491247, ma: 350.4328646, n: 0.2594604744, H: 7.48, G: 0.11, diamKm: 98 },
+    'apophis': { kind: 'orbit', name: '아포피스', epoch: 2461399.5, a: 0.922317307, e: 0.1911694709, i: 3.341116582, om: 203.8920005, w: 126.6824214, ma: 36.75303548, n: 1.11271396, H: 19.09, G: 0.15, diamKm: 0.34 },
+    'ganymed': { kind: 'orbit', name: '가니메드', epoch: 2461399.5, a: 2.663379723, e: 0.5338532285, i: 26.70163225, om: 215.3567775, w: 132.5258564, ma: 188.1195469, n: 0.2267537303, H: 9.17, G: 0.3, diamKm: 37.675 },
+    'toutatis': { kind: 'orbit', name: '투타티스', epoch: 2461399.5, a: 2.543143887, e: 0.624527584, i: 0.4480837105, om: 125.3610595, w: 277.8628511, ma: 173.8957364, n: 0.2430231663, H: 15.29, G: 0.1, diamKm: 5.4 },
+    'phaethon': { kind: 'orbit', name: '파에톤', epoch: 2461399.5, a: 1.271391689, e: 0.8896688627, i: 22.31078954, om: 265.0927008, w: 322.3028159, ma: 78.29704963, n: 0.6875195018, H: 14.38, G: 0.15, diamKm: 6.25 },
+    'florence': { kind: 'orbit', name: '플로렌스', epoch: 2461399.5, a: 1.769039296, e: 0.4232100816, i: 22.14260422, om: 336.0377368, w: 27.86740463, ma: 335.4365989, n: 0.4188879367, H: 14.08, G: 0.15, diamKm: 4.9 },
+    'steins': { kind: 'orbit', name: '슈타인스', epoch: 2461399.5, a: 2.363349799, e: 0.146849089, i: 9.924351514, om: 55.29325265, w: 251.4104153, ma: 329.4207522, n: 0.2712764319, H: 13.13, G: 0.15, diamKm: 5.16 },
+    'iris': { kind: 'orbit', name: '이리스', epoch: 2461399.5, a: 2.385564518, e: 0.2302875518, i: 5.518704381, om: 259.4820937, w: 145.3808084, ma: 168.5620267, n: 0.2674960195, H: 5.7, G: 0.15, diamKm: 199.83 },
+    'hebe': { kind: 'orbit', name: '헤베', epoch: 2461399.5, a: 2.426854981, e: 0.2025313744, i: 14.73755255, om: 138.6103897, w: 239.8489752, ma: 96.47540462, n: 0.260698382, H: 5.62, G: 0.24, diamKm: 185.18 },
+    'thisbe': { kind: 'orbit', name: '티스베', epoch: 2461399.5, a: 2.76613381, e: 0.1657424608, i: 5.226269325, om: 276.3171246, w: 36.97489266, ma: 286.9998368, n: 0.2142369103, H: 7.24, G: 0.14, diamKm: 232 },
+    'neowise': { kind: 'comet', name: '네오와이즈 혜성', epoch: 2461399.5, a: 409.1301477, e: 0.9992879112, i: 128.9301753, om: 60.97259011, w: 37.20422272, ma: 0.281479025, n: 0.0001191000242, M1: 12.1, K1: 12.25, diamKm: 0 },
+    'halebopp': { kind: 'comet', name: '헤일-밥 혜성', epoch: 2461399.5, a: 181.4545978, e: 0.9948828072, i: 89.72073647, om: 281.8357289, w: 130.7525625, ma: 4.380265674, n: 0.0004032293245, M1: 4.8, K1: 4, diamKm: 60 },
+    '9p': { kind: 'comet', name: '템펠 1 혜성', epoch: 2457480.5, a: 3.146052855, e: 0.5096892174, i: 10.47349061, om: 68.7526873, w: 179.1985391, ma: 338.3505327, n: 0.17662617, M1: 12.9, K1: 9, diamKm: 6 },
+    '19p': { kind: 'comet', name: '보렐리 혜성', epoch: 2459286.5, a: 3.606961348, e: 0.6379051675, i: 29.3174226, om: 74.29810325, w: 351.8632568, ma: 313.1295528, n: 0.1438771549, M1: 9.9, K1: 14, diamKm: 4.8 },
+    '103p': { kind: 'comet', name: '하틀리 2 혜성', epoch: 2457152.5, a: 3.475652486, e: 0.6935978583, i: 13.59946823, om: 219.742174, w: 181.3218453, ma: 251.7821726, n: 0.1521071235, M1: 16, K1: 4.5, diamKm: 1.6 },
+    '46p': { kind: 'comet', name: '비르타넨 혜성', epoch: 2458465.5, a: 3.092661875, e: 0.6587550055, i: 11.74754876, om: 82.15763392, w: 356.3410719, ma: 0.01247351001, n: 0.1812197025, M1: 16.6, K1: 4.75, diamKm: 1.2 },
+    'amalthea': { kind: 'moon', parent: 'jupiter', name: '아말테아', mag: 14.1, diamKm: 166.9 },
+    'thebe': { kind: 'moon', parent: 'jupiter', name: '테베', mag: 16, diamKm: 116 },
+    'janus': { kind: 'moon', parent: 'saturn', name: '야누스', mag: 14.4, diamKm: 178 },
+    'epimetheus': { kind: 'moon', parent: 'saturn', name: '에피메테우스', mag: 15.6, diamKm: 116 },
+    'phoebe': { kind: 'moon', parent: 'saturn', name: '피비', mag: 16.4, diamKm: 213 },
+    'hyperion': { kind: 'moon', parent: 'saturn', name: '히페리온', mag: 14.1, diamKm: 270 },
+    'pandora': { kind: 'moon', parent: 'saturn', name: '판도라', mag: 16.4, diamKm: 81.4 },
+    'prometheus': { kind: 'moon', parent: 'saturn', name: '프로메테우스', mag: 15.8, diamKm: 86.2 },
+    'proteus': { kind: 'moon', parent: 'neptune', name: '프로테우스', mag: 19.5, diamKm: 420 },
+    'nereid': { kind: 'moon', parent: 'neptune', name: '네레이드', mag: 18.7, diamKm: 340 },
+    'puck': { kind: 'moon', parent: 'uranus', name: '퍽', mag: 19.5, diamKm: 162 },
+    'nix': { kind: 'moon', parent: 'pluto', name: '닉스', mag: 23.4, diamKm: 49.8 },
+    'hydra': { kind: 'moon', parent: 'pluto', name: '히드라', mag: 23.3, diamKm: 50.9 },
+    'kerberos': { kind: 'moon', parent: 'pluto', name: '케르베로스', mag: 26.1, diamKm: 19 },
+    'styx': { kind: 'moon', parent: 'pluto', name: '스틱스', mag: 27, diamKm: 16 },
+    'dimorphos': { kind: 'moon', parent: 'didymos', name: '디모르포스', mag: 22.5, diamKm: 0.151 },
   };
 
   function isMinor(key) { return Object.prototype.hasOwnProperty.call(MINOR_BODIES, key); }
@@ -339,9 +393,17 @@ window.Astro = (function () {
       };
     }
     const M = mod(b.ma + b.n * (jd - b.epoch), 360);
-    let E = M + b.e * DEG * Math.sin(M * RAD) * (1 + b.e * Math.cos(M * RAD));
-    for (let k = 0; k < 8; k++) {
-      E = E - (E - b.e * DEG * Math.sin(E * RAD) - M) / (1 - b.e * Math.cos(E * RAD));
+    let E;
+    if (b.e < 0.8) {
+      E = M + b.e * DEG * Math.sin(M * RAD) * (1 + b.e * Math.cos(M * RAD));
+      for (let k = 0; k < 8; k++) {
+        E = E - (E - b.e * DEG * Math.sin(E * RAD) - M) / (1 - b.e * Math.cos(E * RAD));
+      }
+    } else {
+      /* v3.263 — e→1 장주기 혜성(네오와이즈 e=0.99929)은 뉴턴 초기값이 발산해 이분법 60회로 풉니다. */
+      let lo = 0, hi = Math.PI * 2, mr = M * RAD;
+      for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (mid - b.e * Math.sin(mid) - mr > 0) hi = mid; else lo = mid; }
+      E = ((lo + hi) / 2) / RAD;
     }
     const xv = b.a * (Math.cos(E * RAD) - b.e);
     const yv = b.a * Math.sqrt(1 - b.e * b.e) * Math.sin(E * RAD);
