@@ -33,7 +33,13 @@
 - Supabase `pending_moderation_count()` **0 / 0 / 0**(sky_photos·board_posts·board_comments) · 공개 게시판 시드 글 1(「공유 게시판을 열었습니다 — 이렇게 쓰면 좋아요」) · 공개 댓글 0 · sky_photos 0행 그대로(삭제 없음).
 
 ### ⑤ ✅ 검증·배포
-- (검증 결과 기록 예정)
+- 새 검사 `tools/test_v3262.py` **30검사** — 로컬 `http://127.0.0.1` **30/30 통과** · GitHub Pages `https://lucasorange0302.github.io/parallax/` **30/30 통과**(A 판·소스 12 · B 실화면 16 · C 오늘 밤 1 · D HTTP 1).
+- 기존 회귀 **31종 순차 실행 전부 통과**(test_v3259~v3250 · v3249~v3246 · v3245 27/27 · v3244 24/24 · v3243 29/29 · v3239 · v3235 31/31 · v3233 33/33 · v3232 34/34 · v3230 37/37 · v3224 38/38 · v3223 37/37 · v3212 44/44 · v3210 74/74 · v3207 45/45 · v3139 74/74 · v3136 61/61 · audit_flows_1213 30/30 · audit_v3152 문제 0). 기대값 이동 62파일(APP_PATCH 172 · 캐시 2026-12-26.0 · v3.262 · README 12시 (45.14) · 공지 234개 · 도감 수 135,896/대표 246/외계행성 101) + 날짜·시각·뉴스 의존 검사 손질: 「달 없는 시간 1시간 2분」 형식(v3221~v3224) · 「오늘 밤」 날짜(v3207) · 이번 주말 칩(v3257) · APOD 한글 요약(v3235) · 쪽 수 5,663(v3253).
+- 단일 파일판 `패럴랙스지도.html` 4,309,056자(script 태그 57개) 그대로.
+- 커밋 **`a912685`** (코드) — 작성자 `김남현 <lucasorange0302@users.noreply.github.com>` → `git push origin main` 완료.
+- 배포 확인: GitHub Pages `/index.html` 200(v3.262 · 대표 246) · `/sw.js` 200(`2026-12-26.0`) / Vercel `/` 200(v3.262) · `/sw.js` 200 · `cache-control: public, max-age=0, must-revalidate` · `/app.js` 200 · `cache-control: public, max-age=3600, stale-while-revalidate=86400` · `APP_PATCH 172` · `/api/ask` GET **404**.
+- 핵심 파일 **24개 SHA-256 세 곳(로컬·GitHub Pages·Vercel) 모두 동일**(`all same: True`) — 예: app.js `0f407bbea5ae` · astro.js `e5da501a4083` · data-extra.js `fa4ca7f2d652` · sw.js `88469d16bc14` · index.html `0d7b987fd666` · 패럴랙스지도.html `ab6f459a3e0e` · data-notices.js `e9ce8c19adae` · licenses.js `a9bd13849119`.
+- 스크린샷 390×844: `/workspace/screenshots/v3262/catalog_planets_390.png`(행성 칩 30종) · `catalog_search_tauceti_390.png`(타우 세티 검색) · `modal_pallas_390.png`(팔라스 상세 · 자료 출처) · `modal_wasp107b_390.png`(WASP-107 b 상세) · `modal_tarantula_390.png`(타란툴라 성운 상세). 기록: `test_v3262_local.log` · `test_v3262_pages.log` · `hashes.log` · `sites_after.log` · `reg_*.log`.
 
 ## 2026-12-25 12시 대규모 업데이트 (45.13) — 🌌 천체 도감 대확충: 새 천체 59종(왜소행성 5 · 주요 위성 10 · 소행성·혜성 4 · 외계행성 12 · 항성 12 · 성운 6 · 성단 4 · 은하 6) · 🪐 태양계 실시간 위치 엔진(케플러 궤도·H-G 등급·혜성 등급) · 📜 자료 출처 표시 · 대표 127 → 186 · 외계행성 76 → 88 · 전체 135,847 → 135,860종 · 명소 34/34(404 0) · Supabase 0/0/0 — 캐시 `2026-12-25.4` · 검사 30개 — 「v3.261」
 
