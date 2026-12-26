@@ -298,7 +298,30 @@ window.Astro = (function () {
     mimas:    { kind: 'moon', parent: 'saturn', name: '미마스', mag: 12.9, diamKm: 396 },
     triton:   { kind: 'moon', parent: 'neptune', name: '트리톤', mag: 13.5, diamKm: 2707 },
     phobos:   { kind: 'moon', parent: 'mars', name: '포보스', mag: 11.3, diamKm: 22.5 },
-    deimos:   { kind: 'moon', parent: 'mars', name: '데이모스', mag: 12.4, diamKm: 12.4 }
+    deimos:   { kind: 'moon', parent: 'mars', name: '데이모스', mag: 12.4, diamKm: 12.4 },
+    'quaoar': { kind: 'orbit', name: '콰오아', H: 2.41, G: 0.15, diamKm: 1110, epoch: 2461399.5, a: 43.17534215, e: 0.0347782906, i: 7.991822835, om: 188.8811007, w: 162.1602991, ma: 294.5546896, n: 0.0034741646 },
+    'sedna': { kind: 'orbit', name: '세드나', H: 1.5, G: 0.15, diamKm: 1000, epoch: 2461399.5, a: 537.2361278, e: 0.8582484689, i: 11.92484298, om: 144.5237227, w: 311.1808959, ma: 358.5816681, n: 7.9151e-05 },
+    'gonggong': { kind: 'orbit', name: '공궁', H: 1.82, G: 0.15, diamKm: 1230, epoch: 2461399.5, a: 66.85746583, e: 0.5050962354, i: 30.92138439, om: 336.8372448, w: 206.6326233, ma: 111.9063216, n: 0.0018029314 },
+    'orcus': { kind: 'orbit', name: '오르쿠스', H: 2.13, G: 0.15, diamKm: 910, epoch: 2461399.5, a: 39.40830244, e: 0.2196338738, i: 20.55848341, om: 268.431791, w: 73.40056728, ma: 190.0923752, n: 0.0039840289 },
+    'pallas': { kind: 'orbit', name: '팔라스', H: 4.12, G: 0.11, diamKm: 513, epoch: 2461399.5, a: 2.769120364, e: 0.2307230806, i: 34.93496219, om: 172.8882063, w: 311.0089513, ma: 296.7677515, n: 0.2138904153 },
+    'juno': { kind: 'orbit', name: '주노', H: 5.19, G: 0.32, diamKm: 246.6, epoch: 2461399.5, a: 2.670820029, e: 0.2556138995, i: 12.98754489, om: 169.8087198, w: 247.9059358, ma: 307.6474771, n: 0.2258068629 },
+    'hygiea': { kind: 'orbit', name: '히기에이아', H: 5.65, G: 0.15, diamKm: 433, epoch: 2461399.5, a: 3.149650395, e: 0.1057098115, i: 3.823663085, om: 283.06935, w: 312.7218819, ma: 286.7421889, n: 0.1763236421 },
+    'psyche': { kind: 'orbit', name: '프시케', H: 6.2, G: 0.2, diamKm: 226, epoch: 2461399.5, a: 2.925607665, e: 0.135810374, i: 3.1023772, om: 149.9550617, w: 230.0946027, ma: 118.819455, n: 0.1969608664 },
+    'itokawa': { kind: 'orbit', name: '이토카와', H: 19.26, G: 0.15, diamKm: 0.33, epoch: 2461399.5, a: 1.324151624, e: 0.2800932978, i: 1.620925506, om: 69.07434188, w: 162.8285551, ma: 299.3931362, n: 0.646840937 },
+    'ryugu': { kind: 'orbit', name: '류구', H: 19.55, G: 0.15, diamKm: 0.9, epoch: 2461399.5, a: 1.19091717, e: 0.1910312285, i: 5.866340287, om: 251.2882235, w: 211.613227, ma: 213.2560041, n: 0.7583710376 },
+    'didymos': { kind: 'orbit', name: '디디모스', H: 18.11, G: 0.15, diamKm: 0.78, epoch: 2461399.5, a: 1.642686216, e: 0.3830778326, i: 3.413775839, om: 72.98449683, w: 319.5785064, ma: 354.0179102, n: 0.4681361234 },
+    '2p': { kind: 'comet', name: '2P/엔케 혜성', M1: 16.0, K1: 4.5, diamKm: 4.8, epoch: 2461399.5, a: 2.217763478, e: 0.8473319629, i: 11.34782259, om: 334.0194949, w: 187.2889555, ma: 345.9064003, n: 0.2984222723 },
+    '81p': { kind: 'comet', name: '81P/와일드 2', M1: 9.8, K1: 12.5, diamKm: 4.0, epoch: 2461399.5, a: 3.449774471, e: 0.538247833, i: 3.238988822, om: 136.1130163, w: 41.56352802, ma: 225.950056, n: 0.1538218456 },
+    'miranda': { kind: 'moon', parent: 'uranus', name: '미란다', mag: 16.6, diamKm: 471.6 },
+    'ariel': { kind: 'moon', parent: 'uranus', name: '아리엘', mag: 14.4, diamKm: 1157.8 },
+    'umbriel': { kind: 'moon', parent: 'uranus', name: '움브리엘', mag: 14.9, diamKm: 1169.4 },
+    'titania': { kind: 'moon', parent: 'uranus', name: '티타니아', mag: 13.9, diamKm: 1577.8 },
+    'oberon': { kind: 'moon', parent: 'uranus', name: '오베론', mag: 14.1, diamKm: 1522.8 },
+    'rhea': { kind: 'moon', parent: 'saturn', name: '레아', mag: 9.7, diamKm: 1527.0 },
+    'iapetus': { kind: 'moon', parent: 'saturn', name: '이아페투스', mag: 10.2, diamKm: 1469.0 },
+    'dione': { kind: 'moon', parent: 'saturn', name: '디오네', mag: 10.4, diamKm: 1123.0 },
+    'tethys': { kind: 'moon', parent: 'saturn', name: '테티스', mag: 10.2, diamKm: 1062.0 },
+    'charon': { kind: 'moon', parent: 'pluto', name: '카론', mag: 16.8, diamKm: 1214.0 },
   };
 
   function isMinor(key) { return Object.prototype.hasOwnProperty.call(MINOR_BODIES, key); }
@@ -307,7 +330,8 @@ window.Astro = (function () {
     const b = MINOR_BODIES[key];
     if (!b) return null;
     if (b.kind === 'moon') {
-      const p = planetPos(b.parent, jd);
+      /* v3.262 — 카론처럼 모행성(명왕성)이 MINOR_BODIES 안에 있는 경우에도 따라갑니다. */
+      const p = isMinor(b.parent) ? minorPos(b.parent, jd) : planetPos(b.parent, jd);
       return {
         key: key, name: b.name, raH: p.raH, decD: p.decD, mag: b.mag,
         rAU: p.rAU, distAU: p.distAU, elongD: p.elongD, phaseD: p.phaseD, illum: p.illum,
