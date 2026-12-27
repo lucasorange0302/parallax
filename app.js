@@ -2825,7 +2825,7 @@
   /* ===================================================== 통합 천체 도감 (v3.122)
      남현님 요청 「일반도감 전체도감 합쳐줘」 — 예전에는 도감 탭 위쪽(대표 도감 52종)과
      아래쪽(전체 도감 2만 3천 종)이 검색창·필터·목록까지 두 벌이라 같은 일을 두 번 했습니다.
-     이제 **한 검색창·한 필터 줄·한 목록·한 페이지 넘김**으로 13만 6천여 종을 봅니다.
+     이제 **한 검색창·한 필터 줄·한 목록·한 페이지 넘김**으로 13만 7천여 종을 봅니다.
        · 대표 52 + 내장 2,589 + 확장(OpenNGC/IC·외계행성) + HYG 별 11만 6천 + 별자리 88
        · 기본 정렬 「메시에 우선」 — 대표 천체·메시에가 맨 위, 뒤로 밝은 순
        · 60개씩 페이지(← 이전 / 다음 →) — 목록을 넘겨 전체를 볼 수 있습니다
@@ -3504,13 +3504,13 @@
       badge.textContent = '전체 ' + fullTotal.toLocaleString('en-US') + '종';
       /* v3.220 — 대표 도감에 외계행성이 늘어 총수를 실제 구성에서 셉니다 */
       const exoN = (D.catalog || []).filter(function (o) { return o.group === 'exo'; }).length;
-      badge.title = '대표 도감 ' + (D.catalog || []).length.toLocaleString('en-US') + '종(외계행성 ' + exoN + ' 포함) + 전체 도감 ' + (UC.catN || 0).toLocaleString('en-US') +
+      badge.title = '대표 도감 ' + (D.catalog || []).length.toLocaleString('en-US') + '종(외계행성 ' + exoN.toLocaleString('en-US') + ' 포함) + 전체 도감 ' + (UC.catN || 0).toLocaleString('en-US') +
         '종 + HYG 별 ' + stars.toLocaleString('en-US') + '종을 한 목록으로 합쳐, 별이 겹치거나 같은 천체를 가리키는 카드' +
         '(예: M31 과 NGC 224)를 한 장으로 남긴 ' + fullTotal.toLocaleString('en-US') + '장입니다. 60개씩 넘겨 봅니다.';
     }
     const note = $('#ucNote');
     if (note) {
-      note.textContent = '대표·외계행성 501·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.';
+      note.textContent = '대표·외계행성 1,001·확장 성도(OpenNGC·IC)·HYG 별·별자리 88개를 한 목록에서 찾습니다.';
     }
     /* v3.126 — 정렬이 「관측 쉬운 순」일 때만 장비 배지 설명을 펼칩니다 */
     const easeNote = $('#ucEase');
@@ -3596,6 +3596,8 @@
         if (!en.isIntersecting) return;
         io.disconnect();
         if (window.SpaceUI && SpaceUI.ensureCatalog) SpaceUI.ensureCatalog();
+        /* v3.264 — 대표 도감 설명문 청크(분류별 JSON)도 도감 화면이 가까워지면 함께 받아 둡니다. */
+        if (window.ParallaxBulk && ParallaxBulk.ensureAll) ParallaxBulk.ensureAll();
       });
     }, { rootMargin: '700px' });
     io.observe(sec);
@@ -3636,12 +3638,40 @@
       UC.viewKey = '';
       renderCatalog(state.last || computeNight());
     });
+    /* v3.264 — 대표 도감 설명문 청크가 도착하면 검색어(설명문 포함)와 카드가 바로 반영되게.
+       전부 오면 한 번만 다시 그리고, 오는 중에는 검색 중일 때만 debounce 로 다시 그립니다. */
+    let bulkTimer = 0;
+    document.addEventListener('parallax:bulk', function (ev) {
+      const d = (ev && ev.detail) || {};
+      if (d.ready) {
+        clearTimeout(bulkTimer);
+        UC.rows = null;                 /* 설명문이 붙었으니 검색 색인(hay) 캐시를 새로 만듭니다 */
+        UC.viewKey = '';
+        const sec = document.querySelector('section[data-view="catalog"]');
+        if (UC.view && sec && !sec.hidden) renderCatalog(state.last || computeNight());
+        return;
+      }
+      if (state.filter && state.filter.q) {
+        clearTimeout(bulkTimer);
+        bulkTimer = setTimeout(function () {
+          UC.rows = null; UC.viewKey = '';
+          renderCatalog(state.last || computeNight());
+        }, 180);
+      }
+    });
   }
 
   /* ------------------------------------------------------------- 모달 */
   function openObject(id) {
     const o = D.catalog.find(function (x) { return x.id === id; });
     if (!o) return;
+    /* v3.264 — 설명문은 분류별 청크로 지연 로딩합니다. 아직 그 청크가 없으면 한 번만 받아 연다. */
+    if (window.ParallaxBulk && ParallaxBulk.needs(id) && !openObject._retry) {
+      openObject._retry = true;
+      toast('상세 정보를 불러오는 중…');
+      ParallaxBulk.ensureObject(id).then(function () { openObject._retry = false; openObject(id); });
+      return;
+    }
     const c = state.last || computeNight();
     const pos = objectPosition(o, c.jd, state.site.lat, state.site.lon);
     const ni = objectNightInfo(o, state.site.lat, state.site.lon);
@@ -10948,7 +10978,7 @@
      라이브 설정 스위치 2개의 잘못된 aria-pressed 제거(role=switch) · 지도 시·도 면 aria-hidden
      (지역 마커가 이름·점수로 읽음) · 쿠키·AI·피드백 드로어 안 header/footer → div(중복 랜드마크 제거) ·
      공유 게시판 글 article role=button → div · 머리말에 화면 읽기 전용 h1 · 안내 문구 26차(25줄 1,721 → 1,517자, 11.9%↓). */
-  const APP_PATCH = '173';
+  const APP_PATCH = '174';
   /* v3.175 — 19시 야간 대규모 업데이트: 시각별 관측 지수의 달 비율을 **그 한 시간의 어두운 몫**으로
      셈 — 달이 진 시간에도 달이 밤새 떠 있는 것처럼 감점되던 것(12/31 19~01시 59점 ↔ 75점).
      허브 탭 줄의 첫 탭이 왼쪽에서 잘리던 것(scroll-padding-left) · 🍪 쿠키가 입력칸 글자
@@ -16309,6 +16339,8 @@
       syncCatSearchMode();
       /* v3.121 — HYG 11만 6천 별 색인은 처음 검색할 때 한 번만 받습니다. */
       if (v && window.StarIndex) StarIndex.load();
+      /* v3.264 — 검색어를 넣으면 설명문까지 찾도록 대표 도감 청크를 바로 받기 시작합니다. */
+      if (v && window.ParallaxBulk && ParallaxBulk.ensureAll) ParallaxBulk.ensureAll();
       searchTimer = setTimeout(function () {
         state.filter.q = v;
         UC.page = 0;                       // v3.122 — 새 검색은 첫 페이지부터

@@ -28,7 +28,7 @@ if _index_now != html:
     open(os.path.join(BASE, 'index.html'), 'w', encoding='utf-8').write(html)
     print('index.html 정적 수정판 표기 →', _ver_label)
 css = open(os.path.join(BASE, 'styles.css'), encoding='utf-8').read()
-js_files = ['data.js', 'data-extra.js', 'data-catalog-bulk.js', 'data-conalias.js', 'data-west-myths.js', 'regions-kr.js', 'data-catalog.js', 'space-data.js', 'catalog-photos.js', 'photo-sets.js', 'photo-ui.js', 'gallery.js', 'sky-weather.js', 'astro.js', 'conart.js', 'data-eastern.js', 'eastern.js', 'eastart.js', 'stars-deep.js', 'splash.js', 'dial.js', 'deep.js', 'hist.js', 'app.js', 'night-card.js', 'kr-map-data.js', 'kr-map.js', 'satellite.min.js', 'data-sat.js', 'sat.js', 'fov.js', 'events.js', 'space-ui.js', 'auth.js', 'favorites.js', 'live-fav.js', 'live-find.js', 'mypage.js', 'mysky.js', 'board.js', 'learn-figs.js', 'learn-plus.js', 'learn-qna.js', 'learn.js', 'lab-sims.js', 'quiz.js', 'records.js', 'news.js', 'data-notices.js', 'notices.js', 'licenses.js', 'sitefind.js', 'feedback.js', 'views.js', 'pwa.js', 'dev.js']
+js_files = ['data.js', 'data-extra.js', 'data-catalog-bulk.js', 'bulk-loader.js', 'data-conalias.js', 'data-west-myths.js', 'regions-kr.js', 'data-catalog.js', 'space-data.js', 'catalog-photos.js', 'photo-sets.js', 'photo-ui.js', 'gallery.js', 'sky-weather.js', 'astro.js', 'conart.js', 'data-eastern.js', 'eastern.js', 'eastart.js', 'stars-deep.js', 'splash.js', 'dial.js', 'deep.js', 'hist.js', 'app.js', 'night-card.js', 'kr-map-data.js', 'kr-map.js', 'satellite.min.js', 'data-sat.js', 'sat.js', 'fov.js', 'events.js', 'space-ui.js', 'auth.js', 'favorites.js', 'live-fav.js', 'live-find.js', 'mypage.js', 'mysky.js', 'board.js', 'learn-figs.js', 'learn-plus.js', 'learn-qna.js', 'learn.js', 'lab-sims.js', 'quiz.js', 'records.js', 'news.js', 'data-notices.js', 'notices.js', 'licenses.js', 'sitefind.js', 'feedback.js', 'views.js', 'pwa.js', 'dev.js']
 
 SINGLE = '패럴랙스지도.html'          # 단일 파일판의 새 이름
 LEGACY = ['별너울지도.html', '별밤지도.html']   # 옛 이름 — 404 대신 새 파일로 안내
@@ -108,6 +108,22 @@ for name in js_files:
         raise AssertionError(tag)
     src = open(os.path.join(BASE, name), encoding='utf-8').read()
     bundle = bundle.replace(tag, '<script>\n/* ===== %s ===== */\n' % name + safe(src) + '\n</script>', 1)
+
+# 1b) v3.264 — 대표 도감 설명문 청크(assets/data/rep/*.json)를 단일 파일판에 인라인합니다.
+#     단일 파일판은 network 없이 열리므로 fetch 대신 window.PARALLAX_BULK_CHUNKS 로 바로 채웁니다.
+import glob
+_chunk_dir = os.path.join(BASE, 'assets', 'data', 'rep')
+_chunks = []
+if os.path.isdir(_chunk_dir):
+    for _fp in sorted(glob.glob(os.path.join(_chunk_dir, '*.json'))):
+        _cid = os.path.splitext(os.path.basename(_fp))[0]
+        _chunks.append('"%s":%s' % (_cid, open(_fp, encoding='utf-8').read()))
+if _chunks:
+    _chunk_js = 'window.PARALLAX_BULK_CHUNKS = {' + ','.join(_chunks) + '};'
+    _marker = '<script>\n/* ===== data-catalog.js ===== */'
+    _pos = bundle.index(_marker)
+    bundle = bundle[:_pos] + '<script>\n/* ===== PARALLAX_BULK_CHUNKS (단일 파일판 인라인 · assets/data/rep/*.json) ===== */\n' + safe(_chunk_js) + '\n</script>\n' + bundle[_pos:]
+    del _chunks[:]
 
 bundle = bundle.replace('<head>', '<head>\n<!-- PARALLAX · 패럴랙스지도 — 단일 파일 빌드 (CSS·JS 인라인, 외부 의존성 없음) -->', 1)
 bundle = bundle.replace('<html lang="ko">', '<html lang="ko" data-single="1">', 1)
