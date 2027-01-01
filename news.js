@@ -64,6 +64,24 @@
   /* ------------------------------------------------ 검증된 한국어 폴백 */
   var FALLBACK = [
     {
+      date: '2026-11-23', cat: 'astro', site: 'NASA 제임스 웹 · ApJL',
+      title: '제임스 웹, 카시오페이아 A 먼지 지도 — 별 내부 껍질이 폭발 직전 합쳐졌다',
+      ko: 'NASA 제임스 웹 우주망원경이 중적외선 MIRI로 카시오페이아 A 초신성 잔해의 먼지 성분을 낱개 덩어리 단위로 지도로 만들었습니다. 아르곤이 밝은 역충격 껍질은 규소(SiO₂) 먼지, 네온이 밝은 일산화탄소(CO) 영역은 탄소 먼지, 그린 몬스터는 마그네슘 규산염(Mg₂SiO₄)이 지배합니다. 이 조성은 탄소–산소 껍질이 폭발 직전에 합쳐졌을 수 있다는 시나리오를 뒷받침합니다(2026-11-23, The Astrophysical Journal Letters).',
+      url: 'https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/'
+    },
+    {
+      date: '2026-12-31', cat: 'astro', site: 'Phys.org · arXiv (preprint)',
+      title: '우주 새벽 z=4.05 거대 은하 RUBIES-166691, 고리에서 별을 만든다',
+      ko: '제임스 웹 NIRCam·MIRI와 ALMA 관측을 분석한 preprint(arXiv:2612.30053)에 따르면 적색편이 4.05의 거대 은하 RUBIES-166691은 폭 약 15 kpc 고리 구조를 가집니다. 바깥 푸른 고리가 전체 별 생성의 약 46%, 안쪽 먼지 고리 약 44%를 맡고 중심핵은 질량의 약 35%지만 별 생성은 8%에 그칩니다. 약 23 kpc 옆 동반 은하와의 충돌 고리일 가능성이 제시됐으며, 아직 동료 심사 전입니다.',
+      url: 'https://arxiv.org/abs/2612.30053'
+    },
+    {
+      date: '2026-12-30', cat: 'space', site: 'Sky & Telescope',
+      title: '2027년 우주 계획 — PLATO 4월 · COSI 8월 · 아르테미스 3 · MMX 화성 도착',
+      ko: 'Sky & Telescope가 2026-12-30 정리한 2027년 주요 우주 임무입니다(각국 우주기관 발표 기준, 일정은 유동적). ESA PLATO(26대 카메라, 태양–지구 L2)가 4월, NASA COSI 감마선 망원경이 8월 발사를 앞두고, Artemis III는 2027년 중 지구 저궤도에서 착륙선 도킹 시험을 합니다. JAXA MMX는 8월 화성에 도착하고 NASA ESCAPADE는 9월 화성에 도착할 예정입니다.',
+      url: 'https://skyandtelescope.org/astronomy-news/top-spaceflight-missions-to-watch-in-2027/'
+    },
+    {
       date: '2026-12-29', cat: 'astro', site: '한국천문연구원(KASI)',
       title: '국산 분광기 IGRINS-2, 초고온 외계행성 WASP-12 b의 산소 풍부한 대기 입증',
       ko: '한국천문연구원이 제미니 8.1m 망원경의 국산 적외선 고분산 분광기 IGRINS-2로 WASP-12 b 낮면 대기에서 수증기와 일산화탄소 신호를 구분했습니다. 산소 원자 100개당 탄소 원자가 약 72개로 산소가 더 많은 것으로 확인됐습니다(2026-12-29).',

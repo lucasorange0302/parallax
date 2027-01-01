@@ -86,12 +86,19 @@ window.DDay = (function () {
     return Number(p[1]) + '/' + Number(p[2]) + ' ' + n.time;
   }
 
+  /* v3.269 — 2027년 2월~12월의 정기 상현·하현(minor: true)은 달력·일정 목록에만 두고,
+     D-Day 카드는 주요 일정부터 채웁니다. 정기 위상이 레일 8칸을 다 차지해 목성·화성 충이나
+     월식 같은 주요 일정이 밀려나지 않게 하려는 것입니다. 주요 일정이 모자라면 정기 위상으로 채웁니다. */
   function upcoming(n) {
     var ev = (window.SKY_DATA && window.SKY_DATA.events) || [];
     var t = todayKST().replace(/-/g, '');
-    return ev.filter(function (e) { return Number(e.sort) >= Number(t); })
-      .sort(function (a, b) { return a.sort - b.sort; })
-      .slice(0, n || MAX_RAIL);
+    var lim = n || MAX_RAIL;
+    var all = ev.filter(function (e) { return Number(e.sort) >= Number(t); })
+      .sort(function (a, b) { return a.sort - b.sort; });
+    var main = all.filter(function (e) { return !e.minor; });
+    if (main.length >= lim) return main.slice(0, lim);
+    var extra = all.filter(function (e) { return e.minor; }).slice(0, lim - main.length);
+    return main.concat(extra).sort(function (a, b) { return a.sort - b.sort; });
   }
 
   /* ------------------------------------------------------------ 카드 그리기 */

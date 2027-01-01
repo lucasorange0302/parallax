@@ -52,7 +52,10 @@
     kasi: { name: '한국천문연구원 천문우주지식정보', url: 'https://astro.kasi.re.kr/' },
     kasi2027: { name: '한국천문연구원 「2027년도 주목할 천문현상」 (2026-12-28)', url: 'https://www.kasi.re.kr/kor/publication/post/newsMaterial/32526' },
     kasisun: { name: '한국천문연구원 「2026년 12월 31일 일몰 및 2027년 1월 1일 일출시각 발표」 (2026-12-28)', url: 'https://www.kasi.re.kr/kor/publication/post/newsMaterial/32527' },
-    igrins: { name: '한국천문연구원 「국산 분광기 IGRINS-2로 외계행성 대기 추적」 (2026-12-29)', url: 'https://www.kasi.re.kr/kor/publication/post/newsMaterial/32528' }
+    igrins: { name: '한국천문연구원 「국산 분광기 IGRINS-2로 외계행성 대기 추적」 (2026-12-29)', url: 'https://www.kasi.re.kr/kor/publication/post/newsMaterial/32528' },
+    casA: { name: 'NASA — 제임스 웹 카시오페이아 A 먼지 지도 (2026-11-23)', url: 'https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/' },
+    rubies: { name: 'arXiv:2612.30053 — RUBIES-166691 고리 은하 (preprint, 2026-12-18)', url: 'https://arxiv.org/abs/2612.30053' },
+    sky2027: { name: 'Sky & Telescope — 2027년 주목할 우주 임무 (2026-12-30)', url: 'https://skyandtelescope.org/astronomy-news/top-spaceflight-missions-to-watch-in-2027/' }
   };
 
   // ── 우주 쿠키: 카테고리·핵심 수치·출처·관련 천체(조준)
@@ -274,7 +277,25 @@
       src: 'igrins', aim: null },
     { c: 'exo', t: 'WASP-33 b 낮면에는 광물 구름의 티타늄 흔적이 없다', s: 'Ti/Mg = 중심별과 일치',
       d: '같은 IGRINS-2 관측으로 WASP-33 b 낮면의 마그네슘 대비 티타늄·칼슘 비율이 중심별과 오차 범위 안에서 일치했습니다. 밤면이 광물 구름이 생기기 어려울 만큼 뜨겁거나 강한 바람으로 대기가 활발히 순환한다는 뜻입니다(한국천문연구원, 2026-12-29; Astronomical Journal 게재 승인).',
-      src: 'igrins', aim: null }
+      src: 'igrins', aim: null },
+    { c: 'deep', t: '제임스 웹이 가른 카시오페이아 A의 세 먼지', s: 'SiO₂ · 탄소 · Mg₂SiO₄',
+      d: 'NASA 제임스 웹(2026-11-23, ApJL). 중적외선 MIRI로 개별 먼지 덩어리의 성분을 지도로 만들었습니다. 아르곤이 밝은 역충격 껍질은 규소(SiO₂, 21μm 특징), 네온이 밝고 CO가 많은 영역은 비정질 탄소, 그린 몬스터는 마그네슘 규산염(Mg₂SiO₄)이 지배합니다. 규소와 마그네슘 규산염 먼지 질량은 각각 태양 질량의 약 10⁻⁴배 이상(따뜻한 중적외선 먼지만)입니다.',
+      src: 'casA', aim: { name: '카시오페이아 A', ra: 350.9, dec: 58.8 } },
+    { c: 'deep', t: '카시오페이아 A 「그린 몬스터」는 폭발 전에 뿜은 물질', s: '탄소–산소 껍질 합침의 증거',
+      d: '제임스 웹 먼지 지도는 별 내부의 탄소–산소 연소 껍질이 초신성 직전(수 시간 전일 수도) 합쳐졌다는 시나리오를 지지합니다. 그린 몬스터는 초신성 잔해가 아니라 별이 폭발 전에 잃은 물질(항성풍 껍질)에서 왔고, 합침의 화학 흔적은 잔해 곳곳에 퍼져 있습니다.',
+      src: 'casA', aim: { name: '카시오페이아 A', ra: 350.9, dec: 58.8 } },
+    { c: 'deep', t: 'RUBIES-166691 — 우주 새벽 z=4.05의 고리 은하', s: 'z = 4.0497 · 고리 약 15 kpc',
+      d: '제임스 웹 NIRCam·MIRI와 ALMA 관측을 분석한 preprint(arXiv:2612.30053, 2026-12-18). 적색편이 4.05의 질량 약 10¹¹ M☉ 은하 RUBIES-166691이 폭 약 15 kpc의 고리 구조를 가집니다. 약 23 kpc 옆 동반 은하를 가진 충돌 고리일 가능성이 제시됐으며, 확인되면 지금까지 알려진 가장 먼 충돌 고리가 됩니다. 아직 동료 심사 전 preprint입니다.',
+      src: 'rubies', aim: null },
+    { c: 'deep', t: 'RUBIES-166691은 중심핵이 아니라 고리에서 별을 만든다', s: '바깥 고리 46% · 안쪽 44% · 중심핵 8%',
+      d: '같은 preprint의 공간 분해 모델링. 전체 별 생성의 약 46%가 바깥 푸른 고리와 덩어리에서, 약 44%가 안쪽 먼지 고리에서 일어나고 중심핵은 8%에 그칩니다. 반면 질량의 약 35%는 중심핵에 있어 보통의 먼지 많은 은하와 반대 분포입니다.',
+      src: 'rubies', aim: null },
+    { c: 'nasa', t: 'ESA PLATO — 26대 카메라로 외계행성을 찾는다', s: '26대 카메라 · L2 · 2027년 4월 예정',
+      d: 'Sky & Telescope가 2026-12-30 정리한 2027년 우주 계획. ESA의 PLATO 우주망원경은 26대 카메라로 태양과 같은 별 주위의 지구형 행성을 찾고, 외계 위성·행성 고리를 찾을 단서도 노립니다. 발사는 2027년 4월, 목적지는 태양–지구 L2입니다(일정은 유동적).',
+      src: 'sky2027', aim: null },
+    { c: 'solar', t: '2027년 2월 21일 반영월식은 한국에서도 부분 관측', s: '06:10~07:12 · 달 고도 11°',
+      d: '한국천문연구원 「2027년 주목할 천문현상」. 2027년 2월 21일 06:10부터 반영월식을 관측할 수 있지만 달 고도가 약 11°로 매우 낮고, 최대식 전인 07:12에 달이 지기 때문에 전 과정은 볼 수 없습니다. 달이 조금 어두워지는 정도입니다.',
+      src: 'kasi2027', aim: { name: '달', ra: null, dec: null, key: 'moon' } }
   ];
 
   // ── 관측 자료관: 실제 내려받은 NASA 이미지 (로컬 assets + 공식 원본 URL)
