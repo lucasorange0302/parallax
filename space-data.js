@@ -55,7 +55,13 @@
     igrins: { name: '한국천문연구원 「국산 분광기 IGRINS-2로 외계행성 대기 추적」 (2026-12-29)', url: 'https://www.kasi.re.kr/kor/publication/post/newsMaterial/32528' },
     casA: { name: 'NASA — 제임스 웹 카시오페이아 A 먼지 지도 (2026-11-23)', url: 'https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/' },
     rubies: { name: 'arXiv:2612.30053 — RUBIES-166691 고리 은하 (preprint, 2026-12-18)', url: 'https://arxiv.org/abs/2612.30053' },
-    sky2027: { name: 'Sky & Telescope — 2027년 주목할 우주 임무 (2026-12-30)', url: 'https://skyandtelescope.org/astronomy-news/top-spaceflight-missions-to-watch-in-2027/' }
+    sky2027: { name: 'Sky & Telescope — 2027년 주목할 우주 임무 (2026-12-30)', url: 'https://skyandtelescope.org/astronomy-news/top-spaceflight-missions-to-watch-in-2027/' },
+    imo2027: { name: '국제유성기구(IMO) 2027 유성우 달력', url: 'https://www.imo.net/files/meteor-shower/cal2027.pdf' },
+    imoquad: { name: 'IMO — Viewing the 2027 Quadrantid Meteor Shower (2026-12-31)', url: 'https://www.imo.net/2026/12/viewing-the-2027-quadrantid-meteor-shower/' },
+    nasajan: { name: 'NASA — What’s Up: January 2027 Skywatching Tips (2026-12-31)', url: 'https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/' },
+    earthsky: { name: 'EarthSky — Venus before sunrise: Greatest elongation January 3, 2027 (2026-12-30)', url: 'https://earthsky.org/astronomy-essentials/venus-before-sunrise-greatest-elongation/' },
+    romanpm: { name: 'arXiv:2612.50144 — 로먼·제임스 웹 용골자리 성운 고유운동 (preprint, 2026-12-31)', url: 'https://arxiv.org/abs/2612.50144' },
+    lrd: { name: 'ApJL — Little Red Dots as Globular Clusters in Formation (Chisholm et al., 2026-06-10)', url: 'https://doi.org/10.3847/2041-8213/ae6dae' }
   };
 
   // ── 우주 쿠키: 카테고리·핵심 수치·출처·관련 천체(조준)
@@ -295,7 +301,34 @@
       src: 'sky2027', aim: null },
     { c: 'solar', t: '2027년 2월 21일 반영월식은 한국에서도 부분 관측', s: '06:10~07:12 · 달 고도 11°',
       d: '한국천문연구원 「2027년 주목할 천문현상」. 2027년 2월 21일 06:10부터 반영월식을 관측할 수 있지만 달 고도가 약 11°로 매우 낮고, 최대식 전인 07:12에 달이 지기 때문에 전 과정은 볼 수 없습니다. 달이 조금 어두워지는 정도입니다.',
-      src: 'kasi2027', aim: { name: '달', ra: null, dec: null, key: 'moon' } }
+      src: 'kasi2027', aim: { name: '달', ra: null, dec: null, key: 'moon' } },
+    { c: 'meteor', t: '2027년 사분의자리 유성우 — 극대는 1월 4일 12:25 KST', s: 'ZHR 80(60~200) · 복사점 적경 230° · 적위 +49°',
+      d: 'IMO 2027 유성우 달력. 활동 기간 2026년 12월 28일~2027년 1월 12일, 극대는 1월 4일 03:25 UT(한국 시각 12:25, 태양 황경 283.15°), ZHR 80(60~200까지 변동), 복사점은 목동자리 북부(적경 230°, 적위 +49°), 대기 진입 속도 41 km/s, 밝기 지수 r=2.1입니다. 모체는 주기 5.52년의 소행성 2003 EH1로, 「죽은 혜성」일 수 있습니다. 극대 시각의 불확실성은 약 ±2.5시간입니다.',
+      src: 'imo2027', aim: { name: '사분의자리 유성우 복사점', ra: 230, dec: 49 } },
+    { c: 'meteor', t: '사분의자리 유성우 2027 — 1월 4일 새벽, 달빛 조건이 가장 좋다', s: '15% 그믐달 · 새벽 마지막 1시간 전 월출',
+      d: 'IMO 관측 안내(2026-12-31): 2027년에는 15% 그믐달이 새벽이 밝아오기 직전 마지막 1시간이 되어서야 떠올라 달빛 조건이 최상입니다. 복사점은 지방시 오전 2시 무렵부터 쓸 만한 고도(북동쪽 하늘)에 오르며, 짙은 유성류는 약 6시간만 지나므로 그 시간대가 승부처입니다. 극대 예상은 1월 4일 03:30~05:45 UT(한국 12:30~14:45)라 한국은 1월 4일 새벽 2~5시가 좋습니다. KASI는 그믐달 월출을 새벽 4시 48분으로 발표했습니다. Vaubaillon은 2027년 유성류가 태양 쪽으로 약간 치우쳐 활동이 늘 수 있다고 봤습니다.',
+      src: 'imoquad', aim: { name: '사분의자리 유성우 복사점', ra: 230, dec: 49 } },
+    { c: 'solar', t: '금성 서방 최대이각 — 1월 4일 새벽, 태양에서 47°', s: '46.95° · 02:58 KST · 위상 50%',
+      d: '2027년 1월 4일 02:58 KST(1월 3일 18:00 UT 무렵) 금성이 태양 서쪽으로 가장 멀리 46.95° 벌어집니다(NAOJ 46°57′, NASA·EarthSky 47°). 해 뜨기 전 남동쪽 하늘에서 −4등급대로 밝고, 망원경으로는 반달(50%) 위상에 겉보기 지름 약 24.7″입니다. 금성은 2027년 6월 말~7월 초까지 새벽 하늘에 머뭅니다.',
+      src: 'earthsky', aim: { name: '금성', key: 'Venus' } },
+    { c: 'solar', t: '1월 3일 새벽, 초승달이 금성 곁을 지난다', s: '1/3 새벽 남동쪽 · 금성 −4등급대',
+      d: 'NASA 「What’s Up: January 2027」: 1월 3일 해 뜨기 전 남동쪽 하늘에서 초승달을 찾으면 그 곁의 아주 밝은 점이 금성입니다. 바로 그날 아침 금성이 서방 최대이각(약 47°)에 듭니다. EarthSky는 1월 4일에는 더 가는 초승달이 금성 아래에 보이고, 새벽 하늘에는 안타레스도 함께 있다고 전합니다. 구름이 끼면 다음 맑은 날 다시 보면 됩니다.',
+      src: 'nasajan', aim: { name: '금성', key: 'Venus' } },
+    { c: 'solar', t: '2P/엔케 혜성 — 1월 23~25일 해 진 뒤 서쪽 낮은 하늘', s: '망원경 필요 · 근일점 2/10',
+      d: 'NASA 「What’s Up: January 2027」: 1월 하순 해가 진 뒤 서쪽 낮은 하늘에서 2P/엔케 혜성을 찾을 수 있습니다. 북반구는 1월 23~25일 저녁이 좋고, 토성 아래·데네브 왼쪽에서 흐릿한 털뭉치처럼 보이지만 망원경이 필요합니다. 밤마다 위치가 조금씩 달라지고, 2월 초 태양에 가까워지며 밝아질 수 있으나 박명이 낮아 찾기 어려워집니다. 공전 주기는 3년이 조금 넘고 다음 근일점은 2027년 2월 10일입니다.',
+      src: 'nasajan', aim: null },
+    { c: 'star', t: '로먼과 제임스 웹이 잰 용골자리 성운 1만 459개의 고유운동', s: '10,459개 · 4.4년 · 0.56 mas/yr',
+      d: 'NASA 낸시 그레이스 로먼 우주망원경은 2026년 10월 23일 시운전 기간에 용골자리 성운의 NGC 3324 「우주 절벽」과 원시성단 G286.21+0.17을 촬영했습니다. 2022·2024년 제임스 웹 NIRCam 영상·허블 영상과 Gaia DR4를 이어 붙여 10,459개 천체의 고유운동을 쟀습니다(우주 절벽 6,814 · G286 3,645). 우주 절벽의 중앙 오차는 4.4년 기준 0.56 mas/yr로, Gaia DR4가 잰 NGC 3324 거리 2.43 kpc에서 약 6.5 km/s에 해당합니다. 2026-12-31 preprint(arXiv:2612.50144, Astronomical Journal 투고)입니다.',
+      src: 'romanpm', aim: { name: 'NGC 3324', ra: 159.32, dec: -58.62 } },
+    { c: 'star', t: 'NGC 3324의 어린 별은 성단과 함께 움직인다 — 껍질을 타고 밖으로 나가지 않았다', s: '후보 84개 중 60%가 같은 고유운동',
+      d: '같은 preprint. 이미 발표된 어린 별 후보 84개 가운데 60%가 NGC 3324의 평균 고유운동과 0.12 mas/yr(약 1.4 km/s) 안에서 함께 움직입니다. Gaia가 놓친 어두운 별에도 40~80개의 함께 움직이는 무리가 있고, 우주 절벽 후보 48개(17개는 Gaia 미검출)와 G286 후보 45개를 새로 골랐습니다. 주변 중성수소 껍질이 11 km/s로 퍼지는 것처럼 밖으로 흘러나가는 무리는 보이지 않았습니다 — 별은 NGC 3324에 대해 거의 정지한 가스 능선에서 태어났다는 해석입니다. 분광 관측으로 확인할 예정입니다.',
+      src: 'romanpm', aim: { name: 'NGC 3324', ra: 159.32, dec: -58.62 } },
+    { c: 'deep', t: '작은 붉은 점(LRD)은 초기 구상성단일 수 있다', s: '초대질량 별 >10⁴ M☉ · 수밀도 ≈0.3 Mpc⁻³',
+      d: '제임스 웹이 찾은 수수께끼 천체 「작은 붉은 점」(LRD)은 보통 초대질량 블랙홀의 강착으로 설명하지만, 텍사스대 오스틴 Chisholm 등은 구상성단이 태어나는 모습이라는 가설을 세웠습니다(The Astrophysical Journal Letters, 2026-06-10; arXiv:2602.15935). 자외선은 아주 어린 별 무리가, 가시광은 짧게 사는 초대질량 별(>10⁴ M☉)이 낸다는 설명입니다. LRD의 적색편이 범위는 금속이 적은 구상성단의 나이 분포와 맞고, 총 수밀도 ≈0.3 Mpc⁻³도 국소 구상성단과 비슷합니다. 저자들도 「결정적 증거는 아직 없다」고 밝힙니다.',
+      src: 'lrd', aim: null },
+    { c: 'deep', t: 'LRD가 구상성단이라면 — 질량 함수는 log₁₀(M*/M☉) 5.3에서 꺾이고, 15억 년 뒤엔 사라진다', s: 'z≈4~8 · 빅뱅 후 약 6억~15억 년',
+      d: '같은 ApJL 논문. z≈5~7 LRD의 자외선 광도 함수를 표준 진화·질량 손실로 따라가면 현재 질량 함수가 log₁₀(M*/M☉)=5.3에서 꺾이고 큰 질량 쪽은 지수적으로 잘려 국소 구상성단 분포와 맞습니다. 관측된 LRD는 적색편이 z≈4~8(빅뱅 후 약 6억~15억 년)에 보이고, 그 뒤에는 보이지 않습니다. 초대질량 별의 수명이 짧아 붉은빛이 사라지고 구상성단만 남는다는 설명으로, 다중 항성종족의 헬륨·질소 증가와 Na–O·Al–Mg 반상관을 예측합니다.',
+      src: 'lrd', aim: null }
   ];
 
   // ── 관측 자료관: 실제 내려받은 NASA 이미지 (로컬 assets + 공식 원본 URL)
